@@ -1,0 +1,80 @@
+== replay-sweep 22:19:26
+  cold: 200 8.22s pt=24892 ct=2
+  cached max_tokens=4 rep0: 200 0.29s pt=24896 ct=4
+  cached max_tokens=4 rep1: 200 0.22s pt=24896 ct=4
+  cached max_tokens=4 rep2: 200 0.22s pt=24896 ct=4
+  cached max_tokens=16 rep0: 200 0.35s pt=24896 ct=16
+  cached max_tokens=16 rep1: 200 0.32s pt=24896 ct=16
+  cached max_tokens=16 rep2: 200 0.32s pt=24896 ct=16
+  cached max_tokens=32 rep0: 200 0.50s pt=24896 ct=32
+  cached max_tokens=32 rep1: 200 0.50s pt=24896 ct=32
+  cached max_tokens=32 rep2: 200 0.49s pt=24896 ct=32
+  cached max_tokens=64 rep0: 200 1.08s pt=24896 ct=64
+  cached max_tokens=64 rep1: 200 1.09s pt=24896 ct=64
+  cached max_tokens=64 rep2: 200 1.08s pt=24896 ct=64
+  cached max_tokens=128 rep0: 200 1.98s pt=24896 ct=128
+  cached max_tokens=128 rep1: 200 1.98s pt=24896 ct=128
+  cached max_tokens=128 rep2: 200 1.97s pt=24896 ct=128
+  cached max_tokens=256 rep0: 200 3.80s pt=24896 ct=256
+  cached max_tokens=256 rep1: 200 3.80s pt=24896 ct=256
+  cached max_tokens=256 rep2: 200 3.80s pt=24896 ct=256
+== conc-doc_17k-1 22:20:01
+  conc doc_17k n1 r0 c0: 200 7.34s pt=17499 ct=128
+  conc doc_17k n1 r1 c0: 200 6.73s pt=17499 ct=128
+  conc doc_17k n1 r2 c0: 200 6.69s pt=17499 ct=128
+  conc doc_17k n1 r3 c0: 200 7.37s pt=17499 ct=128
+== conc-doc_17k-2 22:20:36
+  conc doc_17k n2 r0 c1: 200 7.37s pt=17499 ct=128
+  conc doc_17k n2 r0 c0: 200 14.61s pt=17499 ct=128
+  conc doc_17k n2 r1 c1: 200 6.91s pt=17499 ct=128
+  conc doc_17k n2 r1 c0: 200 13.46s pt=17499 ct=128
+  conc doc_17k n2 r2 c1: 200 6.70s pt=17499 ct=128
+  conc doc_17k n2 r2 c0: 200 13.29s pt=17499 ct=128
+  conc doc_17k n2 r3 c0: 200 7.39s pt=17499 ct=128
+  conc doc_17k n2 r3 c1: 200 14.65s pt=17499 ct=128
+== conc-doc_17k-3 22:21:39
+  conc doc_17k n3 r0 c0: 200 7.40s pt=17499 ct=128
+  conc doc_17k n3 r0 c1: 200 14.64s pt=17499 ct=128
+  conc doc_17k n3 r0 c2: 200 21.89s pt=17499 ct=128
+  conc doc_17k n3 r1 c0: 200 6.72s pt=17499 ct=128
+  conc doc_17k n3 r1 c1: 200 13.51s pt=17499 ct=128
+  conc doc_17k n3 r1 c2: 200 19.94s pt=17499 ct=128
+  conc doc_17k n3 r2 c1: 200 6.75s pt=17499 ct=128
+  conc doc_17k n3 r2 c0: 200 13.34s pt=17499 ct=128
+  conc doc_17k n3 r2 c2: 200 20.60s pt=17499 ct=128
+  conc doc_17k n3 r3 c2: 200 6.87s pt=17499 ct=128
+  conc doc_17k n3 r3 c0: 200 14.13s pt=17499 ct=128
+  conc doc_17k n3 r3 c1: 200 21.39s pt=17499 ct=128
+== conc-doc_32k-1 22:23:10
+  conc doc_32k n1 r0 c0: 200 13.27s pt=32005 ct=128
+  conc doc_32k n1 r1 c0: 200 13.50s pt=32005 ct=128
+  conc doc_32k n1 r2 c0: 200 14.42s pt=32005 ct=128
+  conc doc_32k n1 r3 c0: 200 13.29s pt=32005 ct=128
+== conc-doc_32k-2 22:24:12
+  conc doc_32k n2 r0 c0: 200 13.44s pt=32005 ct=128
+  conc doc_32k n2 r0 c1: 200 26.93s pt=32005 ct=128
+  conc doc_32k n2 r1 c0: 200 13.64s pt=32005 ct=128
+  conc doc_32k n2 r1 c1: 200 27.03s pt=32005 ct=128
+  conc doc_32k n2 r2 c1: 200 14.21s pt=32005 ct=128
+  conc doc_32k n2 r2 c0: 200 28.43s pt=32005 ct=128
+  conc doc_32k n2 r3 c1: 200 13.79s pt=32005 ct=128
+  conc doc_32k n2 r3 c0: 200 26.88s pt=32005 ct=128
+== conc-doc_32k-3 22:26:08
+  conc doc_32k n3 r0 c2: 200 13.78s pt=32005 ct=128
+  conc doc_32k n3 r0 c1: 200 27.28s pt=32005 ct=128
+  conc doc_32k n3 r0 c0: 200 40.39s pt=32005 ct=128
+  conc doc_32k n3 r1 c1: 200 13.97s pt=32005 ct=128
+  conc doc_32k n3 r1 c0: 200 27.23s pt=32005 ct=128
+  conc doc_32k n3 r1 c2: 200 40.85s pt=32005 ct=128
+  conc doc_32k n3 r2 c1: 200 14.39s pt=32005 ct=128
+  conc doc_32k n3 r2 c0: 200 28.61s pt=32005 ct=128
+  conc doc_32k n3 r2 c2: 200 42.88s pt=32005 ct=128
+  conc doc_32k n3 r3 c1: 200 13.99s pt=32005 ct=128
+  conc doc_32k n3 r3 c2: 200 28.21s pt=32005 ct=128
+  conc doc_32k n3 r3 c0: 200 41.29s pt=32005 ct=128
+== stallctl-1 22:29:01
+  stall decoder0 L1-ctl1: 200 9.39s pt=47 ct=1200
+== stall-1 22:29:13
+  stall decoder0 L1-st1: 200 1.64s pt=47 ct=255
+  stall big doc_32k L1-st1: 200 11.93s pt=32003 ct=8
+== done 22:29:34

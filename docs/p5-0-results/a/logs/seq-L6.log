@@ -1,0 +1,16 @@
+== replay-identical 23:15:17
+  cold: 200 8.15s pt=24892 ct=2
+  identical repeat 1: 200 8.15s pt=24892 ct=2
+  identical repeat 2: 200 8.17s pt=24892 ct=2
+  identical repeat 3: 200 8.16s pt=24892 ct=2
+== replay-newq 23:15:53
+  cold rep0: 200 8.13s pt=24895 ct=2
+  same-doc summary rep0: 200 10.46s pt=24899 ct=128
+  same-doc question2 rep0: 200 8.17s pt=24903 ct=5
+  cold rep1: 200 8.17s pt=24895 ct=2
+  same-doc summary rep1: 200 10.44s pt=24899 ct=128
+  same-doc question2 rep1: 200 8.18s pt=24903 ct=5
+  cold rep2: 200 8.17s pt=24895 ct=2
+  same-doc summary rep2: 200 10.45s pt=24899 ct=128
+  same-doc question2 rep2: 200 8.17s pt=24903 ct=5
+== done 23:17:16

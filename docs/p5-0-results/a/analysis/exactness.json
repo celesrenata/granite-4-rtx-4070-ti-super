@@ -1,0 +1,82 @@
+{
+ "prompt": "doc_17k + summary question, 128 greedy tokens, nonce per (round, reader)",
+ "launches": {
+  "L1": {
+   "sessions": 1,
+   "pool": 147456,
+   "max_context": 147456,
+   "eagle": true
+  },
+  "L2": {
+   "sessions": 1,
+   "pool": 147456,
+   "max_context": 147456,
+   "eagle": false
+  },
+  "L3": {
+   "sessions": 3,
+   "pool": 114688,
+   "max_context": 65536,
+   "eagle": true
+  },
+  "L4": {
+   "sessions": 3,
+   "pool": 114688,
+   "max_context": 65536,
+   "eagle": false
+  },
+  "L8": {
+   "sessions": 4,
+   "pool": 147456,
+   "max_context": 65536,
+   "eagle": true
+  },
+  "L9": {
+   "sessions": 4,
+   "pool": 147456,
+   "max_context": 65536,
+   "eagle": false
+  },
+  "X1": {
+   "sessions": 1,
+   "pool": 147456,
+   "max_context": 65536,
+   "eagle": true
+  },
+  "X2": {
+   "sessions": 3,
+   "pool": 147456,
+   "max_context": 147456,
+   "eagle": true
+  }
+ },
+ "reply_groups_on_round1-3.reader0": [
+  {
+   "launches": [
+    "L1",
+    "L2",
+    "X2"
+   ],
+   "reply_sha_prefixes": [
+    "6cde3807d9",
+    "a12f431bdd",
+    "66545376ba"
+   ]
+  },
+  {
+   "launches": [
+    "L3",
+    "L4",
+    "L8",
+    "L9",
+    "X1"
+   ],
+   "reply_sha_prefixes": [
+    "035f8bcd90",
+    "aec653abd7",
+    "580698fb5f"
+   ]
+  }
+ ],
+ "note": "launches in one group produced byte-identical replies for every shared (round, reader) key"
+}

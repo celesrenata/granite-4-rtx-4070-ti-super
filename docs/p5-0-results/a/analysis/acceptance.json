@@ -1,0 +1,83 @@
+{
+ "definitions": {
+  "tree_node": "accepted / proposed: proposed = draft-tree nodes verified in a round (production EAGLE is tree mode), accepted = length of the accepted path (excludes the target's own token)",
+  "draft_token": "accepted / depth: depth = draft tokens along the deepest drafted path of the round (K=4 chain length); counts only drafted-path tokens",
+  "round": "accepted / rounds = mean accepted path length per verify round",
+  "committed_per_round": "committed / rounds: tokens emitted per verify round = accepted + 1 target token (less any cut by EOS/max_tokens)"
+ },
+ "unit": "L1 ctx step: 256-token greedy generation per request, prompt = nonce + corpus prefix + long-list question, 3 measured requests per bucket",
+ "buckets": {
+  "640": {
+   "prompt_tokens": 640,
+   "requests": 3,
+   "rounds": 266,
+   "proposed_nodes": 3430,
+   "depth_sum": 1054,
+   "accepted": 499,
+   "committed": 765,
+   "generated_tokens": 768,
+   "accept_per_tree_node": 0.1454810495626822,
+   "accept_per_draft_token": 0.47343453510436434,
+   "accept_per_round": 1.8759398496240602,
+   "committed_per_round": 2.8759398496240602,
+   "decode_ms_median": 1698.65,
+   "target_prefill_ms_median": 124.007,
+   "eagle_catchup_ms_median": 4.469,
+   "prompt_tps_median": 4980.993
+  },
+  "4235": {
+   "prompt_tokens": 4235,
+   "requests": 3,
+   "rounds": 364,
+   "proposed_nodes": 4721,
+   "depth_sum": 1451,
+   "accepted": 401,
+   "committed": 765,
+   "generated_tokens": 768,
+   "accept_per_tree_node": 0.08493963143401821,
+   "accept_per_draft_token": 0.27636113025499653,
+   "accept_per_round": 1.1016483516483517,
+   "committed_per_round": 2.1016483516483517,
+   "decode_ms_median": 2387.835,
+   "target_prefill_ms_median": 885.065,
+   "eagle_catchup_ms_median": 29.0,
+   "prompt_tps_median": 4633.14
+  },
+  "14723": {
+   "prompt_tokens": 14723,
+   "requests": 3,
+   "rounds": 257,
+   "proposed_nodes": 3322,
+   "depth_sum": 1021,
+   "accepted": 251,
+   "committed": 508,
+   "generated_tokens": 768,
+   "accept_per_tree_node": 0.07555689343768814,
+   "accept_per_draft_token": 0.24583741429970618,
+   "accept_per_round": 0.9766536964980544,
+   "committed_per_round": 1.9766536964980546,
+   "decode_ms_median": 3177.015,
+   "target_prefill_ms_median": 3857.275,
+   "eagle_catchup_ms_median": 119.398,
+   "prompt_tps_median": 3702.605
+  },
+  "29651": {
+   "prompt_tokens": 29651,
+   "requests": 3,
+   "rounds": 380,
+   "proposed_nodes": 4892,
+   "depth_sum": 1502,
+   "accepted": 385,
+   "committed": 765,
+   "generated_tokens": 768,
+   "accept_per_tree_node": 0.07869991823385118,
+   "accept_per_draft_token": 0.2563249001331558,
+   "accept_per_round": 1.013157894736842,
+   "committed_per_round": 2.013157894736842,
+   "decode_ms_median": 3863.025,
+   "target_prefill_ms_median": 10044.354,
+   "eagle_catchup_ms_median": 295.893,
+   "prompt_tps_median": 2867.533
+  }
+ }
+}

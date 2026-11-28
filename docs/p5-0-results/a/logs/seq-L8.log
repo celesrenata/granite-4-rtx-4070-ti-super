@@ -1,0 +1,42 @@
+== conc-doc_17k-4 23:17:28
+  conc doc_17k n4 r0 c2: 200 23.42s pt=17499 ct=128
+  conc doc_17k n4 r0 c1: 200 23.44s pt=17499 ct=128
+  conc doc_17k n4 r0 c0: 200 23.44s pt=17499 ct=128
+  conc doc_17k n4 r0 c3: 200 23.44s pt=17499 ct=128
+  conc doc_17k n4 r1 c2: 200 22.30s pt=17499 ct=128
+  conc doc_17k n4 r1 c1: 200 22.51s pt=17499 ct=128
+  conc doc_17k n4 r1 c3: 200 22.59s pt=17499 ct=128
+  conc doc_17k n4 r1 c0: 200 22.61s pt=17499 ct=128
+  conc doc_17k n4 r2 c2: 200 23.47s pt=17499 ct=128
+  conc doc_17k n4 r2 c0: 200 23.49s pt=17499 ct=128
+  conc doc_17k n4 r2 c3: 200 23.51s pt=17499 ct=128
+  conc doc_17k n4 r2 c1: 200 23.51s pt=17499 ct=128
+  conc doc_17k n4 r3 c2: 200 22.43s pt=17499 ct=128
+  conc doc_17k n4 r3 c1: 200 22.48s pt=17499 ct=128
+  conc doc_17k n4 r3 c3: 200 22.60s pt=17499 ct=128
+  conc doc_17k n4 r3 c0: 200 22.62s pt=17499 ct=128
+== conc-doc_32k-4 23:19:07
+  conc doc_32k n4 r0 c0: 200 49.65s pt=32005 ct=128
+  conc doc_32k n4 r0 c2: 200 50.50s pt=32005 ct=128
+  conc doc_32k n4 r0 c3: 200 50.56s pt=32005 ct=128
+  conc doc_32k n4 r0 c1: 200 50.63s pt=32005 ct=128
+  conc doc_32k n4 r1 c1: 200 50.29s pt=32005 ct=128
+  conc doc_32k n4 r1 c2: 200 50.32s pt=32005 ct=128
+  conc doc_32k n4 r1 c0: 200 50.38s pt=32005 ct=128
+  conc doc_32k n4 r1 c3: 200 50.46s pt=32005 ct=128
+  conc doc_32k n4 r2 c0: 200 49.86s pt=32005 ct=128
+  conc doc_32k n4 r2 c3: 200 50.17s pt=32005 ct=128
+  conc doc_32k n4 r2 c1: 200 50.29s pt=32005 ct=128
+  conc doc_32k n4 r2 c2: 200 50.32s pt=32005 ct=128
+  conc doc_32k n4 r3 c3: 200 49.71s pt=32005 ct=128
+  conc doc_32k n4 r3 c0: 200 49.80s pt=32005 ct=128
+  conc doc_32k n4 r3 c1: 200 50.22s pt=32005 ct=128
+  conc doc_32k n4 r3 c2: 200 50.44s pt=32005 ct=128
+== stallctl-1 23:22:36
+  stall decoder0 L8-d1: 200 21.56s pt=47 ct=2500
+== stallctl-4 23:23:00
+  stall decoder0 L8-d4: 200 22.52s pt=47 ct=2500
+  stall decoder3 L8-d4: 200 22.82s pt=47 ct=2500
+  stall decoder2 L8-d4: 200 22.84s pt=47 ct=2500
+  stall decoder1 L8-d4: 200 22.99s pt=47 ct=2500
+== done 23:23:26
