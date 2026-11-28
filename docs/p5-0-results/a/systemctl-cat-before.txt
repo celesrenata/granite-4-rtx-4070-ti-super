@@ -1,0 +1,47 @@
+# /etc/systemd/system/granite4-rtx.service -> /nix/store/hz8l7pdm29chvm5w7crkb8hv59mk3s72-unit-granite4-rtx.service/granite4-rtx.service
+[Unit]
+After=network.target nvidia-persistenced.service
+Description=Granite 4.2 8B API (GPU engine, parity-gated)
+Wants=nvidia-persistenced.service
+
+[Service]
+Environment="G4_DRAFT_KV=4"
+Environment="G4_KV8=5"
+Environment="GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+Environment="GRANITE4_EAGLE_K=4"
+Environment="GRANITE4_GATE=/var/lib/granite4-rtx/parity_gate.json"
+Environment="GRANITE4_KV_POOL_TOKENS=147456"
+Environment="GRANITE4_MAX_CONTEXT=147456"
+Environment="GRANITE4_SESSIONS=1"
+Environment="LOCALE_ARCHIVE=/nix/store/rbvrn9kch96rr5nm7jdp3913d51nm09g-glibc-locales-2.44-57/lib/locale/locale-archive"
+Environment="PATH=/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/bin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/bin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/bin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/sbin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/sbin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/sbin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/sbin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/sbin"
+Environment="TZDIR=/nix/store/s92hlmg73b3zlw38dfgm13v9cah2bm80-tzdata-2026f/share/zoneinfo"
+CapabilityBoundingSet=
+DeviceAllow=/dev/nvidiactl rw
+DeviceAllow=/dev/nvidia0 rw
+DeviceAllow=/dev/nvidia-uvm rw
+DeviceAllow=/dev/nvidia-uvm-tools rw
+DeviceAllow=/dev/nvidia-modeset rw
+DeviceAllow=char-nvidia-caps r
+DevicePolicy=closed
+ExecStart=/nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/granite4-api --host 0.0.0.0 --port 2701
+ExecStartPre=/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin/rm -f /var/lib/granite4-rtx/parity_gate.json
+ExecStartPre=-/nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/granite4-parity-gate --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --engine /nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer --prompt 'The capital of France is' --max-tokens 24 --gpu --mode teacher-forced --reference /nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/lib/reference/granite/parity_ref.json --ulp-tolerance 2 --min-match 1.000000 --gate-out /var/lib/granite4-rtx/parity_gate.json --out /var/lib/granite4-rtx/parity_report.json
+Group=granite4-rtx
+LimitMEMLOCK=infinity
+NoNewPrivileges=true
+PrivateDevices=false
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+Restart=on-failure
+RestartSec=5
+RestrictAddressFamilies=AF_INET
+RestrictAddressFamilies=AF_INET6
+RestrictAddressFamilies=AF_UNIX
+StateDirectory=granite4-rtx
+TimeoutStartSec=900
+User=granite4-rtx
+
+[Install]
+WantedBy=multi-user.target

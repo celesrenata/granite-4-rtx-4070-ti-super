@@ -1,0 +1,10 @@
+##### X1 23:30:48
+launch X1 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi!
+stopped X1; gpu apps: 
+##### X2 23:31:32
+launch X2 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi
+stopped X2; gpu apps: 
+##### X3 23:32:18
+launch X3 ready in 11s: {"error":{"message":"engine process exited","type":"server_error","code":"engine_failed"}}
+stopped X3; gpu apps: 
+EXACT DONE 23:33:01

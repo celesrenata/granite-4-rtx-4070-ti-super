@@ -1,0 +1,6 @@
+== conc-doc_17k-1 23:30:57
+  conc doc_17k n1 r0 c0: 200 7.26s pt=17499 ct=128
+  conc doc_17k n1 r1 c0: 200 6.88s pt=17499 ct=128
+  conc doc_17k n1 r2 c0: 200 6.73s pt=17499 ct=128
+  conc doc_17k n1 r3 c0: 200 7.29s pt=17499 ct=128
+== done 23:31:32

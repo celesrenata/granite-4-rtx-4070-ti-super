@@ -1,0 +1,45 @@
+== conc-doc_17k-4 23:23:33
+  conc doc_17k n4 r0 c0: 200 22.79s pt=17499 ct=128
+  conc doc_17k n4 r0 c1: 200 22.96s pt=17499 ct=128
+  conc doc_17k n4 r0 c2: 200 22.96s pt=17499 ct=128
+  conc doc_17k n4 r0 c3: 200 22.96s pt=17499 ct=128
+  conc doc_17k n4 r1 c2: 200 22.78s pt=17499 ct=128
+  conc doc_17k n4 r1 c3: 200 22.96s pt=17499 ct=128
+  conc doc_17k n4 r1 c1: 200 22.96s pt=17499 ct=128
+  conc doc_17k n4 r1 c0: 200 22.96s pt=17499 ct=128
+  conc doc_17k n4 r2 c0: 200 22.80s pt=17499 ct=128
+  conc doc_17k n4 r2 c3: 200 22.97s pt=17499 ct=128
+  conc doc_17k n4 r2 c1: 200 22.97s pt=17499 ct=128
+  conc doc_17k n4 r2 c2: 200 22.97s pt=17499 ct=128
+  conc doc_17k n4 r3 c2: 200 22.78s pt=17499 ct=128
+  conc doc_17k n4 r3 c0: 200 22.96s pt=17499 ct=128
+  conc doc_17k n4 r3 c1: 200 22.96s pt=17499 ct=128
+  conc doc_17k n4 r3 c3: 200 22.96s pt=17499 ct=128
+== conc-doc_32k-4 23:25:12
+  conc doc_32k n4 r0 c1: 200 50.07s pt=32005 ct=128
+  conc doc_32k n4 r0 c3: 200 50.29s pt=32005 ct=128
+  conc doc_32k n4 r0 c0: 200 50.29s pt=32005 ct=128
+  conc doc_32k n4 r0 c2: 200 50.29s pt=32005 ct=128
+  conc doc_32k n4 r1 c3: 200 50.05s pt=32005 ct=128
+  conc doc_32k n4 r1 c1: 200 50.27s pt=32005 ct=128
+  conc doc_32k n4 r1 c0: 200 50.27s pt=32005 ct=128
+  conc doc_32k n4 r1 c2: 200 50.27s pt=32005 ct=128
+  conc doc_32k n4 r2 c1: 200 50.10s pt=32005 ct=128
+  conc doc_32k n4 r2 c2: 200 50.32s pt=32005 ct=128
+  conc doc_32k n4 r2 c3: 200 50.32s pt=32005 ct=128
+  conc doc_32k n4 r2 c0: 200 50.32s pt=32005 ct=128
+  conc doc_32k n4 r3 c1: 200 50.01s pt=32005 ct=128
+  conc doc_32k n4 r3 c0: 200 50.23s pt=32005 ct=128
+  conc doc_32k n4 r3 c3: 200 50.23s pt=32005 ct=128
+  conc doc_32k n4 r3 c2: 200 50.23s pt=32005 ct=128
+== stallctl-1 23:28:40
+  stall decoder0 L9-d1: 200 36.82s pt=47 ct=2500
+== stallctl-2 23:29:20
+  stall decoder1 L9-d2: 200 37.51s pt=47 ct=2500
+  stall decoder0 L9-d2: 200 37.63s pt=47 ct=2500
+== stallctl-4 23:30:01
+  stall decoder0 L9-d4: 200 41.59s pt=47 ct=2500
+  stall decoder3 L9-d4: 200 41.72s pt=47 ct=2500
+  stall decoder2 L9-d4: 200 41.72s pt=47 ct=2500
+  stall decoder1 L9-d4: 200 41.72s pt=47 ct=2500
+== done 23:30:46

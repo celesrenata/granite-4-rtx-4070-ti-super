@@ -1,0 +1,679 @@
+{
+ "L0": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L0.json",
+   "GRANITE4_SESSIONS=1",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=147456",
+   "GRANITE4_EAGLE_K=4",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795903342.519723,
+   1795903384.3238714
+  ],
+  "peak_mem_used_mib_sampler": 15959.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 417.0,
+  "max_sm_mhz": 2865.0,
+  "median_sm_mhz_when_busy": 2790.0,
+  "peak_power_w": 304.88,
+  "marks": []
+ },
+ "L1": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L1.json",
+   "GRANITE4_SESSIONS=1",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=147456",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=2",
+   "G4_MEM_LOG=1",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795904077.640504,
+   1795904319.3248234
+  ],
+  "peak_mem_used_mib_sampler": 15991.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 385.0,
+  "max_sm_mhz": 2865.0,
+  "median_sm_mhz_when_busy": 2790.0,
+  "peak_power_w": 306.27,
+  "marks": [
+   {
+    "stage": "cuda context",
+    "used_mib": 216.9,
+    "delta_mib": 216.9
+   },
+   {
+    "stage": "weights",
+    "used_mib": 8210.9,
+    "delta_mib": 7994.0
+   },
+   {
+    "stage": "kv arena",
+    "used_mib": 15050.9,
+    "delta_mib": 6840.0
+   },
+   {
+    "stage": "session 0",
+    "used_mib": 15216.9,
+    "delta_mib": 166.0
+   },
+   {
+    "stage": "eagle head + draft kv",
+    "used_mib": 15724.9,
+    "delta_mib": 508.0
+   },
+   {
+    "stage": "eagle forks",
+    "used_mib": 15724.9,
+    "delta_mib": 0.0
+   },
+   {
+    "stage": "warm-up 0",
+    "used_mib": 15728.9,
+    "delta_mib": 4.0
+   }
+  ]
+ },
+ "L2": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L2.json",
+   "GRANITE4_SESSIONS=1",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=147456",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=2",
+   "G4_MEM_LOG=1"
+  ],
+  "window_epoch": [
+   1795905126.357741,
+   1795905964.0732234
+  ],
+  "peak_mem_used_mib_sampler": 15470.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 906.0,
+  "max_sm_mhz": 2865.0,
+  "median_sm_mhz_when_busy": 2805.0,
+  "peak_power_w": 307.13,
+  "marks": [
+   {
+    "stage": "cuda context",
+    "used_mib": 15470.0,
+    "delta_mib": 15470.0
+   },
+   {
+    "stage": "weights",
+    "used_mib": 8212.9,
+    "delta_mib": -7257.1
+   },
+   {
+    "stage": "kv arena",
+    "used_mib": 15052.9,
+    "delta_mib": 6840.0
+   },
+   {
+    "stage": "session 0",
+    "used_mib": 15218.9,
+    "delta_mib": 166.0
+   },
+   {
+    "stage": "warm-up 0",
+    "used_mib": 15222.9,
+    "delta_mib": 4.0
+   }
+  ]
+ },
+ "L3": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L3.json",
+   "GRANITE4_SESSIONS=3",
+   "GRANITE4_KV_POOL_TOKENS=114688",
+   "GRANITE4_MAX_CONTEXT=65536",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=2",
+   "G4_MEM_LOG=1",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795906064.867697,
+   1795906543.5915928
+  ],
+  "peak_mem_used_mib_sampler": 14769.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 1607.0,
+  "max_sm_mhz": 2850.0,
+  "median_sm_mhz_when_busy": 2790.0,
+  "peak_power_w": 305.86,
+  "marks": [
+   {
+    "stage": "cuda context",
+    "used_mib": 216.9,
+    "delta_mib": 216.9
+   },
+   {
+    "stage": "weights",
+    "used_mib": 8210.9,
+    "delta_mib": 7994.0
+   },
+   {
+    "stage": "kv arena",
+    "used_mib": 13530.9,
+    "delta_mib": 5320.0
+   },
+   {
+    "stage": "session 0",
+    "used_mib": 13642.9,
+    "delta_mib": 112.0
+   },
+   {
+    "stage": "session 1",
+    "used_mib": 13656.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "session 2",
+    "used_mib": 13670.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "eagle head + draft kv",
+    "used_mib": 14142.9,
+    "delta_mib": 472.0
+   },
+   {
+    "stage": "eagle forks",
+    "used_mib": 14146.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 0",
+    "used_mib": 14150.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 1",
+    "used_mib": 14154.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 2",
+    "used_mib": 14158.9,
+    "delta_mib": 4.0
+   }
+  ]
+ },
+ "L4": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L4.json",
+   "GRANITE4_SESSIONS=3",
+   "GRANITE4_KV_POOL_TOKENS=114688",
+   "GRANITE4_MAX_CONTEXT=65536",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=2",
+   "G4_MEM_LOG=1"
+  ],
+  "window_epoch": [
+   1795906828.611994,
+   1795906961.794106
+  ],
+  "peak_mem_used_mib_sampler": 14408.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 1968.0,
+  "max_sm_mhz": 2850.0,
+  "median_sm_mhz_when_busy": 2805.0,
+  "peak_power_w": 308.46,
+  "marks": [
+   {
+    "stage": "cuda context",
+    "used_mib": 14408.0,
+    "delta_mib": 14408.0
+   },
+   {
+    "stage": "weights",
+    "used_mib": 8212.9,
+    "delta_mib": -6195.1
+   },
+   {
+    "stage": "kv arena",
+    "used_mib": 13532.9,
+    "delta_mib": 5320.0
+   },
+   {
+    "stage": "session 0",
+    "used_mib": 13644.9,
+    "delta_mib": 112.0
+   },
+   {
+    "stage": "session 1",
+    "used_mib": 13658.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "session 2",
+    "used_mib": 13672.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "warm-up 0",
+    "used_mib": 13676.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 1",
+    "used_mib": 13680.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 2",
+    "used_mib": 13684.9,
+    "delta_mib": 4.0
+   }
+  ]
+ },
+ "L5": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L5.json",
+   "GRANITE4_SESSIONS=1",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=147456",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=2",
+   "G4_MEM_LOG=1",
+   "G4_FORCE_REPREFILL=1",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795907581.662465,
+   1795907708.2362986
+  ],
+  "peak_mem_used_mib_sampler": 15881.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 495.0,
+  "max_sm_mhz": 2850.0,
+  "median_sm_mhz_when_busy": 2760.0,
+  "peak_power_w": 301.41,
+  "marks": [
+   {
+    "stage": "cuda context",
+    "used_mib": 456.0,
+    "delta_mib": 456.0
+   },
+   {
+    "stage": "weights",
+    "used_mib": 8212.9,
+    "delta_mib": 7756.9
+   },
+   {
+    "stage": "kv arena",
+    "used_mib": 15052.9,
+    "delta_mib": 6840.0
+   },
+   {
+    "stage": "session 0",
+    "used_mib": 15218.9,
+    "delta_mib": 166.0
+   },
+   {
+    "stage": "eagle head + draft kv",
+    "used_mib": 15726.9,
+    "delta_mib": 508.0
+   },
+   {
+    "stage": "eagle forks",
+    "used_mib": 15726.9,
+    "delta_mib": 0.0
+   },
+   {
+    "stage": "warm-up 0",
+    "used_mib": 15730.9,
+    "delta_mib": 4.0
+   }
+  ]
+ },
+ "L6": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L6.json",
+   "GRANITE4_SESSIONS=1",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=147456",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=2",
+   "G4_MEM_LOG=1",
+   "G4_FORCE_REPREFILL=1"
+  ],
+  "window_epoch": [
+   1795907711.706065,
+   1795907833.8031042
+  ],
+  "peak_mem_used_mib_sampler": 15321.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 1055.0,
+  "max_sm_mhz": 2850.0,
+  "median_sm_mhz_when_busy": 2760.0,
+  "peak_power_w": 302.84,
+  "marks": [
+   {
+    "stage": "cuda context",
+    "used_mib": 452.0,
+    "delta_mib": 452.0
+   },
+   {
+    "stage": "weights",
+    "used_mib": 8212.9,
+    "delta_mib": 7760.9
+   },
+   {
+    "stage": "kv arena",
+    "used_mib": 15052.9,
+    "delta_mib": 6840.0
+   },
+   {
+    "stage": "session 0",
+    "used_mib": 15218.9,
+    "delta_mib": 166.0
+   },
+   {
+    "stage": "warm-up 0",
+    "used_mib": 15222.9,
+    "delta_mib": 4.0
+   }
+  ]
+ },
+ "L8": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L8.json",
+   "GRANITE4_SESSIONS=4",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=65536",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=2",
+   "G4_MEM_LOG=1",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795907838.674317,
+   1795908203.9444396
+  ],
+  "peak_mem_used_mib_sampler": 15993.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 383.0,
+  "max_sm_mhz": 2850.0,
+  "median_sm_mhz_when_busy": 2790.0,
+  "peak_power_w": 304.64,
+  "marks": [
+   {
+    "stage": "cuda context",
+    "used_mib": 216.9,
+    "delta_mib": 216.9
+   },
+   {
+    "stage": "weights",
+    "used_mib": 8210.9,
+    "delta_mib": 7994.0
+   },
+   {
+    "stage": "kv arena",
+    "used_mib": 15050.9,
+    "delta_mib": 6840.0
+   },
+   {
+    "stage": "session 0",
+    "used_mib": 15162.9,
+    "delta_mib": 112.0
+   },
+   {
+    "stage": "session 1",
+    "used_mib": 15176.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "session 2",
+    "used_mib": 15190.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "session 3",
+    "used_mib": 15204.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "eagle head + draft kv",
+    "used_mib": 15712.9,
+    "delta_mib": 508.0
+   },
+   {
+    "stage": "eagle forks",
+    "used_mib": 15718.9,
+    "delta_mib": 6.0
+   },
+   {
+    "stage": "warm-up 0",
+    "used_mib": 15722.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 1",
+    "used_mib": 15726.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 2",
+    "used_mib": 15730.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 3",
+    "used_mib": 15734.9,
+    "delta_mib": 4.0
+   }
+  ]
+ },
+ "L9": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-L9.json",
+   "GRANITE4_SESSIONS=4",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=65536",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=2",
+   "G4_MEM_LOG=1"
+  ],
+  "window_epoch": [
+   1795908207.454407,
+   1795908557.4884899
+  ],
+  "peak_mem_used_mib_sampler": 15331.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 1045.0,
+  "max_sm_mhz": 2850.0,
+  "median_sm_mhz_when_busy": 2805.0,
+  "peak_power_w": 303.72,
+  "marks": [
+   {
+    "stage": "cuda context",
+    "used_mib": 11800.0,
+    "delta_mib": 11800.0
+   },
+   {
+    "stage": "weights",
+    "used_mib": 8210.9,
+    "delta_mib": -3589.1
+   },
+   {
+    "stage": "kv arena",
+    "used_mib": 15050.9,
+    "delta_mib": 6840.0
+   },
+   {
+    "stage": "session 0",
+    "used_mib": 15162.9,
+    "delta_mib": 112.0
+   },
+   {
+    "stage": "session 1",
+    "used_mib": 15176.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "session 2",
+    "used_mib": 15190.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "session 3",
+    "used_mib": 15204.9,
+    "delta_mib": 14.0
+   },
+   {
+    "stage": "warm-up 0",
+    "used_mib": 15208.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 1",
+    "used_mib": 15212.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 2",
+    "used_mib": 15216.9,
+    "delta_mib": 4.0
+   },
+   {
+    "stage": "warm-up 3",
+    "used_mib": 15220.9,
+    "delta_mib": 4.0
+   }
+  ]
+ },
+ "X1": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-X1.json",
+   "GRANITE4_SESSIONS=1",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=65536",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=1",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795908657.529302,
+   1795908688.8150513
+  ],
+  "peak_mem_used_mib_sampler": 15825.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 551.0,
+  "max_sm_mhz": 2850.0,
+  "median_sm_mhz_when_busy": 2760.0,
+  "peak_power_w": 302.53,
+  "marks": []
+ },
+ "X2": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-X2.json",
+   "GRANITE4_SESSIONS=3",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=147456",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=1",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795908703.399309,
+   1795908734.682688
+  ],
+  "peak_mem_used_mib_sampler": 15965.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 411.0,
+  "max_sm_mhz": 2850.0,
+  "median_sm_mhz_when_busy": 2760.0,
+  "peak_power_w": 302.12,
+  "marks": []
+ },
+ "X3": {
+  "engine_sha256": "a231527dbc305d57074fe39242ca018d94f771b8c39c0098fb45b63384ba5ca2",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-X3.json",
+   "GRANITE4_SESSIONS=1",
+   "GRANITE4_KV_POOL_TOKENS=114688",
+   "GRANITE4_MAX_CONTEXT=147456",
+   "GRANITE4_EAGLE_K=4",
+   "G4_REQ_TRACE=1",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795908744.376172,
+   1795908777.5103195
+  ],
+  "peak_mem_used_mib_sampler": 8211.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 8165.0,
+  "max_sm_mhz": 2865.0,
+  "median_sm_mhz_when_busy": 0,
+  "peak_power_w": 61.67,
+  "marks": []
+ },
+ "main": {
+  "engine_sha256": "d04a8b2ef0b6dc9022d56a019a6c458aacae97e02b6fb7405ea50ee48d465ca8",
+  "env": [
+   "G4_DRAFT_KV=4",
+   "G4_KV8=5",
+   "GRANITE4_GATE=/root/p5-0-stage/run/gate-main.json",
+   "GRANITE4_SESSIONS=1",
+   "GRANITE4_KV_POOL_TOKENS=147456",
+   "GRANITE4_MAX_CONTEXT=147456",
+   "GRANITE4_EAGLE_K=4",
+   "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ],
+  "window_epoch": [
+   1795903190.228585,
+   1795903319.1688006
+  ],
+  "peak_mem_used_mib_sampler": 15879.0,
+  "total_mib": 16376,
+  "reserve_mib_at_peak": 497.0,
+  "max_sm_mhz": 2865.0,
+  "median_sm_mhz_when_busy": 2850.0,
+  "peak_power_w": 299.29,
+  "marks": []
+ }
+}

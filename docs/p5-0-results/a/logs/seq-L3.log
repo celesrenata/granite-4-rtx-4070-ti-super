@@ -1,0 +1,90 @@
+== ctx 22:47:54
+  ctx 541 rep0: 200 1.93s pt=640 ct=256
+  ctx 541 rep1: 200 1.87s pt=640 ct=256
+  ctx 541 rep2: 200 1.86s pt=640 ct=256
+  ctx 541 rep3: 200 1.97s pt=640 ct=256
+  ctx 4096 rep0: 200 3.50s pt=4235 ct=256
+  ctx 4096 rep1: 200 3.51s pt=4235 ct=256
+  ctx 4096 rep2: 200 3.31s pt=4235 ct=256
+  ctx 4096 rep3: 200 3.37s pt=4235 ct=256
+  ctx 16384 rep0: 200 8.31s pt=14723 ct=256
+  ctx 16384 rep1: 200 8.32s pt=14723 ct=256
+  ctx 16384 rep2: 200 7.19s pt=14723 ct=256
+  ctx 16384 rep3: 200 6.94s pt=14723 ct=256
+  ctx 32768 rep0: 200 14.43s pt=29651 ct=256
+  ctx 32768 rep1: 200 14.38s pt=29651 ct=256
+  ctx 32768 rep2: 200 14.29s pt=29651 ct=256
+  ctx 32768 rep3: 200 14.36s pt=29651 ct=256
+== replay-interleave 22:49:46
+  A cold: 200 8.26s pt=24892 ct=2
+  B cold: 200 5.14s pt=17490 ct=2
+  A new question: 200 1.20s pt=24896 ct=64
+  B new question: 200 1.26s pt=17494 ct=64
+  A again: 200 0.78s pt=24895 ct=64
+== conc-doc_17k-1 22:50:06
+  conc doc_17k n1 r0 c0: 200 7.27s pt=17499 ct=128
+  conc doc_17k n1 r1 c0: 200 6.88s pt=17499 ct=128
+  conc doc_17k n1 r2 c0: 200 6.75s pt=17499 ct=128
+  conc doc_17k n1 r3 c0: 200 7.30s pt=17499 ct=128
+== conc-doc_17k-2 22:50:41
+  conc doc_17k n2 r0 c0: 200 11.99s pt=17499 ct=128
+  conc doc_17k n2 r0 c1: 200 12.01s pt=17499 ct=128
+  conc doc_17k n2 r1 c0: 200 11.89s pt=17499 ct=128
+  conc doc_17k n2 r1 c1: 200 12.03s pt=17499 ct=128
+  conc doc_17k n2 r2 c0: 200 12.03s pt=17499 ct=128
+  conc doc_17k n2 r2 c1: 200 12.08s pt=17499 ct=128
+  conc doc_17k n2 r3 c1: 200 12.62s pt=17499 ct=128
+  conc doc_17k n2 r3 c0: 200 12.64s pt=17499 ct=128
+== conc-doc_17k-3 22:51:37
+  conc doc_17k n3 r0 c2: 200 17.93s pt=17499 ct=128
+  conc doc_17k n3 r0 c0: 200 17.97s pt=17499 ct=128
+  conc doc_17k n3 r0 c1: 200 17.97s pt=17499 ct=128
+  conc doc_17k n3 r1 c2: 200 16.90s pt=17499 ct=128
+  conc doc_17k n3 r1 c1: 200 17.15s pt=17499 ct=128
+  conc doc_17k n3 r1 c0: 200 17.19s pt=17499 ct=128
+  conc doc_17k n3 r2 c2: 200 17.94s pt=17499 ct=128
+  conc doc_17k n3 r2 c1: 200 17.96s pt=17499 ct=128
+  conc doc_17k n3 r2 c0: 200 17.98s pt=17499 ct=128
+  conc doc_17k n3 r3 c2: 200 17.09s pt=17499 ct=128
+  conc doc_17k n3 r3 c1: 200 17.11s pt=17499 ct=128
+  conc doc_17k n3 r3 c0: 200 17.27s pt=17499 ct=128
+== conc-doc_32k-1 22:52:55
+  conc doc_32k n1 r0 c0: 200 13.11s pt=32005 ct=128
+  conc doc_32k n1 r1 c0: 200 13.72s pt=32005 ct=128
+  conc doc_32k n1 r2 c0: 200 14.19s pt=32005 ct=128
+  conc doc_32k n1 r3 c0: 200 14.20s pt=32005 ct=128
+== conc-doc_32k-2 22:53:57
+  conc doc_32k n2 r0 c0: 200 25.20s pt=32005 ct=128
+  conc doc_32k n2 r0 c1: 200 25.97s pt=32005 ct=128
+  conc doc_32k n2 r1 c0: 200 25.76s pt=32005 ct=128
+  conc doc_32k n2 r1 c1: 200 25.76s pt=32005 ct=128
+  conc doc_32k n2 r2 c0: 200 25.28s pt=32005 ct=128
+  conc doc_32k n2 r2 c1: 200 25.78s pt=32005 ct=128
+  conc doc_32k n2 r3 c0: 200 25.30s pt=32005 ct=128
+  conc doc_32k n2 r3 c1: 200 25.59s pt=32005 ct=128
+== conc-doc_32k-3 22:55:47
+  conc doc_32k n3 r0 c0: 200 37.48s pt=32005 ct=128
+  conc doc_32k n3 r0 c2: 200 37.97s pt=32005 ct=128
+  conc doc_32k n3 r0 c1: 200 38.10s pt=32005 ct=128
+  conc doc_32k n3 r1 c2: 200 37.82s pt=32005 ct=128
+  conc doc_32k n3 r1 c1: 200 37.97s pt=32005 ct=128
+  conc doc_32k n3 r1 c0: 200 38.03s pt=32005 ct=128
+  conc doc_32k n3 r2 c0: 200 37.72s pt=32005 ct=128
+  conc doc_32k n3 r2 c1: 200 37.97s pt=32005 ct=128
+  conc doc_32k n3 r2 c2: 200 38.06s pt=32005 ct=128
+  conc doc_32k n3 r3 c0: 200 37.62s pt=32005 ct=128
+  conc doc_32k n3 r3 c1: 200 37.83s pt=32005 ct=128
+  conc doc_32k n3 r3 c2: 200 38.02s pt=32005 ct=128
+== stallctl-2 22:58:26
+  stall decoder1 L3-d2: 200 21.45s pt=47 ct=2500
+  stall decoder0 L3-d2: 200 21.51s pt=47 ct=2500
+== stall-2 22:58:51
+  stall big doc_32k L3-d2: 200 11.96s pt=32003 ct=8
+  stall decoder1 L3-d2: 200 33.23s pt=47 ct=2500
+  stall decoder0 L3-d2: 200 33.29s pt=47 ct=2500
+== stallctl-1 22:59:27
+  stall decoder0 L3-d1: 200 21.26s pt=47 ct=2500
+== stall-1 22:59:52
+  stall big doc_32k L3-d1: 200 11.95s pt=32003 ct=8
+  stall decoder0 L3-d1: 200 32.91s pt=47 ct=2500
+== done 23:00:28

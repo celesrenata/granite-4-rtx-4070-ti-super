@@ -1,0 +1,6 @@
+== stallctl-1 22:30:35
+  stall decoder0 L1-d1: 200 21.84s pt=47 ct=2500
+== stall-1 22:31:00
+  stall decoder0 L1-d1: 200 21.84s pt=47 ct=2500
+  stall big doc_32k L1-d1: 200 29.59s pt=32003 ct=8
+== done 22:31:37

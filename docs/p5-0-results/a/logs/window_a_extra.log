@@ -1,0 +1,7 @@
+##### L8 23:17:18
+launch L8 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi!
+stopped L8; gpu apps: 
+##### L9 23:23:27
+launch L9 ready in 5s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi!
+stopped L9; gpu apps: 
+EXTRA DONE 23:30:47

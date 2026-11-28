@@ -1,0 +1,43 @@
+== ctx 22:15:20
+  ctx 541 rep0: 200 1.90s pt=640 ct=256
+  ctx 541 rep1: 200 2.01s pt=640 ct=256
+  ctx 541 rep2: 200 1.70s pt=640 ct=256
+  ctx 541 rep3: 200 1.83s pt=640 ct=256
+  ctx 4096 rep0: 200 3.42s pt=4235 ct=256
+  ctx 4096 rep1: 200 3.30s pt=4235 ct=256
+  ctx 4096 rep2: 200 3.36s pt=4235 ct=256
+  ctx 4096 rep3: 200 3.34s pt=4235 ct=256
+  ctx 16384 rep0: 200 8.53s pt=14723 ct=256
+  ctx 16384 rep1: 200 8.55s pt=14723 ct=256
+  ctx 16384 rep2: 200 7.25s pt=14723 ct=256
+  ctx 16384 rep3: 200 7.20s pt=14723 ct=256
+  ctx 32768 rep0: 200 14.70s pt=29651 ct=256
+  ctx 32768 rep1: 200 14.17s pt=29651 ct=256
+  ctx 32768 rep2: 200 14.43s pt=29651 ct=256
+  ctx 32768 rep3: 200 14.38s pt=29651 ct=256
+== replay-identical 22:17:14
+  cold: 200 8.25s pt=24892 ct=2
+  identical repeat 1: 200 0.20s pt=24892 ct=2
+  identical repeat 2: 200 0.20s pt=24892 ct=2
+  identical repeat 3: 200 0.20s pt=24892 ct=2
+== replay-newq 22:17:25
+  cold rep0: 200 8.25s pt=24895 ct=2
+  same-doc summary rep0: 200 2.68s pt=24899 ct=128
+  same-doc question2 rep0: 200 0.40s pt=24903 ct=5
+  cold rep1: 200 8.25s pt=24895 ct=2
+  same-doc summary rep1: 200 1.98s pt=24899 ct=128
+  same-doc question2 rep1: 200 0.29s pt=24903 ct=5
+  cold rep2: 200 8.25s pt=24895 ct=2
+  same-doc summary rep2: 200 1.96s pt=24899 ct=128
+  same-doc question2 rep2: 200 0.30s pt=24903 ct=5
+== replay-interleave 22:18:01
+  A cold: 200 8.25s pt=24892 ct=2
+  B cold: 200 5.13s pt=17490 ct=2
+  A new question: 200 9.44s pt=24896 ct=64
+  B new question: 200 6.22s pt=17494 ct=64
+  A again: 200 8.80s pt=24895 ct=64
+== replay-shared_prefix 22:18:42
+  cold prefix+tailA: 200 7.01s pt=22055 ct=2
+  prefix+tailB: 200 1.88s pt=21697 ct=2
+  prefix+tailA again: 200 2.74s pt=22059 ct=64
+== done 22:18:57
