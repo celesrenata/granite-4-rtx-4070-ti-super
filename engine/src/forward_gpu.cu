@@ -3612,6 +3612,19 @@ int gpu_ctx_share_attn_scratch(GpuCtx* ctx, void* shared, std::size_t bytes) {
 const int* gpu_ctx_kv_rows_device(const GpuCtx* ctx) {
   return ctx != nullptr ? ctx->d_pt : nullptr;
 }
+// Readiness probe (G4_REQUIRE_PREFILL_SCRATCH): 1 when the batched-prefill scratch is (or can be)
+// allocated, 0 when it does not fit. *need_mib (optional) = its size. Allocates exactly what the
+// first prefill would, so it changes nothing but the time of the allocation.
+int gpu_ctx_prefill_ready(GpuCtx* ctx, double* need_mib) {
+  if (ctx == nullptr) return 0;
+  const GpuCtx* sized = ctx->prefill_owner != nullptr ? ctx->prefill_owner : ctx;
+  if (need_mib != nullptr) {
+    const int rows = std::min(kPrefillChunk, sized->max_pos);
+    *need_mib = static_cast<double>(prefill_row_bytes(sized) * rows + 256 + prefill_ws_bytes(sized)) /
+                (1024.0 * 1024.0);
+  }
+  return ensure_prefill_scratch(ctx) ? 1 : 0;
+}
 // Let `ctx` borrow `owner`'s prefill scratch instead of allocating its own
 // (~0.8 GiB). Valid only while the two contexts never prefill concurrently -
 // the serve loop runs one request at a time. Call before the first prefill.

@@ -68,6 +68,8 @@
 #include "draft_lookup.h"
 #include "json.h"
 #include "kernel_math.h"
+#include "readiness.h"
+#include "req_trace.h"
 #include "speculative_verify.h"
 #include "weights.h"
 
@@ -1007,8 +1009,22 @@ class EagleRun {
     // not the whole prompt. prefix < 0 (or no head history): from scratch.
     // At least one row is always forwarded - it yields the first token.
     int hq0 = 0;
+    trace.prompt_tokens = plen;
+    trace.target_prefix_matched = std::max(prefix, 0);
+    trace.eagle_written_before = eagle_written(head_);
     if (prefix > 0) hq0 = std::max(0, std::min({prefix, eagle_written(head_), plen - 1}));
     std::vector<std::int32_t> ids;
+    // G4_REQ_TRACE: phase timings need a device sync at each boundary (trace only).
+    const bool tr_on = req_trace_level() > 0;
+    using TClock = std::chrono::steady_clock;
+    auto tr_ms = [](TClock::time_point since) {
+      cudaStreamSynchronize(cudaStreamPerThread);
+      return std::chrono::duration<double, std::milli>(TClock::now() - since).count();
+    };
+    trace.eagle_resume_position = hq0;
+    trace.target_tokens_recomputed = plen - hq0;
+    trace.draft_tokens_recomputed = plen - hq0;
+    if (tr_on) trace.target_prefill_ms = trace.eagle_catchup_ms = 0.0;
     if (!s_.truncate(hq0) || !s_.upload(seq_, 0, plen, error)) return false;
     eagle_truncate(head_, hq0);
     started_ = true;
@@ -1019,16 +1035,22 @@ class EagleRun {
     int s0 = hq0;
     std::int32_t* const d_tok0 = s_.d_tokens();
     while (plen - s0 > 2 * C) {
+      const auto tt = TClock::now();
       if (!s_.forward(s0 + C, s0 + C, error, f_prompt, s0)) return false;
+      if (tr_on) trace.target_prefill_ms += tr_ms(tt);
+      const auto th = TClock::now();
       if (eagle_forward(head_, d_tok0, s0, C, f_prompt, f_prompt, nullptr) != 0) {
         *error = "eagle: head forward failed";
         return false;
       }
+      if (tr_on) trace.eagle_catchup_ms += tr_ms(th);
       s0 += C;
       head_valid_ = s0;
     }
+    const auto tt_last = TClock::now();
     if (!s_.forward(plen, plen - 1, error, f_prompt, s0) || !s_.argmax(1, &ids, error))
       return false;
+    if (tr_on) trace.target_prefill_ms += tr_ms(tt_last);
     L_ = plen;
     hq_ = s0;
     if (emit(ids[0])) {
@@ -1049,12 +1071,14 @@ class EagleRun {
     }
     const int rows = L_ - hq_;
     std::int32_t* const d_tok = s_.d_tokens();
+    const auto th_last = TClock::now();
     if (eagle_forward(head_, d_tok, hq_, rows, f_prompt, f_prompt, d_tok + L_ + 1) != 0 ||
         cudaMemcpyAsync(d_last_, f_prompt + static_cast<std::size_t>(rows - 1) * H, H * 2,
                         cudaMemcpyDeviceToDevice, cudaStreamPerThread) != cudaSuccess) {
       *error = "eagle: head forward failed";
       return false;
     }
+    if (tr_on) trace.eagle_catchup_ms += tr_ms(th_last);
     head_valid_ = L_;
     step1_done_ = true;
     return true;
@@ -1098,6 +1122,7 @@ class EagleRun {
   // is timed for the adaptive policy (solo rounds).
   bool commit(const std::vector<std::int32_t>& ids, bool probe, std::string* error) {
     const int k = k_;
+    const std::size_t tr_gen0 = gen_.size();
     if (!s_.tokens(L_ + 1, L_ + 1 + k, &drafts_, error)) return true;
     int acc = 0;
     while (acc < k && drafts_[static_cast<std::size_t>(acc)] == ids[static_cast<std::size_t>(acc)])
@@ -1125,6 +1150,7 @@ class EagleRun {
     for (int i = 0; i < acc && !done_; ++i, ++emitted)
       done_ = emit(drafts_[static_cast<std::size_t>(i)]);
     if (!done_) done_ = emit(ids[static_cast<std::size_t>(acc)]);
+    note_round(k, k, acc, tr_gen0);
     if (done_) {
       // Only the anchor and the emitted drafts have their KV in place; the
       // watermark must not cover a rejected draft (finish() keeps
@@ -1146,6 +1172,23 @@ class EagleRun {
     step1_done_ = false;
     last_ = nullptr;
     return decide(probe, error);
+  }
+  // G4_REQ_TRACE: per-request round counters (plain integers, no effect on decisions) and, at
+  // level 2, one line per round.
+  void note_round(int proposed, int depth, int acc, std::size_t gen_before) {
+    if (req_trace_level() == 0) return;
+    RoundTrace r;
+    r.id = trace.id;
+    r.round = ++trace.rounds;
+    r.proposed = proposed;
+    r.depth = depth;
+    r.accepted = acc;
+    r.committed = static_cast<int>(gen_.size() - gen_before);
+    trace.proposed += proposed;
+    trace.accepted += acc;
+    trace.committed += r.committed;
+    if (req_trace_level() >= 2)
+      std::fprintf(stderr, "granite4: round %s\n", format_round_trace(r).c_str());
   }
   // The adaptive policy after a committed round (chain or tree).
   bool decide(bool probe, std::string* error) {
@@ -1337,6 +1380,7 @@ class EagleRun {
   bool commit_tree(const std::vector<std::int32_t>& ids, const std::uint16_t* d_hidden,
                    bool probe, std::string* error) {
     const int n = tr_.n;
+    const std::size_t tr_gen0 = gen_.size();
     if (n > 0 && !s_.tokens(L_ + 1, L_ + 1 + n, &drafts_, error)) return true;
     int path[kMaxTreeDepth + 1] = {0};
     int acc = 0;
@@ -1393,6 +1437,7 @@ class EagleRun {
     for (int j = 1; j <= acc && !done_; ++j, ++emitted)
       done_ = emit(drafts_[static_cast<std::size_t>(path[j] - 1)]);
     if (!done_) done_ = emit(ids[static_cast<std::size_t>(path[acc])]);
+    note_round(n, tr_.max_depth, acc, tr_gen0);
     if (done_) {
       // KV holds the anchor and the emitted path tokens (as the chain).
       s_.truncate(std::min(s_.written(), L_ + 1 + emitted));
@@ -1449,6 +1494,7 @@ class EagleRun {
   void yield_plain() { plain_ = true; }
   bool done() const { return done_; }
   bool plain() const { return plain_; }
+  ReqTrace trace;  // G4_REQ_TRACE counters; filled by start() and the commits
   // Emit a token decoded outside the rounds (plain continuation); true = stop.
   bool emit(std::int32_t tok) {
     seq_.push_back(tok);
@@ -1925,6 +1971,19 @@ int gpu_serve_cmd(const Args& cli) {
     mem_mark("eagle forks");
   }
   const bool have_eagle = heads[0] != nullptr;
+  // G4_REQUIRE_PREFILL_SCRATCH=1: refuse to start when the batched-prefill scratch does not fit,
+  // instead of warning and serving long prompts through the per-position fallback. Unset = as before.
+  if (require_prefill_scratch_from(std::getenv("G4_REQUIRE_PREFILL_SCRATCH"))) {
+    for (int i = 0; i < n_sessions; ++i) {
+      double need_mib = 0.0;
+      const bool ready = gpu_ctx_prefill_ready(sessions[i].ctx(), &need_mib) != 0;
+      std::size_t free_b = 0, total_b = 0;
+      cudaMemGetInfo(&free_b, &total_b);
+      const std::string why = prefill_readiness_error(
+          true, ready, need_mib, static_cast<double>(free_b) / (1024.0 * 1024.0));
+      if (!why.empty()) return fail(why);
+    }
+  }
   // Per-session conversation state: the tokens whose KV the session holds,
   // and when it last served a request (LRU for pool eviction).
   std::vector<std::vector<std::int32_t>> hist(n_sessions);
@@ -2042,6 +2101,7 @@ int gpu_serve_cmd(const Args& cli) {
     std::mutex m;
     std::condition_variable cv;
     std::deque<std::string> q;
+    std::deque<std::chrono::steady_clock::time_point> qts;  // when the reader got each line
     bool eof = false;
   } inq;
   std::thread reader([&inq] {
@@ -2054,6 +2114,7 @@ int gpu_serve_cmd(const Args& cli) {
       {
         std::lock_guard<std::mutex> lk(inq.m);
         inq.q.push_back(std::move(ln));
+        inq.qts.push_back(std::chrono::steady_clock::now());
       }
       inq.cv.notify_one();
       ln.clear();
@@ -2074,7 +2135,11 @@ int gpu_serve_cmd(const Args& cli) {
     bool plain = false;               // plain greedy decode (batchable)
     bool done = false;
     std::string err;
+    // G4_REQ_TRACE bookkeeping (never read when the flag is off).
+    ReqTrace trace;
+    std::chrono::steady_clock::time_point t_enq{}, t_admit{}, t_prefill_done{};
   };
+  std::chrono::steady_clock::time_point cur_enq{};  // enqueue time of the line admit() is parsing
   std::list<std::unique_ptr<Job>> jobs;  // stable addresses (EagleRun keeps refs)
   const bool debug = std::getenv("G4_SERVE_DEBUG") != nullptr;
   int next = 0;
@@ -2099,6 +2164,27 @@ int gpu_serve_cmd(const Args& cli) {
   auto finish = [&](Job& j) {
     const int picked = j.sess;
     GpuSession& s = sessions[picked];
+    if (req_trace_level() > 0 && j.err.empty()) {
+      ReqTrace t = j.trace;
+      if (j.eagle != nullptr) {
+        const ReqTrace& e = j.eagle->trace;
+        t.eagle_written_before = e.eagle_written_before;
+        t.eagle_resume_position = e.eagle_resume_position;
+        t.target_tokens_recomputed = e.target_tokens_recomputed;
+        t.draft_tokens_recomputed = e.draft_tokens_recomputed;
+        t.target_prefill_ms = e.target_prefill_ms;
+        t.eagle_catchup_ms = e.eagle_catchup_ms;
+        t.rounds = e.rounds;
+        t.proposed = e.proposed;
+        t.accepted = e.accepted;
+        t.committed = e.committed;
+      }
+      t.generated_tokens = static_cast<int>(j.g.ids.size());
+      if (j.t_prefill_done.time_since_epoch().count() != 0)
+        t.decode_ms = std::chrono::duration<double, std::milli>(
+                          std::chrono::steady_clock::now() - j.t_prefill_done).count();
+      std::fprintf(stderr, "granite4: req %s\n", format_req_trace(t).c_str());
+    }
     j.eagle.reset();  // its destructor trims the head to its true-feature rows
     const bool ok = j.err.empty();
     if (ok) {
@@ -2140,10 +2226,15 @@ int gpu_serve_cmd(const Args& cli) {
     const int plen = static_cast<int>(j.a.tokens.size());
     const int p = j.resume > 0 ? j.resume : 0;
     std::vector<std::int32_t> first;
+    const auto t_pf = std::chrono::steady_clock::now();
+    j.trace.target_tokens_recomputed = plen - p;
     if (!s.truncate(p) || !s.upload(j.a.tokens, p, plen, &j.err) ||
         !s.forward(plen, plen - 1, &j.err) || !s.argmax_to_token(plen, &j.err) ||
         !s.tokens(plen, plen + 1, &first, &j.err))
-      return false;
+      return false;  // (the readback above has synced the stream)
+    j.t_prefill_done = std::chrono::steady_clock::now();
+    j.trace.target_prefill_ms =
+        std::chrono::duration<double, std::milli>(j.t_prefill_done - t_pf).count();
     j.g.ids.push_back(first[0]);
     j.plain = true;
     if (j.a.is_eos(first[0]) || static_cast<int>(j.g.ids.size()) >= j.a.max_tokens)
@@ -2220,6 +2311,11 @@ int gpu_serve_cmd(const Args& cli) {
     next = (j->sess + 1) % n_sessions;
     GpuSession& s = sessions[j->sess];
     j->wm_before = s.written();
+    j->t_enq = cur_enq;
+    j->trace.id = j->has_id ? j->id : -1;
+    j->trace.session = j->sess;
+    j->trace.prompt_tokens = static_cast<int>(a.tokens.size());
+    j->trace.target_prefix_matched = j->resume;
     if (debug)
       std::fprintf(stderr, "G4_SERVE id=%lld session=%d resume=%d prompt=%zu wm=%d "
                    "free_pages=%zu active=%d\n", j->id, j->sess, j->resume, a.tokens.size(),
@@ -2228,10 +2324,15 @@ int gpu_serve_cmd(const Args& cli) {
       send_error(j->has_id, j->id, j->err);
       return true;  // session untouched
     }
+    const std::size_t evicted0 = pool.evicted_pages();
     if (!prepare(j->sess, need, &j->err)) {
       send_error(j->has_id, j->id, j->err);
       return true;
     }
+    j->trace.evicted_pages = static_cast<long long>(pool.evicted_pages() - evicted0);
+    j->t_admit = std::chrono::steady_clock::now();
+    if (j->t_enq.time_since_epoch().count() != 0)
+      j->trace.queue_ms = std::chrono::duration<double, std::milli>(j->t_admit - j->t_enq).count();
     busy[j->sess] = true;
     last_used[j->sess] = ++tick;
     if (j->resume == 0) {
@@ -2244,13 +2345,16 @@ int gpu_serve_cmd(const Args& cli) {
     bool ok;
     if (greedy && a.eagle_k > 0 && heads[jr.sess] != nullptr && !policy[jr.sess].off) {
       jr.eagle = std::make_unique<EagleRun>(s, heads[jr.sess], jr.a, &jr.g, &policy[jr.sess]);
+      jr.eagle->trace.id = jr.trace.id;
       bool done = false;
       ok = jr.eagle->start(jr.resume, &done, &jr.err);
+      jr.t_prefill_done = std::chrono::steady_clock::now();
       if (ok && done) finish(jr);
     } else if (greedy) {
       ok = start_plain(jr);
     } else {
       // Sampled / draft-lookup: monolithic on this session.
+      jr.t_prefill_done = jr.t_admit;  // monolithic: no prefill / decode split
       ok = gpu_generate(s, jr.a, &jr.g, &jr.err, nullptr, jr.resume);
       if (ok) finish(jr);
     }
@@ -2594,6 +2698,7 @@ int gpu_serve_cmd(const Args& cli) {
     }
   };
   std::deque<std::string> pending;
+  std::deque<std::chrono::steady_clock::time_point> pending_ts;
   for (;;) {
     if (bt.on) bt.top = Clock::now();
     {
@@ -2603,10 +2708,17 @@ int gpu_serve_cmd(const Args& cli) {
       while (!inq.q.empty()) {
         pending.push_back(std::move(inq.q.front()));
         inq.q.pop_front();
+        pending_ts.push_back(inq.qts.front());
+        inq.qts.pop_front();
       }
       if (inq.eof && inq.q.empty() && pending.empty() && active_count() == 0) break;
     }
-    while (!pending.empty() && admit(pending.front())) pending.pop_front();
+    while (!pending.empty()) {
+      cur_enq = pending_ts.front();
+      if (!admit(pending.front())) break;
+      pending.pop_front();
+      pending_ts.pop_front();
+    }
     jobs.remove_if([](const std::unique_ptr<Job>& j) { return j->done; });
     if (jobs.empty()) continue;
     // EAGLE jobs: a solo round when alone, else one batched round for all.
