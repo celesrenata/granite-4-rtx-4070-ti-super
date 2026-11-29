@@ -43,6 +43,15 @@ SOURCES = {
     "s3afdev": "docs/p5-1-results/s3a/analysis/final-dev.json", "s3afp4": "docs/p5-1-results/s3a/analysis/final-p4.json",
     "s3afpar": "docs/p5-1-results/s3a/analysis/final-parity.json", "s3afp4s1": "docs/p5-1-results/s3a/analysis/final-p4s1.json", "s3afncu": "docs/p5-1-results/s3a/analysis/final-ncu.json",
     "s3ap4": "docs/p5-1-results/s3a/analysis/p4-prerevert.json", "s3apar": "docs/p5-1-results/s3a/analysis/parity-prerevert.json",
+    # P5.1 Stage 3b (docs/p5-1-results/s3b/analysis/*.json): micro = granite4-prefill-gemm-bench (GEMMs only), e2e = engine target_prefill_ms,
+    # task = measured 32K prompt + 256 tokens wall time, mem = startup self-check reserve
+    "s3bmicro": "docs/p5-1-results/s3b/analysis/micro-identity.json", "s3bbd": "docs/p5-1-results/s3b/analysis/breakdown.json",
+    "s3bncu": "docs/p5-1-results/s3b/analysis/ncu.json", "s3be2e": "docs/p5-1-results/s3b/analysis/e2e.json",
+    "s3bmem": "docs/p5-1-results/s3b/analysis/mem.json", "s3bdev": "docs/p5-1-results/s3b/analysis/dev-first-build.json",
+    "s3bfdev": "docs/p5-1-results/s3b/analysis/final-dev.json", "s3bfmicro": "docs/p5-1-results/s3b/analysis/final-micro.json",
+    "s3bfe2e": "docs/p5-1-results/s3b/analysis/final-e2e.json", "s3bftask": "docs/p5-1-results/s3b/analysis/final-task.json",
+    "s3bftask3a": "docs/p5-1-results/s3b/analysis/final-task-vs-default3a.json", "s3bfp4": "docs/p5-1-results/s3b/analysis/final-p4.json",
+    "s3bfp4s1": "docs/p5-1-results/s3b/analysis/final-p4s1.json", "s3bfpar": "docs/p5-1-results/s3b/analysis/final-parity.json",
 }
 TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p5:(\w+):([^ ]+) -->")
 SEL = re.compile(r"^(\w+)\[(\w+)=([^\]]+)\]$")
