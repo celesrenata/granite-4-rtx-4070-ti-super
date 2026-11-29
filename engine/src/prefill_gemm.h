@@ -91,6 +91,18 @@ int prefill_rope_split_append_int4(const std::uint16_t* qkv, const float* cos_tb
 // int8/int4, the KV cache is read as int8/int4 codes + per-row scales
 // (cache_k8/cache_v8 [Hk][stride][d], cache_k4/cache_v4 [Hk][stride][d/2],
 // *_scale [Hk][stride]) and dequantized on load.
+// Prefill-attention kernel choices (P5.1 Stage 3a). Every field is a scheduling or load-path change
+// that leaves each output row's arithmetic unchanged (bit-identical outputs), and every default is
+// today's behaviour. prefill_attention reads these from the environment once when no options are
+// passed; the device tests and the A/B bench pass them explicitly.
+struct PrefillAttnOptions {
+  int warps = 0;        // 0 = default choice; else 4, 8 or 16 warps per block (G4_PREFILL_ATTN_WARPS)
+  bool contig = false;  // G4_PREFILL_ATTN_CONTIG=1: skip per-row page-table loads on contiguous pages
+  bool vec = false;     // G4_PREFILL_ATTN_VEC=1: 16-byte K/V loads (KV4 / K5:V4 code kernels)
+  int short_warps = 0;  // G4_PREFILL_ATTN_SHORT_WARPS: block width when the chunk's key count
+  int short_depth = 0;  //   (base_pos + rows) <= G4_PREFILL_ATTN_SHORT_DEPTH; 0 = off
+};
+PrefillAttnOptions prefill_attn_options_from_env();
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                        const std::uint16_t* cache_v, float scale, int Hq, int Hk, int d,
                        int base_pos, int rows, int stride, std::uint16_t* out,
@@ -98,7 +110,7 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                        const float* k_scale, const float* v_scale, bool int8,
                        const std::uint8_t* cache_k4, const std::uint8_t* cache_v4,
                        bool int4, const int* d_pt = nullptr, bool k5 = false,
-                       int window = 0);
+                       int window = 0, const PrefillAttnOptions* opts = nullptr);
 // window > 0: row p attends only to keys (p - window, p] (the draft head, G4_EAGLE_WINDOW).
 
 // act[r][i] = bf16(silu(gu[r][i]) * gu[r][I + i]).

@@ -175,6 +175,14 @@ int attn_split(const std::uint16_t* q, const std::uint16_t* cache_k,
                const int* row_grp = nullptr, int ngroups = 0,
                const int* row_tbase = nullptr, const int* row_tail = nullptr,
                int kv_hint = 0, bool k5 = false, int window = 0);
+// Same layout as prefill_gemm.h (this file declares the launchers itself).
+struct PrefillAttnOptions {
+  int warps = 0;
+  bool contig = false;
+  bool vec = false;
+  int short_warps = 0;
+  int short_depth = 0;
+};
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                       const std::uint16_t* cache_v, float scale, int Hq, int Hk, int d,
                       int base_pos, int rows, int stride, std::uint16_t* out,
@@ -183,7 +191,8 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                       const float* k_scale = nullptr, const float* v_scale = nullptr,
                       bool int8 = false, const std::uint8_t* cache_k4 = nullptr,
                       const std::uint8_t* cache_v4 = nullptr, bool int4 = false,
-                      const int* d_pt = nullptr, bool k5 = false, int window = 0);
+                      const int* d_pt = nullptr, bool k5 = false, int window = 0,
+                      const PrefillAttnOptions* opts = nullptr);
 int prefill_rope_split_append_int4(const std::uint16_t* qkv, const float* cos_tbl,
                                    const float* sin_tbl, int base_pos, int rows, int Hq, int Hk,
                                    int d, int stride, std::uint16_t* q_rot, std::uint8_t* cache_k,
@@ -897,6 +906,94 @@ static void test_k5v4_attn_split_device() {
     cudaFree(p);
 }
 
+// P5.1 Stage 3a: every prefill-attention option (contiguous-page fast path, 16-byte loads, block
+// width, short/long dispatch) must give the SAME BITS as the default kernel, on a K5:V4 cache behind
+// a shuffled page table, with a ragged key count, a window, and one page whose rows are not
+// contiguous (the fast path must fall back for that tile).
+static void test_prefill_attn_variants_device() {
+  const int Hq = 8, Hk = 2, d = 128, stride = 4096, pages = stride / 64;
+  Xorshift64 rng(0x35a1);
+  const std::size_t cn = static_cast<std::size_t>(Hk) * stride * d;
+  std::vector<std::uint16_t> ck(cn), cv(cn);
+  for (auto& x : ck) x = f32_to_bf16_host(rng.next_float_range(2.0));
+  for (auto& x : cv) x = f32_to_bf16_host(rng.next_float_range(2.0));
+  const K5V4Cache c = host_build_k5v4(ck, cv, Hk, stride, d);
+  std::uint8_t *d5k, *d5v;
+  float *d5sk, *d5sv;
+  if (cudaMalloc(&d5k, c.k.size()) || cudaMalloc(&d5v, c.v.size()) ||
+      cudaMalloc(&d5sk, c.sk.size() * 4) || cudaMalloc(&d5sv, c.sv.size() * 4)) {
+    ++g_failures;
+    return;
+  }
+  CUDA_CHECK(cudaMemcpy(d5k, c.k.data(), c.k.size(), cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d5v, c.v.data(), c.v.size(), cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d5sk, c.sk.data(), c.sk.size() * 4, cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d5sv, c.sv.data(), c.sv.size() * 4, cudaMemcpyHostToDevice));
+  std::vector<int> perm(pages);
+  for (int i = 0; i < pages; ++i) perm[i] = i;
+  for (int i = pages - 1; i > 0; --i) std::swap(perm[i], perm[rng.next() % (i + 1)]);
+  struct Case { const char* name; int base, rows, window; bool shuffled, broken; };
+  const Case cases[] = {{"identity table", 1536, 512, 0, false, false},
+                        {"shuffled pages, ragged", 1861, 301, 0, true, false},
+                        {"shuffled, broken page", 1861, 301, 0, true, true},
+                        {"window", 2300, 512, 700, true, false},
+                        {"short chunk", 100, 77, 0, true, false}};
+  struct Var { const char* name; granite4::PrefillAttnOptions o; };
+  std::vector<Var> vars;
+  auto add = [&](const char* n, int w, bool ct, bool vc, int sw, int sd) {
+    granite4::PrefillAttnOptions o;
+    o.warps = w; o.contig = ct; o.vec = vc; o.short_warps = sw; o.short_depth = sd;
+    vars.push_back({n, o});
+  };
+  add("contig", 0, true, false, 0, 0);
+  add("vec", 0, false, true, 0, 0);
+  add("contig+vec", 0, true, true, 0, 0);
+  add("warps4", 4, false, false, 0, 0);
+  add("warps16", 16, false, false, 0, 0);
+  add("warps4+contig+vec", 4, true, true, 0, 0);
+  add("warps16+contig+vec", 16, true, true, 0, 0);
+  add("short4 depth 1000", 0, false, false, 4, 1000);
+  add("short16 depth 3000", 0, true, true, 16, 3000);
+  for (const Case& cs : cases) {
+    const int n = cs.base + cs.rows;
+    std::vector<int> pt(n);
+    for (int j = 0; j < n; ++j)
+      pt[j] = cs.shuffled ? perm[j / 64] * 64 + j % 64 : j;
+    if (cs.broken) std::swap(pt[3 * 64 + 5], pt[3 * 64 + 9]);
+    const std::size_t qn = static_cast<std::size_t>(cs.rows) * Hq * d;
+    std::vector<std::uint16_t> q(qn);
+    for (auto& x : q) x = f32_to_bf16_host(rng.next_float_range(2.0));
+    std::uint16_t *dq, *dref, *dgot;
+    int* dpt;
+    if (cudaMalloc(&dq, qn * 2) || cudaMalloc(&dref, qn * 2) || cudaMalloc(&dgot, qn * 2) ||
+        cudaMalloc(&dpt, n * 4)) {
+      ++g_failures;
+      return;
+    }
+    CUDA_CHECK(cudaMemcpy(dq, q.data(), qn * 2, cudaMemcpyHostToDevice));
+    CUDA_CHECK(cudaMemcpy(dpt, pt.data(), n * 4, cudaMemcpyHostToDevice));
+    const granite4::PrefillAttnOptions base_opts;
+    auto run = [&](std::uint16_t* out, const granite4::PrefillAttnOptions& o) {
+      return granite4::prefill_attention(dq, nullptr, nullptr, 0.0078125f, Hq, Hk, d, cs.base,
+                                         cs.rows, stride, out, nullptr, nullptr, d5sk, d5sv,
+                                         false, d5k, d5v, true, dpt, true, cs.window, &o);
+    };
+    expect(run(dref, base_opts) == 0, "prefill attention variants: baseline launch");
+    std::vector<std::uint16_t> ref(qn), got(qn);
+    CUDA_CHECK(cudaMemcpy(ref.data(), dref, qn * 2, cudaMemcpyDeviceToHost));
+    for (const Var& v : vars) {
+      CUDA_CHECK(cudaMemset(dgot, 0xA5, qn * 2));
+      const int rc = run(dgot, v.o);
+      CUDA_CHECK(cudaMemcpy(got.data(), dgot, qn * 2, cudaMemcpyDeviceToHost));
+      const bool same = rc == 0 && std::memcmp(ref.data(), got.data(), qn * 2) == 0;
+      std::printf("  prefill attention variant [%s] %s: %s\n", cs.name, v.name,
+                  same ? "bit-identical" : "DIFFERS");
+      expect(same, "prefill attention variant is bit-identical to the default kernel");
+    }
+    cudaFree(dq); cudaFree(dref); cudaFree(dgot); cudaFree(dpt);
+  }
+  cudaFree(d5k); cudaFree(d5v); cudaFree(d5sk); cudaFree(d5sv);
+}
 // Prefill: attention over a K5:V4 cache == bf16 prefill attention over the dequantized cache, and
 // the prefill append agrees with the int4 append where it should (q_rot, V) and within one
 // quantization step per K element.
@@ -3810,6 +3907,7 @@ int main() {
     test_k5v4_append_device();
     test_k5v4_attn_split_device();
     test_k5v4_prefill_device();
+    test_prefill_attn_variants_device();
     cudaDeviceSynchronize();
     if (g_failures == 0) std::printf("k5v4 device kernel tests passed\n");
     return g_failures == 0 ? 0 : 1;
@@ -3823,6 +3921,7 @@ int main() {
   test_k5v4_append_device();
   test_k5v4_attn_split_device();
   test_k5v4_prefill_device();
+  test_prefill_attn_variants_device();
   test_rmsnorm_device();
   test_rope_device();
   test_softmax_device();
