@@ -1,0 +1,277 @@
+{
+ "arms": {
+  "bf16_bm128": {
+   "max_total_ms": 3894.91138,
+   "median_tflops": 95.919539985501,
+   "median_total_ms": 3889.67566,
+   "min_total_ms": 3876.81079,
+   "rounds": 20,
+   "rung": null
+  },
+  "bf16_default": {
+   "max_total_ms": 4191.60205,
+   "median_tflops": 89.16501035442748,
+   "median_total_ms": 4184.33081,
+   "min_total_ms": 4156.35596,
+   "rounds": 20,
+   "rung": null
+  },
+  "fp8p1_bm128_st2": {
+   "max_total_ms": 2341.84595,
+   "median_tflops": 159.4376601417138,
+   "median_total_ms": 2340.073855,
+   "min_total_ms": 2330.77417,
+   "rounds": 20,
+   "rung": 1
+  },
+  "fp8p1_bm128_st3": {
+   "max_total_ms": 2688.89209,
+   "median_tflops": 138.81218226494303,
+   "median_total_ms": 2687.774905,
+   "min_total_ms": 2679.08813,
+   "rounds": 20,
+   "rung": 1
+  },
+  "fp8p1_bm128_st4": {
+   "max_total_ms": 2693.25562,
+   "median_tflops": 138.62054085287625,
+   "median_total_ms": 2691.490725,
+   "min_total_ms": 2685.45239,
+   "rounds": 20,
+   "rung": 1
+  },
+  "fp8p1_bm64_st3": {
+   "max_total_ms": 3105.42285,
+   "median_tflops": 120.2679867743152,
+   "median_total_ms": 3102.204585,
+   "min_total_ms": 3094.15112,
+   "rounds": 20,
+   "rung": 1
+  },
+  "fp8p2_bm128_st2": {
+   "max_total_ms": 2705.32056,
+   "median_tflops": 138.07623159643526,
+   "median_total_ms": 2702.1008300000003,
+   "min_total_ms": 2694.24292,
+   "rounds": 20,
+   "rung": 2
+  },
+  "fp8p2_bm128_st3": {
+   "max_total_ms": 2705.68164,
+   "median_tflops": 138.03293036123105,
+   "median_total_ms": 2702.948485,
+   "min_total_ms": 2695.88062,
+   "rounds": 20,
+   "rung": 2
+  },
+  "fp8p2_bm128_st4": {
+   "max_total_ms": 2691.98853,
+   "median_tflops": 138.70279887888393,
+   "median_total_ms": 2689.89453,
+   "min_total_ms": 2683.19092,
+   "rounds": 20,
+   "rung": 2
+  },
+  "fp8p2_bm64_st3": {
+   "max_total_ms": 3123.93481,
+   "median_tflops": 119.64869922075131,
+   "median_total_ms": 3118.26123,
+   "min_total_ms": 3110.13403,
+   "rounds": 20,
+   "rung": 2
+  }
+ },
+ "best_bf16_arm": "bf16_bm128",
+ "breakdown_ms": {
+  "bf16_bm128": {
+   "down_ms": 1227.874,
+   "gate_up_ms": 2443.794,
+   "quant_act_ms": 6.325,
+   "quant_in_ms": 6.374,
+   "silu_ms": 229.625
+  },
+  "bf16_default": {
+   "down_ms": 1365.706,
+   "gate_up_ms": 2596.649,
+   "quant_act_ms": 6.436,
+   "quant_in_ms": 6.429,
+   "silu_ms": 231.041
+  },
+  "fp8p1_bm128_st2": {
+   "down_ms": 713.539,
+   "gate_up_ms": 1349.128,
+   "quant_act_ms": 39.236,
+   "quant_in_ms": 29.351,
+   "silu_ms": 231.143
+  },
+  "fp8p1_bm128_st3": {
+   "down_ms": 807.05,
+   "gate_up_ms": 1604.391,
+   "quant_act_ms": 37.796,
+   "quant_in_ms": 27.881,
+   "silu_ms": 231.922
+  },
+  "fp8p1_bm128_st4": {
+   "down_ms": 805.001,
+   "gate_up_ms": 1610.551,
+   "quant_act_ms": 37.756,
+   "quant_in_ms": 27.91,
+   "silu_ms": 231.958
+  },
+  "fp8p1_bm64_st3": {
+   "down_ms": 1019.387,
+   "gate_up_ms": 1807.09,
+   "quant_act_ms": 38.158,
+   "quant_in_ms": 28.676,
+   "silu_ms": 234.329
+  },
+  "fp8p2_bm128_st2": {
+   "down_ms": 813.301,
+   "gate_up_ms": 1611.811,
+   "quant_act_ms": 38.002,
+   "quant_in_ms": 27.92,
+   "silu_ms": 232.008
+  },
+  "fp8p2_bm128_st3": {
+   "down_ms": 809.694,
+   "gate_up_ms": 1616.309,
+   "quant_act_ms": 38.037,
+   "quant_in_ms": 27.906,
+   "silu_ms": 232.078
+  },
+  "fp8p2_bm128_st4": {
+   "down_ms": 807.399,
+   "gate_up_ms": 1605.538,
+   "quant_act_ms": 38.134,
+   "quant_in_ms": 27.999,
+   "silu_ms": 232.167
+  },
+  "fp8p2_bm64_st3": {
+   "down_ms": 1020.337,
+   "gate_up_ms": 1817.842,
+   "quant_act_ms": 38.606,
+   "quant_in_ms": 28.904,
+   "silu_ms": 234.672
+  }
+ },
+ "config": {
+  "H": 4096,
+  "I": 12800,
+  "arms": [
+   "bf16_default",
+   "bf16_bm128",
+   "fp8p1_bm64_st3",
+   "fp8p1_bm128_st2",
+   "fp8p1_bm128_st3",
+   "fp8p1_bm128_st4",
+   "fp8p2_bm64_st3",
+   "fp8p2_bm128_st2",
+   "fp8p2_bm128_st3",
+   "fp8p2_bm128_st4"
+  ],
+  "chunk": 512,
+  "kind": "config",
+  "layers": 40,
+  "mlp_gemm_flops": 373095900000000.0,
+  "rounds": 20,
+  "sets": 4,
+  "tokens": 29651
+ },
+ "decision": "CONTINUE",
+ "decision_rung": 1,
+ "per_rung": {
+  "1": {
+   "S_ci_hi": 1.662833910918856,
+   "S_ci_lo": 1.661796318442435,
+   "S_ge_1_5": true,
+   "S_max": 1.6643070250494085,
+   "S_median": 1.6622907425663573,
+   "S_min": 1.6607751082271305,
+   "best_fp8_arm": "fp8p1_bm128_st2",
+   "error": [
+    {
+     "chained_mlp_rel_rms": 0.04607464,
+     "dist": "D1",
+     "down_rel_rms": 0.02650496,
+     "gate_pass": true,
+     "gate_up_rel_rms": 0.02651612,
+     "kind": "error",
+     "limit_chained": 0.06,
+     "promo": 1
+    },
+    {
+     "chained_mlp_rel_rms": 0.04345482,
+     "dist": "D2",
+     "down_rel_rms": 0.02648384,
+     "gate_pass": true,
+     "gate_up_rel_rms": 0.02415274,
+     "kind": "error",
+     "limit_chained": 0.06,
+     "promo": 1
+    }
+   ],
+   "error_gate_pass": true,
+   "n": 20,
+   "quant_share_of_fp8_breakdown": 0.029032800160176293,
+   "validity": [
+    {
+     "down_rel_rms": 0.0005438716,
+     "gate_pass": true,
+     "gate_up_rel_rms": 7.436933e-05,
+     "kind": "validity",
+     "limit": 0.001,
+     "promo": 1
+    }
+   ],
+   "validity_gate_pass": true
+  },
+  "2": {
+   "S_ci_hi": 1.44648687119279,
+   "S_ci_lo": 1.4457677448869812,
+   "S_ge_1_5": false,
+   "S_max": 1.4474601651202272,
+   "S_median": 1.445983539666407,
+   "S_min": 1.4448508904465136,
+   "best_fp8_arm": "fp8p2_bm128_st4",
+   "error": [
+    {
+     "chained_mlp_rel_rms": 0.04607455,
+     "dist": "D1",
+     "down_rel_rms": 0.02650525,
+     "gate_pass": true,
+     "gate_up_rel_rms": 0.02651603,
+     "kind": "error",
+     "limit_chained": 0.06,
+     "promo": 2
+    },
+    {
+     "chained_mlp_rel_rms": 0.04345274,
+     "dist": "D2",
+     "down_rel_rms": 0.02648439,
+     "gate_pass": true,
+     "gate_up_rel_rms": 0.02415255,
+     "kind": "error",
+     "limit_chained": 0.06,
+     "promo": 2
+    }
+   ],
+   "error_gate_pass": true,
+   "n": 20,
+   "quant_share_of_fp8_breakdown": 0.024392187034921697,
+   "validity": [
+    {
+     "down_rel_rms": 0.0004383165,
+     "gate_pass": true,
+     "gate_up_rel_rms": 4.731759e-05,
+     "kind": "validity",
+     "limit": 0.001,
+     "promo": 2
+    }
+   ],
+   "validity_gate_pass": true
+  }
+ },
+ "reason": "S >= 1.5, validity and error gates pass",
+ "schema": "p5-1.s3c.micro.v1",
+ "source": "docs/p5-1-results/s3c/raw-run2/bench.jsonl"
+}
