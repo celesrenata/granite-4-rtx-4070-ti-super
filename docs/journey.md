@@ -302,3 +302,10 @@ P5.0 re-measured the production engine and checked earlier claims (`p5-0.md`, ra
 - Production runs one session, so concurrent requests queue (throughput flat at 535<!-- p5:concurrency:summary.0.tasks_per_hour_median --> tasks/h on 17K documents for 1 to 3 readers). A cold 32K prefill stalls other sessions' decode when sessions > 1.
 - Measured peaks: BF16 190.96<!-- p5:peak:bf16.tflops_median --> and FP8 381.91<!-- p5:peak:fp8.tflops_median --> TFLOP/s (FP32 accumulate). 32K prefill GEMMs run at 50.9<!-- p5:breakdown:gemm_total.pct_of_bf16_peak -->% of the BF16 peak and attention at 31.6<!-- p5:breakdown:target_families.attention.pct_of_bf16_peak -->%.
 - Production-shape memory reserve is 417<!-- p5:memory:launches.M4.reserve_mib_whole_launch --> to 485<!-- p5:memory:launches.M1.reserve_mib_whole_launch --> MiB, below the 512 MiB rule.
+## P5.1 Stage 2: chunked prefill in the scheduler (built, not shipped)
+A flag-gated scheduler change (`G4_PREFILL_BUDGET`, off by default) runs a long prefill in steps between the other sessions' decode rounds (`p5-1.md`, Stage 2):
+- A cold 32K request stalled the other decoders for 11.57<!-- p5:s2stall:S3.worst_max_gap_s --> s; with a 1,024-row budget the longest gap was 0.54<!-- p5:s2stall:C1024.worst_max_gap_s --> s. The total decode time did not change.
+- It costs 5 to 8% of throughput at 2 and 3 readers (ratio 0.916<!-- p5:s2matrix:ratios.C3/S3|n3|sync.throughput.ratio --> at 3 simultaneous readers), and it failed the pre-registered bit-identity test on resumed EAGLE turns (3<!-- p5:s2ident:resume.E.turn2_diverged --> of 12), so it stays off.
+- That test found a pre-existing gap: on a resumed turn, EAGLE and plain greedy replies differ (9 of 9 resumed conversations) in today's engine. Exactness was only ever checked on single turns.
+- 4 sessions on the same pool keep four idle 32K conversations cached (second turn 1.17<!-- p5:s2idle:S4b.second_turn_wall_median_s --> s); 3 sessions and production re-prefill every time (12.7 s).
+

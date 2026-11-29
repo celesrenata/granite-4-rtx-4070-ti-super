@@ -995,6 +995,10 @@ Offline K=6 tokens/round: chat_r9_eval 1.986 -> 2.116, chat_r11_eval 2.010 ->
 124.5 -> 140.2, novel 127.5 -> 131.3, serving 140.5 -> 144.7 tok/s, outputs ==
 plain. Live API: 126.8 tok/s with 1 client, 233.8 with 2 (r10: 121.9 / 225.5).
 
+## P5.1 — implement and qualify the P5.0 recommendations (in progress)
+Stage-by-stage with pre-registered protocols (`p5-1.md`, `p5-1-protocols/`, `p5-1-results/`). Nothing is deployed.
+- Stage 1 (memory contract): reader shape R6 (3 sessions, pool 139,264, max-context 65,536 with `G4_ATTN_SPLIT_TPS=9`); startup self-check; fail-closed prefill scratch.
+- Stage 2 (scheduler): resumable chunked prefill behind `G4_PREFILL_BUDGET` (default off), a `{"cancel": id}` line and `GRANITE_ENGINE_CANCEL` disconnect hook, `G4_SCHED_TRACE`. Stall 11.57 s -> 0.54 s at budget 1,024, but bit-identity failed on resumed EAGLE turns and throughput fell 5 to 8% at 2-3 readers: flag stays off. Faults (cancel, disconnect, simulated allocation failure, pool exhaustion) pass. The session rule recommends 4 sessions on the R6 pool, pending the Stage 1 memory contract for that shape.
 ## Rules across phases
 
 - No kernel or code is copied from `reference/qwen3-27b-5090/`; it is kept

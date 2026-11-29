@@ -1,0 +1,63 @@
+{
+ "M3 thr C3/S3 n1 stag": {
+  "bound": 0.998167030564113,
+  "limit": 0.97,
+  "pass": true
+ },
+ "M3 thr C3/S3 n1 sync": {
+  "bound": 0.9993014629077783,
+  "limit": 0.97,
+  "pass": true
+ },
+ "M1 p95 C3/S3 n2 stag": {
+  "bound": 1.0006502735727776,
+  "limit": 1.1,
+  "pass": true
+ },
+ "M3 thr C3/S3 n2 stag": {
+  "bound": 0.8984335663259272,
+  "limit": 0.97,
+  "pass": false
+ },
+ "M1 p95 C3/S3 n2 sync": {
+  "bound": 1.105131633421339,
+  "limit": 1.1,
+  "pass": false
+ },
+ "M3 thr C3/S3 n2 sync": {
+  "bound": 0.906012954115877,
+  "limit": 0.97,
+  "pass": false
+ },
+ "M1 p95 C3/S3 n3 stag": {
+  "bound": 0.9949822655812458,
+  "limit": 1.1,
+  "pass": true
+ },
+ "M3 thr C3/S3 n3 stag": {
+  "bound": 0.9184748670172677,
+  "limit": 0.97,
+  "pass": false
+ },
+ "M1 p95 C3/S3 n3 sync": {
+  "bound": 1.108356676063178,
+  "limit": 1.1,
+  "pass": false
+ },
+ "M3 thr C3/S3 n3 sync": {
+  "bound": 0.8962987630909349,
+  "limit": 0.97,
+  "pass": false
+ },
+ "M2 p95 C3/P0 n1 stag": {
+  "bound": 1.0008095418310083,
+  "limit": 1.05,
+  "pass": true
+ },
+ "M2 p95 C3/P0 n1 sync": {
+  "bound": 1.0027367962703848,
+  "limit": 1.05,
+  "pass": true
+ },
+ "all_pass": false
+}
