@@ -191,7 +191,10 @@ def stall(raw: Path, out: Path) -> dict:
         mg = [x["max_gap_s"] for x in meas if x["max_gap_s"] is not None]
         res[arm] = {"trials": trials, "n_measured": len(meas), "max_gap_s_per_trial": mg, "worst_max_gap_s": max(mg) if mg else None,
                     "median_max_gap_s": statistics.median(mg) if mg else None,
-                    "all_le_1s": bool(mg) and len(mg) == len(meas) and all(g <= 1.0 for g in mg)}
+                    "all_le_1s": bool(mg) and len(mg) == len(meas) and all(g <= 1.0 for g in mg),
+                    "big_wall_median_s": statistics.median([x["big_wall_s"] for x in meas]) if meas else None,
+                    "decoder_wall_median_s": statistics.median([w for x in meas for w in x["decoder_wall_s"]]) if meas else None,
+                    "pf_steps_median": statistics.median([x["pf_steps"] for x in meas]) if meas else None}
     out.write_text(json.dumps(res, indent=1) + "\n")
     return res
 
@@ -224,12 +227,18 @@ def load_matrix(raw: Path) -> dict[str, list[dict]]:
     return arms
 
 
-def matrix(raw: Path, out: Path, pairs: list[tuple[str, str]] | None = None, ref_arm: str = "P0") -> dict:
+def matrix(raw: Path, out: Path, pairs: list[tuple[str, str]] | None = None, ref_arm: str = "P0",
+           ref_dirs: list[Path] | None = None) -> dict:
+    """ref_dirs: more matrix directories whose `ref_arm` records also serve as the validation reference (same keys, same prompts)."""
     arms = load_matrix(raw)
-    ref_sha = {r["key"]: r["reply_sha256"] for r in arms.get(ref_arm, []) if r.get("scenario") == "matrix" and r.get("kind") != "round"
+    ref_recs = list(arms.get(ref_arm, []))
+    for d in ref_dirs or []:
+        ref_recs += load_matrix(d).get(ref_arm, [])
+    ref_sha = {r["key"]: r["reply_sha256"] for r in ref_recs if r.get("scenario") == "matrix" and r.get("kind") != "round"
                and r["status"] == 200}
     cells = {a: _cell_tasks(recs, ref_sha) for a, recs in arms.items()}
-    res: dict = {"arms": sorted(arms), "cells": {}, "ratios": {}}
+    res: dict = {"arms": sorted(arms), "cells": {}, "ratios": {},
+                 "validation_reference_keys": len(ref_sha)}
     keys = sorted({(rd, m) for c in cells.values() for (_, _, rd, m) in c})
     for a, c in cells.items():
         for (rd, m) in keys:
@@ -241,7 +250,9 @@ def matrix(raw: Path, out: Path, pairs: list[tuple[str, str]] | None = None, ref
                 "rounds": len(rows), "tasks": sum(v["tasks"] for v in rows), "validated": sum(v["validated"] for v in rows),
                 "tasks_per_gpu_h_per_round": [v["tasks_per_gpu_h"] for v in rows], "tasks_per_gpu_h_mean": statistics.fmean(
                     [v["tasks_per_gpu_h"] for v in rows if v["tasks_per_gpu_h"] is not None] or [0.0]),
-                "p50_s": percentile(lat, 0.5), "p95_s": percentile(lat, 0.95), "max_s": max(lat)}
+                "p50_s": percentile(lat, 0.5), "p95_s": percentile(lat, 0.95), "max_s": max(lat),
+                "unreferenced_tasks": sum(1 for r in arms[a] if r.get("scenario") == "matrix" and r.get("kind") != "round" and not r.get("warmup")
+                                          and (r["readers"], r["mode"]) == (rd, m) and r["key"] not in ref_sha)}
     pairs = pairs or [("C3", "S3"), ("C3", "P0"), ("S3", "P0")]
     for a, b in pairs:
         if a not in cells or b not in cells:
@@ -274,6 +285,29 @@ def verdicts_c(res: dict) -> dict:
             v[f"M2 p95 C3/P0 n{rd} {mode}"] = {"bound": r["p95"]["hi"], "limit": 1.05, "pass": r["p95"]["hi"] is not None and r["p95"]["hi"] <= 1.05}
     v["all_pass"] = bool(v) and all(x["pass"] for x in v.values())
     return v
+
+
+def reserve(gpu_dir: Path, out: Path, total_mib: int = 16376) -> dict:
+    """Reserve per launch = total minus the peak memory.used of the 200 ms sampler (whole file: launch to stop)."""
+    res = {}
+    for p in sorted(gpu_dir.glob("*.csv.gz")):
+        used = [int(row.rsplit(",", 1)[1]) for row in _open(p) if row.strip() and row.rsplit(",", 1)[1].strip().isdigit()]
+        res[p.name[: -len(".csv.gz")]] = {"samples": len(used), "peak_mib": max(used), "reserve_mib": total_mib - max(used)} if used else {"samples": 0}
+    out.write_text(json.dumps(res, indent=1) + "\n")
+    return res
+
+
+def sessions_verdict(m: dict, reserve_s4: int | None) -> dict:
+    """Protocol section 6 rule (addendum: C3 = S3b, C4 = S4b)."""
+    r4 = [m["ratios"].get(f"S4b/S3b|n4|{mode}") for mode in ("sync", "stag")]
+    r3 = [m["ratios"].get(f"S4b/S3b|n3|{mode}") for mode in ("sync", "stag")]
+    i = {mode: (r["throughput"]["lo"] if r else None) for mode, r in zip(("sync", "stag"), r4)}
+    ii = {mode: (r["p95"]["hi"] if r else None) for mode, r in zip(("sync", "stag"), r3)}
+    ok_i = all(v is not None and v > 1.0 for v in i.values())
+    ok_ii = all(v is not None and v <= 1.10 for v in ii.values())
+    ok_iii = reserve_s4 is not None and reserve_s4 >= 512
+    return {"i_thr_lo_n4": i, "i_pass": ok_i, "ii_p95_hi_n3": ii, "ii_pass": ok_ii, "iii_reserve_s4_min_mib": reserve_s4, "iii_pass": ok_iii,
+            "recommend_4": ok_i and ok_ii and ok_iii}
 
 
 def idle(raw: Path, out: Path) -> dict:
@@ -358,6 +392,11 @@ def main() -> int:
         pairs = [tuple(x.split("/")) for x in a[3:]] or None
         r = matrix(Path(a[1]), Path(a[2]), pairs)
         Path(a[2]).with_name(Path(a[2]).stem + "-verdicts.json").write_text(json.dumps(verdicts_c(r), indent=1) + "\n")
+    elif a[0] == "sessions":  # sessions RAW_SESSIONS RAW_MATRIX GPU_DIR OUT.json
+        m = matrix(Path(a[1]), Path(a[4]), [("S4b", "S3b"), ("S3b", "P0"), ("S4b", "P0")], ref_dirs=[Path(a[2])])
+        rv = reserve(Path(a[3]), Path(a[4]).with_name("reserve.json"))
+        s4 = [v["reserve_mib"] for k, v in rv.items() if k.startswith("S4b-") and "reserve_mib" in v]
+        Path(a[4]).with_name(Path(a[4]).stem + "-verdict.json").write_text(json.dumps(sessions_verdict(m, min(s4) if s4 else None), indent=1) + "\n")
     elif a[0] == "idle":
         idle(Path(a[1]), Path(a[2]))
     elif a[0] == "faults":

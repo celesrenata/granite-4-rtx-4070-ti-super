@@ -1,0 +1,20 @@
+[remote] cmake=/nix/store/9xdayymn5yh1c98hg12d13d3ir0sxd4x-cmake-4.4.4
+[remote] ninja=/nix/store/9y163rb0n0prv0b5glzx0jf5zm8hxi0n-ninja-1.13.2
+[remote] g++  =/nix/store/6cqassbww1lfdxynpciibqskhwalvbnj-gcc-wrapper-14.4.0/bin/g++
+[remote] cuda =/nix/store/af2p7252rqmhinsijx76gfjyjwkg7fx6-cuda-merged-12.9
+[remote] device: NVIDIA GeForce RTX 4070 Ti SUPER
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /root/p5-1-stage/build-s2
+[1/18] Generating CXX dyndep file engine/CMakeFiles/granite4_static.dir/CXX.dd
+total 69088
+drwxr-xr-x 1 root root      294 Nov 29 03:31 .
+drwxr-xr-x 1 root root      200 Nov 29 03:31 ..
+drwxr-xr-x 1 root root     1340 Nov 28 22:40 CMakeFiles
+-rw-r--r-- 1 root root     1570 Nov 29 03:31 cmake_install.cmake
+-rw-r--r-- 1 root root     4772 Nov 29 03:31 CTestTestfile.cmake
+-rwxr-xr-x 1 root root 20001448 Nov 28 22:40 granite4-infer
+-rwxr-xr-x 1 root root 19479944 Nov 29 03:31 granite4-kernel-test
+-rwxr-xr-x 1 root root  5479880 Nov 29 03:30 granite4-skinny-test
+-rwxr-xr-x 1 root root  5448568 Nov 29 03:31 granite4-verify-gemv-test
+-rw-r--r-- 1 root root 20313234 Nov 28 22:40 libgranite4_static.a

@@ -1,0 +1,19 @@
+{
+  "label": "C3-p2",
+  "engine": "/root/p5-1-stage/build-s2/engine/granite4-infer",
+  "engine_sha256": "38fd2c67d2690b1c609a5c9119dfb6f8a8dca9fcbc272fe2df57ea59d4ecbbd6",
+  "env": [
+    "G4_DRAFT_KV=4",
+    "G4_KV8=5",
+    "GRANITE4_GATE=/root/p5-1-stage/run/gate-C3-p2.json",
+    "GRANITE4_SESSIONS=3",
+    "GRANITE4_KV_POOL_TOKENS=139264",
+    "GRANITE4_MAX_CONTEXT=65536",
+    "GRANITE4_EAGLE_K=4",
+    "G4_ATTN_SPLIT_TPS=9",
+    "G4_SCHED_TRACE=1",
+    "G4_REQ_TRACE=1",
+    "G4_PREFILL_BUDGET=1024",
+    "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ]
+}

@@ -21,4 +21,5 @@ def test_missing_path_and_source_are_errors():
 
 def test_p5_1_sources_registered():
     assert {"s1iso", "s1mem", "s1fc", "s1audit"} <= set(dc.SOURCES)
+    assert {"s2ident", "s2stall", "s2matrix", "s2faults", "s2sess", "s2sverd", "s2idle", "s2res"} <= set(dc.SOURCES)
     assert "docs/p5-1.md" in dc.DOCS

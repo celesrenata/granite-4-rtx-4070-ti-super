@@ -1,0 +1,92 @@
+{
+ "C1024": {
+  "samples": 1065,
+  "peak_mib": 15491,
+  "reserve_mib": 885
+ },
+ "C1024p": {
+  "samples": 1581,
+  "peak_mib": 14889,
+  "reserve_mib": 1487
+ },
+ "C2048": {
+  "samples": 1066,
+  "peak_mib": 15499,
+  "reserve_mib": 877
+ },
+ "C3-p1": {
+  "samples": 2514,
+  "peak_mib": 15613,
+  "reserve_mib": 763
+ },
+ "C3-p2": {
+  "samples": 2492,
+  "peak_mib": 15657,
+  "reserve_mib": 719
+ },
+ "C512": {
+  "samples": 1065,
+  "peak_mib": 15495,
+  "reserve_mib": 881
+ },
+ "F4a": {
+  "samples": 242,
+  "peak_mib": 15441,
+  "reserve_mib": 935
+ },
+ "F4b": {
+  "samples": 242,
+  "peak_mib": 15453,
+  "reserve_mib": 923
+ },
+ "P0-p1": {
+  "samples": 3158,
+  "peak_mib": 15931,
+  "reserve_mib": 445
+ },
+ "P0-p2": {
+  "samples": 1682,
+  "peak_mib": 15931,
+  "reserve_mib": 445
+ },
+ "S3-p1": {
+  "samples": 2360,
+  "peak_mib": 15631,
+  "reserve_mib": 745
+ },
+ "S3-p2": {
+  "samples": 2341,
+  "peak_mib": 15673,
+  "reserve_mib": 703
+ },
+ "S3": {
+  "samples": 1063,
+  "peak_mib": 15499,
+  "reserve_mib": 877
+ },
+ "S3b-p1": {
+  "samples": 4154,
+  "peak_mib": 15711,
+  "reserve_mib": 665
+ },
+ "S3b-p2": {
+  "samples": 2667,
+  "peak_mib": 15715,
+  "reserve_mib": 661
+ },
+ "S3p": {
+  "samples": 1582,
+  "peak_mib": 14889,
+  "reserve_mib": 1487
+ },
+ "S4b-p1": {
+  "samples": 3412,
+  "peak_mib": 15789,
+  "reserve_mib": 587
+ },
+ "S4b-p2": {
+  "samples": 2621,
+  "peak_mib": 15735,
+  "reserve_mib": 641
+ }
+}

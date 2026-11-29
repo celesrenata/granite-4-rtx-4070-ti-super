@@ -30,6 +30,11 @@ SOURCES = {
     # P5.1 Stage 1 (docs/p5-1-results/s1/analysis/*.json)
     "s1iso": "docs/p5-1-results/s1/analysis/iso.json", "s1mem": "docs/p5-1-results/s1/analysis/memory.json",
     "s1fc": "docs/p5-1-results/s1/analysis/failclosed.json", "s1audit": "docs/p5-1-results/s1/analysis/audit.json",
+    # P5.1 Stage 2 (docs/p5-1-results/s2/analysis/*.json)
+    "s2ident": "docs/p5-1-results/s2/analysis/ident.json", "s2stall": "docs/p5-1-results/s2/analysis/stall.json",
+    "s2matrix": "docs/p5-1-results/s2/analysis/matrix.json", "s2faults": "docs/p5-1-results/s2/analysis/faults.json",
+    "s2sess": "docs/p5-1-results/s2/analysis/sessions.json", "s2sverd": "docs/p5-1-results/s2/analysis/sessions-verdict.json",
+    "s2idle": "docs/p5-1-results/s2/analysis/idle.json", "s2res": "docs/p5-1-results/s2/analysis/reserve.json",
 }
 TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p5:(\w+):([^ ]+) -->")
 SEL = re.compile(r"^(\w+)\[(\w+)=([^\]]+)\]$")
