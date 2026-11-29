@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Check that numbers tagged in the P5.0 docs equal the values in the raw-result JSON.
+Same semantics as Bonsai scripts/check_docs_numbers.py. Tag written directly after the number:
+    190.96<!-- p5:peak:bf16.tflops_median -->
+    2.18<!-- p5:baseline:cached_25k.cached.wall_median_s -->
+    0.610<!-- p5:crossed:runs.P810live-c9.metrics.v2.risk_accuracy.value -->
+Sources map to docs/p5-0-results/*/analysis/*.json (see SOURCES). Path segments are dict keys
+or list indexes (a dict key may contain dots) or name[key=value] selectors. The JSON value is
+rounded to the decimals the doc shows; commas are ignored. A tagged value must exist: a missing
+file or path is an error. Exit 0 when every tag matches, 1 on any mismatch or unresolved path.
+Usage: python3 scripts/p5_0_docs_check.py [REPO_ROOT]
+"""
+from __future__ import annotations
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+DOCS = ["docs/p5-0.md", "docs/journey.md", "docs/memory.md"]
+R = "docs/p5-0-results"
+SOURCES = {
+    "baseline": f"{R}/a/analysis/baseline.json", "concurrency": f"{R}/a/analysis/concurrency.json",
+    "stall": f"{R}/a/analysis/stall.json", "exactness": f"{R}/a/analysis/exactness.json",
+    "amemory": f"{R}/a/analysis/memory.json", "sweep": f"{R}/a/analysis/sweep.json",
+    "acceptance": f"{R}/a/analysis/acceptance.json",
+    "peak": f"{R}/b/analysis/peak.json", "breakdown": f"{R}/b/analysis/prefill_breakdown.json",
+    "headroom": f"{R}/b/analysis/headroom.json", "memory": f"{R}/b/analysis/memory.json",
+    "crossed": f"{R}/c/analysis/crossed.json",
+}
+TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p5:(\w+):([^ ]+) -->")
+SEL = re.compile(r"^(\w+)\[(\w+)=([^\]]+)\]$")
+
+
+def resolve(data: Any, path: str) -> Any:
+    cur, segs, i = data, path.split("."), 0
+    while i < len(segs):
+        seg = segs[i]
+        m = SEL.match(seg)
+        if m:
+            name, key, val = m.groups()
+            matches = [x for x in cur[name] if str(x.get(key)) == val]
+            if len(matches) != 1:
+                raise KeyError(f"{seg}: {len(matches)} matches")
+            cur = matches[0]
+        elif isinstance(cur, list):
+            cur = cur[int(seg)]
+        else:
+            j = i
+            while seg not in cur and j + 1 < len(segs):
+                j += 1
+                seg = seg + "." + segs[j]
+            cur = cur[seg]
+            i = j
+        i += 1
+    return cur
+
+
+def check_text(text: str, sources: dict[str, Any], label: str) -> tuple[int, list[str]]:
+    errs, n = [], 0
+    for m in TAG.finditer(text):
+        n += 1
+        shown, src, path = m.groups()
+        if src not in sources:
+            errs.append(f"{label}: unknown or missing source {src}")
+            continue
+        try:
+            val = resolve(sources[src], path)
+        except (KeyError, IndexError, ValueError, TypeError) as exc:
+            errs.append(f"{label}: {src}:{path} unresolved ({exc})")
+            continue
+        num = shown.replace(",", "")
+        decimals = len(num.split(".")[1]) if "." in num else 0
+        try:
+            want = round(float(val), decimals)
+        except (TypeError, ValueError):
+            errs.append(f"{label}: {src}:{path} is not a number ({val!r})")
+            continue
+        if abs(float(num) - want) > 10 ** (-decimals) / 2 + 1e-9:
+            errs.append(f"{label}: {src}:{path} doc shows {shown}, JSON has {val} (rounded {want})")
+    return n, errs
+
+
+def main(argv: list[str]) -> int:
+    root = Path(argv[0]) if argv else Path(__file__).resolve().parent.parent
+    sources = {k: json.loads((root / v).read_text()) for k, v in SOURCES.items() if (root / v).exists()}
+    total, errs = 0, []
+    for d in DOCS:
+        p = root / d
+        if p.exists():
+            n, e = check_text(p.read_text(), sources, d)
+            total += n
+            errs += e
+    for e in errs:
+        print("MISMATCH", e)
+    print(f"{total} tagged numbers checked, {len(errs)} mismatches")
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
