@@ -1,0 +1,15 @@
+{
+ "test": "F7",
+ "cancel_reply": "cancelled",
+ "equal_ref": {
+  "conv0": true,
+  "conv2": true,
+  "conv1_resent": false
+ },
+ "cross_equal": {
+  "conv0_eq_conv1_ref": false,
+  "conv2_eq_conv0_ref": false
+ },
+ "engine_rc": 0,
+ "pass": false
+}

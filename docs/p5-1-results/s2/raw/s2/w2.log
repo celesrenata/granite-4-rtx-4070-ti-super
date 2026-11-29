@@ -1,0 +1,54 @@
+##### 06:46:57 SMOKE-S3-E /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 1 prompts.jsonl first_of_group G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1
+== SMOKE-S3-E rc=0 wall=122s lines=13
+##### 06:48:59 SMOKE-C1024-E /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 1 prompts.jsonl first_of_group G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=1024
+== SMOKE-C1024-E rc=0 wall=130s lines=13
+/dev/fd/63 /dev/fd/62 differ: byte 472, line 1
+SMOKE DIFFERS
+##### 06:51:10 S3-E /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 1 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1
+== S3-E rc=0 wall=567s lines=61
+##### 07:00:37 C1024-E /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 1 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=1024
+== C1024-E rc=0 wall=612s lines=61
+##### 07:10:49 C512-E /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 1 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=512
+== C512-E rc=0 wall=616s lines=61
+##### 07:21:05 C2048-E /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 1 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=2048
+== C2048-E rc=0 wall=603s lines=61
+##### 07:31:08 C1024-2-E /root/p5-1-stage/build-s2/engine/granite4-infer 2 114688 65536 1 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=1024
+== C1024-2-E rc=0 wall=613s lines=61
+##### 07:41:21 S3-P /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 0 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1
+== S3-P rc=0 wall=567s lines=61
+##### 07:50:48 C1024-P /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 0 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=1024
+== C1024-P rc=0 wall=602s lines=61
+##### 08:00:51 C512-P /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 0 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=512
+== C512-P rc=0 wall=612s lines=61
+##### 08:11:03 C2048-P /root/p5-1-stage/build-s2/engine/granite4-infer 3 139264 65536 0 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=2048
+== C2048-P rc=0 wall=594s lines=61
+##### 08:20:57 C1024-2-P /root/p5-1-stage/build-s2/engine/granite4-infer 2 114688 65536 0 prompts.jsonl all G4_ATTN_SPLIT_TPS=9 G4_SCHED_TRACE=1 G4_PREFILL_BUDGET=1024
+== C1024-2-P rc=0 wall=609s lines=61
+IDENT DONE 08:31:07
+refs-summary: done
+RESUME-S3-E rc 0
+RESUME-C1024-E rc 0
+RESUME-S3-P rc 0
+RESUME-C1024-P rc 0
+resume-summary: done
+##### 08:45:26 fault F1
+F1: PASS
+##### 08:46:03 fault F2e
+F2e: PASS
+##### 08:46:38 fault F2p
+F2p: FAIL
+##### 08:47:32 fault F3
+F3: PASS
+##### 08:48:07 fault F5
+F5: PASS
+##### 08:48:31 fault F5b
+F5b: PASS
+##### 08:48:55 fault F6
+  File "/root/p5-1-stage/p5_1_s2_engine.py", line 90, in wait_ready
+    raise RuntimeError(f"engine exited before ready: rc={self.p.returncode}")
+RuntimeError: engine exited before ready: rc=1
+##### 08:49:01 fault F7
+F7: FAIL
+##### 08:49:20 fault F8
+F8: PASS
+W2 DONE 08:49:32
