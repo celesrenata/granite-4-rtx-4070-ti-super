@@ -173,6 +173,10 @@ if(GRANITE_ENABLE_CUDA)
   add_executable(granite4-prefill-gemm-bench src/prefill_gemm_bench.cu)
   target_include_directories(granite4-prefill-gemm-bench PRIVATE src)
   target_link_libraries(granite4-prefill-gemm-bench PRIVATE granite4_static CUDA::cudart)
+  # P5.1 Stage 3c: microbenchmark of a native FP8 W8A8 prefill MLP (no engine integration).
+  add_executable(granite4-fp8-gemm-bench src/fp8_gemm_bench.cu)
+  target_include_directories(granite4-fp8-gemm-bench PRIVATE src)
+  target_link_libraries(granite4-fp8-gemm-bench PRIVATE granite4_static CUDA::cudart)
   # Standalone build of the fused-k verify GEMV (also linked into granite4,
   # where the batched verify forward uses it for the lm_head).
   add_executable(granite4-verify-gemv-test
