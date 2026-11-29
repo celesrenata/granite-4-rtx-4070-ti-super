@@ -35,6 +35,14 @@ SOURCES = {
     "s2matrix": "docs/p5-1-results/s2/analysis/matrix.json", "s2faults": "docs/p5-1-results/s2/analysis/faults.json",
     "s2sess": "docs/p5-1-results/s2/analysis/sessions.json", "s2sverd": "docs/p5-1-results/s2/analysis/sessions-verdict.json",
     "s2idle": "docs/p5-1-results/s2/analysis/idle.json", "s2res": "docs/p5-1-results/s2/analysis/reserve.json",
+    # P5.1 Stage 3a (docs/p5-1-results/s3a/analysis/*.json): micro = granite4-prefill-attn-bench, e2e = engine target_prefill_ms
+    "s3amicro": "docs/p5-1-results/s3a/analysis/micro-identity.json", "s3ashuf": "docs/p5-1-results/s3a/analysis/micro-shuffled.json",
+    "s3astack": "docs/p5-1-results/s3a/analysis/micro-stack.json", "s3ae2e": "docs/p5-1-results/s3a/analysis/e2e.json",
+    "s3adev": "docs/p5-1-results/s3a/analysis/dev.json", "s3ancu": "docs/p5-1-results/s3a/analysis/ncu.json",
+    "s3afmicro": "docs/p5-1-results/s3a/analysis/final-micro.json", "s3afe2e": "docs/p5-1-results/s3a/analysis/final-e2e.json",
+    "s3afdev": "docs/p5-1-results/s3a/analysis/final-dev.json", "s3afp4": "docs/p5-1-results/s3a/analysis/final-p4.json",
+    "s3afpar": "docs/p5-1-results/s3a/analysis/final-parity.json", "s3afp4s1": "docs/p5-1-results/s3a/analysis/final-p4s1.json", "s3afncu": "docs/p5-1-results/s3a/analysis/final-ncu.json",
+    "s3ap4": "docs/p5-1-results/s3a/analysis/p4-prerevert.json", "s3apar": "docs/p5-1-results/s3a/analysis/parity-prerevert.json",
 }
 TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p5:(\w+):([^ ]+) -->")
 SEL = re.compile(r"^(\w+)\[(\w+)=([^\]]+)\]$")

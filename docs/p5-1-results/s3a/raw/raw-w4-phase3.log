@@ -1,0 +1,17 @@
+== P4 12:49:25
+rc=0
+== P5 parity gate 12:51:13
+parity default rc=0
+  pos 18: engine=1210 (22.5) reference=9193 (22.25) 2 ULP
+PARITY PASS (min-match 100.0%)
+parity stack rc=0
+  pos 18: engine=1210 (22.5) reference=9193 (22.25) 2 ULP
+PARITY PASS (min-match 100.0%)
+== ncu 12:51:26
+base c14 rc=0
+base c28 rc=0
+base c57 rc=0
+stack c14 rc=0
+stack c28 rc=0
+stack c57 rc=0
+W4 phase 3 done 12:51:54

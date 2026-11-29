@@ -93,3 +93,30 @@ def test_e2e_fills_a_raced_trace_from_the_err_log(tmp_path):
     recs = an.read_e2e(tmp_path)
     q = recs[(0, "fast")]["requests"][1]
     assert q["target_prefill_ms"] == 9500.0 and q["target_prefix_matched"] == 0 and q["trace_from_err_log"] is True
+
+
+def test_p4_and_parity_summaries(tmp_path):
+    runs = {k: {"generated": {"30": [1, 2], "40": [3]}} for k in ("default/eagle", "default/plain", "stack/eagle", "stack/plain")}
+    (tmp_path / "p4.json").write_text(json.dumps({"runs": runs, "pass": True}))
+    s = an.p4_summary(tmp_path)
+    assert s["all_equal"] == 1 and s["runs"] == 4 and s["tokens_per_prompt"] == {"30": 2, "40": 1}
+    runs["stack/plain"]["generated"]["40"] = [4]
+    (tmp_path / "p4.json").write_text(json.dumps({"runs": runs, "pass": False}))
+    s = an.p4_summary(tmp_path)
+    assert s["all_equal"] == 0 and s["differing_runs"] == ["stack/plain"]
+    rep = {"n_ref": 24, "matched": 24, "exact": 21, "misses": [], "ref": [1]}
+    for a in ("default", "stack"):
+        (tmp_path / f"report-{a}.json").write_text(json.dumps(rep))
+        (tmp_path / f"{a}.exit").write_text("rc=0\n")
+    p = an.parity_summary(tmp_path)
+    assert p["reports_equal"] == 1 and p["arms"]["stack"]["matched"] == 24
+
+
+def test_p4_vs_stage1(tmp_path):
+    (tmp_path / "p4.json").write_text(json.dumps({"runs": {"default/eagle": {"generated": {"30": [1, 2], "40": [3]}}}, "pass": True}))
+    iso = tmp_path / "iso"
+    iso.mkdir()
+    for lab, tok in (("REF-E", [1, 2]), ("REF-P", [1, 9])):
+        (iso / f"{lab}.out").write_text('{"ready":true}\n' + json.dumps({"id": 30, "generated": tok}) + "\n" + json.dumps({"id": 40, "generated": [3]}) + "\n")
+    r = an.p4_vs_stage1(tmp_path, iso)
+    assert r["compared"] == 2 and r["equal"] == 1

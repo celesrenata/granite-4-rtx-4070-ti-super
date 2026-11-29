@@ -3,6 +3,9 @@
   p5_1_s3a_analyze.py micro BENCH.jsonl OUT.json [REF]     paired micro A/B of granite4-prefill-attn-bench output (section 2, 3)
   p5_1_s3a_analyze.py e2e   RAW_DIR OUT.json [REF]         paired end-to-end A/B of r<round>-<arm>.json launch records (section 2, 3)
   p5_1_s3a_analyze.py dev   DEV_DIR OUT.json               device test results (P1: bit-identical lines, no DIFFERS)
+  p5_1_s3a_analyze.py p4    P4_DIR OUT.json                speculative == plain, default == stack (P4)
+  p5_1_s3a_analyze.py p4s1  P4_DIR OUT.json S1_ISO_DIR    P4 outputs against the Stage 1 reference outputs
+  p5_1_s3a_analyze.py parity PARITY_DIR OUT.json           teacher-forced parity gate, default vs stack (P5)
 imp = 1 - B/A for a round's paired totals; the interval is a 95% percentile bootstrap of the median over rounds (10,000 resamples, seed 20261130)."""
 from __future__ import annotations
 import json
@@ -27,8 +30,9 @@ def boot_median_ci(values: list[float], n: int = BOOT, seed: int = SEED) -> tupl
 
 def imp_stats(imps: list[float]) -> dict:
     lo, hi = boot_median_ci(imps)
-    return {"n": len(imps), "median_imp": statistics.median(imps), "ci_lo": lo, "ci_hi": hi, "half_width": (hi - lo) / 2,
-            "min": min(imps), "max": max(imps)}
+    med = statistics.median(imps)
+    return {"n": len(imps), "median_imp": med, "ci_lo": lo, "ci_hi": hi, "half_width": (hi - lo) / 2, "min": min(imps), "max": max(imps),
+            "median_imp_pct": 100 * med, "ci_lo_pct": 100 * lo, "ci_hi_pct": 100 * hi}
 
 
 def causal_flops(tokens: int, layers: int, hq: int = 32, d: int = 128) -> float:
@@ -164,13 +168,54 @@ def dev_summary(dev: Path) -> dict:
     return out
 
 
+def p4_summary(raw: Path) -> dict:
+    """P4: all runs of p4.json (arms x eagle/plain) must give the same token ids for every prompt (speculative == plain, default == stack)."""
+    d = json.loads((raw / "p4.json").read_text())
+    runs = d["runs"]
+    ref_key = next(iter(runs))
+    ref = runs[ref_key]["generated"]
+    out = {"schema": "p5-1.s3a.p4.v1", "runs": len(runs), "prompts": len(ref), "tokens_per_prompt": {k: len(v) for k, v in ref.items()},
+           "compared_runs": list(runs), "differing_runs": [k for k, r in runs.items() if r["generated"] != ref],
+           "driver_pass": bool(d.get("pass"))}
+    out["all_equal"] = 1 if not out["differing_runs"] and out["driver_pass"] else 0
+    return out
+
+
+def p4_vs_stage1(raw: Path, s1_iso: Path) -> dict:
+    """Every P4 run against the Stage 1 reference outputs (REF-E / REF-P, build 09e0ca9, same production shape, same prompt idx = request id)."""
+    runs = json.loads((raw / "p4.json").read_text())["runs"]
+    refs = {}
+    for lab in ("REF-E", "REF-P"):
+        refs[lab] = {}
+        for line in (s1_iso / f"{lab}.out").read_text().splitlines():
+            if line.startswith("{") and '"generated"' in line:
+                d = json.loads(line)
+                refs[lab][int(d["id"])] = d["generated"]
+    cmp = {f"{k}_vs_{lab}": {i: refs[lab].get(int(i)) == g for i, g in r["generated"].items()}
+           for k, r in runs.items() for lab in refs}
+    out = {"schema": "p5-1.s3a.p4s1.v1", "compared": len(cmp), "equal": sum(all(v.values()) for v in cmp.values()), "detail": cmp}
+    return out
+
+
+def parity_summary(raw: Path) -> dict:
+    """P5: teacher-forced parity gate reports for the default and the stack (flags in the environment)."""
+    reps = {a: json.loads((raw / f"report-{a}.json").read_text()) for a in ("default", "stack") if (raw / f"report-{a}.json").exists()}
+    out = {"schema": "p5-1.s3a.parity.v1", "arms": {a: {"n_ref": r["n_ref"], "matched": r["matched"], "exact": r["exact"],
+                                                         "exit": (raw / f"{a}.exit").read_text().strip()} for a, r in reps.items()}}
+    keys = ("n_ref", "matched", "exact", "misses", "ref")
+    out["reports_equal"] = 1 if len(reps) == 2 and all(reps["default"].get(k) == reps["stack"].get(k) for k in keys) else 0
+    return out
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) < 4 or argv[1] not in ("micro", "e2e", "dev"):
+    if len(argv) < 4 or argv[1] not in ("micro", "e2e", "dev", "p4", "parity", "p4s1"):
         print(__doc__)
         return 2
     mode, src, dst = argv[1], Path(argv[2]), Path(argv[3])
     ref = argv[4] if len(argv) > 4 else "base"
-    res = {"micro": lambda: micro_summary(src, ref), "e2e": lambda: e2e_summary(src, ref), "dev": lambda: dev_summary(src)}[mode]()
+    res = {"micro": lambda: micro_summary(src, ref), "e2e": lambda: e2e_summary(src, ref), "dev": lambda: dev_summary(src), "p4": lambda: p4_summary(src),
+           "parity": lambda: parity_summary(src),
+           "p4s1": lambda: p4_vs_stage1(src, Path(argv[4]))}[mode]()
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(json.dumps(res, indent=1) + "\n")
     print(f"wrote {dst}")
