@@ -1,0 +1,18 @@
+# P5.1 Stage 4a addendum 2: history of the engine process as a control (registered 2026-11-29, before window W7a3, after the results of W7a and the first launches of W7a2)
+Written after the Stage 4a main results (window W7a) and the first two launches of the addendum window W7a2 were seen, and before any launch of W7a3. What was seen, and why this control exists: (1) with the cache on, request order moves risk accuracy between 0.575 and 0.775 and with the cache off the replies are byte-identical across four orders (risk 0.785), so the order dependence goes through the prefix cache (main protocol rules R1 to R5 all hold). (2) Launch g1 (the production binary, staging harness, file order) is byte-identical to the Stage 3c build with and without the kept stack flags (g2, e1: 720 of 720), but only 26% identical to the P5.0 live rerun in the same order (production binary on the live service, risk 0.610 against 0.755), so the staging harness did not reproduce the live service. Rule A1 of the first addendum is therefore expected to fail. The live service differs from a fresh staging launch in its process history (uptime, earlier traffic of every kind) and in what else is sent to it. This addendum tests whether such history changes replies in a staging launch. It cannot reproduce the unknown history of the live process; a negative result leaves the live-service difference unexplained and says so. Tooling: Bonsai `benchmarks/p5-1/p5_1_s4a3.sh`, `p5_1_s4a3_prime.py`, `p5_1_s4_run.py --limit`, the extended `p5_1_s4a_analyze.py` (rules H0 to H2), commit named in the README.
+## Design
+Three fresh launches (window W7a3), the Stage 3c build with the kept stack flags (as W7a e1), production shape, cache on, no extra request fields. After the launch warm-up, each launch runs a history step and then the first 100 c9 cases in file order (frozen files verified, `--limit 100`):
+| launch | history step before the 100 cases |
+| --- | --- |
+| h0 | none (control) |
+| h1 | the Stage 4b scaled worst workload with 32,000-token documents (cold readers, cached resume, new cold readers, reply-length sweep, one cold request: 14 requests, 7 of them cold prefills of about 32K tokens, with page churn through the 147,456-position pool) |
+| h2 | 200 short foreign chat requests (distinct topics, no shared prefix with the c9 prompts, `max_tokens` 64) |
+## Rules (byte identity of the replies of the 100 shared cases)
+- **H0** (the control reproduces) holds if h0 against W7a e1 has identity at least 0.99 on the 100 cases.
+- **H1** (long-request history has no effect) holds if h1 against h0 has identity at least 0.99; **H2** (foreign short traffic has no effect) holds if h2 against h0 has identity at least 0.99. A rule that fails names a history that changes replies.
+- Descriptive: identity of h0, h1, h2 against the P5.0 live rerun's first 100 replies (a rise above the 26% of g1 would say the history moves the staging stream toward the live one).
+n = 100 cases per comparison and one launch per condition: a failing rule is a finding; a holding rule shows no effect for these two histories only, not for the unknown history of the live service.
+## Not claimed
+The cause of the difference between the live service and the staging launches is isolated only if H1 or H2 fails and the failing history also moves the stream toward the live one. Otherwise the report states "not isolated" and lists what was not tested (uptime, concurrent clients, systemd environment, the parity-gate start-up step).
+## Window protocol
+As in the main protocol; W7a3 runs after W7a2 (never concurrently) and before the Stage 4b windows.
