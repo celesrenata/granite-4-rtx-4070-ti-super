@@ -30,3 +30,11 @@ def test_p5_1_stage3a_sources_registered_and_arm_names_resolve():
     n, errs = dc.check_text("7.83<!-- p5:s3amicro:arms.contig+vec.total.median_imp_pct --> 3.99<!-- p5:s3amicro:arms.w16s8@4096.total.median_imp_pct -->",
                             src, "t")
     assert n == 2 and errs == []
+
+
+def test_stage3b_sources_are_registered_and_resolve():
+    assert {"s3bmicro", "s3bbd", "s3bncu", "s3be2e", "s3bmem", "s3bdev", "s3bfdev", "s3bfmicro", "s3bfe2e", "s3bftask", "s3bftask3a",
+            "s3bfp4", "s3bfp4s1", "s3bfpar"} <= set(dc.SOURCES)
+    src = {"s3bftask": {"arms": {"stack": {"tasks_per_gpu_hour": 249.2}}}}
+    n, errs = dc.check_text("249.2<!-- p5:s3bftask:arms.stack.tasks_per_gpu_hour -->", src, "t")
+    assert n == 1 and errs == []
