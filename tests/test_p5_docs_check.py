@@ -23,3 +23,10 @@ def test_p5_1_sources_registered():
     assert {"s1iso", "s1mem", "s1fc", "s1audit"} <= set(dc.SOURCES)
     assert {"s2ident", "s2stall", "s2matrix", "s2faults", "s2sess", "s2sverd", "s2idle", "s2res"} <= set(dc.SOURCES)
     assert "docs/p5-1.md" in dc.DOCS
+def test_p5_1_stage3a_sources_registered_and_arm_names_resolve():
+    assert {"s3amicro", "s3ashuf", "s3astack", "s3ae2e", "s3adev", "s3ancu", "s3afmicro", "s3afe2e", "s3afdev", "s3afp4", "s3afpar",
+            "s3afncu", "s3ap4", "s3apar"} <= set(dc.SOURCES)
+    src = {"s3amicro": {"arms": {"contig+vec": {"total": {"median_imp_pct": 7.83}}, "w16s8@4096": {"total": {"median_imp_pct": 3.99}}}}}
+    n, errs = dc.check_text("7.83<!-- p5:s3amicro:arms.contig+vec.total.median_imp_pct --> 3.99<!-- p5:s3amicro:arms.w16s8@4096.total.median_imp_pct -->",
+                            src, "t")
+    assert n == 2 and errs == []

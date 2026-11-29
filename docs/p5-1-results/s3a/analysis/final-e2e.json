@@ -1,0 +1,97 @@
+{
+ "schema": "p5-1.s3a.e2e.v1",
+ "source": "docs/p5-1-results/s3a/raw/final/e2e",
+ "ref": "base",
+ "rounds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "arms": {
+  "base": {
+   "rounds": 7,
+   "median_prefill_ms": 11580.393,
+   "prefill_ms_by_round": {
+    "0": 11579.229,
+    "1": 11581.05,
+    "2": 11580.248,
+    "3": 11579.523,
+    "4": 11587.083,
+    "5": 11606.28,
+    "6": 11580.393
+   },
+   "tokens_equal_all_rounds": true,
+   "invalid_prefix_matched": [],
+   "engine_rc": [
+    0
+   ]
+  },
+  "base2": {
+   "rounds": 7,
+   "median_prefill_ms": 11585.263,
+   "prefill_ms_by_round": {
+    "0": 11595.14,
+    "1": 11589.828,
+    "2": 11582.19,
+    "3": 11583.63,
+    "4": 11585.263,
+    "5": 11586.571,
+    "6": 11583.226
+   },
+   "tokens_equal_all_rounds": true,
+   "invalid_prefix_matched": [],
+   "engine_rc": [
+    0
+   ],
+   "imp": {
+    "n": 7,
+    "median_imp": -0.0002446376388089977,
+    "ci_lo": -0.0007579623609257347,
+    "ci_hi": 0.00015707145620680318,
+    "half_width": 0.0004575169085662689,
+    "min": -0.0013740983963612674,
+    "max": 0.0016981323903956236,
+    "median_imp_pct": -0.02446376388089977,
+    "ci_lo_pct": -0.07579623609257347,
+    "ci_hi_pct": 0.01570714562068032
+   }
+  },
+  "vec": {
+   "rounds": 7,
+   "median_prefill_ms": 10995.502,
+   "prefill_ms_by_round": {
+    "0": 10995.674,
+    "1": 10995.502,
+    "2": 10988.699,
+    "3": 10991.085,
+    "4": 10998.894,
+    "5": 10994.073,
+    "6": 10999.162
+   },
+   "tokens_equal_all_rounds": true,
+   "invalid_prefix_matched": [],
+   "engine_rc": [
+    0
+   ],
+   "imp": {
+    "n": 7,
+    "median_imp": 0.050762474041136985,
+    "ci_lo": 0.050396706032845406,
+    "ci_hi": 0.05108258475984273,
+    "half_width": 0.00034293936349866216,
+    "min": 0.050190956386367835,
+    "max": 0.05274790889070402,
+    "median_imp_pct": 5.0762474041136985,
+    "ci_lo_pct": 5.039670603284541,
+    "ci_hi_pct": 5.1082584759842735
+   },
+   "keep_pass": true
+  }
+ },
+ "aa_noise_half_width": 0.0004575169085662689,
+ "keep_threshold": 0.03
+}

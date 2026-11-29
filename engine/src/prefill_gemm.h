@@ -96,7 +96,7 @@ int prefill_rope_split_append_int4(const std::uint16_t* qkv, const float* cos_tb
 // from the environment once when no options are passed; the device tests and the A/B bench pass them.
 struct PrefillAttnOptions {
   int warps = 0;     // 0 = default choice; else 4 or 8 warps per block (G4_PREFILL_ATTN_WARPS)
-  bool vec = false;  // G4_PREFILL_ATTN_VEC=1: 16-byte K/V loads (KV4 / K5:V4 code kernels)
+  bool vec = false;  // G4_PREFILL_ATTN_VEC=1: 16-byte K/V loads (KV4 / K5:V4 code kernels). Verified for K5:V4 only.
 };
 PrefillAttnOptions prefill_attn_options_from_env();
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,

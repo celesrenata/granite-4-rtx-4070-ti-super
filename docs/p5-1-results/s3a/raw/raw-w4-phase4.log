@@ -1,0 +1,14 @@
+== device tests 12:54:06
+granite4-kernel-test rc=0
+granite4-verify-gemv-test rc=0
+granite4-skinny-test rc=0
+== micro final 12:54:10
+rc=0
+== e2e final 12:57:51
+rc=0
+== P4 13:13:48
+rc=0
+== P5 13:15:35
+parity default rc=0
+parity stack rc=0
+W4 phase 4 done 13:15:48
