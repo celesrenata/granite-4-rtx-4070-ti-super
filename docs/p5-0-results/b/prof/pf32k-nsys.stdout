@@ -1,0 +1,8 @@
+{"ready":true,"max_context":147456,"sessions":1,"kv_pool_tokens":147456,"eagle":true}
+{"generated":[1299,13,10248,13,19571,13,19571,13],"draft":{"steps":5,"proposed":50,"accepted":1,"accept_rate":0.02}}
+{"generated":[460,13,198,198,74694,198,198,334],"draft":{"steps":4,"proposed":33,"accepted":3,"accept_rate":0.0909090909}}
+Collecting data...
+Generating '/tmp/nsys-root/nsys-report-f06d.qdstrm'
+[1/1] [0%                          ] pf32k-nsys.nsys-rep[1/1] [0%                          ] pf32k-nsys.nsys-rep[1/1] [1%                          ] pf32k-nsys.nsys-rep[1/1] [2%                          ] pf32k-nsys.nsys-rep[1/1] [5%                          ] pf32k-nsys.nsys-rep[1/1] [6%                          ] pf32k-nsys.nsys-rep[1/1] [8%                          ] pf32k-nsys.nsys-rep[1/1] [10%                         ] pf32k-nsys.nsys-rep[1/1] [12%                         ] pf32k-nsys.nsys-rep[1/1] [14%                         ] pf32k-nsys.nsys-rep[1/1] [=17%                        ] pf32k-nsys.nsys-rep[1/1] [==19%                       ] pf32k-nsys.nsys-rep[1/1] [==20%                       ] pf32k-nsys.nsys-rep[1/1] [=====================89%    ] pf32k-nsys.nsys-rep[1/1] [=======================96%  ] pf32k-nsys.nsys-rep[1/1] [========================98% ] pf32k-nsys.nsys-rep[1/1] [========================100%] pf32k-nsys.nsys-rep[1/1] [========================100%] pf32k-nsys.nsys-rep
+Generated:
+	/root/p5-0-stage/winb/prof/pf32k-nsys.nsys-rep

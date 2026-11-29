@@ -1,0 +1,4 @@
+env: G4_DRAFT_KV=4 G4_KV8=5 G4_MEM_LOG=1
+args: serve --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --gpu 1 --max-context 147456 --sessions 1 --kv-pool-tokens 162000
+exit_code: 0
+wall_s: 52

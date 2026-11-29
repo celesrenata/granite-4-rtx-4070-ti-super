@@ -1,0 +1,55 @@
+{"process": 1, "utc": "2026-11-28T23:41:14Z"}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 0, "iters": 15062660, "ms": 2734.08, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.64, "effective_sm_mhz_from_clock64": 2821}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 1, "iters": 15062660, "ms": 2720.36, "flop_per_clk_per_sm": 1024.0, "tflops_event": 191.60, "effective_sm_mhz_from_clock64": 2835}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 2, "iters": 15062660, "ms": 2720.34, "flop_per_clk_per_sm": 1024.0, "tflops_event": 191.60, "effective_sm_mhz_from_clock64": 2835}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 3, "iters": 15062660, "ms": 2720.34, "flop_per_clk_per_sm": 1024.0, "tflops_event": 191.60, "effective_sm_mhz_from_clock64": 2835}
+{"kind": "bf16_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 190.64, "tflops_median": 191.60, "tflops_max": 191.60, "flop_per_clk_per_sm_max": 1024.0}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 0, "iters": 16230955, "ms": 2931.86, "flop_per_clk_per_sm": 2047.6, "tflops_event": 383.13, "effective_sm_mhz_from_clock64": 2835}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 1, "iters": 16230955, "ms": 2931.88, "flop_per_clk_per_sm": 2047.6, "tflops_event": 383.13, "effective_sm_mhz_from_clock64": 2835}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 2, "iters": 16230955, "ms": 2931.88, "flop_per_clk_per_sm": 2047.6, "tflops_event": 383.13, "effective_sm_mhz_from_clock64": 2835}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 3, "iters": 16230955, "ms": 2936.99, "flop_per_clk_per_sm": 2047.6, "tflops_event": 382.46, "effective_sm_mhz_from_clock64": 2830}
+{"kind": "fp8_e4m3_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 382.46, "tflops_median": 383.13, "tflops_max": 383.13, "flop_per_clk_per_sm_max": 2047.6}
+{"process": 2, "utc": "2026-11-28T23:41:37Z"}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 0, "iters": 16276041, "ms": 2947.84, "flop_per_clk_per_sm": 1024.0, "tflops_event": 191.06, "effective_sm_mhz_from_clock64": 2827}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 1, "iters": 16276041, "ms": 2949.41, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.95, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 2, "iters": 16276041, "ms": 2949.35, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.96, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 3, "iters": 16276041, "ms": 2949.44, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.95, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "bf16_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 190.95, "tflops_median": 190.96, "tflops_max": 191.06, "flop_per_clk_per_sm_max": 1024.0}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 0, "iters": 16186119, "ms": 2933.45, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.86, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 1, "iters": 16186119, "ms": 2933.37, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.87, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 2, "iters": 16186119, "ms": 2933.19, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.90, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 3, "iters": 16186119, "ms": 2933.28, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.89, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 381.86, "tflops_median": 381.89, "tflops_max": 381.90, "flop_per_clk_per_sm_max": 2047.6}
+{"process": 3, "utc": "2026-11-28T23:42:01Z"}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 0, "iters": 16366969, "ms": 2964.40, "flop_per_clk_per_sm": 1024.0, "tflops_event": 191.05, "effective_sm_mhz_from_clock64": 2827}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 1, "iters": 16366969, "ms": 2965.70, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.97, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 2, "iters": 16366969, "ms": 2965.75, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.96, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 3, "iters": 16366969, "ms": 2965.90, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.95, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "bf16_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 190.95, "tflops_median": 190.97, "tflops_max": 191.05, "flop_per_clk_per_sm_max": 1024.0}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 0, "iters": 16186119, "ms": 2933.60, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.84, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 1, "iters": 16186119, "ms": 2933.62, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.84, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 2, "iters": 16186119, "ms": 2933.59, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.84, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 3, "iters": 16186119, "ms": 2933.29, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.88, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 381.84, "tflops_median": 381.84, "tflops_max": 381.88, "flop_per_clk_per_sm_max": 2047.6}
+{"process": 4, "utc": "2026-11-28T23:42:24Z"}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 0, "iters": 16284523, "ms": 2949.22, "flop_per_clk_per_sm": 1024.0, "tflops_event": 191.07, "effective_sm_mhz_from_clock64": 2827}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 1, "iters": 16284523, "ms": 2950.88, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.96, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 2, "iters": 16284523, "ms": 2950.84, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.96, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 3, "iters": 16284523, "ms": 2950.79, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.96, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "bf16_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 190.96, "tflops_median": 190.96, "tflops_max": 191.07, "flop_per_clk_per_sm_max": 1024.0}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 0, "iters": 16186119, "ms": 2933.14, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.90, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 1, "iters": 16186119, "ms": 2933.09, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.91, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 2, "iters": 16186119, "ms": 2933.06, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.91, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 3, "iters": 16186119, "ms": 2932.88, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.94, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 381.90, "tflops_median": 381.91, "tflops_max": 381.94, "flop_per_clk_per_sm_max": 2047.6}
+{"process": 5, "utc": "2026-11-28T23:42:48Z"}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 0, "iters": 16276041, "ms": 2948.34, "flop_per_clk_per_sm": 1024.0, "tflops_event": 191.02, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 1, "iters": 16276041, "ms": 2949.15, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.97, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 2, "iters": 16276041, "ms": 2949.32, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.96, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "bf16_f32acc", "mma": "m16n8k16 bf16 bf16 f32", "rep": 3, "iters": 16276041, "ms": 2949.54, "flop_per_clk_per_sm": 1024.0, "tflops_event": 190.95, "effective_sm_mhz_from_clock64": 2825}
+{"kind": "bf16_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 190.95, "tflops_median": 190.97, "tflops_max": 191.02, "flop_per_clk_per_sm_max": 1024.0}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 0, "iters": 16097183, "ms": 2916.99, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.91, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 1, "iters": 16097183, "ms": 2916.84, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.93, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 2, "iters": 16097183, "ms": 2916.98, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.91, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "mma": "m16n8k32 e4m3 e4m3 f32", "rep": 3, "iters": 16097183, "ms": 2916.85, "flop_per_clk_per_sm": 2047.6, "tflops_event": 381.93, "effective_sm_mhz_from_clock64": 2826}
+{"kind": "fp8_e4m3_f32acc", "summary": true, "device": "NVIDIA GeForce RTX 4070 Ti SUPER", "sm_count": 66, "reps": 4, "tflops_min": 381.91, "tflops_median": 381.93, "tflops_max": 381.93, "flop_per_clk_per_sm_max": 2047.6}

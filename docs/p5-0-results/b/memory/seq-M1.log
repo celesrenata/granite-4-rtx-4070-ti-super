@@ -1,0 +1,10 @@
+== ctx32k128 23:43:31
+  ctx 32768 rep0: 200 12.36s pt=29651 ct=128
+  ctx 32768 rep1: 200 12.28s pt=29651 ct=128
+  ctx 32768 rep2: 200 12.23s pt=29651 ct=128
+== replay-identical 23:44:11
+  cold: 200 8.25s pt=24892 ct=2
+  identical repeat 1: 200 0.20s pt=24892 ct=2
+  identical repeat 2: 200 0.21s pt=24892 ct=2
+  identical repeat 3: 200 0.20s pt=24892 ct=2
+== done 23:44:23

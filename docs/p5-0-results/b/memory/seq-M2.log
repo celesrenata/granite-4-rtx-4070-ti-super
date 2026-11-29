@@ -1,0 +1,23 @@
+== ctx32k128 23:44:50
+  ctx 32768 rep0: 200 12.12s pt=29651 ct=128
+  ctx 32768 rep1: 200 12.19s pt=29651 ct=128
+  ctx 32768 rep2: 200 12.19s pt=29651 ct=128
+== replay-identical 23:45:30
+  cold: 200 8.25s pt=24892 ct=2
+  identical repeat 1: 200 0.20s pt=24892 ct=2
+  identical repeat 2: 200 0.20s pt=24892 ct=2
+  identical repeat 3: 200 0.21s pt=24892 ct=2
+== conc-doc_32k-3 23:45:42
+  conc doc_32k n3 r0 c0: 200 37.40s pt=32005 ct=128
+  conc doc_32k n3 r0 c2: 200 38.05s pt=32005 ct=128
+  conc doc_32k n3 r0 c1: 200 38.18s pt=32005 ct=128
+  conc doc_32k n3 r1 c2: 200 37.85s pt=32005 ct=128
+  conc doc_32k n3 r1 c0: 200 37.97s pt=32005 ct=128
+  conc doc_32k n3 r1 c1: 200 37.97s pt=32005 ct=128
+  conc doc_32k n3 r2 c0: 200 37.68s pt=32005 ct=128
+  conc doc_32k n3 r2 c1: 200 37.96s pt=32005 ct=128
+  conc doc_32k n3 r2 c2: 200 37.99s pt=32005 ct=128
+  conc doc_32k n3 r3 c0: 200 37.63s pt=32005 ct=128
+  conc doc_32k n3 r3 c1: 200 37.88s pt=32005 ct=128
+  conc doc_32k n3 r3 c2: 200 37.99s pt=32005 ct=128
+== done 23:48:21
