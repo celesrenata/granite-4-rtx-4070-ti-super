@@ -2230,8 +2230,7 @@ int gpu_serve_cmd(const Args& cli) {
   // P5.1 stage 2: G4_PREFILL_BUDGET=N (target rows per scheduler iteration, rounded up to the
   // 512-row prefill chunk) runs one job's prefill in steps between the other sessions' decode
   // rounds, and enables the {"cancel": id} request line. 0 / unset = today's synchronous admit.
-  constexpr int kPrefillChunkRows = 512;  // forward_gpu.cu kPrefillChunk
-  const int prefill_budget = prefill_budget_from(std::getenv("G4_PREFILL_BUDGET"), kPrefillChunkRows);
+  const int prefill_budget = prefill_budget_from(std::getenv("G4_PREFILL_BUDGET"), gpu_prefill_chunk_rows());
   if (prefill_budget > 0)
     std::fprintf(stderr, "granite4: chunked prefill on, budget %d rows per iteration\n",
                  prefill_budget);

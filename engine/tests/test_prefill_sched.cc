@@ -18,6 +18,16 @@ int main() {
   check(gv::prefill_budget_from("1", 512) == 512 && gv::prefill_budget_from("513", 512) == 1024,
         "rounded up to a chunk");
   check(gv::prefill_budget_from("999999999", 512) == (1 << 20), "capped");
+  check(gv::prefill_chunk_from(nullptr) == 512 && gv::prefill_chunk_from("512") == 512, "chunk default 512");
+  check(gv::prefill_chunk_from("256") == 256 && gv::prefill_chunk_from("1024") == 1024 &&
+            gv::prefill_chunk_from("2048") == 2048,
+        "chunk allowed values");
+  check(gv::prefill_chunk_from("128") == 0 && gv::prefill_chunk_from("4096") == 0 &&
+            gv::prefill_chunk_from("") == 0 && gv::prefill_chunk_from("512x") == 0 &&
+            gv::prefill_chunk_from("-512") == 0 && gv::prefill_chunk_from("abc") == 0,
+        "chunk invalid values = 0 (caller uses 512)");
+  check(gv::prefill_budget_from("1000", 1024) == 1024 && gv::prefill_budget_from("1000", 256) == 1024,
+        "budget rounds up to the chunk");
   check(gv::eagle_piece_end(0, 4096, 2048) == 4096, "2C rows remaining = last piece");
   check(gv::eagle_piece_end(0, 4097, 2048) == 2048, "more than 2C rows = a C piece");
   check(gv::eagle_piece_end(2048, 4097, 2048) == 4097, "then the last piece");

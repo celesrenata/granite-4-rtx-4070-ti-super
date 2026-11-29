@@ -106,8 +106,10 @@ __device__ __forceinline__ void cp_async_wait() {
 // Short tiles are weight-latency bound (deep pipeline); 64-row tiles are MMA
 // bound and prefer two resident blocks per SM over pipeline depth (measured:
 // 3 or 4 stages at BM = 64 cost 13-15% on 500- and 2000-token prompts).
+// Default pipeline depth per tile height; G4_PREFILL_GEMM_STAGES=3 (P5.1 3b, T2) runs the 64-row tile
+// with 3 stages, G4_PREFILL_GEMM_BM=128 (T1) the 128-row tile with 2.
 template <int BM>
-constexpr int stages() {
+constexpr int default_stages() {
   return BM == 16 ? 4 : 2;
 }
 constexpr int kAPitch = kBK + 8;      // bf16 elements
@@ -116,9 +118,14 @@ template <int BM>
 constexpr int stage_bytes() {
   return BM * kAPitch * 2 + kBN * kWPitch;
 }
-template <int BM>
+template <int BM, int ST>
 constexpr int smem_bytes() {
-  return stages<BM>() * stage_bytes<BM>();
+  return ST * stage_bytes<BM>();
+}
+// SiLU(gate) * up exactly as the decode epilogue and the unfused silu_mul_rows_kernel compute it.
+__device__ __forceinline__ float silu_mul_f(float gs, float us) {
+  const float sig = 1.0f / (1.0f + std::exp(-gs));
+  return gs * sig * us;
 }
 
 // Split-K (gridDim.z > 1): block z covers k-tiles [z * kt_per, (z + 1) *
@@ -131,12 +138,18 @@ constexpr int smem_bytes() {
 // tile would spend 4x the tensor-core work per weight byte on zero padding.
 // Global loads run kStages - 1 tiles ahead through cp.async; the weight tile
 // stays fp8 in shared memory and is decoded to bf16 per MMA fragment.
-template <GemmOut Out, int BM>
+//
+// GemmOut::kSiluMul (P5.1 3b, B2) computes gate|up as one GEMM of N = 2I whose tile of kBN = 128 W rows is
+// laid out per warp: the first half of a warp's columns are gate rows ig, the second half the up rows
+// I + ig of the same ig, so one thread holds both accumulators of an output element and the epilogue
+// writes act[m][ig] = bf16(silu(gate) * up) without the f32 round trip. Every element is accumulated
+// in the same k order as in the plain GEMM. Needs I % 64 == 0 and no split-K.
+template <GemmOut Out, int BM, int ST>
 __global__ void __launch_bounds__(kThreads)
     gemm_fp8w_kernel(const std::uint16_t* __restrict__ A, int lda,
                      const std::uint8_t* __restrict__ W, int M, int N, int K,
                      int kt_per, float* __restrict__ partial, GemmEpilogue ep) {
-  constexpr int kWarpsM = BM == 64 ? 2 : 1;
+  constexpr int kWarpsM = BM >= 64 ? 2 : 1;
   constexpr int kWarpsN = 8 / kWarpsM;
   constexpr int MI = BM / kWarpsM / 16;   // m16 fragments per warp
   constexpr int NI = kBN / kWarpsN / 8;   // n8 fragments per warp
@@ -144,7 +157,8 @@ __global__ void __launch_bounds__(kThreads)
   constexpr int kWarpN = kBN / kWarpsN;   // cols per warp
   constexpr int kAChunks = BM * kBK / 8;  // 16-byte chunks per A tile
   constexpr int kWChunks = kBN * kBK / 16;
-  constexpr int kStages = stages<BM>();
+  constexpr int kStages = ST;
+  constexpr bool kFused = Out == GemmOut::kSiluMul;
   extern __shared__ __align__(16) std::uint8_t smem[];
 
   const int tid = threadIdx.x;
@@ -179,9 +193,17 @@ __global__ void __launch_bounds__(kThreads)
     }
     for (int c = tid; c < kWChunks; c += kThreads) {
       const int r = c / (kBK / 16), col = (c % (kBK / 16)) * 16;
-      const bool ok = n0 + r < N;
+      int wrow = n0 + r;
+      bool ok = wrow < N;
+      if constexpr (kFused) {
+        // tile row r -> weight row: warp column block r / kWarpN, gate half then up half
+        const int half = kWarpN / 2, q = r % kWarpN;
+        const int ig = blockIdx.y * (kBN / 2) + (r / kWarpN) * half + (q % half);
+        wrow = ig + (q >= half ? N / 2 : 0);
+        ok = ig < N / 2;
+      }
       cp_async16(wsm + r * kWPitch + col,
-                 W + static_cast<std::size_t>(ok ? n0 + r : 0) * K + k0 + col, ok);
+                 W + static_cast<std::size_t>(ok ? wrow : 0) * K + k0 + col, ok);
     }
   };
 
@@ -235,6 +257,30 @@ __global__ void __launch_bounds__(kThreads)
   float* const pz = partial != nullptr
                        ? partial + static_cast<std::size_t>(blockIdx.z) * M * N
                        : nullptr;
+  if constexpr (kFused) {
+    const int i0 = blockIdx.y * (kBN / 2);
+#pragma unroll
+    for (int mi = 0; mi < MI; ++mi) {
+      const int r0 = m0 + wm * kWarpM + mi * 16 + g;
+#pragma unroll
+      for (int ni = 0; ni < NI / 2; ++ni) {
+        const int c = i0 + wn * (kWarpN / 2) + ni * 8 + 2 * t4;
+        if (c >= N / 2) continue;
+#pragma unroll
+        for (int h = 0; h < 2; ++h) {
+          const int r = r0 + 8 * h;
+          if (r >= M) continue;
+          const float g0 = ep.scale0 * acc[mi][ni][2 * h];
+          const float g1 = ep.scale0 * acc[mi][ni][2 * h + 1];
+          const float u0 = ep.scale1 * acc[mi][ni + NI / 2][2 * h];
+          const float u1 = ep.scale1 * acc[mi][ni + NI / 2][2 * h + 1];
+          *reinterpret_cast<std::uint32_t*>(ep.out_bf16 + static_cast<std::size_t>(r) * ep.ldc + c) =
+              static_cast<std::uint32_t>(f32_to_bf16(silu_mul_f(g0, u0))) |
+              (static_cast<std::uint32_t>(f32_to_bf16(silu_mul_f(g1, u1))) << 16);
+        }
+      }
+    }
+  } else {
 #pragma unroll
   for (int mi = 0; mi < MI; ++mi) {
     const int r0 = m0 + wm * kWarpM + mi * 16 + g;
@@ -254,6 +300,7 @@ __global__ void __launch_bounds__(kThreads)
         }
       }
     }
+  }
   }
 }
 
@@ -1254,8 +1301,7 @@ __global__ void silu_mul_rows_kernel(const float* gu, int I, int rows,
   const std::size_t r = idx / I, i = idx % I;
   const float gs = gu[r * 2 * I + i];
   const float us = gu[r * 2 * I + I + i];
-  const float sig = 1.0f / (1.0f + std::exp(-gs));
-  act[idx] = f32_to_bf16(gs * sig * us);
+  act[idx] = f32_to_bf16(silu_mul_f(gs, us));
 }
 
 #define G4_PF_CHECK()                                                        \
@@ -1272,31 +1318,37 @@ __global__ void silu_mul_rows_kernel(const float* gu, int I, int rows,
 
 namespace {
 
+template <GemmOut Out, int BM, int ST>
+void launch_tile(dim3 grid, const std::uint16_t* A, int lda, const std::uint8_t* W, int M, int N,
+                 int K, int kt_per, float* partial, const GemmEpilogue& ep) {
+  // Dynamic shared memory beyond the 48 KiB default needs a one-time opt-in.
+  static const bool opted = cudaFuncSetAttribute(gemm_fp8w_kernel<Out, BM, ST>,
+                                                 cudaFuncAttributeMaxDynamicSharedMemorySize,
+                                                 smem_bytes<BM, ST>()) == cudaSuccess;
+  (void)opted;
+  gemm_fp8w_kernel<Out, BM, ST><<<grid, kThreads, smem_bytes<BM, ST>()>>>(A, lda, W, M, N, K, kt_per,
+                                                                           partial, ep);
+}
+// bm = launch tile height (16, 64 or 128); stages3 selects the 3-stage pipeline of the 64-row tile.
 template <GemmOut Out>
-void launch_gemm(int bm, dim3 grid, int splits, int kt_per, const std::uint16_t* A,
+void launch_gemm(int bm, bool stages3, dim3 grid, int splits, int kt_per, const std::uint16_t* A,
                  int lda, const std::uint8_t* W, int M, int N, int K, float* ws,
                  const GemmEpilogue& ep) {
   float* const partial = splits > 1 ? ws : nullptr;
-  // Dynamic shared memory beyond the 48 KiB default needs a one-time opt-in.
-  static const bool opted = [] {
-    return cudaFuncSetAttribute(gemm_fp8w_kernel<Out, 16>,
-                                cudaFuncAttributeMaxDynamicSharedMemorySize,
-                                smem_bytes<16>()) == cudaSuccess &&
-           cudaFuncSetAttribute(gemm_fp8w_kernel<Out, 64>,
-                                cudaFuncAttributeMaxDynamicSharedMemorySize,
-                                smem_bytes<64>()) == cudaSuccess;
-  }();
-  (void)opted;
   if (bm == 16)
-    gemm_fp8w_kernel<Out, 16><<<grid, kThreads, smem_bytes<16>()>>>(A, lda, W, M, N, K,
-                                                                    kt_per, partial, ep);
+    launch_tile<Out, 16, default_stages<16>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
+  else if (bm == 128)
+    launch_tile<Out, 128, default_stages<128>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
+  else if (stages3)
+    launch_tile<Out, 64, 3>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
   else
-    gemm_fp8w_kernel<Out, 64><<<grid, kThreads, smem_bytes<64>()>>>(A, lda, W, M, N, K,
-                                                                    kt_per, partial, ep);
-  if (splits > 1) {
-    const std::size_t pairs = static_cast<std::size_t>(M) * N / 2;
-    splitk_reduce_kernel<Out><<<static_cast<unsigned>((pairs + 255) / 256), 256>>>(
-        ws, splits, M, N, ep);
+    launch_tile<Out, 64, default_stages<64>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
+  if constexpr (Out != GemmOut::kSiluMul) {
+    if (splits > 1) {
+      const std::size_t pairs = static_cast<std::size_t>(M) * N / 2;
+      splitk_reduce_kernel<Out><<<static_cast<unsigned>((pairs + 255) / 256), 256>>>(
+          ws, splits, M, N, ep);
+    }
   }
 }
 
@@ -1313,46 +1365,96 @@ std::size_t prefill_gemm_workspace_bytes(int M, int N) {
   return static_cast<std::size_t>(kMaxSplits) * M * N * sizeof(float);
 }
 
-int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W,
-                 int M, int N, int K, const GemmEpilogue& ep, float* ws,
-                 std::size_t ws_bytes) {
-  if (A == nullptr || W == nullptr || M <= 0 || N <= 0 || K <= 0 || (K % kBK) != 0 ||
-      (lda % 8) != 0 || lda < K || (N & 1) != 0 || (ep.ldc & 1) != 0 || ep.ldc < N ||
-      (reinterpret_cast<std::uintptr_t>(A) & 15u) != 0 ||
-      (reinterpret_cast<std::uintptr_t>(W) & 15u) != 0 || (K & 15) != 0 ||
-      (out == GemmOut::kF32 ? ep.out_f32 == nullptr : ep.out_bf16 == nullptr) ||
-      (out == GemmOut::kResidual && ep.residual == nullptr))
-    return -1;
-  const int bm = M <= kSmallM ? 16 : 64;
-  const int gm = (M + bm - 1) / bm, gn = (N + kBN - 1) / kBN;
+namespace {
+// Tile and split-K choice. The split count and the K partition are decided from the default tile
+// geometry (64-row tiles; 16-row below kSmallM) whatever the launch tile is, so every output element is
+// accumulated in the same order for every PrefillGemmOptions value (the bit-identity claim of B4).
+struct GemmPlan {
+  int bm = 64;        // launch tile height
+  int splits = 1;
+  int kt_per = 0;
+  dim3 grid;
+  bool stages3 = false;
+};
+GemmPlan plan_gemm(int M, int N, int K, float* ws, std::size_t ws_bytes, const PrefillGemmOptions& op) {
+  GemmPlan p;
+  const int bm0 = M <= kSmallM ? 16 : 64;
+  const int gm0 = (M + bm0 - 1) / bm0, gn = (N + kBN - 1) / kBN;
   const int ktiles = K / kBK;
   int splits = 1;
-  if (ws != nullptr && gm * gn < kTargetBlocks) {
-    splits = std::min({kMaxSplits, (kTargetBlocks + gm * gn - 1) / (gm * gn),
+  if (ws != nullptr && gm0 * gn < kTargetBlocks) {
+    splits = std::min({kMaxSplits, (kTargetBlocks + gm0 * gn - 1) / (gm0 * gn),
                        std::max(1, ktiles / kMinKTilesPerSplit)});
     while (splits > 1 &&
            static_cast<std::size_t>(splits) * M * N * sizeof(float) > ws_bytes)
       --splits;
   }
-  const int kt_per = (ktiles + splits - 1) / splits;
-  splits = (ktiles + kt_per - 1) / kt_per;
-  const dim3 grid(static_cast<unsigned>(gm), static_cast<unsigned>(gn),
-                  static_cast<unsigned>(splits));
+  p.kt_per = (ktiles + splits - 1) / splits;
+  p.splits = (ktiles + p.kt_per - 1) / p.kt_per;
+  p.bm = bm0 == 16 ? 16 : (op.bm == 128 ? 128 : 64);
+  p.stages3 = bm0 == 64 && p.bm == 64 && op.stages == 3;
+  const int gm = (M + p.bm - 1) / p.bm;
+  p.grid = dim3(static_cast<unsigned>(gm), static_cast<unsigned>(gn), static_cast<unsigned>(p.splits));
+  return p;
+}
+}  // namespace
+PrefillGemmOptions prefill_gemm_options_from_env() {
+  PrefillGemmOptions o;
+  const char* b = std::getenv("G4_PREFILL_GEMM_BM");
+  o.bm = (b != nullptr && std::atoi(b) == 128) ? 128 : 0;
+  const char* st = std::getenv("G4_PREFILL_GEMM_STAGES");
+  o.stages = (st != nullptr && std::atoi(st) == 3) ? 3 : 0;
+  return o;
+}
+int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W,
+                 int M, int N, int K, const GemmEpilogue& ep, float* ws,
+                 std::size_t ws_bytes, const PrefillGemmOptions* opts) {
+  if (A == nullptr || W == nullptr || M <= 0 || N <= 0 || K <= 0 || (K % kBK) != 0 ||
+      (lda % 8) != 0 || lda < K || (N & 1) != 0 || (ep.ldc & 1) != 0 || ep.ldc < N ||
+      (reinterpret_cast<std::uintptr_t>(A) & 15u) != 0 ||
+      (reinterpret_cast<std::uintptr_t>(W) & 15u) != 0 || (K & 15) != 0 ||
+      out == GemmOut::kSiluMul ||
+      (out == GemmOut::kF32 ? ep.out_f32 == nullptr : ep.out_bf16 == nullptr) ||
+      (out == GemmOut::kResidual && ep.residual == nullptr))
+    return -1;
+  static const PrefillGemmOptions env_opts = prefill_gemm_options_from_env();
+  const GemmPlan pl = plan_gemm(M, N, K, ws, ws_bytes, opts != nullptr ? *opts : env_opts);
   switch (out) {
     case GemmOut::kBf16:
-      launch_gemm<GemmOut::kBf16>(bm, grid, splits, kt_per, A, lda, W, M, N, K, ws, ep);
+      launch_gemm<GemmOut::kBf16>(pl.bm, pl.stages3, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws, ep);
       break;
     case GemmOut::kF32:
-      launch_gemm<GemmOut::kF32>(bm, grid, splits, kt_per, A, lda, W, M, N, K, ws, ep);
+      launch_gemm<GemmOut::kF32>(pl.bm, pl.stages3, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws, ep);
       break;
     case GemmOut::kResidual:
-      launch_gemm<GemmOut::kResidual>(bm, grid, splits, kt_per, A, lda, W, M, N, K, ws, ep);
+      launch_gemm<GemmOut::kResidual>(pl.bm, pl.stages3, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws,
+                                      ep);
       break;
+    case GemmOut::kSiluMul:
+      return -1;
   }
   G4_PF_CHECK();
   return 0;
 }
-
+// act[m][i] = bf16(silu(scale0 * gate) * (scale1 * up)) for the stored-back-to-back gate rows [0, I) and
+// up rows [I, 2I) of W. Returns 1 (nothing launched) when the plain path must run so that the result stays
+// bit-identical to GEMM + prefill_silu_mul: I % 64 != 0, or the plain gate|up GEMM would split K.
+int prefill_gemm_gate_up_silu(const std::uint16_t* A, int lda, const std::uint8_t* W, int M, int I,
+                              int K, const GemmEpilogue& ep, float* ws, std::size_t ws_bytes,
+                              const PrefillGemmOptions* opts) {
+  if (A == nullptr || W == nullptr || M <= 0 || I <= 0 || K <= 0 || (K % kBK) != 0 || (lda % 8) != 0 ||
+      lda < K || (K & 15) != 0 || ep.out_bf16 == nullptr || ep.ldc < I || (ep.ldc & 1) != 0 ||
+      (reinterpret_cast<std::uintptr_t>(A) & 15u) != 0 ||
+      (reinterpret_cast<std::uintptr_t>(W) & 15u) != 0)
+    return -1;
+  if ((I % 64) != 0) return 1;
+  static const PrefillGemmOptions env_opts = prefill_gemm_options_from_env();
+  const GemmPlan pl = plan_gemm(M, 2 * I, K, ws, ws_bytes, opts != nullptr ? *opts : env_opts);
+  if (pl.splits > 1) return 1;
+  launch_gemm<GemmOut::kSiluMul>(pl.bm, pl.stages3, pl.grid, 1, pl.kt_per, A, lda, W, M, 2 * I, K, nullptr, ep);
+  G4_PF_CHECK();
+  return 0;
+}
 int prefill_embed_rows(const std::int32_t* d_tokens, int start, int rows,
                        const std::uint16_t* emb, float mult, std::uint16_t* out, int H) {
   if (rows <= 0 || rows > 65535 || H <= 0) return -1;

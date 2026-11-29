@@ -13,6 +13,16 @@
 #include <cstdlib>
 #include <string>
 namespace granite4 {
+// G4_PREFILL_CHUNK (P5.1 stage 3b): rows per tensor-core prefill chunk. Unset = 512 (today). Allowed
+// 256, 512, 1024, 2048; anything else returns 0 (the caller warns and uses 512). Not bit-identical to
+// the 512 grid in general (split-K and the 16-row tile depend on M).
+inline int prefill_chunk_from(const char* v) {
+  if (v == nullptr) return 512;
+  char* end = nullptr;
+  const long n = std::strtol(v, &end, 10);
+  if (end == v || *end != '\0') return 0;
+  return (n == 256 || n == 512 || n == 1024 || n == 2048) ? static_cast<int>(n) : 0;
+}
 // G4_PREFILL_BUDGET: tokens per scheduler iteration, rounded up to a multiple of `chunk`.
 // Unset, invalid, zero or negative = 0 (synchronous).
 inline int prefill_budget_from(const char* v, int chunk) {
