@@ -1,0 +1,7 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used  15544.9 MiB  delta  +7334.0 MiB
+granite4: mem session 0                    used  15710.9 MiB  delta   +166.0 MiB
+granite4: mem warm-up 0                    used  15812.9 MiB  delta   +102.0 MiB
+granite4: serve ready: 1 session(s) x 147456 positions, KV pool 158016 positions (2469 pages), main KV 7.16 GiB, draft KV 0.00 GiB
+granite4: mem after a request              used  15812.9 MiB  delta     +0.0 MiB

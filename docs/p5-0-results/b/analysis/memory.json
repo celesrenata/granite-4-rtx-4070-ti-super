@@ -1,0 +1,969 @@
+{
+ "schema": "p5-0.window-b.memory.v1",
+ "total_mib": 16376,
+ "rule_min_reserve_mib": 512,
+ "launches": {
+  "M1": {
+   "shape": "production shape: sessions 1, pool 147456, max-context 147456, EAGLE on",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 216.9,
+     "delta_mib": 216.9
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9,
+     "delta_mib": 7994.0
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 15050.9,
+     "delta_mib": 6840.0
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 15216.9,
+     "delta_mib": 166.0
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15724.9,
+     "delta_mib": 508.0
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15724.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15728.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15866.9,
+     "delta_mib": 138.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15882.9,
+     "delta_mib": 16.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15886.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15886.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15890.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15890.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15890.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15890.9,
+     "delta_mib": 0.0
+    }
+   ],
+   "nvidia_smi_peak_mib_whole_launch": 15891,
+   "reserve_mib_whole_launch": 485,
+   "meets_512_rule": false,
+   "steps": {
+    "ctx32k128": {
+     "requests": 3,
+     "wall_s_each": [
+      12.36,
+      12.28,
+      12.23
+     ],
+     "prompt_tokens": [
+      29651
+     ],
+     "completion_tokens": [
+      128
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 15887,
+     "reserve_mib": 489
+    },
+    "replay-identical": {
+     "requests": 4,
+     "wall_s_each": [
+      8.25,
+      0.2,
+      0.21,
+      0.2
+     ],
+     "prompt_tokens": [
+      24892
+     ],
+     "completion_tokens": [
+      2
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 15891,
+     "reserve_mib": 485
+    }
+   },
+   "mem_log_last_used_mib": 15890.9,
+   "mem_log_last_reserve_mib": 485.1
+  },
+  "M2": {
+   "shape": "reader profile (TESTED ONLY): sessions 3, pool 114688, max-context 65536, EAGLE on",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 216.9,
+     "delta_mib": 216.9
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9,
+     "delta_mib": 7994.0
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13530.9,
+     "delta_mib": 5320.0
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13642.9,
+     "delta_mib": 112.0
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 13656.9,
+     "delta_mib": 14.0
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 13670.9,
+     "delta_mib": 14.0
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14142.9,
+     "delta_mib": 472.0
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14146.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14150.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14154.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14158.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14296.9,
+     "delta_mib": 138.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14310.9,
+     "delta_mib": 14.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14324.9,
+     "delta_mib": 14.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14336.9,
+     "delta_mib": 12.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14340.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14340.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14340.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14340.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14358.9,
+     "delta_mib": 18.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14374.9,
+     "delta_mib": 16.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14388.9,
+     "delta_mib": 14.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14392.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14400.9,
+     "delta_mib": 8.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14400.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14400.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14408.9,
+     "delta_mib": 8.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14412.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14412.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14416.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14420.9,
+     "delta_mib": 4.0
+    }
+   ],
+   "nvidia_smi_peak_mib_whole_launch": 14421,
+   "reserve_mib_whole_launch": 1955,
+   "meets_512_rule": true,
+   "steps": {
+    "conc-doc_32k-3": {
+     "requests": 12,
+     "wall_s_each": [
+      37.4,
+      38.05,
+      38.18,
+      37.85,
+      37.97,
+      37.97,
+      37.68,
+      37.96,
+      37.99,
+      37.63,
+      37.88,
+      37.99
+     ],
+     "prompt_tokens": [
+      32005
+     ],
+     "completion_tokens": [
+      128
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 14421,
+     "reserve_mib": 1955
+    },
+    "ctx32k128": {
+     "requests": 3,
+     "wall_s_each": [
+      12.12,
+      12.19,
+      12.19
+     ],
+     "prompt_tokens": [
+      29651
+     ],
+     "completion_tokens": [
+      128
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 14337,
+     "reserve_mib": 2039
+    },
+    "replay-identical": {
+     "requests": 4,
+     "wall_s_each": [
+      8.25,
+      0.2,
+      0.2,
+      0.21
+     ],
+     "prompt_tokens": [
+      24892
+     ],
+     "completion_tokens": [
+      2
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 14341,
+     "reserve_mib": 2035
+    }
+   },
+   "mem_log_last_used_mib": 14420.9,
+   "mem_log_last_reserve_mib": 1955.1
+  },
+  "M3": {
+   "shape": "reader profile (TESTED ONLY): sessions 3, pool 114688, max-context 65536, EAGLE off",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 216.9,
+     "delta_mib": 216.9
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9,
+     "delta_mib": 7994.0
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13530.9,
+     "delta_mib": 5320.0
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13642.9,
+     "delta_mib": 112.0
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 13656.9,
+     "delta_mib": 14.0
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 13670.9,
+     "delta_mib": 14.0
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 13674.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 13678.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 13682.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13780.9,
+     "delta_mib": 98.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13780.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13780.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13780.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13780.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13780.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13780.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13780.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13784.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13788.9,
+     "delta_mib": 0.0
+    }
+   ],
+   "nvidia_smi_peak_mib_whole_launch": 13789,
+   "reserve_mib_whole_launch": 2587,
+   "meets_512_rule": true,
+   "steps": {
+    "conc-doc_32k-3": {
+     "requests": 12,
+     "wall_s_each": [
+      37.9,
+      38.09,
+      38.09,
+      37.91,
+      38.09,
+      38.1,
+      37.88,
+      38.06,
+      38.07,
+      37.91,
+      38.09,
+      38.09
+     ],
+     "prompt_tokens": [
+      32005
+     ],
+     "completion_tokens": [
+      128
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 13789,
+     "reserve_mib": 2587
+    },
+    "ctx32k128": {
+     "requests": 3,
+     "wall_s_each": [
+      12.57,
+      12.58,
+      12.59
+     ],
+     "prompt_tokens": [
+      29651
+     ],
+     "completion_tokens": [
+      128
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 13781,
+     "reserve_mib": 2595
+    },
+    "replay-identical": {
+     "requests": 4,
+     "wall_s_each": [
+      8.12,
+      0.31,
+      0.31,
+      0.32
+     ],
+     "prompt_tokens": [
+      24892
+     ],
+     "completion_tokens": [
+      2
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 13781,
+     "reserve_mib": 2595
+    }
+   },
+   "mem_log_last_used_mib": 13788.9,
+   "mem_log_last_reserve_mib": 2587.1
+  },
+  "M4": {
+   "shape": "production shape again, heavier workload: B5 ctx cells (541/4096/16384/32768 +256 tokens), same-doc questions, cached-25K reply-length sweep up to 256 tokens",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 216.9,
+     "delta_mib": 216.9
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9,
+     "delta_mib": 7994.0
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 15050.9,
+     "delta_mib": 6840.0
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 15216.9,
+     "delta_mib": 166.0
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15724.9,
+     "delta_mib": 508.0
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15724.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15728.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15866.9,
+     "delta_mib": 138.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15874.9,
+     "delta_mib": 8.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15874.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15878.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15878.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15890.9,
+     "delta_mib": 12.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15890.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15894.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15894.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15906.9,
+     "delta_mib": 8.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15910.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15932.9,
+     "delta_mib": 22.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15936.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15936.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15936.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15940.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15954.9,
+     "delta_mib": 14.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15954.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15954.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 4.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15958.9,
+     "delta_mib": 0.0
+    }
+   ],
+   "nvidia_smi_peak_mib_whole_launch": 15959,
+   "reserve_mib_whole_launch": 417,
+   "meets_512_rule": false,
+   "steps": {
+    "ctx": {
+     "requests": 16,
+     "wall_s_each": [
+      1.89,
+      2.01,
+      1.7,
+      1.84,
+      3.42,
+      3.31,
+      3.36,
+      3.33,
+      8.54,
+      8.57,
+      7.25,
+      7.2,
+      14.71,
+      14.18,
+      14.45,
+      14.4
+     ],
+     "prompt_tokens": [
+      640,
+      4235,
+      14723,
+      29651
+     ],
+     "completion_tokens": [
+      256
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 15937,
+     "reserve_mib": 439
+    },
+    "replay-newq": {
+     "requests": 9,
+     "wall_s_each": [
+      8.25,
+      1.97,
+      0.32,
+      8.27,
+      2.05,
+      0.29,
+      8.27,
+      2.7,
+      0.39
+     ],
+     "prompt_tokens": [
+      24895,
+      24899,
+      24903
+     ],
+     "completion_tokens": [
+      2,
+      5,
+      128
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 15959,
+     "reserve_mib": 417
+    },
+    "replay-sweep": {
+     "requests": 19,
+     "wall_s_each": [
+      8.25,
+      0.29,
+      0.21,
+      0.21,
+      0.39,
+      0.39,
+      0.39,
+      0.58,
+      0.58,
+      0.59,
+      1.03,
+      1.03,
+      1.03,
+      2.1,
+      2.11,
+      2.09,
+      4.21,
+      4.22,
+      4.21
+     ],
+     "prompt_tokens": [
+      24892,
+      24896
+     ],
+     "completion_tokens": [
+      2,
+      4,
+      16,
+      32,
+      64,
+      128,
+      256
+     ],
+     "statuses": [
+      200
+     ],
+     "peak_mib_nvidia_smi": 15959,
+     "reserve_mib": 417
+    }
+   },
+   "mem_log_last_used_mib": 15958.9,
+   "mem_log_last_reserve_mib": 417.1
+  }
+ }
+}

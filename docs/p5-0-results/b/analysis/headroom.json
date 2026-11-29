@@ -1,0 +1,19 @@
+{
+ "schema": "p5-0.window-b.headroom.v1",
+ "status": "arithmetic on measured numbers; NOT a measurement of any FP8 prefill (not implemented, unproven what an FP8 kernel would reach)",
+ "gemm_nominal_tflop_32k_prefill": 472.59,
+ "gemm_time_s_today": 4.861,
+ "gemm_achieved_tflops_today": 97.2,
+ "bf16_peak_tflops_measured": 190.96,
+ "fp8_peak_tflops_measured": 381.91,
+ "gemm_fraction_of_bf16_peak_today": 0.509,
+ "gemm_time_s_at_100pct_bf16_peak": 2.475,
+ "gemm_time_s_at_100pct_fp8_peak": 1.237,
+ "gemm_time_s_if_fp8_kernel_matches_todays_fraction_of_peak": 2.43,
+ "target_prefill_kernel_time_s_today": 10.022,
+ "prefill_s_if_gemm_halved_by_fp8_at_equal_efficiency": 7.592,
+ "prefill_speedup_if_gemm_halved": 1.32,
+ "prefill_s_if_bf16_gemm_reached_80pct_of_peak": 8.255,
+ "attention_share_of_prefill_not_helped_by_fp8_gemm": 47.6,
+ "note": "GEMM kernels run at an SM clock near 2.6 GHz (ncu) vs 2.83 GHz in the microbenchmark, so the clock-matched pipe utilisation is ~55% (ncu sm__pipe_tensor_cycles_active 54-57%), a few points above 51%."
+}

@@ -1,0 +1,55 @@
+{
+ "schema": "p5-0.window-b.peak.v1",
+ "device": "NVIDIA GeForce RTX 4070 Ti SUPER, sm_89, 66 SMs",
+ "source": "scripts/p5_0_mma_peak.cu (register-only mma.sync, 66 blocks x 512 threads, 8 independent accumulators, ~3 s per rep, 4 reps per process, 5 processes)",
+ "sass_check": "cuobjdump: HMMA.16816.F32.BF16 and QMMA.16832.F32.E4M3.E4M3 only",
+ "conditions": "L2 not involved (no memory traffic); GPU warm (kernel calibrated, 3 warm-up launches); power limit 295 W; persistence on; no other GPU process; Granite stopped",
+ "bf16": {
+  "reps": 20,
+  "tflops_min": 190.64,
+  "tflops_median": 190.96,
+  "tflops_max": 191.6,
+  "process_medians": [
+   191.6,
+   190.96,
+   190.97,
+   190.96,
+   190.97
+  ],
+  "spread_pct_max_over_min": 0.5,
+  "flop_per_clk_per_sm_max": 1024.0,
+  "effective_sm_mhz_from_clock64_median": 2826.0
+ },
+ "fp8": {
+  "reps": 20,
+  "tflops_min": 381.84,
+  "tflops_median": 381.91,
+  "tflops_max": 383.13,
+  "process_medians": [
+   383.13,
+   381.89,
+   381.84,
+   381.91,
+   381.93
+  ],
+  "spread_pct_max_over_min": 0.34,
+  "flop_per_clk_per_sm_max": 2047.6,
+  "effective_sm_mhz_from_clock64_median": 2826.0
+ },
+ "clocks_power_during_runs": {
+  "sm_clock_mhz_median": 2835.0,
+  "sm_clock_mhz_min": 2640,
+  "power_w_median": 225.99,
+  "power_w_max": 237.5,
+  "temp_c_max": 64.11,
+  "max_sm_clock_mhz_nvidia_smi": 3120,
+  "power_limit_w": 295,
+  "samples": 588
+ },
+ "spec_arithmetic": {
+  "bf16_flop_per_clk_per_sm_measured": 1024,
+  "at_2.61GHz_boost_spec_TFLOPS": 176.4,
+  "note": "1024 flop/clk/SM x 66 SMs x 2.61 GHz = 176.4 TFLOP/s, the figure behind \"176\"; the measured card sustains ~2.83 GHz under this load, so the measured peak is higher than the 176 spec"
+ },
+ "fp8_over_bf16_ratio": 2.0
+}

@@ -1,0 +1,12 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used  15050.9 MiB  delta  +6840.0 MiB
+granite4: mem session 0                    used  15216.9 MiB  delta   +166.0 MiB
+granite4: mem eagle head + draft kv        used  15724.9 MiB  delta   +508.0 MiB
+granite4: mem eagle forks                  used  15724.9 MiB  delta     +0.0 MiB
+granite4: mem warm-up 0                    used  15728.9 MiB  delta     +4.0 MiB
+granite4: serve ready: 1 session(s) x 147456 positions, KV pool 147456 positions (2304 pages), main KV 6.68 GiB, draft KV 0.15 GiB
+granite4: req {"id":null,"session":0,"prompt_tokens":29651,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":29651,"draft_tokens_recomputed":29651,"tokenize_ms":null,"queue_ms":5.027,"target_prefill_ms":9988.541,"eagle_catchup_ms":295.199,"decode_ms":160.498,"evicted_pages":0,"generated_tokens":8,"prompt_tps":2883.290,"eagle_rounds":5,"eagle_proposed":50,"eagle_accepted":1,"eagle_committed":6}
+granite4: mem after a request              used  15878.9 MiB  delta   +150.0 MiB
+granite4: req {"id":null,"session":0,"prompt_tokens":29651,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":29651,"draft_tokens_recomputed":29651,"tokenize_ms":null,"queue_ms":3250.091,"target_prefill_ms":10020.093,"eagle_catchup_ms":295.968,"decode_ms":107.709,"evicted_pages":0,"generated_tokens":8,"prompt_tps":2874.256,"eagle_rounds":4,"eagle_proposed":33,"eagle_accepted":3,"eagle_committed":7}
+granite4: mem after a request              used  15882.9 MiB  delta     +4.0 MiB
