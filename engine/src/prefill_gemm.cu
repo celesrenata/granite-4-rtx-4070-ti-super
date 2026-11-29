@@ -106,8 +106,8 @@ __device__ __forceinline__ void cp_async_wait() {
 // Short tiles are weight-latency bound (deep pipeline); 64-row tiles are MMA
 // bound and prefer two resident blocks per SM over pipeline depth (measured:
 // 3 or 4 stages at BM = 64 cost 13-15% on 500- and 2000-token prompts).
-// Default pipeline depth per tile height; G4_PREFILL_GEMM_STAGES=3 (P5.1 3b, T2) runs the 64-row tile
-// with 3 stages, G4_PREFILL_GEMM_BM=128 (T1) the 128-row tile with 2.
+// Pipeline depth per tile height (G4_PREFILL_GEMM_BM=128, P5.1 3b T1, runs the 128-row tile with 2; a 3-stage
+// 64-row tile was 19.7% slower in the micro screen and was removed).
 template <int BM>
 constexpr int default_stages() {
   return BM == 16 ? 4 : 2;
@@ -1284,9 +1284,9 @@ void launch_tile(dim3 grid, const std::uint16_t* A, int lda, const std::uint8_t*
   gemm_fp8w_kernel<Out, BM, ST><<<grid, kThreads, smem_bytes<BM, ST>()>>>(A, lda, W, M, N, K, kt_per,
                                                                            partial, ep);
 }
-// bm = launch tile height (16, 64 or 128); stages3 selects the 3-stage pipeline of the 64-row tile.
+// bm = launch tile height (16, 64 or 128).
 template <GemmOut Out>
-void launch_gemm(int bm, bool stages3, dim3 grid, int splits, int kt_per, const std::uint16_t* A,
+void launch_gemm(int bm, dim3 grid, int splits, int kt_per, const std::uint16_t* A,
                  int lda, const std::uint8_t* W, int M, int N, int K, float* ws,
                  const GemmEpilogue& ep) {
   float* const partial = splits > 1 ? ws : nullptr;
@@ -1294,8 +1294,6 @@ void launch_gemm(int bm, bool stages3, dim3 grid, int splits, int kt_per, const 
     launch_tile<Out, 16, default_stages<16>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
   else if (bm == 128)
     launch_tile<Out, 128, default_stages<128>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
-  else if (stages3)
-    launch_tile<Out, 64, 3>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
   else
     launch_tile<Out, 64, default_stages<64>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
   if (splits > 1) {
@@ -1327,7 +1325,6 @@ struct GemmPlan {
   int splits = 1;
   int kt_per = 0;
   dim3 grid;
-  bool stages3 = false;
 };
 GemmPlan plan_gemm(int M, int N, int K, float* ws, std::size_t ws_bytes, const PrefillGemmOptions& op) {
   GemmPlan p;
@@ -1345,7 +1342,6 @@ GemmPlan plan_gemm(int M, int N, int K, float* ws, std::size_t ws_bytes, const P
   p.kt_per = (ktiles + splits - 1) / splits;
   p.splits = (ktiles + p.kt_per - 1) / p.kt_per;
   p.bm = bm0 == 16 ? 16 : (op.bm == 128 ? 128 : 64);
-  p.stages3 = bm0 == 64 && p.bm == 64 && op.stages == 3;
   const int gm = (M + p.bm - 1) / p.bm;
   p.grid = dim3(static_cast<unsigned>(gm), static_cast<unsigned>(gn), static_cast<unsigned>(p.splits));
   return p;
@@ -1355,8 +1351,6 @@ PrefillGemmOptions prefill_gemm_options_from_env() {
   PrefillGemmOptions o;
   const char* b = std::getenv("G4_PREFILL_GEMM_BM");
   o.bm = (b != nullptr && std::atoi(b) == 128) ? 128 : 0;
-  const char* st = std::getenv("G4_PREFILL_GEMM_STAGES");
-  o.stages = (st != nullptr && std::atoi(st) == 3) ? 3 : 0;
   return o;
 }
 int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W,
@@ -1373,13 +1367,13 @@ int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_
   const GemmPlan pl = plan_gemm(M, N, K, ws, ws_bytes, opts != nullptr ? *opts : env_opts);
   switch (out) {
     case GemmOut::kBf16:
-      launch_gemm<GemmOut::kBf16>(pl.bm, pl.stages3, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws, ep);
+      launch_gemm<GemmOut::kBf16>(pl.bm, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws, ep);
       break;
     case GemmOut::kF32:
-      launch_gemm<GemmOut::kF32>(pl.bm, pl.stages3, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws, ep);
+      launch_gemm<GemmOut::kF32>(pl.bm, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws, ep);
       break;
     case GemmOut::kResidual:
-      launch_gemm<GemmOut::kResidual>(pl.bm, pl.stages3, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws,
+      launch_gemm<GemmOut::kResidual>(pl.bm, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws,
                                       ep);
       break;
   }
