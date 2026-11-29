@@ -187,9 +187,8 @@ int main(int argc, char** argv) {
               "\"chunks\":%d,\"arms\":[",
               g.tokens, g.chunk, g.layers, g.stride, pt_mode.c_str(), rounds, nchunks);
   for (std::size_t a = 0; a < arms.size(); ++a)
-    std::printf("%s{\"name\":\"%s\",\"warps\":%d,\"contig\":%d,\"vec\":%d,\"short_warps\":%d,\"short_depth\":%d}",
-                a ? "," : "", arms[a].name.c_str(), arms[a].opts.warps, arms[a].opts.contig ? 1 : 0,
-                arms[a].opts.vec ? 1 : 0, arms[a].opts.short_warps, arms[a].opts.short_depth);
+    std::printf("%s{\"name\":\"%s\",\"warps\":%d,\"vec\":%d}", a ? "," : "", arms[a].name.c_str(),
+                arms[a].opts.warps, arms[a].opts.vec ? 1 : 0);
   std::printf("]}\n");
   std::vector<cudaEvent_t> ev(nchunks + 1);
   for (auto& e : ev) CK(cudaEventCreate(&e));
