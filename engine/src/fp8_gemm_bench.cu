@@ -288,7 +288,7 @@ void gemm8(const Variant& v, const std::uint8_t* A, int lda, const std::uint8_t*
     else launch8<Resid, BMV, STV, 2>(grid, A, lda, W, M, N, K, kt_per, partial, ep);                        \
   } else
   G8(64, 3) G8(128, 2) G8(128, 3) G8(128, 4)
-  else {
+  {
     std::fprintf(stderr, "unregistered FP8 variant bm %d st %d\n", v.bm, v.st);
     std::exit(2);
   }
