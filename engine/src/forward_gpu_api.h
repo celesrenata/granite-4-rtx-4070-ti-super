@@ -137,6 +137,8 @@ int gpu_ctx_prefill_scratch(GpuCtx* ctx, GpuPrefillScratch* out);
 // 1 = the batched-prefill scratch is allocated or allocatable, 0 = it does not fit (the engine would
 // fall back to the per-position forward). *need_mib (optional) receives its size.
 int gpu_ctx_prefill_ready(GpuCtx* ctx, double* need_mib);
+// Rows per prefill chunk (512, or G4_PREFILL_CHUNK; P5.1 Stage 3b).
+int gpu_prefill_chunk_rows();
 
 // (See gpu_weights_load above for the weight-object upload; the
 // legacy per-ctx signatures below delegate to it.)

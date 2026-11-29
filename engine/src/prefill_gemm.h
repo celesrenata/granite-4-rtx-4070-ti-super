@@ -13,6 +13,7 @@ enum class GemmOut {
   kBf16,      // out_bf16[m][n] = bf16(scale(n) * acc)
   kF32,       // out_f32[m][n]  = scale(n) * acc
   kResidual,  // out_bf16[m][n] = bf16(residual[m][n] + resid_scale * scale(n) * acc)
+  kSiluMul,   // internal to prefill_gemm_gate_up_silu: out_bf16[m][i] = bf16(silu(gate) * up)
 };
 
 // scale(n) = scale0 for n < seg1, scale1 for n < seg2, else scale2: one GEMM
@@ -31,9 +32,25 @@ struct GemmEpilogue {
 // Needs K % 32 == 0, lda % 8 == 0, even N / ldc, 16-byte aligned A and W.
 // With a workspace (f32, ws_bytes), GEMMs with too few output tiles to fill
 // the card split K across blocks and reduce deterministically.
+// Tile choices (P5.1 Stage 3b, B4). The split-K decision and the K partition do not depend on them, so
+// every output element is accumulated in the same order for every value (bit-identical outputs).
+struct PrefillGemmOptions {
+  int bm = 0;      // 0 = default (64-row tile above 48 rows); 128 = 128-row tile (G4_PREFILL_GEMM_BM=128)
+  int stages = 0;  // 0 = default (2 stages for the 64-row tile); 3 = 3 stages (G4_PREFILL_GEMM_STAGES=3)
+};
+PrefillGemmOptions prefill_gemm_options_from_env();
 int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W,
                  int M, int N, int K, const GemmEpilogue& ep, float* ws = nullptr,
-                 std::size_t ws_bytes = 0);
+                 std::size_t ws_bytes = 0, const PrefillGemmOptions* opts = nullptr);
+// Fused gate|up + SiLU*up (P5.1 Stage 3b, B2): W holds the gate rows [0, I) then the up rows [I, 2I) (K
+// columns each); ep.scale0 / ep.scale1 are the gate / up scales, ep.out_bf16 / ep.ldc the act matrix
+// [M][I]. act = bf16(silu(gs) * us) with gs, us the scaled accumulators: the bits of prefill_gemm
+// (kF32, N = 2I) followed by prefill_silu_mul. Returns 0 on success, -1 on bad arguments or a launch
+// error, 1 when nothing was launched because the plain path must be used to stay bit-identical (the
+// plain GEMM would split K for this M, or I % 64 != 0).
+int prefill_gemm_gate_up_silu(const std::uint16_t* A, int lda, const std::uint8_t* W, int M, int I,
+                              int K, const GemmEpilogue& ep, float* ws = nullptr,
+                              std::size_t ws_bytes = 0, const PrefillGemmOptions* opts = nullptr);
 
 // Workspace that lets prefill_gemm use its largest split for an M x N GEMM.
 std::size_t prefill_gemm_workspace_bytes(int M, int N);
