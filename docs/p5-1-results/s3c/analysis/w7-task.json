@@ -1,0 +1,56 @@
+{
+ "schema": "p5-1.s3b.task.v1",
+ "source": "docs/p5-1-results/s3c/raw-w7/task",
+ "ref": "base",
+ "arms": {
+  "base": {
+   "rounds": 5,
+   "median_wall_s": 14.4463,
+   "wall_s_by_round": {
+    "0": 14.4428,
+    "1": 14.4438,
+    "2": 14.4463,
+    "3": 14.4485,
+    "4": 14.4487
+   },
+   "median_prefill_ms": 10565.295,
+   "median_decode_ms": 3549.224,
+   "tasks_per_gpu_hour": 249.1987567750912,
+   "tokens_equal_ref": true,
+   "engine_rc": [
+    0
+   ]
+  },
+  "fp8": {
+   "rounds": 5,
+   "median_wall_s": 12.9146,
+   "wall_s_by_round": {
+    "0": 12.909,
+    "1": 12.9099,
+    "2": 12.9185,
+    "3": 12.9183,
+    "4": 12.9146
+   },
+   "median_prefill_ms": 8836.549,
+   "median_decode_ms": 3759.967,
+   "tasks_per_gpu_hour": 278.75427810385145,
+   "tokens_equal_ref": false,
+   "engine_rc": [
+    0
+   ],
+   "imp": {
+    "n": 5,
+    "median_imp": 0.1061756420992892,
+    "ci_lo": 0.10575718350027352,
+    "ci_hi": 0.10619824410779066,
+    "half_width": 0.0002205303037585704,
+    "min": 0.10575718350027352,
+    "max": 0.10619824410779066,
+    "median_imp_pct": 10.61756420992892,
+    "ci_lo_pct": 10.575718350027351,
+    "ci_hi_pct": 10.619824410779067
+   },
+   "tasks_per_gpu_hour_gain_pct": 11.860220215879691
+  }
+ }
+}
