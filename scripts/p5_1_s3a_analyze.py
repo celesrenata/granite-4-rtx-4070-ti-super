@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""P5.1 Stage 3a raw-result analysis (stdlib only). Protocol: docs/p5-1-protocols/s3a-prefill-attention-PROTOCOL-2026-11-29.md
+  p5_1_s3a_analyze.py micro BENCH.jsonl OUT.json [REF]     paired micro A/B of granite4-prefill-attn-bench output (section 2, 3)
+  p5_1_s3a_analyze.py e2e   RAW_DIR OUT.json [REF]         paired end-to-end A/B of r<round>-<arm>.json launch records (section 2, 3)
+  p5_1_s3a_analyze.py dev   DEV_DIR OUT.json               device test results (P1: bit-identical lines, no DIFFERS)
+imp = 1 - B/A for a round's paired totals; the interval is a 95% percentile bootstrap of the median over rounds (10,000 resamples, seed 20261130)."""
+from __future__ import annotations
+import json
+import random
+import statistics
+import sys
+from pathlib import Path
+
+SEED = 20261130
+BOOT = 10000
+PEAK_TFLOPS = 191.0          # P5.0 measured dense BF16 m16n8k16 mma peak
+CHUNKS_REPORTED = [0, 14, 28, 42, 57]
+SCREEN_MIN, KEEP_MIN = 0.02, 0.03
+
+
+def boot_median_ci(values: list[float], n: int = BOOT, seed: int = SEED) -> tuple[float, float]:
+    rng = random.Random(seed)
+    k = len(values)
+    meds = sorted(statistics.median(values[rng.randrange(k)] for _ in range(k)) for _ in range(n))
+    return meds[int(0.025 * n)], meds[int(0.975 * n) - 1]
+
+
+def imp_stats(imps: list[float]) -> dict:
+    lo, hi = boot_median_ci(imps)
+    return {"n": len(imps), "median_imp": statistics.median(imps), "ci_lo": lo, "ci_hi": hi, "half_width": (hi - lo) / 2,
+            "min": min(imps), "max": max(imps)}
+
+
+def causal_flops(tokens: int, layers: int, hq: int = 32, d: int = 128) -> float:
+    return 4.0 * hq * d * (tokens * (tokens + 1) / 2) * layers
+
+
+def read_micro(path: Path) -> tuple[dict, list[dict], dict[str, str]]:
+    cfg, passes, hashes = {}, [], {}
+    for line in path.read_text().splitlines():
+        if not line.startswith("{"):
+            continue
+        d = json.loads(line)
+        if d["kind"] == "config":
+            cfg = d
+        elif d["kind"] == "pass":
+            passes.append(d)
+        elif d["kind"] == "hash":
+            hashes[d["arm"]] = d["fnv1a"]
+    return cfg, passes, hashes
+
+
+def micro_summary(path: Path, ref: str = "base") -> dict:
+    cfg, passes, hashes = read_micro(path)
+    by = {}
+    for p in passes:
+        by.setdefault(p["arm"], {})[p["round"]] = p
+    arms = [a["name"] for a in cfg["arms"]]
+    rounds = sorted(by[ref])
+    flops = causal_flops(cfg["tokens"], cfg["layers"])
+    out = {"schema": "p5-1.s3a.micro.v1", "source": str(path), "config": cfg, "ref": ref, "hash_equal_all_arms": len(set(hashes.values())) == 1,
+           "hashes": hashes, "arms": {}}
+    for a in arms:
+        rs = [r for r in rounds if r in by[a]]
+        tot = [by[a][r]["total_ms"] for r in rs]
+        entry = {"rounds": len(rs), "median_total_ms": statistics.median(tot), "min_total_ms": min(tot), "max_total_ms": max(tot),
+                 "median_tflops": flops / (statistics.median(tot) / 1e3) / 1e12}
+        entry["median_pct_of_bf16_peak"] = 100.0 * entry["median_tflops"] / PEAK_TFLOPS
+        entry["chunk_median_ms"] = {str(c): statistics.median(by[a][r]["chunk_ms"][c] for r in rs) for c in CHUNKS_REPORTED
+                                    if c < cfg["chunks"]}
+        if a != ref:
+            imps = [1.0 - by[a][r]["total_ms"] / by[ref][r]["total_ms"] for r in rs]
+            entry["total"] = imp_stats(imps)
+            entry["chunks"] = {str(c): imp_stats([1.0 - by[a][r]["chunk_ms"][c] / by[ref][r]["chunk_ms"][c] for r in rs])
+                               for c in CHUNKS_REPORTED if c < cfg["chunks"]}
+        entry["hash_equal_ref"] = hashes.get(a) == hashes.get(ref)
+        out["arms"][a] = entry
+    aa = out["arms"].get("base2", {}).get("total")
+    noise = aa["half_width"] if aa else None
+    out["aa_noise_half_width"] = noise
+    out["screen_threshold"] = max(SCREEN_MIN, 2 * noise) if noise is not None else None
+    for a, e in out["arms"].items():
+        if "total" in e and out["screen_threshold"] is not None and a != "base2":
+            t = e["total"]
+            e["screen_pass"] = bool(t["median_imp"] >= out["screen_threshold"] and t["ci_lo"] > 0)
+    return out
+
+
+def read_e2e(raw: Path) -> dict[tuple[int, str], dict]:
+    recs = {}
+    for f in sorted(raw.glob("r*-*.json")):
+        d = json.loads(f.read_text())
+        recs[(d["round"], d["arm"])] = d
+    return recs
+
+
+def launch_prefill(rec: dict) -> float | None:
+    v = [q["target_prefill_ms"] for q in rec["requests"] if q["idx"] != 0]
+    return statistics.median(v) if v and all(x is not None for x in v) else None
+
+
+def e2e_summary(raw: Path, ref: str = "base") -> dict:
+    recs = read_e2e(raw)
+    arms = sorted({a for _, a in recs})
+    rounds = sorted({r for r, _ in recs})
+    out = {"schema": "p5-1.s3a.e2e.v1", "source": str(raw), "ref": ref, "rounds": rounds, "arms": {}}
+    ref_tokens = {r: [q["generated"] for q in recs[(r, ref)]["requests"]] for r in rounds if (r, ref) in recs}
+    base_tokens = next(iter(ref_tokens.values())) if ref_tokens else None
+    for a in arms:
+        rs = [r for r in rounds if (r, a) in recs and (r, ref) in recs and launch_prefill(recs[(r, a)]) and launch_prefill(recs[(r, ref)])]
+        pre = [launch_prefill(recs[(r, a)]) for r in rs]
+        entry = {"rounds": len(rs), "median_prefill_ms": statistics.median(pre) if pre else None,
+                 "prefill_ms_by_round": dict(zip(map(str, rs), pre)),
+                 "tokens_equal_all_rounds": all([q["generated"] for q in recs[(r, a)]["requests"]] == base_tokens
+                                                for r in rounds if (r, a) in recs),
+                 "invalid_prefix_matched": [(r, q["idx"]) for r in rounds if (r, a) in recs for q in recs[(r, a)]["requests"]
+                                            if q["idx"] != 0 and q["target_prefix_matched"] != 0],
+                 "engine_rc": sorted({recs[(r, a)].get("rc") for r in rounds if (r, a) in recs}, key=str)}
+        if a != ref and rs:
+            entry["imp"] = imp_stats([1.0 - launch_prefill(recs[(r, a)]) / launch_prefill(recs[(r, ref)]) for r in rs])
+        out["arms"][a] = entry
+    aa = out["arms"].get("base2", {}).get("imp")
+    noise = aa["half_width"] if aa else None
+    out["aa_noise_half_width"] = noise
+    out["keep_threshold"] = max(KEEP_MIN, 2 * noise) if noise is not None else KEEP_MIN
+    for a, e in out["arms"].items():
+        if "imp" in e and a != "base2":
+            i = e["imp"]
+            e["keep_pass"] = bool(i["median_imp"] >= out["keep_threshold"] and i["ci_lo"] > 0 and e["tokens_equal_all_rounds"]
+                                  and not e["invalid_prefix_matched"])
+    return out
+
+
+def dev_summary(dev: Path) -> dict:
+    out = {"schema": "p5-1.s3a.dev.v1", "tests": {}}
+    for f in sorted(dev.glob("*.exit")):
+        name = f.stem
+        text = (dev / f"{name}.out").read_text() if (dev / f"{name}.out").exists() else ""
+        out["tests"][name] = {"exit": f.read_text().strip(), "bit_identical_lines": text.count("bit-identical"),
+                              "differs_lines": text.count("DIFFERS"), "fail_lines": text.count("FAIL")}
+    k = out["tests"].get("granite4-kernel-test")
+    out["p1_pass"] = bool(k and k["exit"] == "rc=0" and k["differs_lines"] == 0 and k["bit_identical_lines"] > 0)
+    return out
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 4 or argv[1] not in ("micro", "e2e", "dev"):
+        print(__doc__)
+        return 2
+    mode, src, dst = argv[1], Path(argv[2]), Path(argv[3])
+    ref = argv[4] if len(argv) > 4 else "base"
+    res = {"micro": lambda: micro_summary(src, ref), "e2e": lambda: e2e_summary(src, ref), "dev": lambda: dev_summary(src)}[mode]()
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(json.dumps(res, indent=1) + "\n")
+    print(f"wrote {dst}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
