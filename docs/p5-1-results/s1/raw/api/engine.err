@@ -1,0 +1,8 @@
+1795933486.309547 granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":526,"card_total_mib":15995,"min_reserve_mib":100000,"ms":1563}
+1795933486.309596 startup self-check: reserve 526 MiB after a real prefill is below G4_MIN_RESERVE_MIB=100000. Lower --kv-pool-tokens / --max-context / --sessions.
+1795933497.417981 granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":528,"card_total_mib":15995,"min_reserve_mib":100000,"ms":1565}
+1795933497.418017 startup self-check: reserve 528 MiB after a real prefill is below G4_MIN_RESERVE_MIB=100000. Lower --kv-pool-tokens / --max-context / --sessions.
+1795933508.659367 granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":528,"card_total_mib":15995,"min_reserve_mib":100000,"ms":1562}
+1795933508.659415 startup self-check: reserve 528 MiB after a real prefill is below G4_MIN_RESERVE_MIB=100000. Lower --kv-pool-tokens / --max-context / --sessions.
+1795933519.733538 granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":528,"card_total_mib":15995,"min_reserve_mib":100000,"ms":1566}
+1795933519.733596 startup self-check: reserve 528 MiB after a real prefill is below G4_MIN_RESERVE_MIB=100000. Lower --kv-pool-tokens / --max-context / --sessions.

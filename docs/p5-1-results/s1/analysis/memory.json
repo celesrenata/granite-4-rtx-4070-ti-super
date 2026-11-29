@@ -1,0 +1,4805 @@
+{
+ "schema": "p5-1.s1.memory.v1",
+ "total_mib": 16376,
+ "rule_min_reserve_mib": 512,
+ "selfcheck_tolerance_mib": 64,
+ "launches": {
+  "DIAG-eager-a": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 220.9
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8214.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14674.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14750.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14764.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14778.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15282.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15384.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15388.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15392.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15444.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15462.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15470.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15474.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15490.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15502.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15514.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15520.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15532.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15548.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15552.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15562.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15562.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15574.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 524,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1569
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15573,
+   "reserve_mib": 803,
+   "meets_512": true,
+   "used_at_ready_mib": 15475,
+   "growth_after_ready_mib": 98,
+   "reserve_at_ready_mib": 901,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15515,
+     "reserve_mib": 861
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15543,
+     "reserve_mib": 833
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15565,
+     "reserve_mib": 811
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15573,
+     "reserve_mib": 803
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15573,
+     "reserve_mib": 803
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -279,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "DIAG-eager-b": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8588.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8214.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14674.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14750.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14764.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14778.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15282.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15384.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15388.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15392.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15444.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15462.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15470.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15474.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15490.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15502.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15514.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15516.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15528.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15552.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15560.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15562.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15562.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15562.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15566.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15566.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15574.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 524,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1572
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15569,
+   "reserve_mib": 807,
+   "meets_512": true,
+   "used_at_ready_mib": 15475,
+   "growth_after_ready_mib": 94,
+   "reserve_at_ready_mib": 901,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15517,
+     "reserve_mib": 859
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15543,
+     "reserve_mib": 833
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15565,
+     "reserve_mib": 811
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15569,
+     "reserve_mib": 807
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15569,
+     "reserve_mib": 807
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -283,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "P0-a": {
+   "sessions": 1,
+   "pool": 147456,
+   "max_context": 147456,
+   "split_tps": 0,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 546.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 15050.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 15216.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15724.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15724.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15826.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15878.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15882.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15894.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15894.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 1,
+    "eagle": true,
+    "reserve_mib": 116,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 528
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15903,
+   "reserve_mib": 473,
+   "meets_512": false,
+   "used_at_ready_mib": 15883,
+   "growth_after_ready_mib": 20,
+   "reserve_at_ready_mib": 493,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15899,
+     "reserve_mib": 477
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -357,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "P0-b": {
+   "sessions": 1,
+   "pool": 147456,
+   "max_context": 147456,
+   "split_tps": 0,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8648.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 15050.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 15216.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15724.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15724.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15826.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15878.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15882.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15894.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15894.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 1,
+    "eagle": true,
+    "reserve_mib": 116,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 527
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15903,
+   "reserve_mib": 473,
+   "meets_512": false,
+   "used_at_ready_mib": 15883,
+   "growth_after_ready_mib": 20,
+   "reserve_at_ready_mib": 493,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15899,
+     "reserve_mib": 477
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -357,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "P0-c": {
+   "sessions": 1,
+   "pool": 147456,
+   "max_context": 147456,
+   "split_tps": 0,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 474.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 15050.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 15216.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15724.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15724.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15826.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15878.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15882.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15894.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15902.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 1,
+    "eagle": true,
+    "reserve_mib": 116,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 528
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15903,
+   "reserve_mib": 473,
+   "meets_512": false,
+   "used_at_ready_mib": 15883,
+   "growth_after_ready_mib": 20,
+   "reserve_at_ready_mib": 493,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15899,
+     "reserve_mib": 477
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15903,
+     "reserve_mib": 473
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -357,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R1-a": {
+   "sessions": 3,
+   "pool": 114688,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 216.9
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13530.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13606.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 13620.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 13634.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14106.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14110.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14212.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14216.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14220.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14272.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14290.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 14298.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14302.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14318.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14330.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14342.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14348.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14360.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14374.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14380.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14392.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14394.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14394.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14394.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14394.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14394.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14402.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 1696,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1566
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14401,
+   "reserve_mib": 1975,
+   "meets_512": true,
+   "used_at_ready_mib": 14303,
+   "growth_after_ready_mib": 98,
+   "reserve_at_ready_mib": 2073,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14343,
+     "reserve_mib": 2033
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14377,
+     "reserve_mib": 1999
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14395,
+     "reserve_mib": 1981
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14397,
+     "reserve_mib": 1979
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14401,
+     "reserve_mib": 1975
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -279,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R1-b": {
+   "sessions": 3,
+   "pool": 114688,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8720.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13530.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13606.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 13620.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 13634.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14106.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14110.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14212.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14216.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14220.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14272.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14290.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 14298.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14302.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14318.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14330.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14342.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14352.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14360.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14370.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14376.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14380.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14386.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14386.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14386.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14386.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14386.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14394.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 1696,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1572
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14389,
+   "reserve_mib": 1987,
+   "meets_512": true,
+   "used_at_ready_mib": 14303,
+   "growth_after_ready_mib": 86,
+   "reserve_at_ready_mib": 2073,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14343,
+     "reserve_mib": 2033
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14371,
+     "reserve_mib": 2005
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14387,
+     "reserve_mib": 1989
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14389,
+     "reserve_mib": 1987
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14389,
+     "reserve_mib": 1987
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -291,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R1-c": {
+   "sessions": 3,
+   "pool": 114688,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8572.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13530.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13606.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 13620.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 13634.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14106.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14110.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14212.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14216.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14220.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14272.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14290.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 14298.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14302.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14318.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14330.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14336.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14348.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14360.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14374.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14380.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14392.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14398.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14398.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14398.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14398.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14398.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14406.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 1696,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1571
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14409,
+   "reserve_mib": 1967,
+   "meets_512": true,
+   "used_at_ready_mib": 14303,
+   "growth_after_ready_mib": 106,
+   "reserve_at_ready_mib": 2073,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14337,
+     "reserve_mib": 2039
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14375,
+     "reserve_mib": 2001
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14399,
+     "reserve_mib": 1977
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14401,
+     "reserve_mib": 1975
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14409,
+     "reserve_mib": 1967
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -271,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R2-a": {
+   "sessions": 3,
+   "pool": 122880,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8724.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13910.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13986.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14000.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14014.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14494.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14498.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14600.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14604.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14608.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14660.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14678.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 14686.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14690.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14706.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14718.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14730.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14740.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14752.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14762.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14768.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14780.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14790.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14790.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14794.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14794.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14794.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14794.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 1308,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1573
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14797,
+   "reserve_mib": 1579,
+   "meets_512": true,
+   "used_at_ready_mib": 14691,
+   "growth_after_ready_mib": 106,
+   "reserve_at_ready_mib": 1685,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14731,
+     "reserve_mib": 1645
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14763,
+     "reserve_mib": 1613
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14791,
+     "reserve_mib": 1585
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14797,
+     "reserve_mib": 1579
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14797,
+     "reserve_mib": 1579
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -271,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R2-b": {
+   "sessions": 3,
+   "pool": 122880,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8584.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13910.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13986.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14000.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14014.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14494.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14498.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14600.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14604.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14608.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14660.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14678.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 14686.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14690.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14706.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14718.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14730.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14740.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14752.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14762.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14768.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14776.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14778.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14782.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14786.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14790.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14790.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14790.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 1308,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1570
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14793,
+   "reserve_mib": 1583,
+   "meets_512": true,
+   "used_at_ready_mib": 14691,
+   "growth_after_ready_mib": 102,
+   "reserve_at_ready_mib": 1685,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14733,
+     "reserve_mib": 1643
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14763,
+     "reserve_mib": 1613
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14783,
+     "reserve_mib": 1593
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14793,
+     "reserve_mib": 1583
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14793,
+     "reserve_mib": 1583
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -275,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R2-c": {
+   "sessions": 3,
+   "pool": 122880,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8730.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13910.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13986.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14000.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14014.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14494.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14498.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14600.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14604.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14608.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14660.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14678.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 14686.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14690.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14706.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14718.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14730.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14736.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14748.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14762.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14768.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14776.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14778.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14778.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14778.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14782.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14782.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14782.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 1308,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1570
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14785,
+   "reserve_mib": 1591,
+   "meets_512": true,
+   "used_at_ready_mib": 14691,
+   "growth_after_ready_mib": 94,
+   "reserve_at_ready_mib": 1685,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14731,
+     "reserve_mib": 1645
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14763,
+     "reserve_mib": 1613
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14779,
+     "reserve_mib": 1597
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14785,
+     "reserve_mib": 1591
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14785,
+     "reserve_mib": 1591
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -283,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R3-a": {
+   "sessions": 3,
+   "pool": 98304,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 578.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 12770.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 12846.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 12860.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 12874.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 13330.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 13334.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 13436.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 13440.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 13444.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 13496.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 13514.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 13522.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13526.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13554.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13566.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13568.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13576.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13586.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13592.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13596.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13602.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13602.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13602.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13602.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13602.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13614.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 2472,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1570
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 13609,
+   "reserve_mib": 2767,
+   "meets_512": true,
+   "used_at_ready_mib": 13527,
+   "growth_after_ready_mib": 82,
+   "reserve_at_ready_mib": 2849,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 13569,
+     "reserve_mib": 2807
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 13587,
+     "reserve_mib": 2789
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 13603,
+     "reserve_mib": 2773
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 13605,
+     "reserve_mib": 2771
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 13609,
+     "reserve_mib": 2767
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -295,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R3-b": {
+   "sessions": 3,
+   "pool": 98304,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8568.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 12770.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 12846.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 12860.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 12874.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 13330.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 13334.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 13436.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 13440.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 13444.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 13496.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 13514.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 13522.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13526.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13554.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13566.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13576.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13580.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13590.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13600.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13608.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13610.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13610.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13610.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13614.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13614.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13622.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 2472,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1573
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 13617,
+   "reserve_mib": 2759,
+   "meets_512": true,
+   "used_at_ready_mib": 13527,
+   "growth_after_ready_mib": 90,
+   "reserve_at_ready_mib": 2849,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 13567,
+     "reserve_mib": 2809
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 13591,
+     "reserve_mib": 2785
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 13611,
+     "reserve_mib": 2765
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 13617,
+     "reserve_mib": 2759
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 13617,
+     "reserve_mib": 2759
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -287,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R3-c": {
+   "sessions": 3,
+   "pool": 98304,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8816.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 12770.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 12846.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 12860.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 12874.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 13330.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 13334.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 13436.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 13440.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 13444.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 13496.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 13514.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 13522.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13526.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13554.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13566.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13568.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13576.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13586.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13596.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13608.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13618.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13618.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13626.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13626.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13626.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 13630.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 2472,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1574
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 13631,
+   "reserve_mib": 2745,
+   "meets_512": true,
+   "used_at_ready_mib": 13527,
+   "growth_after_ready_mib": 104,
+   "reserve_at_ready_mib": 2849,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 13567,
+     "reserve_mib": 2809
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 13587,
+     "reserve_mib": 2789
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 13619,
+     "reserve_mib": 2757
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 13629,
+     "reserve_mib": 2747
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 13631,
+     "reserve_mib": 2745
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -273,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R4-a": {
+   "sessions": 2,
+   "pool": 114688,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 590.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13530.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13606.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 13620.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14092.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14094.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14196.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14200.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14252.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14270.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14274.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14294.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14294.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14300.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14304.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14304.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14304.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14304.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14320.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14334.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14338.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14342.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14346.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14346.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14350.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 2,
+    "eagle": true,
+    "reserve_mib": 1724,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1057
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14347,
+   "reserve_mib": 2029,
+   "meets_512": true,
+   "used_at_ready_mib": 14275,
+   "growth_after_ready_mib": 72,
+   "reserve_at_ready_mib": 2101,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14301,
+     "reserve_mib": 2075
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14305,
+     "reserve_mib": 2071
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14339,
+     "reserve_mib": 2037
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14347,
+     "reserve_mib": 2029
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14347,
+     "reserve_mib": 2029
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -305,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R4-b": {
+   "sessions": 2,
+   "pool": 114688,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8544.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13530.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13606.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 13620.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14092.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14094.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14196.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14200.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14252.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14270.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14274.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14294.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14294.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14300.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14304.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14304.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14304.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14304.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14320.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14334.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14338.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14342.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14346.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14346.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14350.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 2,
+    "eagle": true,
+    "reserve_mib": 1724,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1059
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14347,
+   "reserve_mib": 2029,
+   "meets_512": true,
+   "used_at_ready_mib": 14275,
+   "growth_after_ready_mib": 72,
+   "reserve_at_ready_mib": 2101,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14301,
+     "reserve_mib": 2075
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14305,
+     "reserve_mib": 2071
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14335,
+     "reserve_mib": 2041
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14347,
+     "reserve_mib": 2029
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14347,
+     "reserve_mib": 2029
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -305,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R4-c": {
+   "sessions": 2,
+   "pool": 114688,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 550.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 13530.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 13606.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 13620.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14092.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14094.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14196.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14200.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 14252.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 14270.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14274.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14286.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14294.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14308.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14316.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14320.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14330.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14334.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14334.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14338.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14338.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14338.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14342.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14342.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 14346.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 2,
+    "eagle": true,
+    "reserve_mib": 1724,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1056
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 14343,
+   "reserve_mib": 2033,
+   "meets_512": true,
+   "used_at_ready_mib": 14275,
+   "growth_after_ready_mib": 68,
+   "reserve_at_ready_mib": 2101,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 14309,
+     "reserve_mib": 2067
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 14331,
+     "reserve_mib": 2045
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 14339,
+     "reserve_mib": 2037
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 14343,
+     "reserve_mib": 2033
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 14343,
+     "reserve_mib": 2033
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -309,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R5-a": {
+   "sessions": 3,
+   "pool": 131072,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 474.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14290.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14366.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14380.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14394.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14882.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14886.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14988.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14992.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14996.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15048.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15066.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15074.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15078.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15094.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15106.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15118.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15128.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15136.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15146.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15152.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15164.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15170.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15170.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15170.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15170.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15170.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15178.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 920,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1571
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15179,
+   "reserve_mib": 1197,
+   "meets_512": true,
+   "used_at_ready_mib": 15079,
+   "growth_after_ready_mib": 100,
+   "reserve_at_ready_mib": 1297,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15119,
+     "reserve_mib": 1257
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15149,
+     "reserve_mib": 1227
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15171,
+     "reserve_mib": 1205
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15173,
+     "reserve_mib": 1203
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15179,
+     "reserve_mib": 1197
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -277,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R5-b": {
+   "sessions": 3,
+   "pool": 131072,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8580.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14290.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14366.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14380.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14394.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14882.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14886.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14988.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14992.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14996.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15048.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15066.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15074.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15078.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15094.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15106.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15118.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15120.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15132.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15146.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15156.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15160.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15170.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15170.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15174.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15174.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15174.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15178.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 920,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1578
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15177,
+   "reserve_mib": 1199,
+   "meets_512": true,
+   "used_at_ready_mib": 15079,
+   "growth_after_ready_mib": 98,
+   "reserve_at_ready_mib": 1297,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15119,
+     "reserve_mib": 1257
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15149,
+     "reserve_mib": 1227
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15171,
+     "reserve_mib": 1205
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15177,
+     "reserve_mib": 1199
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15177,
+     "reserve_mib": 1199
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -279,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R5-c": {
+   "sessions": 3,
+   "pool": 131072,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 586.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14290.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14366.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14380.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14394.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 14882.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 14886.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 14988.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 14992.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 14996.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15048.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15066.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15074.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15078.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15094.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15106.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15112.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15114.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15114.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15130.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15140.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15152.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15150.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15150.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15150.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15154.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15154.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15158.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 920,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1571
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15159,
+   "reserve_mib": 1217,
+   "meets_512": true,
+   "used_at_ready_mib": 15079,
+   "growth_after_ready_mib": 80,
+   "reserve_at_ready_mib": 1297,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15113,
+     "reserve_mib": 1263
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15131,
+     "reserve_mib": 1245
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15151,
+     "reserve_mib": 1225
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15157,
+     "reserve_mib": 1219
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15159,
+     "reserve_mib": 1217
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -297,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R6-a": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 11440.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14670.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14746.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14760.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14774.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15274.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15380.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15384.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15388.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15440.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15458.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15466.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15470.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15486.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15498.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15510.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15516.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15528.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15548.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15556.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15558.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15562.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15566.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15574.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 528,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1572
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15573,
+   "reserve_mib": 803,
+   "meets_512": true,
+   "used_at_ready_mib": 15471,
+   "growth_after_ready_mib": 102,
+   "reserve_at_ready_mib": 905,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15511,
+     "reserve_mib": 865
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15545,
+     "reserve_mib": 831
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15563,
+     "reserve_mib": 813
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15573,
+     "reserve_mib": 803
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15573,
+     "reserve_mib": 803
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -275,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R6-b": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8754.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14670.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14746.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14760.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14774.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15274.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15380.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15384.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15388.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15440.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15458.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15466.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15470.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15486.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15498.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15510.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15520.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15532.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15548.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15556.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15558.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15562.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15566.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15574.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 528,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1571
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15573,
+   "reserve_mib": 803,
+   "meets_512": true,
+   "used_at_ready_mib": 15473,
+   "growth_after_ready_mib": 100,
+   "reserve_at_ready_mib": 903,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15513,
+     "reserve_mib": 863
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15543,
+     "reserve_mib": 833
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15563,
+     "reserve_mib": 813
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15573,
+     "reserve_mib": 803
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15573,
+     "reserve_mib": 803
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -275,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 375
+  },
+  "R6-c": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8754.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14670.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14746.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14760.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14774.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15274.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15380.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15384.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15388.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15440.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15458.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15466.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15470.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15486.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15498.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15504.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15506.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15506.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15522.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15528.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15536.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15538.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15538.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15538.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15542.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15542.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 528,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1571
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15545,
+   "reserve_mib": 831,
+   "meets_512": true,
+   "used_at_ready_mib": 15471,
+   "growth_after_ready_mib": 74,
+   "reserve_at_ready_mib": 905,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15505,
+     "reserve_mib": 871
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15523,
+     "reserve_mib": 853
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15539,
+     "reserve_mib": 837
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15545,
+     "reserve_mib": 831
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15545,
+     "reserve_mib": 831
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -303,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R7-a": {
+   "sessions": 3,
+   "pool": 147456,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8552.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 15050.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 15126.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 15140.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 15154.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15662.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15666.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15768.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15772.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15776.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15828.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15846.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15854.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15858.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15874.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15886.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15892.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15904.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15916.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15926.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15932.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15940.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15942.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15942.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15942.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15946.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15946.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15946.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 140,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1570
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15949,
+   "reserve_mib": 427,
+   "meets_512": false,
+   "used_at_ready_mib": 15859,
+   "growth_after_ready_mib": 90,
+   "reserve_at_ready_mib": 517,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15893,
+     "reserve_mib": 483
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15927,
+     "reserve_mib": 449
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15943,
+     "reserve_mib": 433
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15949,
+     "reserve_mib": 427
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15949,
+     "reserve_mib": 427
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -287,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R7-b": {
+   "sessions": 3,
+   "pool": 147456,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8748.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 15050.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 15126.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 15140.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 15154.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15662.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15666.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15768.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15772.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15776.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15828.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15846.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15854.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15858.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15874.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15886.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15908.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15920.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15930.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15936.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15940.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15942.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15942.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15942.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15942.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15942.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15950.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 140,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1571
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15951,
+   "reserve_mib": 425,
+   "meets_512": false,
+   "used_at_ready_mib": 15859,
+   "growth_after_ready_mib": 92,
+   "reserve_at_ready_mib": 517,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15899,
+     "reserve_mib": 477
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15931,
+     "reserve_mib": 445
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15943,
+     "reserve_mib": 433
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15945,
+     "reserve_mib": 431
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15951,
+     "reserve_mib": 425
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -285,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  },
+  "R7-c": {
+   "sessions": 3,
+   "pool": 147456,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 8752.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 15050.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 15126.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 15140.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 15154.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15662.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15666.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15768.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15772.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15776.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15828.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15846.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15854.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15858.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15874.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15886.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15898.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15900.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15908.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15918.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15924.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15928.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15938.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15938.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15946.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15946.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15946.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15946.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 140,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1571
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15949,
+   "reserve_mib": 427,
+   "meets_512": false,
+   "used_at_ready_mib": 15859,
+   "growth_after_ready_mib": 90,
+   "reserve_at_ready_mib": 517,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15899,
+     "reserve_mib": 477
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15919,
+     "reserve_mib": 457
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15939,
+     "reserve_mib": 437
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15949,
+     "reserve_mib": 427
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15949,
+     "reserve_mib": 427
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -287,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377
+  }
+ },
+ "shapes": {
+  "DIAG-eager": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "launches": [
+    "DIAG-eager-a",
+    "DIAG-eager-b"
+   ],
+   "reserves": [
+    803,
+    807
+   ],
+   "selfcheck_reserves": [
+    524,
+    524
+   ],
+   "n_launches": 2,
+   "n_served": 2,
+   "reserve_min_mib": 803,
+   "reserve_max_mib": 807,
+   "passes": false,
+   "selfcheck_gap_max_mib": -279,
+   "selfcheck_within_tol": false
+  },
+  "P0": {
+   "sessions": 1,
+   "pool": 147456,
+   "max_context": 147456,
+   "split_tps": 0,
+   "launches": [
+    "P0-a",
+    "P0-b",
+    "P0-c"
+   ],
+   "reserves": [
+    473,
+    473,
+    473
+   ],
+   "selfcheck_reserves": [
+    116,
+    116,
+    116
+   ],
+   "n_launches": 3,
+   "n_served": 3,
+   "reserve_min_mib": 473,
+   "reserve_max_mib": 473,
+   "passes": false,
+   "selfcheck_gap_max_mib": -357,
+   "selfcheck_within_tol": false
+  },
+  "R1": {
+   "sessions": 3,
+   "pool": 114688,
+   "max_context": 65536,
+   "split_tps": 9,
+   "launches": [
+    "R1-a",
+    "R1-b",
+    "R1-c"
+   ],
+   "reserves": [
+    1975,
+    1987,
+    1967
+   ],
+   "selfcheck_reserves": [
+    1696,
+    1696,
+    1696
+   ],
+   "n_launches": 3,
+   "n_served": 3,
+   "reserve_min_mib": 1967,
+   "reserve_max_mib": 1987,
+   "passes": true,
+   "selfcheck_gap_max_mib": -271,
+   "selfcheck_within_tol": false
+  },
+  "R2": {
+   "sessions": 3,
+   "pool": 122880,
+   "max_context": 65536,
+   "split_tps": 9,
+   "launches": [
+    "R2-a",
+    "R2-b",
+    "R2-c"
+   ],
+   "reserves": [
+    1579,
+    1583,
+    1591
+   ],
+   "selfcheck_reserves": [
+    1308,
+    1308,
+    1308
+   ],
+   "n_launches": 3,
+   "n_served": 3,
+   "reserve_min_mib": 1579,
+   "reserve_max_mib": 1591,
+   "passes": true,
+   "selfcheck_gap_max_mib": -271,
+   "selfcheck_within_tol": false
+  },
+  "R3": {
+   "sessions": 3,
+   "pool": 98304,
+   "max_context": 65536,
+   "split_tps": 9,
+   "launches": [
+    "R3-a",
+    "R3-b",
+    "R3-c"
+   ],
+   "reserves": [
+    2767,
+    2759,
+    2745
+   ],
+   "selfcheck_reserves": [
+    2472,
+    2472,
+    2472
+   ],
+   "n_launches": 3,
+   "n_served": 3,
+   "reserve_min_mib": 2745,
+   "reserve_max_mib": 2767,
+   "passes": true,
+   "selfcheck_gap_max_mib": -273,
+   "selfcheck_within_tol": false
+  },
+  "R4": {
+   "sessions": 2,
+   "pool": 114688,
+   "max_context": 65536,
+   "split_tps": 9,
+   "launches": [
+    "R4-a",
+    "R4-b",
+    "R4-c"
+   ],
+   "reserves": [
+    2029,
+    2029,
+    2033
+   ],
+   "selfcheck_reserves": [
+    1724,
+    1724,
+    1724
+   ],
+   "n_launches": 3,
+   "n_served": 3,
+   "reserve_min_mib": 2029,
+   "reserve_max_mib": 2033,
+   "passes": true,
+   "selfcheck_gap_max_mib": -305,
+   "selfcheck_within_tol": false
+  },
+  "R5": {
+   "sessions": 3,
+   "pool": 131072,
+   "max_context": 65536,
+   "split_tps": 9,
+   "launches": [
+    "R5-a",
+    "R5-b",
+    "R5-c"
+   ],
+   "reserves": [
+    1197,
+    1199,
+    1217
+   ],
+   "selfcheck_reserves": [
+    920,
+    920,
+    920
+   ],
+   "n_launches": 3,
+   "n_served": 3,
+   "reserve_min_mib": 1197,
+   "reserve_max_mib": 1217,
+   "passes": true,
+   "selfcheck_gap_max_mib": -277,
+   "selfcheck_within_tol": false
+  },
+  "R6": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "launches": [
+    "R6-a",
+    "R6-b",
+    "R6-c"
+   ],
+   "reserves": [
+    803,
+    803,
+    831
+   ],
+   "selfcheck_reserves": [
+    528,
+    528,
+    528
+   ],
+   "n_launches": 3,
+   "n_served": 3,
+   "reserve_min_mib": 803,
+   "reserve_max_mib": 831,
+   "passes": true,
+   "selfcheck_gap_max_mib": -275,
+   "selfcheck_within_tol": false
+  },
+  "R7": {
+   "sessions": 3,
+   "pool": 147456,
+   "max_context": 65536,
+   "split_tps": 9,
+   "launches": [
+    "R7-a",
+    "R7-b",
+    "R7-c"
+   ],
+   "reserves": [
+    427,
+    425,
+    427
+   ],
+   "selfcheck_reserves": [
+    140,
+    140,
+    140
+   ],
+   "n_launches": 3,
+   "n_served": 3,
+   "reserve_min_mib": 425,
+   "reserve_max_mib": 427,
+   "passes": false,
+   "selfcheck_gap_max_mib": -285,
+   "selfcheck_within_tol": false
+  }
+ }
+}

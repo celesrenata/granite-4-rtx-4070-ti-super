@@ -1,0 +1,16 @@
+build rc=0
+== granite4-kernel-test (build-s1/engine/granite4-kernel-test)
+rc=0
+  tree verify [K5V4 P=12924]: 6 rows == path decodes; KV move + continue exact
+all device kernel tests passed
+== granite4-verify-gemv-test (build-s1/engine/granite4-verify-gemv-test)
+rc=0
+verify_gemv: PASS (4 tokens x 9 rows x 256 K)
+== granite4-skinny-test (build-s1/engine/granite4-skinny-test)
+rc=0
+skinny: all tests passed
+parity rc=0
+  pos 15: engine=13 (21.75) reference=430 (21.75) 0 ULP
+  pos 18: engine=1210 (22.5) reference=9193 (22.25) 2 ULP
+PARITY PASS (min-match 100.0%)
+DEV DONE 06:22:10

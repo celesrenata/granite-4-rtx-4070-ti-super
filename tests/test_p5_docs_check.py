@@ -1,0 +1,24 @@
+"""scripts/p5_0_docs_check.py: tag resolution, rounding, and failure on a missing path (also used for the P5.1 sources)."""
+from __future__ import annotations
+from scripts import p5_0_docs_check as dc
+
+SRC = {"s1iso": {"compare": {"A_vs_B": {"diverged": 0, "upper95": 0.0487}}, "arms": [{"label": "X", "n": 60}]}}
+
+
+def test_tag_matches_and_rounds():
+    n, errs = dc.check_text("0<!-- p5:s1iso:compare.A_vs_B.diverged --> and 4.9<!-- p5:s1iso:compare.A_vs_B.upper95 -->", SRC, "t")
+    assert n == 2 and len(errs) == 1 and "upper95" in errs[0]  # 0.0487 rounds to 0.0, the doc shows 4.9
+    n, errs = dc.check_text("0.05<!-- p5:s1iso:compare.A_vs_B.upper95 --> 60<!-- p5:s1iso:arms[label=X].n -->", SRC, "t")
+    assert n == 2 and errs == []
+
+
+def test_missing_path_and_source_are_errors():
+    _, errs = dc.check_text("1<!-- p5:s1iso:compare.nope -->", SRC, "t")
+    assert len(errs) == 1
+    _, errs = dc.check_text("1<!-- p5:s1mem:x -->", SRC, "t")
+    assert len(errs) == 1 and "unknown or missing source" in errs[0]
+
+
+def test_p5_1_sources_registered():
+    assert {"s1iso", "s1mem", "s1fc", "s1audit"} <= set(dc.SOURCES)
+    assert "docs/p5-1.md" in dc.DOCS

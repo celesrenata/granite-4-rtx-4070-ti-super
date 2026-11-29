@@ -1,0 +1,15 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used  14670.9 MiB  delta  +6460.0 MiB
+granite4: mem session 0                    used  14746.9 MiB  delta    +76.0 MiB
+granite4: mem session 1                    used  14760.9 MiB  delta    +14.0 MiB
+granite4: mem session 2                    used  14774.9 MiB  delta    +14.0 MiB
+granite4: mem warm-up 0                    used  14876.9 MiB  delta   +102.0 MiB
+granite4: mem warm-up 1                    used  14880.9 MiB  delta     +4.0 MiB
+granite4: mem warm-up 2                    used  14884.9 MiB  delta     +4.0 MiB
+granite4: mem self-check 0                 used  14884.9 MiB  delta     +0.0 MiB
+granite4: mem self-check 1                 used  14884.9 MiB  delta     +0.0 MiB
+granite4: mem self-check 2                 used  14884.9 MiB  delta     +0.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":false,"reserve_mib":1110,"card_total_mib":15995,"min_reserve_mib":0,"ms":1598}
+granite4: serve ready: 3 session(s) x 65536 positions, KV pool 139264 positions (2176 pages), main KV 6.31 GiB, draft KV 0.00 GiB
+granite4: mem after a request              used  14884.9 MiB  delta     +0.0 MiB

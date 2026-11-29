@@ -1,0 +1,310 @@
+{
+ "schema": "p5-1.s1.failclosed.v1",
+ "tests": {
+  "fc1-require-pool162000": {
+   "exit_code": 1,
+   "wall_s": 6,
+   "ready_line_printed": false,
+   "ready_line": null,
+   "ready_has_selfcheck": false,
+   "generated": null,
+   "selfcheck": null,
+   "refusal_message": "prefill scratch does not fit (needs about 97 MiB, 98 MiB free); G4_REQUIRE_PREFILL_SCRATCH=1 refuses the slow per-position fallback. Lower --kv-pool-tokens / --max-context / --sessions.",
+   "warning_printed": true
+  },
+  "fc10-R7-min256": {
+   "exit_code": 1,
+   "wall_s": 11,
+   "ready_line_printed": false,
+   "ready_line": null,
+   "ready_has_selfcheck": false,
+   "generated": null,
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 140,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 256,
+    "ms": 1570
+   },
+   "refusal_message": "startup self-check: reserve 140 MiB after a real prefill is below G4_MIN_RESERVE_MIB=256. Lower --kv-pool-tokens / --max-context / --sessions.",
+   "warning_printed": false
+  },
+  "fc11-R6-selfcheck-noeagle": {
+   "exit_code": 0,
+   "wall_s": 8,
+   "ready_line_printed": true,
+   "ready_line": "{\"ready\":true,\"max_context\":65536,\"sessions\":3,\"kv_pool_tokens\":139264,\"eagle\":false,\"selfcheck\":{\"prefill_ok\":true,\"tokens\":2049,\"sessions\":3,\"eagle\":false,\"reserve_mib\":1110,\"card_total_mib\":15995,\"min_reserve_mib\":0,\"ms\":1598}}",
+   "ready_has_selfcheck": true,
+   "generated": [
+    291,
+    198,
+    198,
+    74694,
+    198,
+    198,
+    334,
+    16533
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": false,
+    "reserve_mib": 1110,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 1598
+   },
+   "refusal_message": null,
+   "warning_printed": false
+  },
+  "fc2-unset-pool162000": {
+   "exit_code": 0,
+   "wall_s": 52,
+   "ready_line_printed": true,
+   "ready_line": "{\"ready\":true,\"max_context\":147456,\"sessions\":1,\"kv_pool_tokens\":162048,\"eagle\":false}",
+   "ready_has_selfcheck": false,
+   "generated": [
+    291,
+    13,
+    198,
+    198,
+    74694,
+    198,
+    198,
+    334
+   ],
+   "selfcheck": null,
+   "refusal_message": null,
+   "warning_printed": true
+  },
+  "fc3-selfcheck-unset-pool162000": {
+   "exit_code": 0,
+   "wall_s": 83,
+   "ready_line_printed": true,
+   "ready_line": "{\"ready\":true,\"max_context\":147456,\"sessions\":1,\"kv_pool_tokens\":162048,\"eagle\":false,\"selfcheck\":{\"prefill_ok\":true,\"tokens\":2049,\"sessions\":1,\"eagle\":false,\"reserve_mib\":94,\"card_total_mib\":15995,\"min_reserve_mib\":0,\"ms\":31163}}",
+   "ready_has_selfcheck": true,
+   "generated": [
+    291,
+    13,
+    198,
+    198,
+    74694,
+    198,
+    198,
+    334
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 1,
+    "eagle": false,
+    "reserve_mib": 94,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 31163
+   },
+   "refusal_message": null,
+   "warning_printed": true
+  },
+  "fc4-min100000": {
+   "exit_code": 1,
+   "wall_s": 11,
+   "ready_line_printed": false,
+   "ready_line": null,
+   "ready_has_selfcheck": false,
+   "generated": null,
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 528,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 100000,
+    "ms": 1574
+   },
+   "refusal_message": "startup self-check: reserve 528 MiB after a real prefill is below G4_MIN_RESERVE_MIB=100000. Lower --kv-pool-tokens / --max-context / --sessions.",
+   "warning_printed": false
+  },
+  "fc5-recommended-512": {
+   "exit_code": 0,
+   "wall_s": 12,
+   "ready_line_printed": true,
+   "ready_line": "{\"ready\":true,\"max_context\":65536,\"sessions\":3,\"kv_pool_tokens\":139264,\"eagle\":true,\"selfcheck\":{\"prefill_ok\":true,\"tokens\":2049,\"sessions\":3,\"eagle\":true,\"reserve_mib\":528,\"card_total_mib\":15995,\"min_reserve_mib\":512,\"ms\":1571}}",
+   "ready_has_selfcheck": true,
+   "generated": [
+    291,
+    198,
+    198,
+    74694,
+    198,
+    198,
+    334,
+    16533
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 528,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 512,
+    "ms": 1571
+   },
+   "refusal_message": null,
+   "warning_printed": false
+  },
+  "fc5b-min529": {
+   "exit_code": 1,
+   "wall_s": 11,
+   "ready_line_printed": false,
+   "ready_line": null,
+   "ready_has_selfcheck": false,
+   "generated": null,
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 528,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 529,
+    "ms": 1570
+   },
+   "refusal_message": "startup self-check: reserve 528 MiB after a real prefill is below G4_MIN_RESERVE_MIB=529. Lower --kv-pool-tokens / --max-context / --sessions.",
+   "warning_printed": false
+  },
+  "fc6-min-without-selfcheck": {
+   "exit_code": 1,
+   "wall_s": 9,
+   "ready_line_printed": false,
+   "ready_line": null,
+   "ready_has_selfcheck": false,
+   "generated": null,
+   "selfcheck": null,
+   "refusal_message": "G4_MIN_RESERVE_MIB needs G4_SELFCHECK_PREFILL=1 (the reserve is measured by the self-check)",
+   "warning_printed": false
+  },
+  "fc7-flags-unset": {
+   "exit_code": 0,
+   "wall_s": 10,
+   "ready_line_printed": true,
+   "ready_line": "{\"ready\":true,\"max_context\":65536,\"sessions\":3,\"kv_pool_tokens\":139264,\"eagle\":true}",
+   "ready_has_selfcheck": false,
+   "generated": [
+    291,
+    198,
+    198,
+    74694,
+    198,
+    198,
+    334,
+    16533
+   ],
+   "selfcheck": null,
+   "refusal_message": null,
+   "warning_printed": false
+  },
+  "fc7b-flags-unset-old-build": {
+   "exit_code": 0,
+   "wall_s": 10,
+   "ready_line_printed": true,
+   "ready_line": "{\"ready\":true,\"max_context\":65536,\"sessions\":3,\"kv_pool_tokens\":139264,\"eagle\":true}",
+   "ready_has_selfcheck": false,
+   "generated": [
+    291,
+    198,
+    198,
+    74694,
+    198,
+    198,
+    334,
+    16533
+   ],
+   "selfcheck": null,
+   "refusal_message": null,
+   "warning_printed": false
+  },
+  "fc8-selfcheck-29651": {
+   "exit_code": 0,
+   "wall_s": 42,
+   "ready_line_printed": true,
+   "ready_line": "{\"ready\":true,\"max_context\":65536,\"sessions\":3,\"kv_pool_tokens\":139264,\"eagle\":true,\"selfcheck\":{\"prefill_ok\":true,\"tokens\":29651,\"sessions\":3,\"eagle\":true,\"reserve_mib\":532,\"card_total_mib\":15995,\"min_reserve_mib\":0,\"ms\":31314}}",
+   "ready_has_selfcheck": true,
+   "generated": [
+    291,
+    198,
+    198,
+    74694,
+    198,
+    198,
+    334,
+    16533
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 29651,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 532,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 0,
+    "ms": 31314
+   },
+   "refusal_message": null,
+   "warning_printed": false
+  },
+  "fc9-production-shape-min256": {
+   "exit_code": 1,
+   "wall_s": 10,
+   "ready_line_printed": false,
+   "ready_line": null,
+   "ready_has_selfcheck": false,
+   "generated": null,
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 1,
+    "eagle": true,
+    "reserve_mib": 116,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 256,
+    "ms": 528
+   },
+   "refusal_message": "startup self-check: reserve 116 MiB after a real prefill is below G4_MIN_RESERVE_MIB=256. Lower --kv-pool-tokens / --max-context / --sessions.",
+   "warning_printed": false
+  }
+ },
+ "checks": {
+  "fc7_ready_line_equals_old_build": true,
+  "fc7_generated_equals_old_build": true,
+  "fc7_no_selfcheck_key": true,
+  "fc5_generated_equals_fc7": true,
+  "fc3_selfcheck_ms_over_fc9_selfcheck_ms": 59.0
+ },
+ "api_refusal": {
+  "request_http_codes": [
+   500,
+   500
+  ],
+  "request_error_codes": [
+   "engine_failed",
+   "engine_failed"
+  ],
+  "health_status": [
+   "ok",
+   "ok"
+  ],
+  "health_inference": [
+   "available",
+   "available"
+  ],
+  "engine_refusals_logged": 4,
+  "engine_selfchecks_logged": 4
+ }
+}

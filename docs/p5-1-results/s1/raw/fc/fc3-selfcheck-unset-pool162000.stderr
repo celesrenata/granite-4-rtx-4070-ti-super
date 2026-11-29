@@ -1,0 +1,10 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used  15730.9 MiB  delta  +7520.0 MiB
+granite4: mem session 0                    used  15896.9 MiB  delta   +166.0 MiB
+granite4: mem warm-up 0                    used  15900.9 MiB  delta     +4.0 MiB
+granite4: WARNING: prefill scratch (97 MiB) does not fit (94 MiB free); long prompts fall back to the per-position forward and will be very slow. Lower --kv-pool-tokens or --max-context.
+granite4: mem self-check 0                 used  15900.9 MiB  delta     +0.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":1,"eagle":false,"reserve_mib":94,"card_total_mib":15995,"min_reserve_mib":0,"ms":31163}
+granite4: serve ready: 1 session(s) x 147456 positions, KV pool 162048 positions (2532 pages), main KV 7.34 GiB, draft KV 0.00 GiB
+granite4: mem after a request              used  15900.9 MiB  delta     +0.0 MiB

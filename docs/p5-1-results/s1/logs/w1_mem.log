@@ -1,0 +1,174 @@
+##### 05:18:45 R1-a sessions=3 pool=114688 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+launch R1-a ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R1-a = 1975 MiB
+##### 05:20:45 R1-b sessions=3 pool=114688 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R1-a; gpu apps: 
+launch R1-b ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R1-b = 1987 MiB
+##### 05:22:45 R1-c sessions=3 pool=114688 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R1-b; gpu apps: 
+launch R1-c ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R1-c = 1967 MiB
+SHAPE R1 min_reserve=1967
+##### 05:24:45 R2-a sessions=3 pool=122880 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R1-c; gpu apps: 
+launch R2-a ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 601 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R2-a = 1579 MiB
+##### 05:26:45 R2-b sessions=3 pool=122880 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R2-a; gpu apps: 
+launch R2-b ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 601 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R2-b = 1583 MiB
+##### 05:28:46 R2-c sessions=3 pool=122880 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R2-b; gpu apps: 
+launch R2-c ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R2-c = 1591 MiB
+SHAPE R2 min_reserve=1579
+##### 05:30:46 R3-a sessions=3 pool=98304 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R2-c; gpu apps: 
+launch R3-a ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 601 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R3-a = 2767 MiB
+##### 05:32:46 R3-b sessions=3 pool=98304 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R3-a; gpu apps: 
+launch R3-b ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 601 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R3-b = 2759 MiB
+##### 05:34:47 R3-c sessions=3 pool=98304 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R3-b; gpu apps: 
+launch R3-c ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R3-c = 2745 MiB
+SHAPE R3 min_reserve=2745
+##### 05:36:47 R4-a sessions=2 pool=114688 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R3-c; gpu apps: 
+launch R4-a ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 744 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R4-a = 2029 MiB
+##### 05:39:16 R4-b sessions=2 pool=114688 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R4-a; gpu apps: 
+launch R4-b ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 744 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R4-b = 2029 MiB
+##### 05:41:45 R4-c sessions=2 pool=114688 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R4-b; gpu apps: 
+launch R4-c ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 747 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R4-c = 2033 MiB
+SHAPE R4 min_reserve=2029
+##### 05:44:14 P0-a sessions=1 pool=147456 maxctx=147456 
+stopped R4-c; gpu apps: 
+launch P0-a ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 909 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve P0-a = 473 MiB
+##### 05:47:16 P0-b sessions=1 pool=147456 maxctx=147456 
+stopped P0-a; gpu apps: 
+launch P0-b ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 911 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve P0-b = 473 MiB
+##### 05:50:18 P0-c sessions=1 pool=147456 maxctx=147456 
+stopped P0-b; gpu apps: 
+launch P0-c ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 911 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve P0-c = 473 MiB
+SHAPE P0 min_reserve=473
+##### 05:53:21 R5-a sessions=3 pool=131072 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped P0-c; gpu apps: 
+launch R5-a ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R5-a = 1197 MiB
+##### 05:55:21 R5-b sessions=3 pool=131072 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R5-a; gpu apps: 
+launch R5-b ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 601 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R5-b = 1199 MiB
+##### 05:57:21 R5-c sessions=3 pool=131072 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R5-b; gpu apps: 
+launch R5-c ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R5-c = 1217 MiB
+SHAPE R5 min_reserve=1197
+##### 05:59:22 R6-a sessions=3 pool=139264 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R5-c; gpu apps: 
+launch R6-a ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 603 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R6-a = 803 MiB
+##### 06:01:22 R6-b sessions=3 pool=139264 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R6-a; gpu apps: 
+launch R6-b ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R6-b = 803 MiB
+##### 06:03:23 R6-c sessions=3 pool=139264 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R6-b; gpu apps: 
+launch R6-c ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R6-c = 831 MiB
+SHAPE R6 min_reserve=803
+##### 06:05:23 R7-a sessions=3 pool=147456 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R6-c; gpu apps: 
+launch R7-a ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R7-a = 427 MiB
+##### 06:07:23 R7-b sessions=3 pool=147456 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R7-a; gpu apps: 
+launch R7-b ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"leng
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R7-b = 425 MiB
+##### 06:09:24 R7-c sessions=3 pool=147456 maxctx=65536 G4_ATTN_SPLIT_TPS=9
+stopped R7-b; gpu apps: 
+launch R7-c ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"lengt
+worst rc=0
+sampler stopped, 602 lines
+Terminated                 ./p5_1_mem_run.sh "$id-$rep" "$NEW" "$s" "$pool" "$mc" "${extra[@]}"
+reserve R7-c = 427 MiB
+SHAPE R7 min_reserve=425
+MEM DONE 06:11:24
+stopped R7-c; gpu apps: 

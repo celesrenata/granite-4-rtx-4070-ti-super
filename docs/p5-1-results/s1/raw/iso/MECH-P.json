@@ -1,0 +1,1 @@
+{"label": "MECH-P", "engine": "/root/p5-1-stage/build-s1/engine/granite4-infer", "engine_sha256": "45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d", "args": "serve --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --gpu 1 --max-context 65536 --sessions 1 --kv-pool-tokens 147456", "env": "G4_DRAFT_KV=4 G4_KV8=5 G4_ATTN_MAX_SPLITS=114"}
