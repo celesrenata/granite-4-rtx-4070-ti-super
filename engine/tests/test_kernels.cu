@@ -178,10 +178,7 @@ int attn_split(const std::uint16_t* q, const std::uint16_t* cache_k,
 // Same layout as prefill_gemm.h (this file declares the launchers itself).
 struct PrefillAttnOptions {
   int warps = 0;
-  bool contig = false;
   bool vec = false;
-  int short_warps = 0;
-  int short_depth = 0;
 };
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                       const std::uint16_t* cache_v, float scale, int Hq, int Hk, int d,
@@ -906,10 +903,9 @@ static void test_k5v4_attn_split_device() {
     cudaFree(p);
 }
 
-// P5.1 Stage 3a: every prefill-attention option (contiguous-page fast path, 16-byte loads, block
-// width, short/long dispatch) must give the SAME BITS as the default kernel, on a K5:V4 cache behind
-// a shuffled page table, with a ragged key count, a window, and one page whose rows are not
-// contiguous (the fast path must fall back for that tile).
+// P5.1 Stage 3a: every prefill-attention option (16-byte loads, block width) must give the SAME BITS
+// as the default kernel, on a K5:V4 cache behind a shuffled page table, with a ragged key count, a
+// window, and one page whose rows are not contiguous.
 static void test_prefill_attn_variants_device() {
   const int Hq = 8, Hk = 2, d = 128, stride = 4096, pages = stride / 64;
   Xorshift64 rng(0x35a1);
@@ -940,20 +936,16 @@ static void test_prefill_attn_variants_device() {
                         {"short chunk", 100, 77, 0, true, false}};
   struct Var { const char* name; granite4::PrefillAttnOptions o; };
   std::vector<Var> vars;
-  auto add = [&](const char* n, int w, bool ct, bool vc, int sw, int sd) {
+  auto add = [&](const char* n, int w, bool vc) {
     granite4::PrefillAttnOptions o;
-    o.warps = w; o.contig = ct; o.vec = vc; o.short_warps = sw; o.short_depth = sd;
+    o.warps = w; o.vec = vc;
     vars.push_back({n, o});
   };
-  add("contig", 0, true, false, 0, 0);
-  add("vec", 0, false, true, 0, 0);
-  add("contig+vec", 0, true, true, 0, 0);
-  add("warps4", 4, false, false, 0, 0);
-  add("warps16", 16, false, false, 0, 0);
-  add("warps4+contig+vec", 4, true, true, 0, 0);
-  add("warps16+contig+vec", 16, true, true, 0, 0);
-  add("short4 depth 1000", 0, false, false, 4, 1000);
-  add("short16 depth 3000", 0, true, true, 16, 3000);
+  add("vec", 0, true);
+  add("warps4", 4, false);
+  add("warps8", 8, false);
+  add("warps4+vec", 4, true);
+  add("warps8+vec", 8, true);
   for (const Case& cs : cases) {
     const int n = cs.base + cs.rows;
     std::vector<int> pt(n);

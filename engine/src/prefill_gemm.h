@@ -91,16 +91,12 @@ int prefill_rope_split_append_int4(const std::uint16_t* qkv, const float* cos_tb
 // int8/int4, the KV cache is read as int8/int4 codes + per-row scales
 // (cache_k8/cache_v8 [Hk][stride][d], cache_k4/cache_v4 [Hk][stride][d/2],
 // *_scale [Hk][stride]) and dequantized on load.
-// Prefill-attention kernel choices (P5.1 Stage 3a). Every field is a scheduling or load-path change
-// that leaves each output row's arithmetic unchanged (bit-identical outputs), and every default is
-// today's behaviour. prefill_attention reads these from the environment once when no options are
-// passed; the device tests and the A/B bench pass them explicitly.
+// Prefill-attention kernel choices (P5.1 Stage 3a). Each field leaves every output row's arithmetic
+// unchanged (bit-identical outputs) and defaults to today's behaviour. prefill_attention reads these
+// from the environment once when no options are passed; the device tests and the A/B bench pass them.
 struct PrefillAttnOptions {
-  int warps = 0;        // 0 = default choice; else 4, 8 or 16 warps per block (G4_PREFILL_ATTN_WARPS)
-  bool contig = false;  // G4_PREFILL_ATTN_CONTIG=1: skip per-row page-table loads on contiguous pages
-  bool vec = false;     // G4_PREFILL_ATTN_VEC=1: 16-byte K/V loads (KV4 / K5:V4 code kernels)
-  int short_warps = 0;  // G4_PREFILL_ATTN_SHORT_WARPS: block width when the chunk's key count
-  int short_depth = 0;  //   (base_pos + rows) <= G4_PREFILL_ATTN_SHORT_DEPTH; 0 = off
+  int warps = 0;     // 0 = default choice; else 4 or 8 warps per block (G4_PREFILL_ATTN_WARPS)
+  bool vec = false;  // G4_PREFILL_ATTN_VEC=1: 16-byte K/V loads (KV4 / K5:V4 code kernels)
 };
 PrefillAttnOptions prefill_attn_options_from_env();
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,

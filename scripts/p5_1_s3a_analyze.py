@@ -86,10 +86,31 @@ def micro_summary(path: Path, ref: str = "base") -> dict:
     return out
 
 
+def err_traces(path: Path) -> dict[int, dict]:
+    """id -> the engine's `granite4: req {...}` trace object, from a launch's stderr log (epoch-stamped lines)."""
+    out: dict[int, dict] = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            if "granite4: req {" in line:
+                d = json.loads(line[line.index("{"):])
+                out[int(d["id"])] = d
+    return out
+
+
 def read_e2e(raw: Path) -> dict[tuple[int, str], dict]:
+    """Launch records. The driver read the trace right after the reply and can race the engine's stderr line (a None
+    target_prefill_ms); those are filled from the launch's err.log, which the driver writes after the engine exits."""
     recs = {}
-    for f in sorted(raw.glob("r*-*.json")):
+    for f in sorted(p for p in raw.glob("r*-*.json") if not p.name.endswith(".config.json")):
         d = json.loads(f.read_text())
+        if any(q["target_prefill_ms"] is None for q in d["requests"]):
+            tr = err_traces(raw / f"{f.stem}.err.log")
+            for q in d["requests"]:
+                t = tr.get(q.get("id"))
+                if q["target_prefill_ms"] is None and t is not None:
+                    q.update({"target_prefill_ms": t.get("target_prefill_ms"), "prompt_tokens": t.get("prompt_tokens"),
+                              "target_prefix_matched": t.get("target_prefix_matched"), "eagle_catchup_ms": t.get("eagle_catchup_ms"),
+                              "trace_from_err_log": True})
         recs[(d["round"], d["arm"])] = d
     return recs
 
