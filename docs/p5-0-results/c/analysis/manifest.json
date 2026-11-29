@@ -1,0 +1,223 @@
+{
+ "runs": [
+  {
+   "label": "B9-G-c9",
+   "config": "production as run in B9 (2026-11-28 06:22Z, 3 repeats), stored",
+   "dataset": "c9",
+   "path": "/Users/celes/sources/celesrenata/bonsai-2.5-rtx-4070-ti-super/.worktrees/p5-0/benchmarks/b9/raw/G-c9.json"
+  },
+  {
+   "label": "B6-G-real50",
+   "config": "production as run in B6 (2026-11-28 00:57Z, 5 repeats), stored",
+   "dataset": "real50",
+   "path": [
+    "/Users/celes/sources/celesrenata/bonsai-2.5-rtx-4070-ti-super/.worktrees/p5-0/benchmarks/b6/raw/G-dev.json",
+    "/Users/celes/sources/celesrenata/bonsai-2.5-rtx-4070-ti-super/.worktrees/p5-0/benchmarks/b6/raw/G-heldout.json"
+   ]
+  },
+  {
+   "label": "P810live-c9",
+   "config": "production gen 810 stack, live :2701 (sessions 1, pool 147456, K5:V4, EAGLE r15long)",
+   "dataset": "c9",
+   "path": "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/P810live-c9.json"
+  },
+  {
+   "label": "P810live-real50",
+   "config": "production gen 810 stack, live :2701 (sessions 1, pool 147456, K5:V4, EAGLE r15long)",
+   "dataset": "real50",
+   "path": [
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/P810live-real50dev.json",
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/P810live-real50held.json"
+   ]
+  },
+  {
+   "label": "S810ctl-c9",
+   "config": "gen 810 engine, staging :2711, sessions 1 pool 32768, K5:V4, EAGLE r15long",
+   "dataset": "c9",
+   "path": "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810ctl-c9.json"
+  },
+  {
+   "label": "S810ctl-real50",
+   "config": "gen 810 engine, staging :2711, sessions 1 pool 32768, K5:V4, EAGLE r15long",
+   "dataset": "real50",
+   "path": [
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810ctl-real50dev.json",
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810ctl-real50held.json"
+   ]
+  },
+  {
+   "label": "S810bf16-c9",
+   "config": "as S810ctl with bf16 KV (G4_KV8 unset)",
+   "dataset": "c9",
+   "path": "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810bf16-c9.json"
+  },
+  {
+   "label": "S810bf16-real50",
+   "config": "as S810ctl with bf16 KV (G4_KV8 unset)",
+   "dataset": "real50",
+   "path": [
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810bf16-real50dev.json",
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810bf16-real50held.json"
+   ]
+  },
+  {
+   "label": "S810int8-c9",
+   "config": "as S810ctl with int8 KV (G4_KV8=1)",
+   "dataset": "c9",
+   "path": "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810int8-c9.json"
+  },
+  {
+   "label": "S810int8-real50",
+   "config": "as S810ctl with int8 KV (G4_KV8=1)",
+   "dataset": "real50",
+   "path": [
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810int8-real50dev.json",
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S810int8-real50held.json"
+   ]
+  },
+  {
+   "label": "S801-c9",
+   "config": "gen 801 stack (API+engine), deployed settings sessions 3 pool 147456 ctx 131072, K5:V4, r15long",
+   "dataset": "c9",
+   "path": "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S801-c9.json"
+  },
+  {
+   "label": "S801-real50",
+   "config": "gen 801 stack (API+engine), deployed settings sessions 3 pool 147456 ctx 131072, K5:V4, r15long",
+   "dataset": "real50",
+   "path": [
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S801-real50dev.json",
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S801-real50held.json"
+   ]
+  },
+  {
+   "label": "S793-c9",
+   "config": "gen 793 stack (API+engine), deployed settings sessions 3 pool 114688 ctx 65536, K5:V4, EAGLE r12",
+   "dataset": "c9",
+   "path": "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S793-c9.json"
+  },
+  {
+   "label": "S793-real50",
+   "config": "gen 793 stack (API+engine), deployed settings sessions 3 pool 114688 ctx 65536, K5:V4, EAGLE r12",
+   "dataset": "real50",
+   "path": [
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S793-real50dev.json",
+    "/Users/celes/sources/celesrenata/granite-4-rtx-4070-ti-super/.worktrees/p5-0/docs/p5-0-results/c/raw/S793-real50held.json"
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "name": "retest_c9: P810live minus B-era stored",
+   "a": "P810live-c9",
+   "b": "B9-G-c9"
+  },
+  {
+   "name": "staging_control_c9: S810ctl minus P810live (pool/sessions/launch)",
+   "a": "S810ctl-c9",
+   "b": "P810live-c9"
+  },
+  {
+   "name": "kv_c9: bf16 minus K5:V4 (S810)",
+   "a": "S810bf16-c9",
+   "b": "S810ctl-c9"
+  },
+  {
+   "name": "kv_c9: int8 minus K5:V4 (S810)",
+   "a": "S810int8-c9",
+   "b": "S810ctl-c9"
+  },
+  {
+   "name": "kv_c9: bf16 minus int8 (S810)",
+   "a": "S810bf16-c9",
+   "b": "S810int8-c9"
+  },
+  {
+   "name": "engine_c9: gen801 minus gen810 (deployed settings)",
+   "a": "S801-c9",
+   "b": "P810live-c9"
+  },
+  {
+   "name": "engine_c9: gen793 minus gen810 (deployed settings)",
+   "a": "S793-c9",
+   "b": "P810live-c9"
+  },
+  {
+   "name": "engine_c9: gen793 minus gen801",
+   "a": "S793-c9",
+   "b": "S801-c9"
+  },
+  {
+   "name": "retest_real50: P810live minus B-era stored",
+   "a": "P810live-real50",
+   "b": "B6-G-real50"
+  },
+  {
+   "name": "staging_control_real50: S810ctl minus P810live (pool/sessions/launch)",
+   "a": "S810ctl-real50",
+   "b": "P810live-real50"
+  },
+  {
+   "name": "kv_real50: bf16 minus K5:V4 (S810)",
+   "a": "S810bf16-real50",
+   "b": "S810ctl-real50"
+  },
+  {
+   "name": "kv_real50: int8 minus K5:V4 (S810)",
+   "a": "S810int8-real50",
+   "b": "S810ctl-real50"
+  },
+  {
+   "name": "kv_real50: bf16 minus int8 (S810)",
+   "a": "S810bf16-real50",
+   "b": "S810int8-real50"
+  },
+  {
+   "name": "engine_real50: gen801 minus gen810 (deployed settings)",
+   "a": "S801-real50",
+   "b": "P810live-real50"
+  },
+  {
+   "name": "engine_real50: gen793 minus gen810 (deployed settings)",
+   "a": "S793-real50",
+   "b": "P810live-real50"
+  },
+  {
+   "name": "engine_real50: gen793 minus gen801",
+   "a": "S793-real50",
+   "b": "S801-real50"
+  }
+ ],
+ "dataset_pairs": [
+  {
+   "name": "dataset: c9 minus real50 (P810live)",
+   "a": "P810live-c9",
+   "b": "P810live-real50"
+  },
+  {
+   "name": "dataset: c9 minus real50 (S810ctl)",
+   "a": "S810ctl-c9",
+   "b": "S810ctl-real50"
+  },
+  {
+   "name": "dataset: c9 minus real50 (S810bf16)",
+   "a": "S810bf16-c9",
+   "b": "S810bf16-real50"
+  },
+  {
+   "name": "dataset: c9 minus real50 (S810int8)",
+   "a": "S810int8-c9",
+   "b": "S810int8-real50"
+  },
+  {
+   "name": "dataset: c9 minus real50 (S801)",
+   "a": "S801-c9",
+   "b": "S801-real50"
+  },
+  {
+   "name": "dataset: c9 minus real50 (S793)",
+   "a": "S793-c9",
+   "b": "S793-real50"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "fp_by_c9_variant": {
+  "equal": {
+   "n_cases": 40,
+   "call_rate": 0.275,
+   "share_cases_never_flagged": 0.725,
+   "p_zero_of_3_cases_never_flagged": 0.381078125
+  },
+  "diffsubj": {
+   "n_cases": 40,
+   "call_rate": 0.45,
+   "share_cases_never_flagged": 0.55,
+   "p_zero_of_3_cases_never_flagged": 0.16637500000000005
+  },
+  "conv": {
+   "n_cases": 40,
+   "call_rate": 0.825,
+   "share_cases_never_flagged": 0.175,
+   "p_zero_of_3_cases_never_flagged": 0.005359374999999999
+  }
+ },
+ "risk": {
+  "c9_accuracy_by_label": {
+   "high": 0.7910447761194029,
+   "low": 0.8939393939393939,
+   "medium": 0.4925373134328358
+  },
+  "c9_reweighted_to_real50_mix": 0.8023518769787427,
+  "ci_low": 0.7412483039348712,
+  "ci_high": 0.8581184984170059,
+  "real50_mix": {
+   "high": 5,
+   "low": 4,
+   "medium": 1
+  },
+  "real50_observed": 0.5,
+  "real50_risk_cases": 10,
+  "note": "descriptive; the 10 real50 risk cases are one draw, so the observed value carries a wide interval (case-level in crossed.json)"
+ },
+ "real50_fp": {
+  "cases": {
+   "ct-3": 0.0,
+   "ct-7": 0.0,
+   "ct-8": 0.0
+  },
+  "n_calls": 18
+ }
+}
