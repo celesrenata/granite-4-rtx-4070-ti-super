@@ -165,6 +165,10 @@ if(GRANITE_ENABLE_CUDA)
   target_include_directories(granite4-attn-bench PRIVATE src)
   target_link_libraries(granite4-attn-bench PRIVATE granite4_static CUDA::cudart)
 
+  # P5.1 Stage 3a: same-harness A/B of the prefill-attention variants (GPU-event timed, output hashed).
+  add_executable(granite4-prefill-attn-bench src/prefill_attn_bench.cu)
+  target_include_directories(granite4-prefill-attn-bench PRIVATE src)
+  target_link_libraries(granite4-prefill-attn-bench PRIVATE granite4_static CUDA::cudart)
   # Standalone build of the fused-k verify GEMV (also linked into granite4,
   # where the batched verify forward uses it for the lm_head).
   add_executable(granite4-verify-gemv-test

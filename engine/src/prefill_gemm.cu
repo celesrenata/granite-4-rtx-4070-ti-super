@@ -1015,7 +1015,50 @@ __device__ __forceinline__ void pq_store(std::uint16_t (*Ks)[kPqP], std::uint16_
   }
 }
 
-template <bool Int8, bool K5, int W>
+// Page-aligned 16-byte loads (G4_PREFILL_ATTN_VEC=1, KV4 / K5:V4 only): one item is a position and
+// 32 dims, so a K nibble row segment (16 bytes), the V segment (16 bytes) and the K5 high-bit plane
+// segment (4 bytes) are one vector load each, split into the two 16-dim halves pq_store consumes.
+// The bytes and the halves are the ones the 8-byte path reads, so the tile contents are identical.
+template <bool K5>
+__device__ __forceinline__ void pq_load_vec(PqRaw& a, PqRaw& b, int row, int q,
+                                            const std::uint8_t* k4, const std::uint8_t* v4,
+                                            const float* ksc, const float* vsc) {
+  if (q == 0) {
+    a.sk = ksc[row];
+    a.sv = vsc[row];
+  }
+  const std::size_t kb = K5 ? static_cast<std::size_t>(row) * dev::kK5RowBytes + q * 16
+                            : static_cast<std::size_t>(row) * 64 + q * 16;
+  const uint4 kr = *reinterpret_cast<const uint4*>(k4 + kb);
+  const uint4 vr = *reinterpret_cast<const uint4*>(v4 + static_cast<std::size_t>(row) * 64 + q * 16);
+  a.k.x = kr.x;
+  a.k.y = kr.y;
+  b.k.x = kr.z;
+  b.k.y = kr.w;
+  a.v.x = vr.x;
+  a.v.y = vr.y;
+  b.v.x = vr.z;
+  b.v.y = vr.w;
+  if (K5) {
+    const std::uint32_t hb = *reinterpret_cast<const std::uint32_t*>(
+        k4 + static_cast<std::size_t>(row) * dev::kK5RowBytes + dev::kK5NibbleBytes + q * 4);
+    a.hib = hb & 0xffffu;
+    b.hib = hb >> 16;
+  }
+}
+// One warp validates that the 64 table entries of the tile starting at j0 are consecutive arena
+// rows (a full KV page is contiguous) and returns the first row in `base`. Entries at or beyond
+// kv_end are not read; j0 < kv_end always holds for a tile that is loaded.
+__device__ __forceinline__ bool tile_rows_contiguous(const int* __restrict__ d_pt, int j0,
+                                                     int kv_end, int lane, int& base) {
+  const int j1 = j0 + lane, j2 = j0 + 32 + lane;
+  const int v1 = j1 < kv_end ? d_pt[j1] : 0;
+  const int v2 = j2 < kv_end ? d_pt[j2] : 0;
+  base = __shfl_sync(0xffffffffu, v1, 0);
+  return __all_sync(0xffffffffu, (j1 >= kv_end || v1 == base + lane) &&
+                                     (j2 >= kv_end || v2 == base + 32 + lane));
+}
+template <bool Int8, bool K5, int W, bool Contig = false, bool Vec = false>
 __global__ void __launch_bounds__(W * 32)
     prefill_attention_q_kernel(const std::uint16_t* __restrict__ q_rot, float scale, int Hq,
                                int base_pos, int rows, int stride, std::uint16_t* __restrict__ out,
@@ -1080,16 +1123,33 @@ __global__ void __launch_bounds__(W * 32)
   const float* const ksc = k_scale + static_cast<std::size_t>(hkv) * stride;
   const float* const vsc = v_scale + static_cast<std::size_t>(hkv) * stride;
 
-  PqRaw raw[kItems];
-  bool rv[kItems];
+  constexpr bool kVec = Vec && !Int8;
+  constexpr int kItemsV = (KT * 4 + W * 32 - 1) / (W * 32);  // vector items: (position, 32 dims)
+  constexpr int kRaw = kVec ? kItemsV : kItems;
+  PqRaw raw[kRaw], raw2[kVec ? kItemsV : 1];
+  bool rv[kRaw];
   auto load_tile = [&](int j0) {
+    int tile_row0 = 0;
+    const bool contig =
+        Contig && d_pt != nullptr && tile_rows_contiguous(d_pt, j0, kv_end, lane, tile_row0);
+    if constexpr (kVec) {
 #pragma unroll
-    for (int i = 0; i < kItems; ++i) {
-      const int it = threadIdx.x + i * W * 32;
-      const int j = j0 + (it >> 3);
-      rv[i] = j < kv_end;
-      const int row = rv[i] ? (d_pt != nullptr ? d_pt[j] : j) : 0;
-      pq_load<Int8, K5>(raw[i], row, rv[i], it & 7, k8, v8, k4, v4, ksc, vsc);
+      for (int i = 0; i < kItemsV; ++i) {
+        const int it = threadIdx.x + i * W * 32;
+        const int j = j0 + (it >> 2);
+        rv[i] = it < KT * 4 && j < kv_end;
+        const int row = rv[i] ? (contig ? tile_row0 + (j - j0) : (d_pt != nullptr ? d_pt[j] : j)) : 0;
+        if (rv[i]) pq_load_vec<K5>(raw[i], raw2[i], row, it & 3, k4, v4, ksc, vsc);
+      }
+    } else {
+#pragma unroll
+      for (int i = 0; i < kItems; ++i) {
+        const int it = threadIdx.x + i * W * 32;
+        const int j = j0 + (it >> 3);
+        rv[i] = j < kv_end;
+        const int row = rv[i] ? (contig ? tile_row0 + (j - j0) : (d_pt != nullptr ? d_pt[j] : j)) : 0;
+        pq_load<Int8, K5>(raw[i], row, rv[i], it & 7, k8, v8, k4, v4, ksc, vsc);
+      }
     }
   };
   const int j_first = window > 0 ? (max(0, base_pos + p0 + 1 - window) / KT) * KT : 0;
@@ -1097,10 +1157,21 @@ __global__ void __launch_bounds__(W * 32)
   const int mj = lane >> 3, mr = lane & 7;
   for (int j0 = j_first; j0 < kv_end; j0 += KT) {
     __syncthreads();  // the previous tile's readers are done
+    if constexpr (kVec) {
 #pragma unroll
-    for (int i = 0; i < kItems; ++i) {
-      const int it = threadIdx.x + i * W * 32;
-      pq_store<Int8, K5>(Ks, Vs, ksc_s, vsc_s, it >> 3, it & 7, raw[i], rv[i]);
+      for (int i = 0; i < kItemsV; ++i) {
+        const int it = threadIdx.x + i * W * 32;
+        if (it < KT * 4) {
+          pq_store<Int8, K5>(Ks, Vs, ksc_s, vsc_s, it >> 2, 2 * (it & 3), raw[i], rv[i]);
+          pq_store<Int8, K5>(Ks, Vs, ksc_s, vsc_s, it >> 2, 2 * (it & 3) + 1, raw2[i], rv[i]);
+        }
+      }
+    } else {
+#pragma unroll
+      for (int i = 0; i < kItems; ++i) {
+        const int it = threadIdx.x + i * W * 32;
+        pq_store<Int8, K5>(Ks, Vs, ksc_s, vsc_s, it >> 3, it & 7, raw[i], rv[i]);
+      }
     }
     __syncthreads();
     if (j0 + KT < kv_end) load_tile(j0 + KT);
@@ -1389,13 +1460,34 @@ int prefill_rope_split_append_k5v4(const std::uint16_t* qkv, const float* cos_tb
   G4_PF_CHECK();
   return 0;
 }
+PrefillAttnOptions prefill_attn_options_from_env() {
+  PrefillAttnOptions o;
+  auto warps = [](const char* name) {
+    const char* e = std::getenv(name);
+    if (e == nullptr) return 0;
+    const int v = std::atoi(e);
+    return v == 4 || v == 8 || v == 16 ? v : 0;
+  };
+  auto flag = [](const char* name) {
+    const char* e = std::getenv(name);
+    return e != nullptr && e[0] == '1';
+  };
+  o.warps = warps("G4_PREFILL_ATTN_WARPS");
+  o.contig = flag("G4_PREFILL_ATTN_CONTIG");
+  o.vec = flag("G4_PREFILL_ATTN_VEC");
+  o.short_warps = warps("G4_PREFILL_ATTN_SHORT_WARPS");
+  const char* sd = std::getenv("G4_PREFILL_ATTN_SHORT_DEPTH");
+  o.short_depth = sd != nullptr ? std::max(0, std::atoi(sd)) : 0;
+  return o;
+}
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                       const std::uint16_t* cache_v, float scale, int Hq, int Hk, int d,
                       int base_pos, int rows, int stride, std::uint16_t* out,
                       const std::int8_t* cache_k8, const std::int8_t* cache_v8,
                       const float* k_scale, const float* v_scale, bool int8,
                       const std::uint8_t* cache_k4, const std::uint8_t* cache_v4,
-                      bool int4, const int* d_pt, bool k5, int window) {
+                      bool int4, const int* d_pt, bool k5, int window,
+                      const PrefillAttnOptions* opts) {
   if (q_rot == nullptr || out == nullptr || !std::isfinite(scale) || Hk <= 0 ||
       Hq % Hk != 0 || rows <= 0 || base_pos < 0 || stride < base_pos + rows ||
       d != 128 || Hq / Hk != 4 ||
@@ -1414,11 +1506,11 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
   // amortize it over twice the queries (KV8 30k prefill: -7% vs 4); the bf16
   // fill is a plain copy and 4 warps keep more blocks resident (+3% vs 8).
   // G4_PREFILL_ATTN_WARPS=4|8 overrides (A/B).
-  static const int forced = [] {
-    const char* e = std::getenv("G4_PREFILL_ATTN_WARPS");
-    return e == nullptr ? 0 : (e[0] == '4' ? 4 : (e[0] == '8' ? 8 : 0));
-  }();
-  const int warps = forced != 0 ? forced : ((int8 || int4) ? 8 : 4);
+  static const PrefillAttnOptions env_opts = prefill_attn_options_from_env();
+  const PrefillAttnOptions& op = opts != nullptr ? *opts : env_opts;
+  const int forced = op.warps;
+  const int shortw = op.short_depth > 0 && base_pos + rows <= op.short_depth ? op.short_warps : 0;
+  const int warps = shortw != 0 ? shortw : forced != 0 ? forced : ((int8 || int4) ? 8 : 4);
   static const bool codes = [] {
     const char* e = std::getenv("G4_PREFILL_ATTN_CODES");
     return e == nullptr || e[0] != '0';
@@ -1428,37 +1520,55 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
     constexpr int kPosPerBlock = Wn * (16 / 4);
     const dim3 grid(static_cast<unsigned>((rows + kPosPerBlock - 1) / kPosPerBlock),
                     static_cast<unsigned>(Hk));
-    if (codes && int8)
-      prefill_attention_q_kernel<true, false, Wn><<<grid, Wn * 32>>>(
-          q_rot, scale, Hq, base_pos, rows, stride, out, cache_k8, cache_v8, k_scale, v_scale,
-          nullptr, nullptr, d_pt, window);
-    else if (codes && int4 && k5)
-      prefill_attention_q_kernel<false, true, Wn><<<grid, Wn * 32>>>(
-          q_rot, scale, Hq, base_pos, rows, stride, out, nullptr, nullptr, k_scale, v_scale,
-          cache_k4, cache_v4, d_pt, window);
-    else if (codes && int4)
-      prefill_attention_q_kernel<false, false, Wn><<<grid, Wn * 32>>>(
-          q_rot, scale, Hq, base_pos, rows, stride, out, nullptr, nullptr, k_scale, v_scale,
-          cache_k4, cache_v4, d_pt, window);
-    else if (int8)
+    const bool ct = op.contig, vc = op.vec;
+    auto q_launch = [&](auto i8, auto k5t, auto ctt, auto vct) {
+      prefill_attention_q_kernel<decltype(i8)::value, decltype(k5t)::value, Wn,
+                                 decltype(ctt)::value, decltype(vct)::value>
+          <<<grid, Wn * 32>>>(q_rot, scale, Hq, base_pos, rows, stride, out,
+                              int8 ? cache_k8 : nullptr, int8 ? cache_v8 : nullptr, k_scale,
+                              v_scale, int8 ? nullptr : cache_k4, int8 ? nullptr : cache_v4, d_pt,
+                              window);
+    };
+    using T = std::true_type;
+    using F = std::false_type;
+    if (codes && (int8 || int4)) {
+      if (int8) {  // Vec does not apply to the int8 kernel (its loads are already 16 bytes)
+        if (ct) q_launch(T{}, F{}, T{}, F{}); else q_launch(T{}, F{}, F{}, F{});
+      } else if (k5) {
+        if (ct && vc) q_launch(F{}, T{}, T{}, T{});
+        else if (ct) q_launch(F{}, T{}, T{}, F{});
+        else if (vc) q_launch(F{}, T{}, F{}, T{});
+        else q_launch(F{}, T{}, F{}, F{});
+      } else {
+        if (ct && vc) q_launch(F{}, F{}, T{}, T{});
+        else if (ct) q_launch(F{}, F{}, T{}, F{});
+        else if (vc) q_launch(F{}, F{}, F{}, T{});
+        else q_launch(F{}, F{}, F{}, F{});
+      }
+    }
+    else if constexpr (Wn <= 8) {  // the dequantizing and bf16 kernels are not built at 16 warps
+      if (int8)
       prefill_attention_kernel<128, 4, true, false, Wn><<<grid, Wn * 32>>>(
           q_rot, cache_k, cache_v, scale, Hq, base_pos, rows, stride, out, cache_k8,
           cache_v8, k_scale, v_scale, nullptr, nullptr, d_pt, window);
-    else if (int4 && k5)
+      else if (int4 && k5)
       prefill_attention_kernel<128, 4, false, true, Wn, true><<<grid, Wn * 32>>>(
           q_rot, cache_k, cache_v, scale, Hq, base_pos, rows, stride, out, nullptr,
           nullptr, k_scale, v_scale, cache_k4, cache_v4, d_pt, window);
-    else if (int4)
+      else if (int4)
       prefill_attention_kernel<128, 4, false, true, Wn><<<grid, Wn * 32>>>(
           q_rot, cache_k, cache_v, scale, Hq, base_pos, rows, stride, out, nullptr,
           nullptr, k_scale, v_scale, cache_k4, cache_v4, d_pt, window);
-    else
+      else
       prefill_attention_kernel<128, 4, false, false, Wn><<<grid, Wn * 32>>>(
           q_rot, cache_k, cache_v, scale, Hq, base_pos, rows, stride, out, nullptr,
           nullptr, nullptr, nullptr, nullptr, nullptr, d_pt, window);
+    }
   };
   if (warps == 4)
     launch(std::integral_constant<int, 4>{});
+  else if (warps == 16 && codes && (int8 || int4))
+    launch(std::integral_constant<int, 16>{});
   else
     launch(std::integral_constant<int, 8>{});
   G4_PF_CHECK();
