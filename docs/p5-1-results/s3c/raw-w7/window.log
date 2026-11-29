@@ -1,0 +1,66 @@
+{
+ "schema": "bonsai.b5.host-state.v1",
+ "utc": "2026-11-29T18:17:20Z",
+ "granite4_rtx": {
+  "is_active": "active",
+  "main_pid": "1609566",
+  "health": {
+   "status": "ok",
+   "inference": "available",
+   "model": "granite-4.2-8b",
+   "gpu_target": "sm_89",
+   "version": "v1"
+  },
+  "granite4_infer_mib": 15860
+ },
+ "compute_apps": [
+  "1609623, /nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer, 15860 MiB"
+ ],
+ "bonsai_units": "",
+ "system_profile": "system-810-link",
+ "nixos_generation_path": "/nix/store/m3056j8p9qfnr9p9x5c4yy39a078g4v9-nixos-system-gremlin-1-26.11.20261121.2786a2a",
+ "xid_count_in_kernel_log": 0,
+ "etc_nixos_touched": false,
+ "nixos_rebuild_run": false
+}
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+p5_1_s3b_ckpt_check.sh: line 9: raw/s3c3/ckpt-before.txt: No such file or directory
+cat: raw/s3c3/ckpt-before.txt: No such file or directory
+== device tests 18:17:40
+granite4-kernel-test rc=0
+all device kernel tests passed
+granite4-verify-gemv-test rc=0
+verify_gemv: PASS (4 tokens x 9 rows x 256 K)
+granite4-skinny-test rc=0
+skinny: all tests passed
+bit-identical lines: 57
+  fp8 w8a8 gemm [M=49 N=2048 K=4096 f32 no ws] rel RMS vs host regranite4: KV arena does not fit this context (rows 192 < max_pos 193 or shape mismatch)
+  fp8 w8a8 gemm [M=49 N=2048 K=4096 f32 split-K ws] rel RMS vs host reference 7.430e-05
+  fp8 w8a8 gemm [M=70 N=2048 K=4096 f32 no ws] rel RMS vs host reference 7.471e-05
+  fp8 w8a8 gemm [M=70 N=2048 K=4096 f32 split-K ws] rel RMS vs host reference 7.471e-05
+  fp8 w8a8 gemm [M=130 N=2048 K=4096 f32 no ws] rel RMS vs host reference 7.460e-05
+  fp8 w8a8 gemm [M=130 N=2048 K=4096 f32 split-K ws] rel RMS vs host reference 7.460e-05
+  fp8 w8a8 gemm [M=49 N=1024 K=12800 residual no ws] rel RMS vs host reference 3.076e-04
+  fp8 w8a8 gemm [M=49 N=1024 K=12800 residual split-K ws] rel RMS vs host reference 3.076e-04
+  fp8 w8a8 gemm [M=70 N=1024 K=12800 residual no ws] rel RMS vs host reference 2.791e-04
+  fp8 w8a8 gemm [M=70 N=1024 K=12800 residual split-K ws] rel RMS vs host reference 2.791e-04
+  fp8 w8a8 gemm [M=130 N=1024 K=12800 residual no ws] rel RMS vs host reference 3.053e-04
+  fp8 w8a8 gemm [M=130 N=1024 K=12800 residual split-K ws] rel RMS vs host reference 3.053e-04
+== P4 default stack 18:17:50
+rc=0
+== P4 fp8 18:19:34
+rc=0
+== e2e 18:20:21
+rc=0
+== task 18:34:49
+rc=0
+== parity 18:43:15
+parity default rc=0
+parity fp8 rc=0
+p5_1_s3b_ckpt_check.sh: line 9: raw/s3c3/ckpt-after.txt: No such file or directory
+cat: raw/s3c3/ckpt-after.txt: No such file or directory
+== end 18:43:28
+end ok: granite4-rtx active, inference available
+W7 done 18:44:36
