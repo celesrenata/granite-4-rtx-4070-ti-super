@@ -2,6 +2,7 @@
 """P5.1 Stage 3b raw-result analysis (stdlib only). Protocol: docs/p5-1-protocols/s3b-prefill-gemm-PROTOCOL-2026-11-29.md
   p5_1_s3b_analyze.py micro BENCH.jsonl OUT.json [REF]    paired GEMM micro A/B of granite4-prefill-gemm-bench output (sections 2, 3)
   p5_1_s3b_analyze.py e2e   RAW_DIR OUT.json [REF]        paired end-to-end A/B of r<round>-<arm>.json launch records (sections 2, 3)
+  p5_1_s3b_analyze.py breakdown BENCH.jsonl OUT.json [REF] descriptive per-GEMM-group times (--breakdown run)
   p5_1_s3b_analyze.py task  RAW_DIR OUT.json [REF]        measured 32K task (32,768-token prompt + 256 tokens) wall time and tasks/GPU-h
   p5_1_s3b_analyze.py mem   RAW_DIR OUT.json [REF]        self-check reserve per arm from m<n>-<arm>.json records (section 6)
   p5_1_s3b_analyze.py ncu   OUT.json LABEL=RAW.csv ...    descriptive ncu summary of the prefill GEMM kernels (one csv per arm)
@@ -96,6 +97,23 @@ def e2e_summary(raw: Path, ref: str = "base") -> dict:
         rs = [r for r in rounds if (r, "default3a") in recs and (r, ref) in recs and s3a.launch_prefill(recs[(r, "default3a")]) and s3a.launch_prefill(recs[(r, ref)])]
         if rs:
             out["ref_vs_default3a"] = s3a.imp_stats([1.0 - s3a.launch_prefill(recs[(r, ref)]) / s3a.launch_prefill(recs[(r, "default3a")]) for r in rs])
+    return out
+
+
+def breakdown_summary(path: Path, ref: str = "base") -> dict:
+    """Descriptive per-group GPU time of one pass (an event pair around every GEMM group; perturbs timing, not an A/B)."""
+    arms = {}
+    for line in path.read_text().splitlines():
+        if line.startswith("{"):
+            d = json.loads(line)
+            if d["kind"] == "breakdown":
+                arms[d["arm"]] = {k: v for k, v in d.items() if k.endswith("_ms")}
+    out = {"schema": "p5-1.s3b.breakdown.v1", "source": str(path), "ref": ref, "arms": {}}
+    for a, g in arms.items():
+        e = {"groups_ms": g, "total_ms": sum(g.values())}
+        if a != ref and ref in arms:
+            e["group_imp_pct_vs_ref"] = {k: 100.0 * (1.0 - v / arms[ref][k]) for k, v in g.items()}
+        out["arms"][a] = e
     return out
 
 
@@ -205,7 +223,7 @@ def ncu_summary(specs: list[str]) -> dict:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) < 3 or argv[1] not in ("micro", "e2e", "task", "mem", "ncu", "dev", "p4", "p4s1", "parity"):
+    if len(argv) < 3 or argv[1] not in ("micro", "breakdown", "e2e", "task", "mem", "ncu", "dev", "p4", "p4s1", "parity"):
         print(__doc__)
         return 2
     mode = argv[1]
@@ -214,7 +232,7 @@ def main(argv: list[str]) -> int:
     else:
         src, dst = Path(argv[2]), Path(argv[3])
         ref = argv[4] if len(argv) > 4 else "base"
-        res = {"micro": lambda: micro_summary(src, ref), "e2e": lambda: e2e_summary(src, ref), "mem": lambda: mem_summary(src, ref), "task": lambda: task_summary(src, ref),
+        res = {"micro": lambda: micro_summary(src, ref), "e2e": lambda: e2e_summary(src, ref), "mem": lambda: mem_summary(src, ref), "task": lambda: task_summary(src, ref), "breakdown": lambda: breakdown_summary(src, ref),
                "dev": lambda: s3a.dev_summary(src), "p4": lambda: s3a.p4_summary(src), "parity": lambda: s3a.parity_summary(src),
                "p4s1": lambda: s3a.p4_vs_stage1(src, Path(argv[4]))}[mode]()
     dst.parent.mkdir(parents=True, exist_ok=True)

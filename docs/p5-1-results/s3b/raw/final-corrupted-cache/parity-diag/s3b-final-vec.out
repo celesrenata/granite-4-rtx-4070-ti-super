@@ -1,0 +1,6 @@
+prompt: 'The capital of France is'
+prompt ids: [791, 6864, 315, 9822, 374]
+teacher-forced: 23/24 within 2 bf16 ULP (95.8%); exact top-1 22/24
+  pos 15: engine=13 (21.875) reference=430 (21.875) 0 ULP
+  pos 18: engine=1210 (22.625) reference=9193 (22.25) 3 ULP
+PARITY FAIL (min-match 100.0%)

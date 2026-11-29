@@ -1,0 +1,117 @@
+{
+ "round": 2,
+ "pos": 4,
+ "arm": "alias",
+ "env": {
+  "G4_PREFILL_ATTN_VEC": "1",
+  "G4_PREFILL_ALIAS": "1"
+ },
+ "ready_s": 8.6,
+ "requests": [
+  {
+   "idx": 0,
+   "id": 1,
+   "generated": [
+    271,
+    198,
+    334,
+    53380,
+    39397,
+    68063,
+    198,
+    12,
+    5560,
+    1595,
+    14711,
+    220,
+    16,
+    15254,
+    1742,
+    70552
+   ],
+   "target_prefill_ms": 190.845,
+   "prompt_tokens": 1024,
+   "target_prefix_matched": 0,
+   "eagle_catchup_ms": 6.746
+  },
+  {
+   "idx": 40,
+   "id": 2,
+   "generated": [
+    198,
+    198,
+    334,
+    60302,
+    68063,
+    198,
+    12,
+    5560,
+    5219,
+    1405,
+    3284,
+    320,
+    68,
+    198,
+    198,
+    334
+   ],
+   "target_prefill_ms": 10971.149,
+   "prompt_tokens": 32768,
+   "target_prefix_matched": 0,
+   "eagle_catchup_ms": 331.866
+  },
+  {
+   "idx": 41,
+   "id": 3,
+   "generated": [
+    271,
+    198,
+    29815,
+    389,
+    279,
+    3984,
+    1495,
+    11,
+    3350,
+    264,
+    64694,
+    12399,
+    315,
+    279,
+    1925,
+    3585
+   ],
+   "target_prefill_ms": 10990.338,
+   "prompt_tokens": 32768,
+   "target_prefix_matched": 0,
+   "eagle_catchup_ms": 332.68
+  },
+  {
+   "idx": 42,
+   "id": 4,
+   "generated": [
+    198,
+    198,
+    334,
+    9290,
+    68063,
+    8442,
+    1005,
+    2038,
+    505,
+    279,
+    3984,
+    1495,
+    13,
+    3234,
+    539,
+    24499
+   ],
+   "target_prefill_ms": 10997.067,
+   "prompt_tokens": 32768,
+   "target_prefix_matched": 0,
+   "eagle_catchup_ms": 332.661
+  }
+ ],
+ "rc": 0
+}

@@ -1,0 +1,18 @@
+== device tests 13:37:52
+granite4-kernel-test rc=1
+  tree verify [K5V4 P=12924]: 6 rows == path decodes; KV move + continue exact
+granite4-verify-gemv-test rc=0
+verify_gemv: PASS (4 tokens x 9 rows x 256 K)
+granite4-skinny-test rc=0
+skinny: all tests passed
+bit-identical lines: 122
+== micro identity 13:37:56
+rc=0
+== breakdown 13:49:43
+rc=0
+== ncu 13:50:48
+ncu base rc=0
+ncu fuse rc=0
+ncu bm128 rc=0
+ncu st3 rc=0
+W5 phase 1 done 13:51:54

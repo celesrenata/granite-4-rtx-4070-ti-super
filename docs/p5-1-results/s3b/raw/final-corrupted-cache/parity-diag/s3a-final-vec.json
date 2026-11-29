@@ -1,0 +1,61 @@
+{
+  "n_ref": 24,
+  "matched": 23,
+  "rate": 0.9583333333333334,
+  "exact": 22,
+  "exact_rate": 0.9166666666666666,
+  "misses": [
+    {
+      "position": 15,
+      "engine": 13,
+      "reference": 430,
+      "engine_logit": 21.875,
+      "reference_logit": 21.875,
+      "ulps": 0
+    },
+    {
+      "position": 18,
+      "engine": 1210,
+      "reference": 9193,
+      "engine_logit": 22.625,
+      "reference_logit": 22.25,
+      "ulps": 3
+    }
+  ],
+  "ref": [
+    12366,
+    1210,
+    198,
+    198,
+    4071,
+    279,
+    7754,
+    2795,
+    25,
+    330,
+    2675,
+    527,
+    264,
+    11190,
+    18328,
+    430,
+    11263,
+    11470,
+    9193,
+    1664,
+    1210,
+    2100,
+    584,
+    2011
+  ],
+  "prompt": "The capital of France is",
+  "prompt_ids": [
+    791,
+    6864,
+    315,
+    9822,
+    374
+  ],
+  "min_match": 1.0,
+  "pass": false
+}

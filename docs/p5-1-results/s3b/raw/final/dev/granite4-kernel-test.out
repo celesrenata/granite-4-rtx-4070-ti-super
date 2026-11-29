@@ -1,0 +1,92 @@
+  kv8 worst abs error = 1.0000 of a half step (bound 1.0)
+  kv4 worst abs error = 1.0000 of a half step (bound 1.0)
+  kv4 split-KV attention: max |delta| = 0.02283
+  k5v4 append: bad K rows 0, bad V bytes 0, bad scales 0, clobbered 0
+  k5v4 attention: max |delta| vs dequantized bf16 = 0.01172; mean |err| vs original: K5V4 0.01152, K4V4 0.01639
+  k5v4 prefill attention: max |delta| vs dequantized bf16 = 0.00195
+  k5v4 prefill append: V mismatches 0, K elements outside one quantization step 0
+  prefill attention variant [identity table] vec: bit-identical
+  prefill attention variant [identity table] warps4: bit-identical
+  prefill attention variant [identity table] warps8: bit-identical
+  prefill attention variant [identity table] warps4+vec: bit-identical
+  prefill attention variant [identity table] warps8+vec: bit-identical
+  prefill attention variant [shuffled pages, ragged] vec: bit-identical
+  prefill attention variant [shuffled pages, ragged] warps4: bit-identical
+  prefill attention variant [shuffled pages, ragged] warps8: bit-identical
+  prefill attention variant [shuffled pages, ragged] warps4+vec: bit-identical
+  prefill attention variant [shuffled pages, ragged] warps8+vec: bit-identical
+  prefill attention variant [shuffled, broken page] vec: bit-identical
+  prefill attention variant [shuffled, broken page] warps4: bit-identical
+  prefill attention variant [shuffled, broken page] warps8: bit-identical
+  prefill attention variant [shuffled, broken page] warps4+vec: bit-identical
+  prefill attention variant [shuffled, broken page] warps8+vec: bit-identical
+  prefill attention variant [window] vec: bit-identical
+  prefill attention variant [window] warps4: bit-identical
+  prefill attention variant [window] warps8: bit-identical
+  prefill attention variant [window] warps4+vec: bit-identical
+  prefill attention variant [window] warps8+vec: bit-identical
+  prefill attention variant [short chunk] vec: bit-identical
+  prefill attention variant [short chunk] warps4: bit-identical
+  prefill attention variant [short chunk] warps8: bit-identical
+  prefill attention variant [short chunk] warps4+vec: bit-identical
+  prefill attention variant [short chunk] warps8+vec: bit-identical
+  prefill gemm variant [M=17 no ws residual] bm128: bit-identical
+  prefill gemm variant [M=17 no ws f32] bm128: bit-identical
+  prefill gemm variant [M=17 split-K ws residual] bm128: bit-identical
+  prefill gemm variant [M=17 split-K ws f32] bm128: bit-identical
+  prefill gemm variant [M=48 no ws residual] bm128: bit-identical
+  prefill gemm variant [M=48 no ws f32] bm128: bit-identical
+  prefill gemm variant [M=48 split-K ws residual] bm128: bit-identical
+  prefill gemm variant [M=48 split-K ws f32] bm128: bit-identical
+  prefill gemm variant [M=49 no ws residual] bm128: bit-identical
+  prefill gemm variant [M=49 no ws f32] bm128: bit-identical
+  prefill gemm variant [M=49 split-K ws residual] bm128: bit-identical
+  prefill gemm variant [M=49 split-K ws f32] bm128: bit-identical
+  prefill gemm variant [M=70 no ws residual] bm128: bit-identical
+  prefill gemm variant [M=70 no ws f32] bm128: bit-identical
+  prefill gemm variant [M=70 split-K ws residual] bm128: bit-identical
+  prefill gemm variant [M=70 split-K ws f32] bm128: bit-identical
+  prefill gemm variant [M=512 no ws residual] bm128: bit-identical
+  prefill gemm variant [M=512 no ws f32] bm128: bit-identical
+  prefill gemm variant [M=512 split-K ws residual] bm128: bit-identical
+  prefill gemm variant [M=512 split-K ws f32] bm128: bit-identical
+  chunk grid [O projection-like N=H K=H] 1x1024 rows vs 2x512 rows: bit-identical (0 of 4194304 elements differ)
+  chunk grid [O projection-like N=H K=H] 1x1024 rows vs 4x256 rows: not bit-identical (split-K plan depends on M; expected) (1252 of 4194304 elements differ)
+  chunk grid [gate|up-like N=2I K=H] 1x1024 rows vs 2x512 rows: bit-identical (0 of 26214400 elements differ)
+  chunk grid [gate|up-like N=2I K=H] 1x1024 rows vs 4x256 rows: bit-identical (0 of 26214400 elements differ)
+  prefill attention: max |delta| = 0.00391
+  split attention: maxgranite4: KV arena does not fit this context (rows 192 < max_pos 193 or shape mismatch)
+granite4: KV arena does not fit this context (rows 192 < max_pos 193 or shape mismatch)
+granite4: KV arena does not fit this context (rows 192 < max_pos 193 or shape mismatch)
+granite4: KV arena does not fit this context (rows 192 < max_pos 193 or shape mismatch)
+ |delta| = 0.00098
+  attn window [bf16 W=333]: split vs reference 0.00195, prefill vs reference 0.00195
+  attn window [KV4 W=333]: split vs reference 0.00195, prefill vs reference 0.00195
+  paged attention: contiguous vs fused max |delta| = 0.00098
+  shared arena [bf16]: 2 interleaved sessions (15872 logits each) bit-identical to private caches
+  shared arena [KV8]: 2 interleaved sessions (15872 logits each) bit-identical to private caches
+  shared arena [KV4]: 2 interleaved sessions (15872 logits each) bit-identical to private caches
+  shared arena [K5V4]: 2 interleaved sessions (15872 logits each) bit-identical to private caches
+  attn_split rows: multi-row == single-row (bf16/KV8/KV4/K5V4, R=2/7/13, paged)
+  attn_split groups: 2 sequences x 4/5 rows grouped == per-row (bf16/KV8/KV4/K5V4)
+  decode multi [bf16]: 2 sessions x 9 steps bit-identical to solo decode
+  decode multi [KV8]: 2 sessions x 9 steps bit-identical to solo decode
+  decode multi [KV4]: 2 sessions x 9 steps bit-identical to solo decode
+  decode multi [K5V4]: 2 sessions x 9 steps bit-identical to solo decode
+  tree verify [bf16 P=17]: 6 rows == path decodes; KV move + continue exact
+  tree verify [KV8 P=17]: 6 rows == path decodes; KV move + continue exact
+  tree verify [KV4 P=17]: 6 rows == path decodes; KV move + continue exact
+  tree verify [K5V4 P=17]: 6 rows == path decodes; KV move + continue exact
+  tree verify [bf16 P=62]: 6 rows == path decodes; KV move + continue exact
+  tree verify [KV8 P=62]: 6 rows == path decodes; KV move + continue exact
+  tree verify [KV4 P=62]: 6 rows == path decodes; KV move + continue exact
+  tree verify [K5V4 P=62]: 6 rows == path decodes; KV move + continue exact
+  tree verify [bf16 P=12861]: 6 rows == path decodes; KV move + continue exact
+  tree verify [KV8 P=12861]: 6 rows == path decodes; KV move + continue exact
+  tree verify [KV4 P=12861]: 6 rows == path decodes; KV move + continue exact
+  tree verify [K5V4 P=12861]: 6 rows == path decodes; KV move + continue exact
+  tree verify [bf16 P=12924]: 6 rows == path decodes; KV move + continue exact
+  tree verify [KV8 P=12924]: 6 rows == path decodes; KV move + continue exact
+  tree verify [KV4 P=12924]: 6 rows == path decodes; KV move + continue exact
+  tree verify [K5V4 P=12924]: 6 rows == path decodes; KV move + continue exact
+all device kernel tests passed

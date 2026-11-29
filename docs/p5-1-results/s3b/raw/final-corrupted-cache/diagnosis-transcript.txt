@@ -1,0 +1,39 @@
+Stage 3b W5: diagnosis of the phase 4 parity failure (gremlin-1, 2026-11-29, about 16:30-16:50 UTC).
+Commands run by hand over ssh; stdout copied verbatim from the terminal (these lines are not otherwise saved on the host).
+
+1. parity_gate.py teacher-forced, same flags as phase 4 (outputs in parity-diag/*.out):
+s3a-final-noenv rc=1 teacher-forced: 23/24 within 2 bf16 ULP (95.8%); exact top-1 22/24
+s3a-final-noenv-2 rc=1 teacher-forced: 23/24 within 2 bf16 ULP (95.8%); exact top-1 22/24
+s3b-final-noenv rc=1 teacher-forced: 23/24 within 2 bf16 ULP (95.8%); exact top-1 22/24
+s3b-final-noenv-2 rc=1 teacher-forced: 23/24 within 2 bf16 ULP (95.8%); exact top-1 22/24
+s3b-dev-noenv rc=1 teacher-forced: 23/24 within 2 bf16 ULP (95.8%); exact top-1 22/24
+s3b-final-vec rc=1 teacher-forced: 23/24 within 2 bf16 ULP (95.8%); exact top-1 22/24
+s3a-final-vec rc=1 teacher-forced: 23/24 within 2 bf16 ULP (95.8%); exact top-1 22/24
+(build-s3a-final/engine/granite4-infer sha256 a143e2b8..., the binary that passed 24/24 in W4 at 13:15 UTC)
+production engine /nix/store/v5zd4gdz...-granite4-engine-cuda-0.0.1: rc=1, 23/24, exact 22/24 (parity-diag/prod810.out)
+
+2. forward logits sha256 (first 16 hex) of the teacher-forced token list, build-s3a-final:
+a 182cc88a7fe3b5ee / b 182cc88a7fe3b5ee / after-skinny 182cc88a7fe3b5ee / CUDA_LAUNCH_BLOCKING=1 182cc88a7fe3b5ee
+2026-11-04 engine (/opt/granite4-rtx-4070-ti-super/resume-engine -> /nix/store/8i2nhryr...-granite4-engine-cuda-0.0.1) 182cc88a7fe3b5ee   -> deterministic, every binary, so not the code under test
+
+3. isolation prompt idx 0 (1,024 tokens), 16 tokens, production shape, G4_PREFILL_ATTN_VEC=1 (recheck.py), before the eviction:
+build-s3b-dev False [271, 29815, 389, 279, 3984, 1495, 11, 3350] [271, 198, 334, 53380, 39397, 68063, 198, 12]
+build-s3a-final False [271, 29815, 389, 279, 3984, 1495, 11, 3350] [271, 198, 334, 53380, 39397, 68063, 198, 12]
+build-s3b-final False [271, 29815, 389, 279, 3984, 1495, 11, 3350] [271, 198, 334, 53380, 39397, 68063, 198, 12]
+(second list = the same request in phase 2 e2e, raw/e2e/r0-base.json)
+
+4. checkpoint shards, sha256 of a normal (page-cache) read vs an O_DIRECT read (dd iflag=direct bs=16M):
+model-00001-of-00004.safetensors cache=7ffb8d0eb140e746 disk=baed4f3128d1f2e3
+model-00002-of-00004.safetensors cache=69e7a59b810f4c02 disk=69e7a59b810f4c02
+model-00003-of-00004.safetensors cache=c2c52fd2baa6ec50 disk=c2c52fd2baa6ec50
+model-00004-of-00004.safetensors cache=0dfcc074193c1cb8 disk=0dfcc074193c1cb8
+
+5. posix_fadvise(POSIX_FADV_DONTNEED) on shard 1 only (clean, read-only pages; nothing written), then:
+after evict cache=baed4f3128d1f2e3 disk=baed4f3128d1f2e3
+second cached read baed4f3128d1f2e3
+
+6. after the eviction (recheck.py again; parity-diag/recheck-*.out.log are from this second run):
+build-s3b-dev True / build-s3a-final True / build-s3b-final True  [271, 198, 334, 53380, 39397, 68063, 198, 12]
+production engine parity_gate: rc=0, 24/24 within 2 bf16 ULP, exact top-1 21/24 (parity-diag/prod810-after-evict.out)
+
+dmesg: 0 NVRM Xid lines; no MCE/EDAC error lines (igen6_edac loaded). The cause of the page-cache difference was not found.

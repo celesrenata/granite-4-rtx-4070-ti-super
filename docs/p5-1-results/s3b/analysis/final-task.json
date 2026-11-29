@@ -1,0 +1,87 @@
+{
+ "schema": "p5-1.s3b.task.v1",
+ "source": "docs/p5-1-results/s3b/raw/final/task",
+ "ref": "base",
+ "arms": {
+  "base": {
+   "rounds": 5,
+   "median_wall_s": 14.8883,
+   "wall_s_by_round": {
+    "0": 14.8862,
+    "1": 14.8885,
+    "2": 14.8883,
+    "3": 14.8894,
+    "4": 14.8801
+   },
+   "median_prefill_ms": 10995.417,
+   "median_decode_ms": 3548.851,
+   "tasks_per_gpu_hour": 241.80060853153148,
+   "tokens_equal_ref": true,
+   "engine_rc": [
+    0
+   ]
+  },
+  "default3a": {
+   "rounds": 5,
+   "median_wall_s": 15.4797,
+   "wall_s_by_round": {
+    "0": 15.4785,
+    "1": 15.4902,
+    "2": 15.4769,
+    "3": 15.4959,
+    "4": 15.4797
+   },
+   "median_prefill_ms": 11584.242,
+   "median_decode_ms": 3549.91,
+   "tasks_per_gpu_hour": 232.5626465629179,
+   "tokens_equal_ref": true,
+   "engine_rc": [
+    0
+   ],
+   "imp": {
+    "n": 5,
+    "median_imp": -0.040295428122122834,
+    "ci_lo": -0.04073367630663438,
+    "ci_hi": -0.03953439949490556,
+    "half_width": 0.0005996384058644111,
+    "min": -0.04073367630663438,
+    "max": -0.03953439949490556,
+    "median_imp_pct": -4.029542812212283,
+    "ci_lo_pct": -4.073367630663438,
+    "ci_hi_pct": -3.953439949490556
+   },
+   "tasks_per_gpu_hour_gain_pct": -3.820487477147483
+  },
+  "stack": {
+   "rounds": 5,
+   "median_wall_s": 14.4468,
+   "wall_s_by_round": {
+    "0": 14.4455,
+    "1": 14.4518,
+    "2": 14.4499,
+    "3": 14.4425,
+    "4": 14.4468
+   },
+   "median_prefill_ms": 10566.553,
+   "median_decode_ms": 3549.228,
+   "tasks_per_gpu_hour": 249.19013207077,
+   "tokens_equal_ref": true,
+   "engine_rc": [
+    0
+   ],
+   "imp": {
+    "n": 5,
+    "median_imp": 0.02944594077228424,
+    "ci_lo": 0.029119427960833666,
+    "ci_hi": 0.03001464128843334,
+    "half_width": 0.0004476066637998377,
+    "min": 0.029119427960833666,
+    "max": 0.03001464128843334,
+    "median_imp_pct": 2.944594077228424,
+    "ci_lo_pct": 2.9119427960833666,
+    "ci_hi_pct": 3.001464128843334
+   },
+   "tasks_per_gpu_hour_gain_pct": 3.056040091923462
+  }
+ }
+}

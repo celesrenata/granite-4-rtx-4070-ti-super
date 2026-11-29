@@ -1,0 +1,8 @@
+1795962624.055232 granite4: serve ready: 1 session(s) x 147456 positions, KV pool 147456 positions (2304 pages), main KV 6.68 GiB, draft KV 0.15 GiB
+1795962624.056279 granite4: WARNING: prefill scratch (351 MiB) does not fit (232 MiB free); long prompts fall back to the per-position forward and will be very slow. Lower --kv-pool-tokens or --max-context.
+1795962639.362467 granite4: sched {"ev":"dec","t_us":1795962639362396,"ids":[1]}
+1795962639.381946 granite4: sched {"ev":"dec","t_us":1795962639381931,"ids":[1]}
+1795962639.401460 granite4: sched {"ev":"dec","t_us":1795962639401448,"ids":[1]}
+1795962639.421152 granite4: sched {"ev":"dec","t_us":1795962639421121,"ids":[1]}
+1795962639.438563 granite4: req {"id":1,"session":0,"prompt_tokens":1024,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":1024,"draft_tokens_recomputed":1024,"tokenize_ms":null,"queue_ms":0.224,"target_prefill_ms":15255.600,"eagle_catchup_ms":31.270,"decode_ms":95.517,"evicted_pages":0,"generated_tokens":16,"prompt_tps":66.986,"eagle_rounds":5,"eagle_proposed":56,"eagle_accepted":10,"eagle_committed":15}
+1795962639.438614 granite4: sched {"ev":"dec","t_us":1795962639438544,"ids":[1]}
