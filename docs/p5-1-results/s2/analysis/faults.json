@@ -1,0 +1,146 @@
+{
+ "F1": {
+  "test": "F1",
+  "cancel_reply": "cancelled",
+  "cancel_log": "granite4: cancel id=2 session=1 written=0 head=0 pool_pages=0 busy=0",
+  "post_state_ok": true,
+  "pf_events_before_cancel": 5,
+  "decoder_equals_ref": true,
+  "rerun_equals_ref": true,
+  "rerun_target_prefix_matched": 0,
+  "engine_rc": 0,
+  "pass": true
+ },
+ "F2e": {
+  "test": "F2e",
+  "cancel_reply": "cancelled",
+  "cancel_log": "granite4: cancel id=2 session=1 written=0 head=0 pool_pages=0 busy=0",
+  "post_state_ok": true,
+  "other_equals_ref": true,
+  "resent_equals_ref": true,
+  "resent_target_prefix_matched": 0,
+  "engine_rc": 0,
+  "pass": true
+ },
+ "F2p": {
+  "test": "F2p",
+  "cancel_reply": "cancelled",
+  "cancel_log": "granite4: cancel id=2 session=1 written=0 head=-1 pool_pages=0 busy=0",
+  "post_state_ok": false,
+  "other_equals_ref": true,
+  "resent_equals_ref": true,
+  "resent_target_prefix_matched": 0,
+  "engine_rc": 0,
+  "pass": false
+ },
+ "F3": {
+  "test": "F3",
+  "cancel_reply": "cancelled",
+  "queued_log": [
+   "granite4: cancel id=2 queued (dropped before admit)"
+  ],
+  "first_equals_ref": true,
+  "follow_equals_ref": true,
+  "pf_events_for_cancelled": 0,
+  "trace_for_cancelled": null,
+  "engine_rc": 0,
+  "pass": true
+ },
+ "F5": {
+  "test": "F5",
+  "failed_reply": "injected OOM at prefill step 3 (G4_FAULT_INJECT)",
+  "decoder_equals_ref": true,
+  "followup_equals_ref": true,
+  "followup_target_prefix_matched": 0,
+  "engine_rc": 0,
+  "pass": true
+ },
+ "F5b": {
+  "test": "F5b",
+  "equals_ref": true,
+  "engine_rc": 0,
+  "pass": true
+ },
+ "F6r": {
+  "test": "F6r",
+  "fit_equal_ref": {
+   "30": true,
+   "31": true,
+   "32": true,
+   "40": true
+  },
+  "oversize_reply": "error: prompt + max_tokens exceeds the context (65536)",
+  "deferrals_logged": 56,
+  "evicted_pages_while_running": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alive_after": true,
+  "probe_ok": true,
+  "engine_rc": 0,
+  "pass": true
+ },
+ "F7": {
+  "test": "F7",
+  "cancel_reply": "cancelled",
+  "equal_ref": {
+   "conv0": true,
+   "conv2": true,
+   "conv1_resent": false
+  },
+  "cross_equal": {
+   "conv0_eq_conv1_ref": false,
+   "conv2_eq_conv0_ref": false
+  },
+  "engine_rc": 0,
+  "pass": false
+ },
+ "F7c": {
+  "test": "F7c",
+  "conv0_equals_ref": true,
+  "resumed_conv1_equals_F7_resent": true,
+  "resumed_conv1_equals_cold_ref": false,
+  "resumed_target_prefix_matched": 8005,
+  "engine_rc": 0,
+  "pass": true
+ },
+ "F8": {
+  "test": "F8",
+  "equals_ref": true,
+  "extra_reply_lines": 0,
+  "cancel_log_lines": 0,
+  "engine_rc": 0,
+  "pass": true
+ },
+ "F4": {
+  "test": "F4",
+  "a": {
+   "abandon_outcome": "abandoned: TimeoutError",
+   "abandon_epoch_end": 1795944919.5641131,
+   "cancel_lines": [
+    "granite4: cancel id=3 session=2 written=0 head=0 pool_pages=0 busy=0"
+   ],
+   "cancel_after_close_s": 0.31967592239379883,
+   "big_request_completed": false,
+   "big_generated_tokens": null,
+   "probe_after_status": 200,
+   "probe_after_equals_before": true,
+   "health": "ok"
+  },
+  "b": {
+   "abandon_outcome": "abandoned: TimeoutError",
+   "abandon_epoch_end": 1795944978.3571496,
+   "cancel_lines": [],
+   "cancel_after_close_s": null,
+   "big_request_completed": true,
+   "big_generated_tokens": 128,
+   "probe_after_status": 200,
+   "probe_after_equals_before": true,
+   "health": "ok"
+  },
+  "pass": true
+ },
+ "all_pass": false
+}

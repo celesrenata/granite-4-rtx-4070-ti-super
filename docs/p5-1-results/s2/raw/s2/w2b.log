@@ -1,0 +1,128 @@
+##### 09:04:21 stall arm S3
+launch S3 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big S3 trial-1: 200 11.85s pt=31999 ct=8
+  stall decoder0 S3 trial-1: 200 33.42s pt=47 ct=2500
+  stall decoder1 S3 trial-1: 200 33.50s pt=47 ct=2500
+  stall big S3 trial0: 200 11.88s pt=31998 ct=8
+  stall decoder1 S3 trial0: 200 33.37s pt=46 ct=2500
+  stall decoder0 S3 trial0: 200 33.50s pt=46 ct=2500
+  stall big S3 trial1: 200 11.84s pt=31998 ct=8
+  stall decoder0 S3 trial1: 200 33.35s pt=46 ct=2500
+  stall decoder1 S3 trial1: 200 33.43s pt=46 ct=2500
+  stall big S3 trial2: 200 11.90s pt=31998 ct=8
+  stall decoder1 S3 trial2: 200 33.37s pt=46 ct=2500
+  stall decoder0 S3 trial2: 200 33.52s pt=46 ct=2500
+  stall big S3 trial3: 200 11.89s pt=31998 ct=8
+  stall decoder1 S3 trial3: 200 33.46s pt=46 ct=2500
+  stall decoder0 S3 trial3: 200 33.50s pt=46 ct=2500
+  stall big S3 trial4: 200 11.85s pt=31998 ct=8
+  stall decoder0 S3 trial4: 200 33.38s pt=46 ct=2500
+  stall decoder1 S3 trial4: 200 33.40s pt=46 ct=2500
+stopped S3; gpu apps: 
+##### 09:08:04 stall arm C1024
+launch C1024 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big C1024 trial-1: 200 12.46s pt=32000 ct=8
+  stall decoder1 C1024 trial-1: 200 33.42s pt=48 ct=2500
+  stall decoder0 C1024 trial-1: 200 33.55s pt=48 ct=2500
+  stall big C1024 trial0: 200 12.44s pt=31999 ct=8
+  stall decoder1 C1024 trial0: 200 33.43s pt=47 ct=2500
+  stall decoder0 C1024 trial0: 200 33.51s pt=47 ct=2500
+  stall big C1024 trial1: 200 12.46s pt=31999 ct=8
+  stall decoder1 C1024 trial1: 200 33.49s pt=47 ct=2500
+  stall decoder0 C1024 trial1: 200 33.61s pt=47 ct=2500
+  stall big C1024 trial2: 200 12.46s pt=31999 ct=8
+  stall decoder0 C1024 trial2: 200 33.33s pt=47 ct=2500
+  stall decoder1 C1024 trial2: 200 33.42s pt=47 ct=2500
+  stall big C1024 trial3: 200 12.46s pt=31999 ct=8
+  stall decoder0 C1024 trial3: 200 33.38s pt=47 ct=2500
+  stall decoder1 C1024 trial3: 200 33.50s pt=47 ct=2500
+  stall big C1024 trial4: 200 12.47s pt=31999 ct=8
+  stall decoder1 C1024 trial4: 200 33.51s pt=47 ct=2500
+  stall decoder0 C1024 trial4: 200 33.59s pt=47 ct=2500
+stopped C1024; gpu apps: 
+##### 09:11:48 stall arm C512
+launch C512 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big C512 trial-1: 200 13.03s pt=31999 ct=8
+  stall decoder0 C512 trial-1: 200 33.55s pt=47 ct=2500
+  stall decoder1 C512 trial-1: 200 33.61s pt=47 ct=2500
+  stall big C512 trial0: 200 13.01s pt=31998 ct=8
+  stall decoder0 C512 trial0: 200 33.39s pt=46 ct=2500
+  stall decoder1 C512 trial0: 200 33.42s pt=46 ct=2500
+  stall big C512 trial1: 200 13.01s pt=31998 ct=8
+  stall decoder0 C512 trial1: 200 33.41s pt=46 ct=2500
+  stall decoder1 C512 trial1: 200 33.42s pt=46 ct=2500
+  stall big C512 trial2: 200 13.01s pt=31998 ct=8
+  stall decoder1 C512 trial2: 200 33.40s pt=46 ct=2500
+  stall decoder0 C512 trial2: 200 33.74s pt=46 ct=2500
+  stall big C512 trial3: 200 13.04s pt=31998 ct=8
+  stall decoder1 C512 trial3: 200 33.36s pt=46 ct=2500
+  stall decoder0 C512 trial3: 200 33.44s pt=46 ct=2500
+  stall big C512 trial4: 200 13.01s pt=31998 ct=8
+  stall decoder1 C512 trial4: 200 33.35s pt=46 ct=2500
+  stall decoder0 C512 trial4: 200 33.49s pt=46 ct=2500
+stopped C512; gpu apps: 
+##### 09:15:32 stall arm C2048
+launch C2048 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big C2048 trial-1: 200 12.15s pt=32000 ct=8
+  stall decoder1 C2048 trial-1: 200 33.42s pt=48 ct=2500
+  stall decoder0 C2048 trial-1: 200 33.69s pt=48 ct=2500
+  stall big C2048 trial0: 200 12.18s pt=31999 ct=8
+  stall decoder0 C2048 trial0: 200 33.48s pt=47 ct=2500
+  stall decoder1 C2048 trial0: 200 33.54s pt=47 ct=2500
+  stall big C2048 trial1: 200 12.18s pt=31999 ct=8
+  stall decoder1 C2048 trial1: 200 33.43s pt=47 ct=2500
+  stall decoder0 C2048 trial1: 200 33.49s pt=47 ct=2500
+  stall big C2048 trial2: 200 12.13s pt=31999 ct=8
+  stall decoder0 C2048 trial2: 200 33.47s pt=47 ct=2500
+  stall decoder1 C2048 trial2: 200 33.53s pt=47 ct=2500
+  stall big C2048 trial3: 200 12.14s pt=31999 ct=8
+  stall decoder1 C2048 trial3: 200 33.36s pt=47 ct=2500
+  stall decoder0 C2048 trial3: 200 33.51s pt=47 ct=2500
+  stall big C2048 trial4: 200 12.16s pt=31999 ct=8
+  stall decoder0 C2048 trial4: 200 33.46s pt=47 ct=2500
+  stall decoder1 C2048 trial4: 200 33.65s pt=47 ct=2500
+stopped C2048; gpu apps: 
+##### 09:19:15 stall arm S3p
+launch S3p ready in 5s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big S3p trial-1: 200 11.65s pt=32000 ct=8
+  stall decoder1 S3p trial-1: 200 50.66s pt=48 ct=2500
+  stall decoder0 S3p trial-1: 200 50.79s pt=48 ct=2500
+  stall big S3p trial0: 200 11.65s pt=31999 ct=8
+  stall decoder0 S3p trial0: 200 50.65s pt=47 ct=2500
+  stall decoder1 S3p trial0: 200 50.78s pt=47 ct=2500
+  stall big S3p trial1: 200 11.65s pt=31999 ct=8
+  stall decoder0 S3p trial1: 200 50.66s pt=47 ct=2500
+  stall decoder1 S3p trial1: 200 50.79s pt=47 ct=2500
+  stall big S3p trial2: 200 11.65s pt=31999 ct=8
+  stall decoder0 S3p trial2: 200 50.66s pt=47 ct=2500
+  stall decoder1 S3p trial2: 200 50.78s pt=47 ct=2500
+  stall big S3p trial3: 200 11.66s pt=31999 ct=8
+  stall decoder0 S3p trial3: 200 50.68s pt=47 ct=2500
+  stall decoder1 S3p trial3: 200 50.81s pt=47 ct=2500
+  stall big S3p trial4: 200 11.64s pt=31999 ct=8
+  stall decoder0 S3p trial4: 200 50.65s pt=47 ct=2500
+  stall decoder1 S3p trial4: 200 50.78s pt=47 ct=2500
+stopped S3p; gpu apps: 
+##### 09:24:40 stall arm C1024p
+launch C1024p ready in 5s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big C1024p trial-1: 200 15.52s pt=32001 ct=8
+  stall decoder0 C1024p trial-1: 200 50.71s pt=49 ct=2500
+  stall decoder1 C1024p trial-1: 200 50.84s pt=49 ct=2500
+  stall big C1024p trial0: 200 15.44s pt=32000 ct=8
+  stall decoder0 C1024p trial0: 200 50.62s pt=48 ct=2500
+  stall decoder1 C1024p trial0: 200 50.75s pt=48 ct=2500
+  stall big C1024p trial1: 200 15.44s pt=32000 ct=8
+  stall decoder0 C1024p trial1: 200 50.62s pt=48 ct=2500
+  stall decoder1 C1024p trial1: 200 50.75s pt=48 ct=2500
+  stall big C1024p trial2: 200 15.44s pt=32000 ct=8
+  stall decoder0 C1024p trial2: 200 50.63s pt=48 ct=2500
+  stall decoder1 C1024p trial2: 200 50.75s pt=48 ct=2500
+  stall big C1024p trial3: 200 15.44s pt=32000 ct=8
+  stall decoder0 C1024p trial3: 200 50.62s pt=48 ct=2500
+  stall decoder1 C1024p trial3: 200 50.75s pt=48 ct=2500
+  stall big C1024p trial4: 200 15.44s pt=32000 ct=8
+  stall decoder1 C1024p trial4: 200 50.62s pt=48 ct=2500
+  stall decoder0 C1024p trial4: 200 50.75s pt=48 ct=2500
+stopped C1024p; gpu apps: 
+##### 09:30:04 F4 F4a
+launch F4a ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok

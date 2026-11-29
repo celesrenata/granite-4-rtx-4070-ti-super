@@ -93,3 +93,70 @@ def test_audit_offsets(tmp_path):
     assert (r["growth_min_mib"], r["growth_max_mib"]) == (74, 100)
     assert r["min_selfcheck_for_512_worst_mib"] == 512 - 275 and r["cudamalloc_sites_listed"] == 2
     assert r["diag_eager_growth_max_mib"] == 98
+
+
+# ---- Stage 2 (scheduler) -------------------------------------------------------------------------
+from scripts import p5_1_stage2 as s2  # noqa: E402
+
+
+def _sched(ev, t, ids=None, id_=None):
+    d = {"ev": ev, "t_us": int(t * 1e6)}
+    if id_ is not None:
+        d["id"] = id_
+    if ids is not None:
+        d["ids"] = ids
+    return "123.0 granite4: sched " + json.dumps(d)
+
+
+def test_parse_sched_and_stall_trial():
+    lines = [_sched("dec", 10.0, [1, 2]), _sched("dec", 10.1, [1, 2]), _sched("dec", 10.2, [1, 2]),
+             _sched("pf", 10.3, id_=3), _sched("dec", 11.2, [1, 2]), _sched("pf", 11.3, id_=3), _sched("dec", 11.4, [1, 2]),
+             "garbage", _sched("pfdone", 11.5, id_=3), _sched("dec", 11.6, [1])]
+    ev = s2.parse_sched(lines)
+    assert [e["ev"] for e in ev].count("dec") == 6
+    r = s2.stall_trial(ev, t_submit=10.25, t_done=11.5)
+    assert r["decoders"].keys() == {1, 2}  # both advanced in the second before the submit
+    assert abs(r["max_gap_s"] - 1.0) < 1e-6  # 10.2 -> 11.2
+    assert r["pf_steps"] == 2
+    assert s2.stall_trial(ev, 10.25, 11.5, decoders=[2])["decoders"][2]["finished_before_done"] is True
+
+
+def test_percentile_and_ratio_intervals():
+    assert s2.percentile([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.95) == 10
+    assert s2.percentile([5.0], 0.95) == 5.0 and s2.percentile([], 0.5) is None
+    r = s2.t_ratio_interval([110, 121, 99, 105, 115, 108], [100, 100, 100, 100, 100, 100])
+    assert 1.0 < r["ratio"] < 1.15 and r["lo"] < r["ratio"] < r["hi"] and r["n"] == 6
+    same = s2.t_ratio_interval([1.0, 1.0, 1.0], [1.0, 1.0, 1.0])
+    assert same["ratio"] == 1.0 and same["lo"] == same["hi"] == 1.0
+    a = [[10.0, 12.0], [11.0, 13.0], [10.5, 12.5]]
+    b = [[10.0, 12.0], [11.0, 13.0], [10.5, 12.5]]
+    p = s2.boot_p95_ratio(a, b, n_boot=500)
+    assert p["ratio"] == 1.0 and p["lo"] <= 1.0 <= p["hi"]
+    slow = s2.boot_p95_ratio([[x * 2 for x in r] for r in a], b, n_boot=500)
+    assert 1.9 < slow["lo"] and slow["hi"] < 2.1
+
+
+def _rec(arm_key, status=200, sha="x", lat=5.0, rnd=0):
+    return {"scenario": "matrix", "key": arm_key, "pass_": 1, "round": rnd, "warmup": False, "readers": 1, "mode": "sync", "reader": 0,
+            "status": status, "finish_reason": "stop", "reply_sha256": sha, "wall_s": lat, "epoch_start": 0.0, "epoch_end": lat}
+
+
+def test_matrix_validation_and_ratios(tmp_path):
+    def arm(name, sha_ok, lat):
+        recs = []
+        for rnd in range(3):
+            recs.append(_rec(f"k{rnd}", sha="good" if sha_ok else "bad", lat=lat, rnd=rnd))
+            recs.append({"scenario": "matrix", "kind": "round", "pass_": 1, "round": rnd, "warmup": False, "readers": 1, "mode": "sync",
+                         "epoch_start": 100.0, "epoch_end": 100.0 + lat})
+        (tmp_path / f"{name}-matrix-p1.jsonl").write_text("\n".join(json.dumps(r) for r in recs) + "\n")
+    arm("P0", True, 10.0)
+    arm("S3", True, 10.0)
+    arm("C3", False, 10.0)  # reply differs from the P0 reference: not validated
+    res = s2.matrix(tmp_path, tmp_path / "o.json", [("S3", "P0"), ("C3", "P0")])
+    assert res["cells"]["S3|n1|sync"]["validated"] == 3 and res["cells"]["C3|n1|sync"]["validated"] == 0
+    assert abs(res["cells"]["S3|n1|sync"]["tasks_per_gpu_h_mean"] - 360.0) < 1e-6
+    assert res["ratios"]["S3/P0|n1|sync"]["throughput"]["ratio"] == 1.0
+    v = s2.verdicts_c({"ratios": {"C3/S3|n2|sync": {"p95": {"hi": 1.05}, "throughput": {"lo": 0.99}},
+                                  "C3/P0|n1|sync": {"p95": {"hi": 1.08}, "throughput": {"lo": 1.0}}}})
+    assert v["M1 p95 C3/S3 n2 sync"]["pass"] and v["M3 thr C3/S3 n2 sync"]["pass"] and not v["M2 p95 C3/P0 n1 sync"]["pass"]
+    assert v["all_pass"] is False

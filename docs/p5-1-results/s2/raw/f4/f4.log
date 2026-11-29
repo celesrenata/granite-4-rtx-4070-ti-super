@@ -1,0 +1,13 @@
+##### 09:35:07 F4 F4a
+launch F4a ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  probe before: 200 0.04s pt=26 ct=2
+{'config': 'F4a', 'scenario': 'abandon', 'epoch_start': 1795944916.561017, 'epoch_end': 1795944919.5641131, 'outcome': 'abandoned: TimeoutError'}
+  probe after: 200 0.05s pt=26 ct=2
+stopped F4a; gpu apps: 
+##### 09:36:05 F4 F4b
+launch F4b ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  probe before: 200 0.04s pt=26 ct=2
+{'config': 'F4b', 'scenario': 'abandon', 'epoch_start': 1795944975.3533826, 'epoch_end': 1795944978.3571496, 'outcome': 'abandoned: TimeoutError'}
+  probe after: 200 0.05s pt=26 ct=2
+stopped F4b; gpu apps: 
+F4 DONE 09:37:04
