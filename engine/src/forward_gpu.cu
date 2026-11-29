@@ -2677,11 +2677,7 @@ int prefill_chunk_rows() {
   }();
   return v;
 }
-// G4_PREFILL_FUSE_SILU=1 (B2) and G4_PREFILL_ALIAS=1 (B3), read once; default off.
-bool prefill_fuse_silu() {
-  static const bool v = [] { const char* e = std::getenv("G4_PREFILL_FUSE_SILU"); return e != nullptr && e[0] == '1'; }();
-  return v;
-}
+// G4_PREFILL_ALIAS=1 (B3), read once; default off.
 bool prefill_alias_flag() {
   static const bool v = [] { const char* e = std::getenv("G4_PREFILL_ALIAS"); return e != nullptr && e[0] == '1'; }();
   return v;
@@ -2875,23 +2871,9 @@ int forward_prefill(GpuCtx* g, const std::int32_t* d_tokens, int start, int end,
                        s.ws_bytes) != 0 ||
           granite4_kernel_rmsnorm(s.hidden, lw.ffn_norm, rms_eps, M, H, s.normed) != 0)
         return -1;
-      // B2: gate|up + SiLU*up in one GEMM epilogue (bit-identical to the two steps below); rc 1 =
-      // declined (the plain GEMM would split K), run the plain path.
-      int fused = 1;
-      if (prefill_fuse_silu()) {
-        GemmEpilogue fe;
-        fe.scale0 = lw.sc[4];
-        fe.scale1 = lw.sc[5];
-        fe.out_bf16 = s.act;
-        fe.ldc = I;
-        fused = prefill_gemm_gate_up_silu(s.normed, H, lw.wg, M, I, H, fe, s.ws, s.ws_bytes);
-        if (fused < 0) return -1;
-      }
-      if (fused != 0 &&
-          (prefill_gemm(GemmOut::kF32, s.normed, H, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes) != 0 ||
-           prefill_silu_mul(s.gu, I, M, s.act) != 0))
-        return -1;
-      if (prefill_gemm(GemmOut::kResidual, s.act, I, lw.wd, M, H, I, down, s.ws, s.ws_bytes) != 0)
+      if (prefill_gemm(GemmOut::kF32, s.normed, H, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes) != 0 ||
+          prefill_silu_mul(s.gu, I, M, s.act) != 0 ||
+          prefill_gemm(GemmOut::kResidual, s.act, I, lw.wd, M, H, I, down, s.ws, s.ws_bytes) != 0)
         return -1;
       if (out.d_layer_feat != nullptr) {
         // Multi-layer draft features: residual stream after this layer.

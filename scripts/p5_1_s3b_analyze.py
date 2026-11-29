@@ -2,6 +2,7 @@
 """P5.1 Stage 3b raw-result analysis (stdlib only). Protocol: docs/p5-1-protocols/s3b-prefill-gemm-PROTOCOL-2026-11-29.md
   p5_1_s3b_analyze.py micro BENCH.jsonl OUT.json [REF]    paired GEMM micro A/B of granite4-prefill-gemm-bench output (sections 2, 3)
   p5_1_s3b_analyze.py e2e   RAW_DIR OUT.json [REF]        paired end-to-end A/B of r<round>-<arm>.json launch records (sections 2, 3)
+  p5_1_s3b_analyze.py task  RAW_DIR OUT.json [REF]        measured 32K task (32,768-token prompt + 256 tokens) wall time and tasks/GPU-h
   p5_1_s3b_analyze.py mem   RAW_DIR OUT.json [REF]        self-check reserve per arm from m<n>-<arm>.json records (section 6)
   p5_1_s3b_analyze.py ncu   OUT.json LABEL=RAW.csv ...    descriptive ncu summary of the prefill GEMM kernels (one csv per arm)
   p5_1_s3b_analyze.py dev|p4|p4s1|parity ...              as Stage 3a (scripts/p5_1_s3a_analyze.py)
@@ -54,7 +55,7 @@ def micro_summary(path: Path, ref: str = "base") -> dict:
     for name, meta in arms.items():
         rs = [r for r in rounds if r in by.get(name, {})]
         tot = [by[name][r]["total_ms"] for r in rs]
-        e = {"chunk": meta["chunk"], "fuse": meta["fuse"], "bm": meta["bm"], "stages": meta["stages"], "rounds": len(rs),
+        e = {"chunk": meta["chunk"], "fuse": meta.get("fuse", 0), "bm": meta["bm"], "stages": meta["stages"], "rounds": len(rs),
              "median_total_ms": statistics.median(tot), "min_total_ms": min(tot), "max_total_ms": max(tot)}
         e["median_tflops"] = flops / (e["median_total_ms"] / 1e3) / 1e12
         e["median_pct_of_bf16_peak"] = 100.0 * e["median_tflops"] / PEAK_TFLOPS
@@ -95,6 +96,45 @@ def e2e_summary(raw: Path, ref: str = "base") -> dict:
         rs = [r for r in rounds if (r, "default3a") in recs and (r, ref) in recs and s3a.launch_prefill(recs[(r, "default3a")]) and s3a.launch_prefill(recs[(r, ref)])]
         if rs:
             out["ref_vs_default3a"] = s3a.imp_stats([1.0 - s3a.launch_prefill(recs[(r, ref)]) / s3a.launch_prefill(recs[(r, "default3a")]) for r in rs])
+    return out
+
+
+def task_summary(raw: Path, ref: str = "base") -> dict:
+    """Measured 32K task (cold 32,768-token prompt + 256 generated tokens, EAGLE k4): per launch the median wall time of the three requests; per arm the
+    median over rounds, tasks/GPU-h = 3600 / median wall, paired improvement against the reference arm."""
+    recs: dict[tuple[int, str], dict] = {}
+    for f in sorted(raw.glob("t*-*.json")):
+        if f.name.endswith(".config.json"):
+            continue
+        d = json.loads(f.read_text())
+        recs[(d["round"], d["arm"])] = d
+    arms = sorted({a for _, a in recs})
+    rounds = sorted({r for r, _ in recs})
+
+    def wall(rec: dict) -> float | None:
+        v = [q["wall_s"] for q in rec["requests"] if q["idx"] != 0]
+        return statistics.median(v) if v else None
+
+    def field(rec: dict, key: str) -> float | None:
+        v = [q[key] for q in rec["requests"] if q["idx"] != 0 and q.get(key) is not None]
+        return statistics.median(v) if v else None
+
+    out = {"schema": "p5-1.s3b.task.v1", "source": str(raw), "ref": ref, "arms": {}}
+    base_tokens = next(([q["generated"] for q in recs[(r, ref)]["requests"]] for r in rounds if (r, ref) in recs), None)
+    for a in arms:
+        rs = [r for r in rounds if (r, a) in recs]
+        w = [wall(recs[(r, a)]) for r in rs]
+        e = {"rounds": len(rs), "median_wall_s": statistics.median(w), "wall_s_by_round": dict(zip(map(str, rs), w)),
+             "median_prefill_ms": statistics.median(field(recs[(r, a)], "target_prefill_ms") for r in rs),
+             "median_decode_ms": statistics.median(field(recs[(r, a)], "decode_ms") for r in rs),
+             "tasks_per_gpu_hour": 3600.0 / statistics.median(w),
+             "tokens_equal_ref": all([q["generated"] for q in recs[(r, a)]["requests"]] == base_tokens for r in rs),
+             "engine_rc": sorted({recs[(r, a)].get("rc") for r in rs}, key=str)}
+        if a != ref:
+            both = [r for r in rs if (r, ref) in recs]
+            e["imp"] = s3a.imp_stats([1.0 - wall(recs[(r, a)]) / wall(recs[(r, ref)]) for r in both])
+            e["tasks_per_gpu_hour_gain_pct"] = 100.0 * (e["tasks_per_gpu_hour"] / (3600.0 / statistics.median(wall(recs[(r, ref)]) for r in both)) - 1.0)
+        out["arms"][a] = e
     return out
 
 
@@ -165,7 +205,7 @@ def ncu_summary(specs: list[str]) -> dict:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) < 3 or argv[1] not in ("micro", "e2e", "mem", "ncu", "dev", "p4", "p4s1", "parity"):
+    if len(argv) < 3 or argv[1] not in ("micro", "e2e", "task", "mem", "ncu", "dev", "p4", "p4s1", "parity"):
         print(__doc__)
         return 2
     mode = argv[1]
@@ -174,7 +214,7 @@ def main(argv: list[str]) -> int:
     else:
         src, dst = Path(argv[2]), Path(argv[3])
         ref = argv[4] if len(argv) > 4 else "base"
-        res = {"micro": lambda: micro_summary(src, ref), "e2e": lambda: e2e_summary(src, ref), "mem": lambda: mem_summary(src, ref),
+        res = {"micro": lambda: micro_summary(src, ref), "e2e": lambda: e2e_summary(src, ref), "mem": lambda: mem_summary(src, ref), "task": lambda: task_summary(src, ref),
                "dev": lambda: s3a.dev_summary(src), "p4": lambda: s3a.p4_summary(src), "parity": lambda: s3a.parity_summary(src),
                "p4s1": lambda: s3a.p4_vs_stage1(src, Path(argv[4]))}[mode]()
     dst.parent.mkdir(parents=True, exist_ok=True)

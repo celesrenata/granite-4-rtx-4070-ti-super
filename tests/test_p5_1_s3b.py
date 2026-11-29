@@ -94,3 +94,16 @@ def test_ncu_summary_reads_four_gemms(tmp_path):
     s = an.ncu_summary([f"base={p}"])
     assert list(s["arms"]["base"]) == ["qkv", "o", "gate_up", "down"]
     assert s["arms"]["base"]["gate_up"]["duration_us"] == 100.0
+
+
+def test_task_summary_wall_and_tasks_per_gpu_hour(tmp_path):
+    for r in range(5):
+        for name, wall in (("base", 15.0), ("stack", 14.0)):
+            reqs = [{"idx": 0, "generated": [9], "wall_s": 3.0, "target_prefill_ms": 190.0, "decode_ms": 10.0}]
+            for i, idx in enumerate((40, 41, 42)):
+                reqs.append({"idx": idx, "generated": [i], "wall_s": wall + 0.01 * i, "target_prefill_ms": 10000.0, "decode_ms": 4000.0})
+            (tmp_path / f"t{r}-{name}.json").write_text(json.dumps({"round": r, "arm": name, "requests": reqs, "rc": 0}))
+    s = an.task_summary(tmp_path)
+    assert abs(s["arms"]["base"]["tasks_per_gpu_hour"] - 3600 / 15.01) < 1e-6
+    assert abs(s["arms"]["stack"]["imp"]["median_imp"] - (1 - 14.01 / 15.01)) < 1e-9
+    assert s["arms"]["stack"]["tokens_equal_ref"] is True and s["arms"]["stack"]["tasks_per_gpu_hour_gain_pct"] > 7

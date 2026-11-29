@@ -122,12 +122,6 @@ template <int BM, int ST>
 constexpr int smem_bytes() {
   return ST * stage_bytes<BM>();
 }
-// SiLU(gate) * up exactly as the decode epilogue and the unfused silu_mul_rows_kernel compute it.
-__device__ __forceinline__ float silu_mul_f(float gs, float us) {
-  const float sig = 1.0f / (1.0f + std::exp(-gs));
-  return gs * sig * us;
-}
-
 // Split-K (gridDim.z > 1): block z covers k-tiles [z * kt_per, (z + 1) *
 // kt_per) and stores its raw f32 accumulators to partial[z][M][N]; a second
 // kernel sums the splits in z order and applies the epilogue, so the result
@@ -138,12 +132,6 @@ __device__ __forceinline__ float silu_mul_f(float gs, float us) {
 // tile would spend 4x the tensor-core work per weight byte on zero padding.
 // Global loads run kStages - 1 tiles ahead through cp.async; the weight tile
 // stays fp8 in shared memory and is decoded to bf16 per MMA fragment.
-//
-// GemmOut::kSiluMul (P5.1 3b, B2) computes gate|up as one GEMM of N = 2I whose tile of kBN = 128 W rows is
-// laid out per warp: the first half of a warp's columns are gate rows ig, the second half the up rows
-// I + ig of the same ig, so one thread holds both accumulators of an output element and the epilogue
-// writes act[m][ig] = bf16(silu(gate) * up) without the f32 round trip. Every element is accumulated
-// in the same k order as in the plain GEMM. Needs I % 64 == 0 and no split-K.
 template <GemmOut Out, int BM, int ST>
 __global__ void __launch_bounds__(kThreads)
     gemm_fp8w_kernel(const std::uint16_t* __restrict__ A, int lda,
@@ -158,7 +146,6 @@ __global__ void __launch_bounds__(kThreads)
   constexpr int kAChunks = BM * kBK / 8;  // 16-byte chunks per A tile
   constexpr int kWChunks = kBN * kBK / 16;
   constexpr int kStages = ST;
-  constexpr bool kFused = Out == GemmOut::kSiluMul;
   extern __shared__ __align__(16) std::uint8_t smem[];
 
   const int tid = threadIdx.x;
@@ -193,17 +180,9 @@ __global__ void __launch_bounds__(kThreads)
     }
     for (int c = tid; c < kWChunks; c += kThreads) {
       const int r = c / (kBK / 16), col = (c % (kBK / 16)) * 16;
-      int wrow = n0 + r;
-      bool ok = wrow < N;
-      if constexpr (kFused) {
-        // tile row r -> weight row: warp column block r / kWarpN, gate half then up half
-        const int half = kWarpN / 2, q = r % kWarpN;
-        const int ig = blockIdx.y * (kBN / 2) + (r / kWarpN) * half + (q % half);
-        wrow = ig + (q >= half ? N / 2 : 0);
-        ok = ig < N / 2;
-      }
+      const bool ok = n0 + r < N;
       cp_async16(wsm + r * kWPitch + col,
-                 W + static_cast<std::size_t>(ok ? wrow : 0) * K + k0 + col, ok);
+                 W + static_cast<std::size_t>(ok ? n0 + r : 0) * K + k0 + col, ok);
     }
   };
 
@@ -257,30 +236,6 @@ __global__ void __launch_bounds__(kThreads)
   float* const pz = partial != nullptr
                        ? partial + static_cast<std::size_t>(blockIdx.z) * M * N
                        : nullptr;
-  if constexpr (kFused) {
-    const int i0 = blockIdx.y * (kBN / 2);
-#pragma unroll
-    for (int mi = 0; mi < MI; ++mi) {
-      const int r0 = m0 + wm * kWarpM + mi * 16 + g;
-#pragma unroll
-      for (int ni = 0; ni < NI / 2; ++ni) {
-        const int c = i0 + wn * (kWarpN / 2) + ni * 8 + 2 * t4;
-        if (c >= N / 2) continue;
-#pragma unroll
-        for (int h = 0; h < 2; ++h) {
-          const int r = r0 + 8 * h;
-          if (r >= M) continue;
-          const float g0 = ep.scale0 * acc[mi][ni][2 * h];
-          const float g1 = ep.scale0 * acc[mi][ni][2 * h + 1];
-          const float u0 = ep.scale1 * acc[mi][ni + NI / 2][2 * h];
-          const float u1 = ep.scale1 * acc[mi][ni + NI / 2][2 * h + 1];
-          *reinterpret_cast<std::uint32_t*>(ep.out_bf16 + static_cast<std::size_t>(r) * ep.ldc + c) =
-              static_cast<std::uint32_t>(f32_to_bf16(silu_mul_f(g0, u0))) |
-              (static_cast<std::uint32_t>(f32_to_bf16(silu_mul_f(g1, u1))) << 16);
-        }
-      }
-    }
-  } else {
 #pragma unroll
   for (int mi = 0; mi < MI; ++mi) {
     const int r0 = m0 + wm * kWarpM + mi * 16 + g;
@@ -300,7 +255,6 @@ __global__ void __launch_bounds__(kThreads)
         }
       }
     }
-  }
   }
 }
 
@@ -1301,7 +1255,8 @@ __global__ void silu_mul_rows_kernel(const float* gu, int I, int rows,
   const std::size_t r = idx / I, i = idx % I;
   const float gs = gu[r * 2 * I + i];
   const float us = gu[r * 2 * I + I + i];
-  act[idx] = f32_to_bf16(silu_mul_f(gs, us));
+  const float sig = 1.0f / (1.0f + std::exp(-gs));
+  act[idx] = f32_to_bf16(gs * sig * us);
 }
 
 #define G4_PF_CHECK()                                                        \
@@ -1343,12 +1298,10 @@ void launch_gemm(int bm, bool stages3, dim3 grid, int splits, int kt_per, const 
     launch_tile<Out, 64, 3>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
   else
     launch_tile<Out, 64, default_stages<64>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
-  if constexpr (Out != GemmOut::kSiluMul) {
-    if (splits > 1) {
-      const std::size_t pairs = static_cast<std::size_t>(M) * N / 2;
-      splitk_reduce_kernel<Out><<<static_cast<unsigned>((pairs + 255) / 256), 256>>>(
-          ws, splits, M, N, ep);
-    }
+  if (splits > 1) {
+    const std::size_t pairs = static_cast<std::size_t>(M) * N / 2;
+    splitk_reduce_kernel<Out><<<static_cast<unsigned>((pairs + 255) / 256), 256>>>(
+        ws, splits, M, N, ep);
   }
 }
 
@@ -1413,7 +1366,6 @@ int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_
       (lda % 8) != 0 || lda < K || (N & 1) != 0 || (ep.ldc & 1) != 0 || ep.ldc < N ||
       (reinterpret_cast<std::uintptr_t>(A) & 15u) != 0 ||
       (reinterpret_cast<std::uintptr_t>(W) & 15u) != 0 || (K & 15) != 0 ||
-      out == GemmOut::kSiluMul ||
       (out == GemmOut::kF32 ? ep.out_f32 == nullptr : ep.out_bf16 == nullptr) ||
       (out == GemmOut::kResidual && ep.residual == nullptr))
     return -1;
@@ -1430,28 +1382,7 @@ int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_
       launch_gemm<GemmOut::kResidual>(pl.bm, pl.stages3, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws,
                                       ep);
       break;
-    case GemmOut::kSiluMul:
-      return -1;
   }
-  G4_PF_CHECK();
-  return 0;
-}
-// act[m][i] = bf16(silu(scale0 * gate) * (scale1 * up)) for the stored-back-to-back gate rows [0, I) and
-// up rows [I, 2I) of W. Returns 1 (nothing launched) when the plain path must run so that the result stays
-// bit-identical to GEMM + prefill_silu_mul: I % 64 != 0, or the plain gate|up GEMM would split K.
-int prefill_gemm_gate_up_silu(const std::uint16_t* A, int lda, const std::uint8_t* W, int M, int I,
-                              int K, const GemmEpilogue& ep, float* ws, std::size_t ws_bytes,
-                              const PrefillGemmOptions* opts) {
-  if (A == nullptr || W == nullptr || M <= 0 || I <= 0 || K <= 0 || (K % kBK) != 0 || (lda % 8) != 0 ||
-      lda < K || (K & 15) != 0 || ep.out_bf16 == nullptr || ep.ldc < I || (ep.ldc & 1) != 0 ||
-      (reinterpret_cast<std::uintptr_t>(A) & 15u) != 0 ||
-      (reinterpret_cast<std::uintptr_t>(W) & 15u) != 0)
-    return -1;
-  if ((I % 64) != 0) return 1;
-  static const PrefillGemmOptions env_opts = prefill_gemm_options_from_env();
-  const GemmPlan pl = plan_gemm(M, 2 * I, K, ws, ws_bytes, opts != nullptr ? *opts : env_opts);
-  if (pl.splits > 1) return 1;
-  launch_gemm<GemmOut::kSiluMul>(pl.bm, pl.stages3, pl.grid, 1, pl.kt_per, A, lda, W, M, 2 * I, K, nullptr, ep);
   G4_PF_CHECK();
   return 0;
 }

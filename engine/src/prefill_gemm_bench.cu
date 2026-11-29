@@ -3,8 +3,8 @@
 //   granite4-prefill-gemm-bench [--tokens N] [--layers L] [--rounds N] [--sets S] [--breakdown]
 //                               --arm NAME=SPEC [--arm NAME=SPEC ...]
 //
-// SPEC is a comma list of chunk=256|512|1024|2048 (default 512), fuse=0|1 (fused gate|up + SiLU*up),
-// bm=128, stages=3 (empty = defaults). Granite 4.2 8B: H 4096, I 12800, nq 4096, nqkv 6144.
+// SPEC is a comma list of chunk=256|512|1024|2048 (default 512), bm=128, stages=3 (empty = defaults). The fused
+// gate|up + SiLU*up arm of the first Stage 3b build (fuse=1) was reverted (see docs/p5-1.md). Granite 4.2 8B: H 4096, I 12800, nq 4096, nqkv 6144.
 // One timed pass is the GEMM work of a cold prefill: for every chunk of C rows (the last one ragged), for
 // every layer in forward order, q|k|v (K = H), O projection (residual, K = nq), gate|up (K = H, N = 2I, f32
 // out + prefill_silu_mul, or the fused epilogue) and down (residual, K = I). S distinct random FP8 weight
@@ -39,7 +39,6 @@ namespace {
 struct Arm {
   std::string name;
   int chunk = 512;
-  bool fuse = false;
   PrefillGemmOptions opts;
 };
 Arm parse_arm(const std::string& kv) {
@@ -57,7 +56,6 @@ Arm parse_arm(const std::string& kv) {
       const std::string k = item.substr(0, e2);
       const int v = std::atoi(item.c_str() + e2 + 1);
       if (k == "chunk") a.chunk = v;
-      else if (k == "fuse") a.fuse = v != 0;
       else if (k == "bm") a.opts.bm = v;
       else if (k == "stages") a.opts.stages = v;
       else {
@@ -109,20 +107,8 @@ void layer(const Arm& arm, const WeightSet& w, const Buffers& b, int M, cudaEven
   if (ev) CK(cudaEventRecord(ev[0]));
   chk(prefill_gemm(GemmOut::kResidual, b.attn, kNq, w.o, M, kH, kNq, o, b.ws, b.ws_bytes, &arm.opts), "o");
   if (ev) CK(cudaEventRecord(ev[1]));
-  int fused = 1;
-  if (arm.fuse) {
-    GemmEpilogue fe;
-    fe.scale0 = 0.003f;
-    fe.scale1 = 0.004f;
-    fe.out_bf16 = b.act;
-    fe.ldc = kI;
-    fused = prefill_gemm_gate_up_silu(b.normed, kH, w.gu, M, kI, kH, fe, b.ws, b.ws_bytes, &arm.opts);
-    if (fused < 0) chk(-1, "fused gate|up");
-  }
-  if (fused != 0) {
-    chk(prefill_gemm(GemmOut::kF32, b.normed, kH, w.gu, M, 2 * kI, kH, gu, b.ws, b.ws_bytes, &arm.opts), "gate|up");
-    chk(prefill_silu_mul(b.gu, kI, M, b.act), "silu");
-  }
+  chk(prefill_gemm(GemmOut::kF32, b.normed, kH, w.gu, M, 2 * kI, kH, gu, b.ws, b.ws_bytes, &arm.opts), "gate|up");
+  chk(prefill_silu_mul(b.gu, kI, M, b.act), "silu");
   if (ev) CK(cudaEventRecord(ev[2]));
   chk(prefill_gemm(GemmOut::kResidual, b.act, kI, w.d, M, kH, kI, down, b.ws, b.ws_bytes, &arm.opts), "down");
   if (ev) CK(cudaEventRecord(ev[3]));
@@ -203,7 +189,7 @@ int main(int argc, char** argv) {
               tokens, layers, rounds, nsets, flops, kH, kI);
   for (std::size_t a = 0; a < arms.size(); ++a)
     std::printf("%s{\"name\":\"%s\",\"chunk\":%d,\"fuse\":%d,\"bm\":%d,\"stages\":%d}", a ? "," : "",
-                arms[a].name.c_str(), arms[a].chunk, arms[a].fuse ? 1 : 0, arms[a].opts.bm, arms[a].opts.stages);
+                arms[a].name.c_str(), arms[a].chunk, arms[a].opts.bm, arms[a].opts.stages);
   std::printf("]}\n");
   // One pass of an arm. Hidden is reset from hidden0 (untimed) so every pass computes the same values.
   auto pass = [&](const Arm& arm, std::vector<cudaEvent_t>* evs, std::vector<cudaEvent_t>* gev) {
