@@ -329,11 +329,17 @@ class ApiHandler(BaseHTTPRequestHandler):
         if _SERVING_ENGINE is not None:
             from frontend import engine_service
 
+            if engine_service.cancel_enabled():
+                engine_service.set_disconnect_probe(self._client_gone)
             try:
                 resp = _SERVING_ENGINE.chat_completions(body, "cmpl-local")
             except engine_service.ServingError as exc:
+                if exc.status == 499:  # the client is gone: nothing to send
+                    return
                 self._send_json(exc.status, exc.to_body())
                 return
+            finally:
+                engine_service.clear_disconnect_probe()
             if body.get("stream"):
                 self._send_sse(_stream_chunks(resp))
             else:
@@ -341,6 +347,19 @@ class ApiHandler(BaseHTTPRequestHandler):
             return
         status, resp_body = chat_completions_response()
         self._send_json(status, resp_body)
+
+    def _client_gone(self) -> bool:
+        """True once the peer closed its end (a readable socket that yields no bytes)."""
+        import select
+        import socket
+
+        try:
+            r, _, _ = select.select([self.connection], [], [], 0)
+            if not r:
+                return False
+            return self.connection.recv(1, socket.MSG_PEEK) == b""
+        except (OSError, ValueError):
+            return True
 
     def log_message(self, format: str, *args: object) -> None:  # noqa: A002 - keep test output quiet
         del format, args
