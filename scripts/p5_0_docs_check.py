@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that numbers tagged in the P5.0 docs equal the values in the raw-result JSON.
+"""Check that numbers tagged in the P5.0 and P5.1 docs equal the values in the raw-result JSON.
 Same semantics as Bonsai scripts/check_docs_numbers.py. Tag written directly after the number:
     190.96<!-- p5:peak:bf16.tflops_median -->
     2.18<!-- p5:baseline:cached_25k.cached.wall_median_s -->
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-DOCS = ["docs/p5-0.md", "docs/journey.md", "docs/memory.md"]
+DOCS = ["docs/p5-0.md", "docs/p5-1.md", "docs/journey.md", "docs/memory.md"]
 R = "docs/p5-0-results"
 SOURCES = {
     "baseline": f"{R}/a/analysis/baseline.json", "concurrency": f"{R}/a/analysis/concurrency.json",
@@ -27,6 +27,9 @@ SOURCES = {
     "peak": f"{R}/b/analysis/peak.json", "breakdown": f"{R}/b/analysis/prefill_breakdown.json",
     "headroom": f"{R}/b/analysis/headroom.json", "memory": f"{R}/b/analysis/memory.json",
     "crossed": f"{R}/c/analysis/crossed.json",
+    # P5.1 Stage 1 (docs/p5-1-results/s1/analysis/*.json)
+    "s1iso": "docs/p5-1-results/s1/analysis/iso.json", "s1mem": "docs/p5-1-results/s1/analysis/memory.json",
+    "s1fc": "docs/p5-1-results/s1/analysis/failclosed.json", "s1audit": "docs/p5-1-results/s1/analysis/audit.json",
 }
 TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p5:(\w+):([^ ]+) -->")
 SEL = re.compile(r"^(\w+)\[(\w+)=([^\]]+)\]$")

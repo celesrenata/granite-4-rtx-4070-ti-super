@@ -1,0 +1,27 @@
+##### 03:16:30 MECH-E /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 65536 1 prompts.jsonl all G4_ATTN_MAX_SPLITS=114
+== MECH-E rc=0 wall=606s lines=61
+##### 03:26:37 REF-E /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 147456 1 prompts.jsonl all
+== REF-E rc=0 wall=607s lines=61
+##### 03:36:44 NEG-E /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 65536 1 prompts.jsonl all
+== NEG-E rc=0 wall=602s lines=61
+##### 03:46:47 PIN-E /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 65536 1 prompts.jsonl all G4_ATTN_SPLIT_TPS=9
+== PIN-E rc=0 wall=607s lines=61
+##### 03:56:54 DEF-E /root/p5-0-stage/build-instr/engine/granite4-infer 1 147456 147456 1 prompts.jsonl first_of_group
+== DEF-E rc=0 wall=129s lines=13
+##### 03:59:03 MECH-P /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 65536 0 prompts.jsonl all G4_ATTN_MAX_SPLITS=114
+== MECH-P rc=0 wall=621s lines=61
+##### 04:09:24 REF-P /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 147456 0 prompts.jsonl all
+== REF-P rc=0 wall=621s lines=61
+##### 04:19:45 NEG-P /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 65536 0 prompts.jsonl all
+== NEG-P rc=0 wall=613s lines=61
+##### 04:29:58 PIN-P /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 65536 0 prompts.jsonl all G4_ATTN_SPLIT_TPS=9
+== PIN-P rc=0 wall=621s lines=61
+##### 04:40:19 REF3-E /root/p5-1-stage/build-s1/engine/granite4-infer 3 147456 147456 1 prompts.jsonl all
+== REF3-E rc=0 wall=567s lines=61
+##### 04:49:46 PIN3-E /root/p5-1-stage/build-s1/engine/granite4-infer 3 114688 65536 1 prompts.jsonl all G4_ATTN_SPLIT_TPS=9
+== PIN3-E rc=0 wall=572s lines=61
+##### 04:59:19 REF3-P /root/p5-1-stage/build-s1/engine/granite4-infer 3 147456 147456 0 prompts.jsonl all
+== REF3-P rc=0 wall=567s lines=61
+##### 05:08:46 PIN3-P /root/p5-1-stage/build-s1/engine/granite4-infer 3 114688 65536 0 prompts.jsonl all G4_ATTN_SPLIT_TPS=9
+== PIN3-P rc=0 wall=572s lines=61
+ISO DONE 05:18:18

@@ -1,0 +1,102 @@
+##### 06:13:14 fc1-require-pool162000 /root/p5-1-stage/build-s1/engine/granite4-infer 1 162000 147456 0 G4_REQUIRE_PREFILL_SCRATCH=1
+== fc1-require-pool162000 rc=1
+granite4: WARNING: prefill scratch (97 MiB) does not fit (98 MiB free); long prompts fall back to the per-position forward and will be very slow. Lower --kv-pool-tokens or --max-context.
+prefill scratch does not fit (needs about 97 MiB, 98 MiB free); G4_REQUIRE_PREFILL_SCRATCH=1 refuses the slow per-position fallback. Lower --kv-pool-tokens / --max-context / --sessions.
+
+##### 06:13:20 fc2-unset-pool162000 /root/p5-1-stage/build-s1/engine/granite4-infer 1 162000 147456 0
+== fc2-unset-pool162000 rc=0
+granite4: WARNING: prefill scratch (97 MiB) does not fit (94 MiB free); long prompts fall back to the per-position forward and will be very slow. Lower --kv-pool-tokens or --max-context.
+{"ready":true,"max_context":147456,"sessions":1,"kv_pool_tokens":162048,"eagle":false}
+{"generated":[291,13,198,198,74694,198,198,334]}
+
+##### 06:14:12 fc3-selfcheck-unset-pool162000 /root/p5-1-stage/build-s1/engine/granite4-infer 1 162000 147456 0 G4_SELFCHECK_PREFILL=1
+== fc3-selfcheck-unset-pool162000 rc=0
+granite4: WARNING: prefill scratch (97 MiB) does not fit (94 MiB free); long prompts fall back to the per-position forward and will be very slow. Lower --kv-pool-tokens or --max-context.
+granite4: mem self-check 0                 used  15900.9 MiB  delta     +0.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":1,"eagle":false,"reserve_mib":94,"card_total_mib":15995,"min_reserve_mib":0,"ms":31163}
+{"ready":true,"max_context":147456,"sessions":1,"kv_pool_tokens":162048,"eagle":false,"selfcheck":{"prefill_ok":true,"tokens":2049,"sessions":1,"eagle":false,"reserve_mib":94,"card_total_mib":15995,"min_reserve_mib":0,"ms":31163}}
+{"generated":[291,13,198,198,74694,198,198,334]}
+
+##### 06:15:35 fc4-min100000 /root/p5-1-stage/build-s1/engine/granite4-infer 3 139264 65536 1 G4_ATTN_SPLIT_TPS=9 G4_REQUIRE_PREFILL_SCRATCH=1 G4_SELFCHECK_PREFILL=1 G4_MIN_RESERVE_MIB=100000
+== fc4-min100000 rc=1
+granite4: mem self-check 0                 used  15440.9 MiB  delta    +52.0 MiB
+granite4: mem self-check 1                 used  15458.9 MiB  delta    +18.0 MiB
+granite4: mem self-check 2                 used  15466.9 MiB  delta     +8.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":528,"card_total_mib":15995,"min_reserve_mib":100000,"ms":1574}
+startup self-check: reserve 528 MiB after a real prefill is below G4_MIN_RESERVE_MIB=100000. Lower --kv-pool-tokens / --max-context / --sessions.
+
+##### 06:15:46 fc5-recommended-512 /root/p5-1-stage/build-s1/engine/granite4-infer 3 139264 65536 1 G4_ATTN_SPLIT_TPS=9 G4_REQUIRE_PREFILL_SCRATCH=1 G4_SELFCHECK_PREFILL=1 G4_MIN_RESERVE_MIB=512
+== fc5-recommended-512 rc=0
+granite4: mem self-check 0                 used  15440.9 MiB  delta    +52.0 MiB
+granite4: mem self-check 1                 used  15458.9 MiB  delta    +18.0 MiB
+granite4: mem self-check 2                 used  15466.9 MiB  delta     +8.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":528,"card_total_mib":15995,"min_reserve_mib":512,"ms":1571}
+{"ready":true,"max_context":65536,"sessions":3,"kv_pool_tokens":139264,"eagle":true,"selfcheck":{"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":528,"card_total_mib":15995,"min_reserve_mib":512,"ms":1571}}
+{"generated":[291,198,198,74694,198,198,334,16533],"draft":{"steps":4,"proposed":42,"accepted":3,"accept_rate":0.0714285714}}
+
+##### 06:15:58 fc5b-min529 /root/p5-1-stage/build-s1/engine/granite4-infer 3 139264 65536 1 G4_ATTN_SPLIT_TPS=9 G4_REQUIRE_PREFILL_SCRATCH=1 G4_SELFCHECK_PREFILL=1 G4_MIN_RESERVE_MIB=529
+== fc5b-min529 rc=1
+granite4: mem self-check 0                 used  15440.9 MiB  delta    +52.0 MiB
+granite4: mem self-check 1                 used  15458.9 MiB  delta    +18.0 MiB
+granite4: mem self-check 2                 used  15466.9 MiB  delta     +8.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":528,"card_total_mib":15995,"min_reserve_mib":529,"ms":1570}
+startup self-check: reserve 528 MiB after a real prefill is below G4_MIN_RESERVE_MIB=529. Lower --kv-pool-tokens / --max-context / --sessions.
+
+##### 06:16:09 fc6-min-without-selfcheck /root/p5-1-stage/build-s1/engine/granite4-infer 3 139264 65536 1 G4_ATTN_SPLIT_TPS=9 G4_MIN_RESERVE_MIB=512
+== fc6-min-without-selfcheck rc=1
+G4_MIN_RESERVE_MIB needs G4_SELFCHECK_PREFILL=1 (the reserve is measured by the self-check)
+
+##### 06:16:18 fc7-flags-unset /root/p5-1-stage/build-s1/engine/granite4-infer 3 139264 65536 1 G4_ATTN_SPLIT_TPS=9
+== fc7-flags-unset rc=0
+{"ready":true,"max_context":65536,"sessions":3,"kv_pool_tokens":139264,"eagle":true}
+{"generated":[291,198,198,74694,198,198,334,16533],"draft":{"steps":4,"proposed":42,"accepted":3,"accept_rate":0.0714285714}}
+
+##### 06:16:28 fc7b-flags-unset-old-build /root/p5-0-stage/build-instr/engine/granite4-infer 3 139264 65536 1 G4_ATTN_SPLIT_TPS=9
+== fc7b-flags-unset-old-build rc=0
+{"ready":true,"max_context":65536,"sessions":3,"kv_pool_tokens":139264,"eagle":true}
+{"generated":[291,198,198,74694,198,198,334,16533],"draft":{"steps":4,"proposed":42,"accepted":3,"accept_rate":0.0714285714}}
+
+##### 06:16:38 fc8-selfcheck-29651 /root/p5-1-stage/build-s1/engine/granite4-infer 3 139264 65536 1 G4_ATTN_SPLIT_TPS=9 G4_REQUIRE_PREFILL_SCRATCH=1 G4_SELFCHECK_PREFILL=1 G4_SELFCHECK_TOKENS=29651
+== fc8-selfcheck-29651 rc=0
+granite4: mem self-check 0                 used  15436.9 MiB  delta    +48.0 MiB
+granite4: mem self-check 1                 used  15450.9 MiB  delta    +14.0 MiB
+granite4: mem self-check 2                 used  15462.9 MiB  delta    +12.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":29651,"sessions":3,"eagle":true,"reserve_mib":532,"card_total_mib":15995,"min_reserve_mib":0,"ms":31314}
+{"ready":true,"max_context":65536,"sessions":3,"kv_pool_tokens":139264,"eagle":true,"selfcheck":{"prefill_ok":true,"tokens":29651,"sessions":3,"eagle":true,"reserve_mib":532,"card_total_mib":15995,"min_reserve_mib":0,"ms":31314}}
+{"generated":[291,198,198,74694,198,198,334,16533],"draft":{"steps":4,"proposed":42,"accepted":3,"accept_rate":0.0714285714}}
+
+##### 06:17:20 fc9-production-shape-min256 /root/p5-1-stage/build-s1/engine/granite4-infer 1 147456 147456 1 G4_REQUIRE_PREFILL_SCRATCH=1 G4_SELFCHECK_PREFILL=1 G4_MIN_RESERVE_MIB=256
+== fc9-production-shape-min256 rc=1
+granite4: mem self-check 0                 used  15878.9 MiB  delta    +52.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":1,"eagle":true,"reserve_mib":116,"card_total_mib":15995,"min_reserve_mib":256,"ms":528}
+startup self-check: reserve 116 MiB after a real prefill is below G4_MIN_RESERVE_MIB=256. Lower --kv-pool-tokens / --max-context / --sessions.
+
+##### 06:17:30 fc10-R7-min256 /root/p5-1-stage/build-s1/engine/granite4-infer 3 147456 65536 1 G4_ATTN_SPLIT_TPS=9 G4_REQUIRE_PREFILL_SCRATCH=1 G4_SELFCHECK_PREFILL=1 G4_MIN_RESERVE_MIB=256
+== fc10-R7-min256 rc=1
+granite4: mem self-check 0                 used  15828.9 MiB  delta    +52.0 MiB
+granite4: mem self-check 1                 used  15846.9 MiB  delta    +18.0 MiB
+granite4: mem self-check 2                 used  15854.9 MiB  delta     +8.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":140,"card_total_mib":15995,"min_reserve_mib":256,"ms":1570}
+startup self-check: reserve 140 MiB after a real prefill is below G4_MIN_RESERVE_MIB=256. Lower --kv-pool-tokens / --max-context / --sessions.
+
+##### 06:17:41 fc11-R6-selfcheck-noeagle /root/p5-1-stage/build-s1/engine/granite4-infer 3 139264 65536 0 G4_ATTN_SPLIT_TPS=9 G4_REQUIRE_PREFILL_SCRATCH=1 G4_SELFCHECK_PREFILL=1
+== fc11-R6-selfcheck-noeagle rc=0
+granite4: mem self-check 0                 used  14884.9 MiB  delta     +0.0 MiB
+granite4: mem self-check 1                 used  14884.9 MiB  delta     +0.0 MiB
+granite4: mem self-check 2                 used  14884.9 MiB  delta     +0.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":false,"reserve_mib":1110,"card_total_mib":15995,"min_reserve_mib":0,"ms":1598}
+{"ready":true,"max_context":65536,"sessions":3,"kv_pool_tokens":139264,"eagle":false,"selfcheck":{"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":false,"reserve_mib":1110,"card_total_mib":15995,"min_reserve_mib":0,"ms":1598}}
+{"generated":[291,198,198,74694,198,198,334,16533]}
+
+##### 06:17:49 DIAG R6 with CUDA_MODULE_LOADING=EAGER
+launch DIAG-eager-a ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reaso
+worst rc=0
+sampler stopped, 601 lines
+Terminated                 ./p5_1_mem_run.sh DIAG-eager-$rep $NEW 3 139264 65536 $T9 G4_ATTN_SPLIT_TPS=9 CUDA_MODULE_LOADING=EAGER
+stopped DIAG-eager-a; gpu apps: 
+launch DIAG-eager-b ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason
+worst rc=0
+sampler stopped, 601 lines
+Terminated                 ./p5_1_mem_run.sh DIAG-eager-$rep $NEW 3 139264 65536 $T9 G4_ATTN_SPLIT_TPS=9 CUDA_MODULE_LOADING=EAGER
+FC DONE 06:21:50
+stopped DIAG-eager-b; gpu apps: 
