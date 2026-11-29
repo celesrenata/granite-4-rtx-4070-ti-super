@@ -1,0 +1,24 @@
+{
+ "schema": "p5-1.s3a.dev.v1",
+ "tests": {
+  "granite4-kernel-test": {
+   "exit": "rc=0",
+   "bit_identical_lines": 53,
+   "differs_lines": 0,
+   "fail_lines": 0
+  },
+  "granite4-skinny-test": {
+   "exit": "rc=0",
+   "bit_identical_lines": 0,
+   "differs_lines": 0,
+   "fail_lines": 0
+  },
+  "granite4-verify-gemv-test": {
+   "exit": "rc=0",
+   "bit_identical_lines": 0,
+   "differs_lines": 0,
+   "fail_lines": 0
+  }
+ },
+ "p1_pass": true
+}

@@ -1,0 +1,13 @@
+== device tests 11:46:54
+granite4-kernel-test rc=0
+all device kernel tests passed
+granite4-verify-gemv-test rc=0
+verify_gemv: PASS (4 tokens x 9 rows x 256 K)
+granite4-skinny-test rc=0
+skinny: all tests passed
+bit-identical lines: 53
+== micro identity 11:46:59
+rc=0
+== micro shuffled 12:03:55
+rc=0
+W4 phase 1 done 12:08:19
