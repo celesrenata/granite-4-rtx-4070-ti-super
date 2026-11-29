@@ -31,16 +31,17 @@ struct GemmEpilogue {
 // Needs K % 32 == 0, lda % 8 == 0, even N / ldc, 16-byte aligned A and W.
 // With a workspace (f32, ws_bytes), GEMMs with too few output tiles to fill
 // the card split K across blocks and reduce deterministically.
-// Tile choices (P5.1 Stage 3b, B4). The split-K decision and the K partition do not depend on them, so
-// every output element is accumulated in the same order for every value (bit-identical outputs).
+// Tile choice (P5.1 Stage 3b, B4). The split-K decision and the K partition do not depend on it, so every
+// output element is accumulated in the same order for every value (bit-identical outputs).
 struct PrefillGemmOptions {
-  int bm = 0;      // 0 = default (64-row tile above 48 rows); 128 = 128-row tile (G4_PREFILL_GEMM_BM=128)
-  int stages = 0;  // 0 = default (2 stages for the 64-row tile); 3 = 3 stages (G4_PREFILL_GEMM_STAGES=3)
+  int bm = 0;  // 0 = default (64-row tile above 48 rows); 128 = 128-row tile (G4_PREFILL_GEMM_BM=128)
 };
 PrefillGemmOptions prefill_gemm_options_from_env();
 int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W,
                  int M, int N, int K, const GemmEpilogue& ep, float* ws = nullptr,
                  std::size_t ws_bytes = 0, const PrefillGemmOptions* opts = nullptr);
+// Workspace that lets prefill_gemm use its largest split for an M x N GEMM.
+std::size_t prefill_gemm_workspace_bytes(int M, int N);
 // out[r][:] = mult * emb[tokens[start + r]][:], r in [0, rows).
 int prefill_embed_rows(const std::int32_t* d_tokens, int start, int rows,
                        const std::uint16_t* emb, float mult, std::uint16_t* out, int H);

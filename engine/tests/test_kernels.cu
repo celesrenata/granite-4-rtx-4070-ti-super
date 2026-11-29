@@ -203,7 +203,6 @@ struct GemmEpilogue {
 };
 struct PrefillGemmOptions {
   int bm = 0;
-  int stages = 0;
 };
 int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W, int M, int N,
                  int K, const GemmEpilogue& ep, float* ws = nullptr, std::size_t ws_bytes = 0,
@@ -1025,13 +1024,10 @@ static void test_prefill_gemm_variants_device() {
   const std::size_t ws_bytes = granite4::prefill_gemm_workspace_bytes(512, 2 * I);
   float* dws = nullptr;
   CUDA_CHECK(cudaMalloc(&dws, ws_bytes));
-  PrefillGemmOptions o128, o3, o128_3;
+  PrefillGemmOptions o128;
   o128.bm = 128;
-  o3.stages = 3;
-  o128_3.bm = 128;
-  o128_3.stages = 3;
   struct Var { const char* name; PrefillGemmOptions o; };
-  const Var vars[] = {{"bm128", o128}, {"stages3", o3}, {"bm128+stages3", o128_3}};
+  const Var vars[] = {{"bm128", o128}};
   for (const int M : {17, 48, 49, 70, 512}) {
     std::vector<std::uint16_t> a(static_cast<std::size_t>(M) * K), res(static_cast<std::size_t>(M) * 2 * I);
     for (auto& x : a) x = gen_bf16(rng);

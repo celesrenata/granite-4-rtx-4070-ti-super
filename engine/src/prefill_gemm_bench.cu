@@ -3,11 +3,11 @@
 //   granite4-prefill-gemm-bench [--tokens N] [--layers L] [--rounds N] [--sets S] [--breakdown]
 //                               --arm NAME=SPEC [--arm NAME=SPEC ...]
 //
-// SPEC is a comma list of chunk=256|512|1024|2048 (default 512), bm=128, stages=3 (empty = defaults). The fused
-// gate|up + SiLU*up arm of the first Stage 3b build (fuse=1) was reverted (see docs/p5-1.md). Granite 4.2 8B: H 4096, I 12800, nq 4096, nqkv 6144.
+// SPEC is a comma list of chunk=256|512|1024|2048 (default 512), bm=128 (empty = defaults). The fused gate|up + SiLU*up arm (fuse=1) and the 3-stage arm (stages=3)
+// of the first Stage 3b build were reverted (see docs/p5-1.md). Granite 4.2 8B: H 4096, I 12800, nq 4096, nqkv 6144.
 // One timed pass is the GEMM work of a cold prefill: for every chunk of C rows (the last one ragged), for
 // every layer in forward order, q|k|v (K = H), O projection (residual, K = nq), gate|up (K = H, N = 2I, f32
-// out + prefill_silu_mul, or the fused epilogue) and down (residual, K = I). S distinct random FP8 weight
+// out + prefill_silu_mul) and down (residual, K = I). S distinct random FP8 weight
 // sets are cycled over the layers (each is larger than the L2). Attention, RMSNorm and RoPE are not run.
 // Timing is cudaEvent GPU time: one event pair around the pass, one cudaEventSynchronize; per-chunk
 // intervals are recorded too. Rounds rotate the arm order; two untimed warm-up passes of the first arm.
@@ -57,7 +57,6 @@ Arm parse_arm(const std::string& kv) {
       const int v = std::atoi(item.c_str() + e2 + 1);
       if (k == "chunk") a.chunk = v;
       else if (k == "bm") a.opts.bm = v;
-      else if (k == "stages") a.opts.stages = v;
       else {
         std::fprintf(stderr, "unknown spec key %s\n", k.c_str());
         std::exit(2);
@@ -188,8 +187,8 @@ int main(int argc, char** argv) {
               "\"H\":%d,\"I\":%d,\"arms\":[",
               tokens, layers, rounds, nsets, flops, kH, kI);
   for (std::size_t a = 0; a < arms.size(); ++a)
-    std::printf("%s{\"name\":\"%s\",\"chunk\":%d,\"fuse\":%d,\"bm\":%d,\"stages\":%d}", a ? "," : "",
-                arms[a].name.c_str(), arms[a].chunk, arms[a].opts.bm, arms[a].opts.stages);
+    std::printf("%s{\"name\":\"%s\",\"chunk\":%d,\"fuse\":%d,\"bm\":%d}", a ? "," : "",
+                arms[a].name.c_str(), arms[a].chunk, arms[a].opts.bm);
   std::printf("]}\n");
   // One pass of an arm. Hidden is reset from hidden0 (untimed) so every pass computes the same values.
   auto pass = [&](const Arm& arm, std::vector<cudaEvent_t>* evs, std::vector<cudaEvent_t>* gev) {

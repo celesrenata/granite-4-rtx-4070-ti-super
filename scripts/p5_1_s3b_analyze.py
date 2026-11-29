@@ -55,7 +55,7 @@ def micro_summary(path: Path, ref: str = "base") -> dict:
     for name, meta in arms.items():
         rs = [r for r in rounds if r in by.get(name, {})]
         tot = [by[name][r]["total_ms"] for r in rs]
-        e = {"chunk": meta["chunk"], "fuse": meta.get("fuse", 0), "bm": meta["bm"], "stages": meta["stages"], "rounds": len(rs),
+        e = {"chunk": meta["chunk"], "fuse": meta.get("fuse", 0), "bm": meta.get("bm", 0), "stages": meta.get("stages", 0), "rounds": len(rs),
              "median_total_ms": statistics.median(tot), "min_total_ms": min(tot), "max_total_ms": max(tot)}
         e["median_tflops"] = flops / (e["median_total_ms"] / 1e3) / 1e12
         e["median_pct_of_bf16_peak"] = 100.0 * e["median_tflops"] / PEAK_TFLOPS
