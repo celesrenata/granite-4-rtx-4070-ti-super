@@ -34,7 +34,7 @@ Start to finish, on the same card:
 | Decode step, short context | 55.7 ms (18 tok/s) | 13.95 ms plain (72 tok/s); ~120-135 tok/s with EAGLE |
 | Prefill, 2K tokens | 78 s | 0.5 s |
 | Prefill, 32K tokens | - | 13.4 s (22.1 s on the first K5:V4 build) |
-| Longest request | ~32K (bf16 KV, 1 session) | 128K (one session, pool shared by 3) |
+| Longest request | ~32K (bf16 KV, 1 session) | 128K (one session; see the P5.0 correction below) |
 | KV positions on the card | ~32K | 147,456 |
 | Aggregate, 3 concurrent chats | - | 211 tok/s live |
 | Decode at 32K context | 39 tok/s (KV8, round 4) | 67.5 tok/s |
@@ -56,7 +56,7 @@ The 8B model streams 8.38 GB of FP8 weights per token, so the floor is 632 GB/s 
 | Hardware FP8 convert, CUDA-graph decode with on-device argmax, split-KV attention, f32 RMSNorm | **13.95 ms (72 tok/s)** |
 
 Prefill moved to tensor-core GEMMs with FP8 weight tiles decoded in shared memory: 2000 tokens went from 78 s to
-0.5 s (~67 TFLOPS, ~76% of BF16 peak). Load time went from 131 s to 7.4 s by packing weights straight from the shards.
+0.5 s (~67 TFLOPS; P5.0 measured the BF16 peak at 190.96<!-- p5:peak:bf16.tflops_median --> TFLOP/s, so this is about 35% of peak, not 76%; see `p5-0.md`). Load time went from 131 s to 7.4 s by packing weights straight from the shards.
 
 Learnings:
 - After the fixes, decode GEMVs ran at 590-630 GB/s, so **single-stream speed is bandwidth-bound**. More speed means
@@ -261,7 +261,7 @@ Remaining levers, roughly in order:
 ## Production today (gremlin-1, generation 801)
 
 - Engine 96d3459, flake input on `main`; host config committed to `nixos-k3s-configs` `dev` (2069eee).
-- K5:V4 KV (`kv5`), pool 147,456 positions, 3 sessions x 128K (the full checkpoint window; pool oversubscribed).
+- K5:V4 KV (`kv5`), pool 147,456 positions, 3 sessions x 128K (the full checkpoint window; pool oversubscribed). **P5.0 correction:** the host measured in P5.0 was on generation 810 and ran `--sessions 1` (one session, `--max-context 147456`), not 3 sessions. See `p5-0.md`.
 - EAGLE r15long (r12 + long-context records), k=4, tree drafting, draft KV int4.
 - Tensor-core attention (`G4_ATTN_MMA`), code-tile prefill attention (`G4_PREFILL_ATTN_CODES`), embedding in host memory (`G4_EMBED_HOST`), shared attention scratch and RoPE tables (`G4_SHARE_ATTN_SCRATCH`, `G4_SHARE_ROPE`). Every flag defaults on, and `=0` restores the old path. The parity gate runs at every start.
 - Rollback: generation 800 (98K context), 799 (r12 head), or the env flags above.
@@ -274,7 +274,7 @@ Remaining levers, roughly in order:
   | Decode on real documents at 5.6K / 17K / 32K | 118.2 / 85.2 / 67.5 tok/s |
   | 32K-token prompt + 128 tokens | 16.9 s |
   | 124K-token prompt (needle), end to end | 139.8 s, correct |
-  | Prompt-cache hit on 25K tokens | 0.66–0.99 s, vs 11.7 s cold |
+  | Prompt-cache hit on 25K tokens | 0.66–0.99 s, vs 11.7 s cold (reply length not recorded; P5.0 measured 2.18<!-- p5:baseline:cached_25k.cached.wall_median_s --> s with a 128-token reply, mostly decode time) |
   | GPU memory peak | 15,913 of 16,376 MiB |
 
   Earlier live baseline (K5:V4, before the MMA and prefill changes): prefill 3,342 / 2,177 / 987 tok/s at 1K / 16K / 56K, 3-client aggregate 211 tok/s.
@@ -296,3 +296,9 @@ Remaining levers, roughly in order:
 - **Shared GPUs need a gate.** Stopping a live service under clients was a mistake. Waiting for 30 s with no outside client, and pausing our own generators, made every later window safe.
 
 For a plain-language explanation of the concepts behind these results (tokens, prefill vs decode, KV cache, quantization, speculative decoding, prompt caching), see `how-it-works.md`.
+
+## P5.0 measurements (generation 810)
+P5.0 re-measured the production engine and checked earlier claims (`p5-0.md`, raw results in `p5-0-results/`):
+- Production runs one session, so concurrent requests queue (throughput flat at 535<!-- p5:concurrency:summary.0.tasks_per_hour_median --> tasks/h on 17K documents for 1 to 3 readers). A cold 32K prefill stalls other sessions' decode when sessions > 1.
+- Measured peaks: BF16 190.96<!-- p5:peak:bf16.tflops_median --> and FP8 381.91<!-- p5:peak:fp8.tflops_median --> TFLOP/s (FP32 accumulate). 32K prefill GEMMs run at 50.9<!-- p5:breakdown:gemm_total.pct_of_bf16_peak -->% of the BF16 peak and attention at 31.6<!-- p5:breakdown:target_families.attention.pct_of_bf16_peak -->%.
+- Production-shape memory reserve is 417<!-- p5:memory:launches.M4.reserve_mib_whole_launch --> to 485<!-- p5:memory:launches.M1.reserve_mib_whole_launch --> MiB, below the 512 MiB rule.
