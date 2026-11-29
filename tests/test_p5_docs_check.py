@@ -35,6 +35,7 @@ def test_p5_1_stage3a_sources_registered_and_arm_names_resolve():
 def test_stage3b_sources_are_registered_and_resolve():
     assert {"s3bmicro", "s3bbd", "s3bncu", "s3be2e", "s3bmem", "s3bdev", "s3bfdev", "s3bfmicro", "s3bfe2e", "s3bftask", "s3bftask3a",
             "s3bfp4", "s3bfp4s1", "s3bfpar"} <= set(dc.SOURCES)
+    assert {"s3cmicro1", "s3cmicro2", "s3cdev", "s3cp4", "s3cp4s1", "s3cp4fp8", "s3ce2e", "s3ctask", "s3cquality"} <= set(dc.SOURCES)
     src = {"s3bftask": {"arms": {"stack": {"tasks_per_gpu_hour": 249.2}}}}
     n, errs = dc.check_text("249.2<!-- p5:s3bftask:arms.stack.tasks_per_gpu_hour -->", src, "t")
     assert n == 1 and errs == []

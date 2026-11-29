@@ -52,6 +52,13 @@ SOURCES = {
     "s3bfe2e": "docs/p5-1-results/s3b/analysis/final-e2e.json", "s3bftask": "docs/p5-1-results/s3b/analysis/final-task.json",
     "s3bftask3a": "docs/p5-1-results/s3b/analysis/final-task-vs-default3a.json", "s3bfp4": "docs/p5-1-results/s3b/analysis/final-p4.json",
     "s3bfp4s1": "docs/p5-1-results/s3b/analysis/final-p4s1.json", "s3bfpar": "docs/p5-1-results/s3b/analysis/final-parity.json",
+    # P5.1 Stage 3c (docs/p5-1-results/s3c/analysis/*.json): micro = granite4-fp8-gemm-bench (run 1 plain accumulation, run 2 promoted kernels),
+    # w7 = engine windows (device tests, P4, e2e target_prefill_ms, measured 32K task), quality = c9 + real50 paired analysis
+    "s3cmicro1": "docs/p5-1-results/s3c/analysis/micro-run1.json", "s3cmicro2": "docs/p5-1-results/s3c/analysis/micro-run2.json",
+    "s3cdev": "docs/p5-1-results/s3c/analysis/w7-dev.json", "s3cp4": "docs/p5-1-results/s3c/analysis/w7-p4.json",
+    "s3cp4s1": "docs/p5-1-results/s3c/analysis/w7-p4s1.json", "s3cp4fp8": "docs/p5-1-results/s3c/analysis/w7-p4fp8.json",
+    "s3ce2e": "docs/p5-1-results/s3c/analysis/w7-e2e.json", "s3ctask": "docs/p5-1-results/s3c/analysis/w7-task.json",
+    "s3cquality": "docs/p5-1-results/s3c/analysis/quality.json",
 }
 TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p5:(\w+):([^ ]+) -->")
 SEL = re.compile(r"^(\w+)\[(\w+)=([^\]]+)\]$")
