@@ -1,0 +1,18 @@
+{
+ "schema": "p5-1.s3a.parity.v1",
+ "arms": {
+  "default": {
+   "n_ref": 24,
+   "matched": 24,
+   "exact": 21,
+   "exit": "parity default rc=0"
+  },
+  "stack": {
+   "n_ref": 24,
+   "matched": 24,
+   "exact": 21,
+   "exit": "parity stack rc=0"
+  }
+ },
+ "reports_equal": 1
+}

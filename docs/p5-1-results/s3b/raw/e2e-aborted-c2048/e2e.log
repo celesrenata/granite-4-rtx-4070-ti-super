@@ -1,0 +1,17 @@
+r0-default3a [190.098, 11502.41, 11534.707, 11555.731]
+r0-base [190.169, 10964.613, 10978.051, 10996.86]
+r0-base2 [190.745, 10966.248, 10994.863, 11005.025]
+r0-c256 [199.304, 11358.102, 11382.236, 11390.092]
+r0-c1024 [186.228, 10766.923, 10784.4, 10799.435]
+Traceback (most recent call last):
+  File "/root/p5-1-stage/p5_1_s3b_e2e.py", line 119, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/root/p5-1-stage/p5_1_s3b_e2e.py", line 108, in main
+    cmd_e2e(outdir, binary, int(sys.argv[4]), [parse_arm(a) for a in sys.argv[5:]])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/p5-1-stage/p5_1_s3b_e2e.py", line 49, in cmd_e2e
+    d = e.wait_reply(rid)
+  File "/root/p5-1-stage/p5_1_s2_engine.py", line 107, in wait_reply
+    raise RuntimeError(f"engine exited: rc={self.p.returncode}")
+RuntimeError: engine exited: rc=-15

@@ -1,0 +1,27 @@
+{
+ "launch": 2,
+ "arm": "alias",
+ "env": {
+  "G4_PREFILL_ATTN_VEC": "1",
+  "G4_PREFILL_ALIAS": "1"
+ },
+ "ready": {
+  "ready": true,
+  "max_context": 147456,
+  "sessions": 1,
+  "kv_pool_tokens": 147456,
+  "eagle": true,
+  "selfcheck": {
+   "prefill_ok": true,
+   "tokens": 2049,
+   "sessions": 1,
+   "eagle": true,
+   "reserve_mib": 128,
+   "card_total_mib": 15995,
+   "min_reserve_mib": 0,
+   "ms": 524
+  }
+ },
+ "smi_used_mib_after_ready": 15867,
+ "rc": 0
+}

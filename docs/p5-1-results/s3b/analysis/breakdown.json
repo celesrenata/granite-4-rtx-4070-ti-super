@@ -1,0 +1,61 @@
+{
+ "schema": "p5-1.s3b.breakdown.v1",
+ "source": "docs/p5-1-results/s3b/raw/micro/breakdown.jsonl",
+ "ref": "base",
+ "arms": {
+  "base": {
+   "groups_ms": {
+    "qkv_ms": 659.103,
+    "o_ms": 477.019,
+    "gate_up_silu_ms": 2812.183,
+    "down_ms": 1363.258
+   },
+   "total_ms": 5311.563
+  },
+  "fuse": {
+   "groups_ms": {
+    "qkv_ms": 661.063,
+    "o_ms": 478.209,
+    "gate_up_silu_ms": 2587.569,
+    "down_ms": 1366.282
+   },
+   "total_ms": 5093.123,
+   "group_imp_pct_vs_ref": {
+    "qkv_ms": -0.2973738550727356,
+    "o_ms": -0.249465954186312,
+    "gate_up_silu_ms": 7.987175799014501,
+    "down_ms": -0.22182154808554344
+   }
+  },
+  "bm128": {
+   "groups_ms": {
+    "qkv_ms": 595.167,
+    "o_ms": 440.502,
+    "gate_up_silu_ms": 2662.777,
+    "down_ms": 1227.465
+   },
+   "total_ms": 4925.911,
+   "group_imp_pct_vs_ref": {
+    "qkv_ms": 9.700456529556067,
+    "o_ms": 7.655250629429855,
+    "gate_up_silu_ms": 5.312812146293466,
+    "down_ms": 9.960917155813508
+   }
+  },
+  "st3": {
+   "groups_ms": {
+    "qkv_ms": 785.719,
+    "o_ms": 555.399,
+    "gate_up_silu_ms": 3405.993,
+    "down_ms": 1605.867
+   },
+   "total_ms": 6352.978,
+   "group_imp_pct_vs_ref": {
+    "qkv_ms": -19.210351037698214,
+    "o_ms": -16.431211335397535,
+    "gate_up_silu_ms": -21.11562440993349,
+    "down_ms": -17.796264536866822
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+== device tests 15:46:10
+granite4-kernel-test rc=0
+all device kernel tests passed
+granite4-verify-gemv-test rc=0
+verify_gemv: PASS (4 tokens x 9 rows x 256 K)
+granite4-skinny-test rc=0
+skinny: all tests passed
+bit-identical lines: 57
+== micro final 15:46:16
+rc=0
+== e2e final 15:50:46
+rc=0
+== task 16:11:12
+rc=0
+== P4 16:24:45
+rc=0
+== P5 16:26:31
+parity default rc=1
+parity stack rc=1
+W5 phase 4 done 16:26:44
