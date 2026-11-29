@@ -2,6 +2,7 @@
 """P5.1 Stage 3b engine-level driver (stdlib, gremlin-1 inside a GPU window). Protocol: docs/p5-1-protocols/s3b-prefill-gemm-PROTOCOL-2026-11-29.md
   p5_1_s3b_e2e.py e2e OUTDIR BIN ROUNDS NAME=ENV[,ENV..] [NAME=...]   section 2 end-to-end A/B (one engine launch per arm and round, arm order rotated)
   p5_1_s3b_e2e.py p4  OUTDIR BIN NAME=ENV[,ENV..] [NAME=...]          section 4 P4: speculative == plain greedy, 96 tokens, prompts idx 30 and 40
+  p5_1_s3b_e2e.py task OUTDIR BIN ROUNDS NAME=ENV[,ENV..] [NAME=...]  32K task: cold 32,768-token prompts idx 40-42 with 256 generated tokens, wall time per request
   p5_1_s3b_e2e.py mem OUTDIR BIN LAUNCHES NAME=ENV[,ENV..] [NAME=...]  section 6: self-check reserve at the production shape, LAUNCHES per arm
 ENV is a comma list of G4_*=value; the empty string or '-' means no extra environment."""
 from __future__ import annotations
@@ -56,6 +57,31 @@ def cmd_e2e(outdir: Path, binary: Path, rounds: int, arms: list[tuple[str, dict]
             print(label, [q["target_prefill_ms"] for q in rec["requests"]], flush=True)
 
 
+def cmd_task(outdir: Path, binary: Path, rounds: int, arms: list[tuple[str, dict]]) -> None:
+    """Measured 32K task: one launch per (arm, round): 1,024-token warm-up (discarded), then 3 cold 32,768-token prompts with 256 generated tokens
+    (EAGLE k4). wall_s = request line written -> reply line read, in the driver's clock; the engine's own phase times come from the request trace."""
+    P = load_prompts()
+    n = len(arms)
+    for r in range(rounds):
+        for k in range(n):
+            name, env = arms[(k + r) % n]
+            label = f"t{r}-{name}"
+            e = launch(label, outdir, binary, env, True)
+            rec = {"round": r, "pos": k, "arm": name, "env": env, "requests": []}
+            rid = 0
+            for idx in [WARM_IDX] + E2E_IDX:
+                rid += 1
+                t0 = time.time()
+                e.request(rid, P[idx]["tokens"], 256 if idx != WARM_IDX else 16, eagle=4)
+                d = e.wait_reply(rid)
+                wall = time.time() - t0
+                tr = e.req_trace(rid)
+                rec["requests"].append({"idx": idx, "id": rid, "generated": gen(d), "wall_s": round(wall, 4),
+                                        "target_prefill_ms": tr and tr.get("target_prefill_ms"), "decode_ms": tr and tr.get("decode_ms"),
+                                        "generated_tokens": tr and tr.get("generated_tokens"), "target_prefix_matched": tr and tr.get("target_prefix_matched")})
+            rec["rc"] = e.close()
+            (outdir / f"{label}.json").write_text(json.dumps(rec, indent=1) + "\n")
+            print(label, [q["wall_s"] for q in rec["requests"]], flush=True)
 def cmd_p4(outdir: Path, binary: Path, arms: list[tuple[str, dict]]) -> None:
     P = load_prompts()
     doc = {"runs": {}}
@@ -108,10 +134,12 @@ def main() -> int:
         cmd_e2e(outdir, binary, int(sys.argv[4]), [parse_arm(a) for a in sys.argv[5:]])
     elif mode == "p4":
         cmd_p4(outdir, binary, [parse_arm(a) for a in sys.argv[4:]])
+    elif mode == "task":
+        cmd_task(outdir, binary, int(sys.argv[4]), [parse_arm(a) for a in sys.argv[5:]])
     elif mode == "mem":
         cmd_mem(outdir, binary, int(sys.argv[4]), [parse_arm(a) for a in sys.argv[5:]])
     else:
-        raise SystemExit("mode e2e|p4|mem")
+        raise SystemExit("mode e2e|task|p4|mem")
     return 0
 
 
