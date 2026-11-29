@@ -79,3 +79,17 @@ def test_dev_summary_reads_bit_identical_lines(tmp_path):
     assert s["p1_pass"] is True
     (tmp_path / "granite4-kernel-test.out").write_text("variant: DIFFERS\n")
     assert an.dev_summary(tmp_path)["p1_pass"] is False
+
+
+def test_e2e_fills_a_raced_trace_from_the_err_log(tmp_path):
+    _e2e_dir(tmp_path)
+    f = tmp_path / "r0-fast.json"
+    d = json.loads(f.read_text())
+    d["requests"][1].update({"id": 2, "target_prefill_ms": None, "target_prefix_matched": None})
+    f.write_text(json.dumps(d))
+    rid = 2
+    (tmp_path / "r0-fast.err.log").write_text(
+        '1.0 granite4: req {"id":%d,"target_prefill_ms":9500.0,"prompt_tokens":32768,"target_prefix_matched":0}\n' % rid)
+    recs = an.read_e2e(tmp_path)
+    q = recs[(0, "fast")]["requests"][1]
+    assert q["target_prefill_ms"] == 9500.0 and q["target_prefix_matched"] == 0 and q["trace_from_err_log"] is True

@@ -3,7 +3,8 @@
 //   granite4-prefill-attn-bench [--tokens N] [--chunk R] [--layers L] [--rounds N] [--pt identity|shuffled]
 //                               [--stride S] --arm NAME=SPEC [--arm NAME=SPEC ...]
 //
-// SPEC is a comma list of warps=W, contig=0|1, vec=0|1, short_warps=W, short_depth=N (empty = defaults).
+// SPEC is a comma list of warps=W, vec=0|1 (empty = defaults). The contig, 16-warp and short/long dispatch
+// options of the first Stage 3a build were reverted (see docs/p5-1.md); commit 90ba2cd has them.
 // One timed pass is a cold prefill's attention work: for every chunk of R rows (the last one ragged) all L
 // layers call prefill_attention (K5:V4 cache behind a page table, Hq 32, Hk 8, d 128), chunk-major as in
 // forward_prefill, so each layer's cache is cold in L2 when its turn comes. Each chunk's time is the
@@ -55,10 +56,7 @@ PrefillAttnOptions parse_spec(const std::string& spec) {
       const std::string k = kv.substr(0, eq);
       const int v = std::atoi(kv.c_str() + eq + 1);
       if (k == "warps") o.warps = v;
-      else if (k == "contig") o.contig = v != 0;
       else if (k == "vec") o.vec = v != 0;
-      else if (k == "short_warps") o.short_warps = v;
-      else if (k == "short_depth") o.short_depth = v;
       else {
         std::fprintf(stderr, "unknown spec key %s\n", k.c_str());
         std::exit(2);
