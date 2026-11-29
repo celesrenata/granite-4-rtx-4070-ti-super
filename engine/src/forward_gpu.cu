@@ -56,6 +56,7 @@
 #include "model_config.h"     // ModelConfig, ForwardSpec
 #include "attention_gpu.h"
 #include "prefill_gemm.h"
+#include "readiness.h"
 
 #define GRANITE_CUDA 1
 #include "device_math.cuh"
@@ -2714,6 +2715,11 @@ PrefillScratch prefill_scratch(const GpuCtx* g) {
   return s;
 }
 
+// G4_REQUIRE_PREFILL_SCRATCH=1 (read once): no silent per-position fallback in forward().
+bool strict_prefill() {
+  static const bool v = require_prefill_scratch_from(std::getenv("G4_REQUIRE_PREFILL_SCRATCH"));
+  return v;
+}
 bool ensure_prefill_scratch(GpuCtx* g) {
   if (g->prefill != nullptr) return true;
   if (g->prefill_owner != nullptr) {
@@ -2910,11 +2916,20 @@ int forward_impl(GpuCtx* g, const std::int32_t* d_tokens, int end,
       env_enabled("G4_BATCH_VERIFY")) {
     rc = forward_rows_batched(g, d_tokens, start, end, out);
     path = " (batched)";
-  } else if (!bucketed && direct && rows > kMaxVerifyRows && env_enabled("G4_PREFILL_GEMM") &&
-             ensure_prefill_scratch(g)) {
-    rc = forward_prefill(g, d_tokens, start, end, out);
-    path = " (prefill)";
+  } else if (!bucketed && direct && rows > kMaxVerifyRows && env_enabled("G4_PREFILL_GEMM")) {
+    if (ensure_prefill_scratch(g)) {
+      rc = forward_prefill(g, d_tokens, start, end, out);
+      path = " (prefill)";
+    } else if (strict_prefill()) {
+      return seterr("prefill scratch unavailable; G4_REQUIRE_PREFILL_SCRATCH=1 refuses the "
+                    "per-position fallback");
+    }
   }
+  // G4_REQUIRE_PREFILL_SCRATCH=1: a batched path that was selected and failed is an error, not a
+  // silent switch to the (much slower, differently rounded) per-position forward.
+  if (rc != 0 && path[0] != '\0' && strict_prefill())
+    return seterr("batched forward failed; G4_REQUIRE_PREFILL_SCRATCH=1 refuses the per-position "
+                  "fallback");
   if (rc != 0 && out.d_layer_feat != nullptr)
     return seterr("layer features need the prefill path (>= 17 rows)");
   if (rc != 0) {

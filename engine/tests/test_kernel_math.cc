@@ -4,6 +4,7 @@
 // against (tests/test_kernels.cu), so its own properties are pinned here on
 // every platform. All expected values are derived, not assumed.
 #include "kernel_math.h"
+#include "attn_layout.h"
 
 #include <cmath>
 #include <cstdint>
@@ -887,6 +888,27 @@ static void test_k5_row_footprint_vs_other_formats() {
   expect((rows * 128.0 * 2 + scales) / 1024.0 == 82.5, "int8 reference is 82.5 KiB per position");
 }
 
+// P5.1: the split-KV layout. Unset (forced_tps 0) must stay today's ceil(tiles / max_splits), which
+// differs between the two shipped max-contexts; a forced width is independent of max-context.
+void test_attn_split_layout() {
+  const AttnSplitLayout a = attn_split_layout(147456, 256, 0);
+  const AttnSplitLayout b = attn_split_layout(65536, 256, 0);
+  expect(a.tiles == 2304 && a.tps == 9 && a.splits == 256, "max-context 147,456: tps 9, 256 splits");
+  expect(b.tiles == 1024 && b.tps == 4 && b.splits == 256, "max-context 65,536: tps 4, 256 splits");
+  const AttnSplitLayout c = attn_split_layout(65536, 256, 9);
+  expect(c.tps == 9 && c.splits == 114, "forced tps 9 at 65,536: 114 splits");
+  expect(attn_split_layout(147456, 256, 9).tps == c.tps, "forced tps is independent of max-context");
+  expect(attn_split_layout(65536, 114, 0).tps == 9, "max_splits 114 also gives tps 9 at 65,536");
+  expect(attn_split_layout(147456, 256, 1).splits <= kAttnSplitCap, "forced tps 1 is capped at 1024 splits");
+  expect(attn_split_layout(64, 256, 0).tps == 1 && attn_split_layout(64, 256, 0).splits == 1,
+         "one tile: one split");
+  for (int ml : {1, 63, 64, 65, 4096, 65536, 100000, 147456})
+    for (int ms : {8, 114, 256, 1024}) {
+      const AttnSplitLayout l = attn_split_layout(ml, ms, 0);
+      expect(l.tps == (l.tiles + ms - 1) / ms && l.splits == (l.tiles + l.tps - 1) / l.tps,
+             "default layout equals ceil(tiles / max_splits)");
+    }
+}
 int main() {
   test_bf16();
   test_rmsnorm();
@@ -909,6 +931,7 @@ int main() {
   test_k5_pack_all_codes_and_neighbours_independent();
   test_k5_row_footprint_vs_other_formats();
   test_rng();
+  test_attn_split_layout();
   if (g_failures == 0) std::printf("all kernel-math reference tests passed\n");
   return g_failures == 0 ? 0 : 1;
 }
