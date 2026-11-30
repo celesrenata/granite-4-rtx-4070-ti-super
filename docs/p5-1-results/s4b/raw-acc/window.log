@@ -1,0 +1,107 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+2026-11-30T01:14:26Z
+model-00001-of-00004.safetensors cache=baed4f3128d1f2e3 disk=baed4f3128d1f2e3 equal
+model-00002-of-00004.safetensors cache=69e7a59b810f4c02 disk=69e7a59b810f4c02 equal
+model-00003-of-00004.safetensors cache=c2c52fd2baa6ec50 disk=c2c52fd2baa6ec50 equal
+model-00004-of-00004.safetensors cache=0dfcc074193c1cb8 disk=0dfcc074193c1cb8 equal
+== k5v4-r1 pool=139264 maxctx=65536 seed=20261201 ds=all env= 01:14:50
+launch k5v4-r1 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped k5v4-r1; gpu apps: 
+k5v4-r1 reserve(c9 workload)=911
+== int8-r1 pool=81920 maxctx=65536 seed=20261201 ds=all env= 01:29:13
+launch int8-r1 ready in 11s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped int8-r1; gpu apps: 
+int8-r1 reserve(c9 workload)=831
+== bf16-r1 pool=40960 maxctx=40960 seed=20261201 ds=all env= 01:38:20
+launch bf16-r1 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped bf16-r1; gpu apps: 
+bf16-r1 reserve(c9 workload)=1103
+== bf16-r2 pool=40960 maxctx=40960 seed=20261202 ds=all env= 01:47:20
+launch bf16-r2 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped bf16-r2; gpu apps: 
+bf16-r2 reserve(c9 workload)=1103
+== k5v4-r2 pool=139264 maxctx=65536 seed=20261202 ds=all env= 01:56:21
+launch k5v4-r2 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped k5v4-r2; gpu apps: 
+k5v4-r2 reserve(c9 workload)=911
+== int8-r2 pool=81920 maxctx=65536 seed=20261202 ds=all env= 02:10:20
+launch int8-r2 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped int8-r2; gpu apps: 
+int8-r2 reserve(c9 workload)=831
+== int8-r3 pool=81920 maxctx=65536 seed=20261203 ds=all env= 02:19:15
+launch int8-r3 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped int8-r3; gpu apps: 
+int8-r3 reserve(c9 workload)=831
+== bf16-r3 pool=40960 maxctx=40960 seed=20261203 ds=all env= 02:28:21
+launch bf16-r3 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped bf16-r3; gpu apps: 
+bf16-r3 reserve(c9 workload)=1103
+== k5v4-r3 pool=139264 maxctx=65536 seed=20261203 ds=all env= 02:37:25
+launch k5v4-r3 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped k5v4-r3; gpu apps: 
+k5v4-r3 reserve(c9 workload)=911
+== k5v4-rp pool=139264 maxctx=65536 seed=file ds=c9 env=G4_FORCE_REPREFILL=1 02:51:33
+launch k5v4-rp ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped k5v4-rp; gpu apps: 
+k5v4-rp reserve(c9 workload)=893
+== int8-rp pool=81920 maxctx=65536 seed=file ds=c9 env=G4_FORCE_REPREFILL=1 03:04:01
+launch int8-rp ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped int8-rp; gpu apps: 
+int8-rp reserve(c9 workload)=827
+== bf16-rp pool=40960 maxctx=40960 seed=file ds=c9 env=G4_FORCE_REPREFILL=1 03:11:38
+launch bf16-rp ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped bf16-rp; gpu apps: 
+bf16-rp reserve(c9 workload)=1085
+2026-11-30T03:19:03Z
+model-00001-of-00004.safetensors cache=baed4f3128d1f2e3 disk=baed4f3128d1f2e3 equal
+model-00002-of-00004.safetensors cache=69e7a59b810f4c02 disk=69e7a59b810f4c02 equal
+model-00003-of-00004.safetensors cache=c2c52fd2baa6ec50 disk=c2c52fd2baa6ec50 equal
+model-00004-of-00004.safetensors cache=0dfcc074193c1cb8 disk=0dfcc074193c1cb8 equal
+accuracy sequence finished 03:19:27
+end ok: granite4-rtx active, inference available
+end rc=0
+W7c done 03:20:35
