@@ -120,10 +120,27 @@ def _engine_status() -> dict[str, Any]:
         }
 
 
+def _context_fields() -> dict[str, int]:
+    """The per-request context window actually served (GRANITE4_MAX_CONTEXT, as
+    the running engine was started with), next to the checkpoint's native one.
+    `context_length` and `max_model_len` (vLLM's name) carry the served window
+    for routers such as OmniRoute; `architecture.max_context_length` stays the
+    checkpoint constant."""
+    from frontend import engine_service
+
+    served = engine_service.SERVE_MAX_CONTEXT
+    return {
+        "max_model_len": served,
+        "context_length": served,
+        "native_context_length": EXPECTED.max_context_length,
+    }
+
+
 def metrics_payload() -> dict[str, Any]:
     return {
         "model": MODEL_ID,
         "gpu_target": GPU_TARGET,
+        **_context_fields(),
         "architecture": architecture_dict(),
         "inference": "available" if _SERVING_ENGINE is not None else "unavailable",
         "engine": _engine_status(),
@@ -141,6 +158,7 @@ def _model_card() -> dict[str, Any]:
         "created": 0,
         "owned_by": "ibm",
         "status": "available" if _SERVING_ENGINE is not None else "unavailable",
+        **_context_fields(),
         "architecture": architecture_dict(),
     }
 

@@ -114,6 +114,47 @@ def test_models(server):
     assert model["architecture"]["num_layers"] == 40
 
 
+def test_models_context_fields_default(server):
+    from frontend import engine_service
+
+    _, _, data = _http(server, "GET", "/v1/models")
+    [model] = json.loads(data)["data"]
+    served = engine_service.SERVE_MAX_CONTEXT
+    assert model["max_model_len"] == model["context_length"] == served
+    assert model["native_context_length"] == 131072
+    assert model["architecture"]["max_context_length"] == 131072
+
+
+def test_models_context_fields_follow_config(server, monkeypatch):
+    from frontend import engine_service
+
+    monkeypatch.setattr(engine_service, "SERVE_MAX_CONTEXT", 65536)
+    for path in ("/v1/models", "/metrics"):
+        _, _, data = _http(server, "GET", path)
+        body = json.loads(data)
+        card = body["data"][0] if path == "/v1/models" else body
+        assert card["max_model_len"] == card["context_length"] == 65536
+        assert card["native_context_length"] == 131072
+        assert card["architecture"]["max_context_length"] == 131072
+    _, _, data = _http(server, "GET", f"/v1/models/{MODEL_ID}")
+    assert json.loads(data)["context_length"] == 65536
+
+
+def test_models_context_fields_when_unavailable(server, monkeypatch):
+    # No serving engine (chat answers 501): the card still reports the configured window.
+    from frontend import engine_service
+
+    monkeypatch.setattr(engine_service, "SERVE_MAX_CONTEXT", 32768)
+    monkeypatch.setattr(api, "_SERVING_ENGINE", None)
+    _, _, data = _http(server, "GET", "/v1/models")
+    [model] = json.loads(data)["data"]
+    assert model["status"] == "unavailable"
+    assert model["context_length"] == model["max_model_len"] == 32768
+    body = json.dumps({"model": MODEL_ID, "messages": [{"role": "user", "content": "hi"}]}).encode()
+    status, _, _ = _http(server, "POST", "/v1/chat/completions", body)
+    assert status == 501
+
+
 def test_models_alias_without_v1(server):
     # base_url set to the bare host (OpenAI SDK convention) hits /models
     status, _, data = _http(server, "GET", "/models")
