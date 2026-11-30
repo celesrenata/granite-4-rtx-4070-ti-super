@@ -496,6 +496,16 @@
               type = lib.types.enum [ "off" "f0" "f1" ];
               default = "off";
             };
+            extraEnvironment = lib.mkOption {
+              description = ''
+                Extra environment variables for the API unit, passed on to the engine process (the engine
+                tuning flags, for example G4_ATTN_SPLIT_TPS or G4_PREFILL_ALIAS). Empty by default, which
+                leaves the unit environment unchanged. The prefix cache is on unless G4_FORCE_REPREFILL=1
+                is set here (cache-off switch).
+              '';
+              type = lib.types.attrsOf lib.types.str;
+              default = { };
+            };
             listenAddress = lib.mkOption {
               type = lib.types.str;
               default = "127.0.0.1";
@@ -556,7 +566,7 @@
                 GRANITE4_EAGLE_HEAD = cfg.eagle.head;
                 GRANITE4_EAGLE_K = toString cfg.eagle.k;
                 G4_DRAFT_KV = toString cfg.eagle.draftKv;
-              });
+              } // cfg.extraEnvironment);
               # Fail closed: the API process exits non-zero (code 3) when the engine cannot
               # start, and systemd restarts the whole unit. At most 5 starts in 10 minutes,
               # then the unit stays failed instead of re-loading the weights forever.
