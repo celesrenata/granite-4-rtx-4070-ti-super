@@ -1,0 +1,7 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+09:50:21 switch start (/nix/store/drxgbp10rdhyrsaf1z6j0swhji231k44-nixos-system-gremlin-1-26.11.20261121.2786a2a)
+09:50:33 nixos-rebuild switch rc=4
+09:50:33 ROLLBACK: switch rc=4
+09:50:43 rollback switch rc=4
+09:50:45 ACT done pass=0

@@ -1,0 +1,85 @@
+commit bdac5cf737e8613016ddf5f7c15501669ba83e41
+Author: Celes Renata <celes@frameshift.net>
+Date:   Mon Nov 30 02:31:39 2026 -0800
+
+    gremlin-1: ship the Granite P6 reader shape (NixOS generation 811)
+    
+    granite4 flake input now path:/opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab (git archive of Granite p6 c5ca3ab, tracked files, MANIFEST beside it, sm_89 via Nix; was github rev 9b0371c). granite4-rtx: sessions 3, kvPoolTokens 139264, maxContext 65536, extraEnvironment with the flag stack (G4_ATTN_SPLIT_TPS=9, G4_REQUIRE_PREFILL_SCRATCH=1, G4_SELFCHECK_PREFILL=1, G4_MIN_RESERVE_MIB=256, G4_PREFILL_ATTN_VEC=1, G4_PREFILL_GEMM_BM=128, G4_PREFILL_ALIAS=1). Prefix cache ON: G4_FORCE_REPREFILL not set. Verified after switch: health ok, parity gate PASS, smoke ok, reserve 811-915 MiB, no Xid. Rollback: nix-env -p /nix/var/nix/profiles/system --switch-generation 810 and switch-to-configuration switch (gen 810 kept). Local commit only, not pushed.
+
+diff --git a/flake.lock b/flake.lock
+index 016bf11..4ccd9cc 100644
+--- a/flake.lock
++++ b/flake.lock
+@@ -5,17 +5,14 @@
+         "nixpkgs": "nixpkgs"
+       },
+       "locked": {
+-        "lastModified": 1794332631,
+-        "narHash": "sha256-U+2j8FlwaWq6o6dgor9enTX1pFBxBqK76pjqorWdQ4U=",
+-        "owner": "celesrenata",
+-        "repo": "granite-4-rtx-4070-ti-super",
+-        "rev": "9b0371c352fd6b4eba7c743bc9056fe09e9d737b",
+-        "type": "github"
++        "lastModified": 1796031930,
++        "narHash": "sha256-YKAVQDfnJELF+Q5Y564kDhMOAPF0hY500grxM/WblAE=",
++        "path": "/opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab",
++        "type": "path"
+       },
+       "original": {
+-        "owner": "celesrenata",
+-        "repo": "granite-4-rtx-4070-ti-super",
+-        "type": "github"
++        "path": "/opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab",
++        "type": "path"
+       }
+     },
+     "i915-sriov": {
+diff --git a/flake.nix b/flake.nix
+index 6cc3974..49ef044 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -7,7 +7,7 @@
+     # Replacement for the exo distributed inference cluster (decommissioned
+     # 2026-10-22): Granite 4.2 8B API service on gremlin-1, configured in
+     # hosts/gremlin-1/granite4-rtx.nix (reached there through `inputs`).
+-    granite4.url = "github:celesrenata/granite-4-rtx-4070-ti-super";
++    granite4.url = "path:/opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab";  # P6 stage 4: git archive of Granite p6 c5ca3ab (tracked files, MANIFEST beside it); was github:celesrenata/granite-4-rtx-4070-ti-super (rev 9b0371c)
+     sops-nix.url = "github:Mic92/sops-nix";
+     i915-sriov.url = "github:strongtz/i915-sriov-dkms?ref=2026.11.05";
+   };
+diff --git a/hosts/gremlin-1/granite4-rtx.nix b/hosts/gremlin-1/granite4-rtx.nix
+index a2b1b60..584d7be 100644
+--- a/hosts/gremlin-1/granite4-rtx.nix
++++ b/hosts/gremlin-1/granite4-rtx.nix
+@@ -61,9 +61,9 @@ in
+       # Roll back: services.granite4-rtx.kv4 = true; kvPoolTokens = 122880;
+       # (or `nixos-rebuild switch --rollback`).
+       kv5 = true;
+-      maxContext = 147456;     # positions per request: the checkpoint window (2026-11-10)
+-      sessions = 1;
+-      kvPoolTokens = 147456;   # < 3 x 131072: oversubscribed on purpose; largest pool that fits (150528 starves prefill scratch); peak 15.9 of 16.0 GiB
++      maxContext = 65536;      # P6 stage 4 (was 147456): shipped reader shape, 3 sessions x 64K
++      sessions = 3;
++      kvPoolTokens = 139264;   # P6 stage 4 (was 147456): shipped reader shape pool; reserve >= 512 MiB at the worst workload is checked at activation
+ 
+       # Speculative decoding: EAGLE r15long head (r12 + long-context records, 96d3459). Tree drafting uses its tuned
+       # trees (k 4 and 5 measured identical). int4 draft KV: ~1% accept rate,
+@@ -73,6 +73,18 @@ in
+         k = 4;
+         draftKv = 4;
+       };
++      # P6 stage 4 (2026-11-30): engine flag stack of the shipped reader shape (granite4 docs/p6.md,
++      # docs/p6-results/staging). Prefix cache stays ON: G4_FORCE_REPREFILL is not set here.
++      # Cache-off is one line: add G4_FORCE_REPREFILL = "1"; below. Roll back to the pre-P6 shape: nixos-rebuild switch --rollback (gen 810).
++      extraEnvironment = {
++        G4_ATTN_SPLIT_TPS = "9";
++        G4_REQUIRE_PREFILL_SCRATCH = "1";
++        G4_SELFCHECK_PREFILL = "1";
++        G4_MIN_RESERVE_MIB = "256";
++        G4_PREFILL_ATTN_VEC = "1";
++        G4_PREFILL_GEMM_BM = "128";
++        G4_PREFILL_ALIAS = "1";
++      };
+     };
+   })
+   ];

@@ -1,0 +1,63 @@
+== health
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+== parity gate file
+{
+  "pass": true,
+  "checkpoint_sha": "17cec0a4e56f0423",
+  "checkpoint": "/opt/granite4-rtx-4070-ti-super/ckpt",
+  "prompt": "The capital of France is",
+  "prompt_ids": [
+    791,
+    6864,
+    315,
+    9822,
+    374
+  ],
+  "max_tokens": 24,
+  "min_match": 1.0,
+  "matched": 24,
+  "rate": 1.0,
+  "engine": "/nix/store/bnhrcjz4vkdd3rlsh9x1l5za2r550qdr-granite4-engine-cuda-0.0.1/bin/granite4-infer",
+  "gpu": true,
+  "mode": "teacher-forced",
+  "ulp_tolerance": 2,
+  "exact_rate": 0.875,
+  "utc": "2026-11-30T09:53:17.048834+00:00"
+}== unit environment
+Environment=G4_ATTN_SPLIT_TPS=9
+G4_DRAFT_KV=4
+G4_KV8=5
+G4_MIN_RESERVE_MIB=256
+G4_PREFILL_ALIAS=1
+G4_PREFILL_ATTN_VEC=1
+G4_PREFILL_GEMM_BM=128
+G4_REQUIRE_PREFILL_SCRATCH=1
+G4_SELFCHECK_PREFILL=1
+GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors
+GRANITE4_EAGLE_K=4
+GRANITE4_GATE=/var/lib/granite4-rtx/parity_gate.json
+GRANITE4_KV_POOL_TOKENS=139264
+GRANITE4_MAX_CONTEXT=65536
+GRANITE4_SESSIONS=3
+== engine in the unit
+/nix/store/bnhrcjz4vkdd3rlsh9x1l5za2r550qdr-granite4-engine-cuda-0.0.1/bin/granite4-infer
+== Xid since switch
+0
+== NRestarts
+NRestarts=0
+== journal since switch (engine lines)
+Nov 30 01:53:07 gremlin-1 systemd[1]: Stopping Granite 4.2 8B API (GPU engine, parity-gated)...
+Nov 30 01:53:07 gremlin-1 systemd[1]: Stopped Granite 4.2 8B API (GPU engine, parity-gated).
+Nov 30 01:53:09 gremlin-1 systemd[1]: Starting Granite 4.2 8B API (GPU engine, parity-gated)...
+Nov 30 01:53:17 gremlin-1 granite4-parity-gate[4084816]: gate status written: /var/lib/granite4-rtx/parity_gate.json
+Nov 30 01:53:17 gremlin-1 granite4-parity-gate[4084816]: prompt: 'The capital of France is'
+Nov 30 01:53:17 gremlin-1 granite4-parity-gate[4084816]: prompt ids: [791, 6864, 315, 9822, 374]
+Nov 30 01:53:17 gremlin-1 granite4-parity-gate[4084816]: teacher-forced: 24/24 within 2 bf16 ULP (100.0%); exact top-1 21/24
+Nov 30 01:53:17 gremlin-1 granite4-parity-gate[4084816]:   pos 6: engine=1217 (17.75) reference=7754 (17.75) 0 ULP
+Nov 30 01:53:17 gremlin-1 granite4-parity-gate[4084816]:   pos 15: engine=13 (21.75) reference=430 (21.75) 0 ULP
+Nov 30 01:53:17 gremlin-1 granite4-parity-gate[4084816]:   pos 18: engine=1210 (22.5) reference=9193 (22.25) 2 ULP
+Nov 30 01:53:17 gremlin-1 granite4-parity-gate[4084816]: PARITY PASS (min-match 100.0%)
+Nov 30 01:53:17 gremlin-1 systemd[1]: Started Granite 4.2 8B API (GPU engine, parity-gated).
+Nov 30 01:53:27 gremlin-1 granite4-api[4108473]: granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":3,"eagle":true,"reserve_mib":540,"card_total_mib":15995,"min_reserve_mib":256,"ms":1478}
+Nov 30 01:53:27 gremlin-1 granite4-api[4108473]: granite4: serve ready: 3 session(s) x 65536 positions, KV pool 139264 positions (2176 pages), main KV 6.31 GiB, draft KV 0.14 GiB
+Nov 30 01:53:27 gremlin-1 granite4-api[4108410]: granite4: GPU engine ready

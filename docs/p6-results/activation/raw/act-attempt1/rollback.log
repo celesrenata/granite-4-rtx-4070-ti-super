@@ -1,0 +1,34 @@
+switching profile from version 811 to 810
+Checking switch inhibitors... done
+Skipping "/boot/EFI/systemd/systemd-bootx64.efi", same boot loader version in place already.
+Skipping "/boot/EFI/BOOT/BOOTX64.EFI", same boot loader version in place already.
+stopping the following units: arcforge-audio-model-fetch.service, granite4-rtx.service, polkit.service
+activating the configuration...
+setting up /etc...
+sops-install-secrets: Imported /etc/ssh/ssh_host_rsa_key as GPG key with fingerprint 31cf9ab5a2d0a6a4bd8458231a8c95feb3decf94
+sops-install-secrets: Imported /etc/ssh/ssh_host_ed25519_key as age key with fingerprint age1tq6dgjsaref54dmkf5efg3upeut6nt3t9jtqjgw4qcd20pjumqms8l20xz
+sops-install-secrets: Imported /etc/ssh/ssh_host_ed25519_key as age key with fingerprint age1tq6dgjsaref54dmkf5efg3upeut6nt3t9jtqjgw4qcd20pjumqms8l20xz
+reloading user units for root...
+reloading the following user units: dbus-broker.service
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+reloading the following units: dbus-broker.service
+starting the following units: arcforge-audio-model-fetch.service, granite4-rtx.service, polkit.service
+warning: the following units failed: prometheus-nut-exporter.service
+× prometheus-nut-exporter.service
+     Loaded: loaded (/etc/systemd/system/prometheus-nut-exporter.service; enabled; preset: ignored)
+     Active: failed (Result: start-limit-hit) since Mon 2026-11-30 01:50:39 PST; 4s ago
+   Duration: 622ms
+ Invocation: 2f874ae104af4c2692f0ee4ef58fd235
+    Process: 4033734 ExecStart=/nix/store/l17hpcr8szg8r302yp6vnqwh2ahz5jkh-unit-script-prometheus-nut-exporter-start/bin/prometheus-nut-exporter-start (code=exited, status=1/FAILURE)
+   Main PID: 4033734 (code=exited, status=1/FAILURE)
+         IP: 0B in, 0B out
+         IO: 0B read, 0B written
+   Mem peak: 6.2M
+        CPU: 540ms
+
+Nov 30 01:50:39 gremlin-1 systemd[1]: prometheus-nut-exporter.service: Scheduled restart job, restart counter is at 5.
+Nov 30 01:50:39 gremlin-1 systemd[1]: prometheus-nut-exporter.service: Start request repeated too quickly.
+Nov 30 01:50:39 gremlin-1 systemd[1]: prometheus-nut-exporter.service: Failed with result 'start-limit-hit'.
+Nov 30 01:50:39 gremlin-1 systemd[1]: Failed to start prometheus-nut-exporter.service.
+system-810-link
