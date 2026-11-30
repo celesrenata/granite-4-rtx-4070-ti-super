@@ -1,0 +1,35 @@
+which: no ras-mc-ctl in (/run/wrappers/bin:/nix/store/vrb1a3rz8ybjxrmha3v7435xd9v221n3-nvidia-container-toolkit-1.18.1-tools/bin:/nix/store/131vabjwyhpjig92r7w6bxbxxm6b8ysa-libnvidia-container-1.20.0/bin:/root/.nix-profile/bin:/nix/profile/bin:/root/.local/state/nix/profile/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
+which: no mcelog in (/run/wrappers/bin:/nix/store/vrb1a3rz8ybjxrmha3v7435xd9v221n3-nvidia-container-toolkit-1.18.1-tools/bin:/nix/store/131vabjwyhpjig92r7w6bxbxxm6b8ysa-libnvidia-container-1.20.0/bin:/root/.nix-profile/bin:/nix/profile/bin:/root/.local/state/nix/profile/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
+which: no sensors in (/run/wrappers/bin:/nix/store/vrb1a3rz8ybjxrmha3v7435xd9v221n3-nvidia-container-toolkit-1.18.1-tools/bin:/nix/store/131vabjwyhpjig92r7w6bxbxxm6b8ysa-libnvidia-container-1.20.0/bin:/root/.nix-profile/bin:/nix/profile/bin:/root/.local/state/nix/profile/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
+which: no ipmitool in (/run/wrappers/bin:/nix/store/vrb1a3rz8ybjxrmha3v7435xd9v221n3-nvidia-container-toolkit-1.18.1-tools/bin:/nix/store/131vabjwyhpjig92r7w6bxbxxm6b8ysa-libnvidia-container-1.20.0/bin:/root/.nix-profile/bin:/nix/profile/bin:/root/.local/state/nix/profile/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
+/sys/class/hwmon/hwmon0/name nvme
+/sys/class/hwmon/hwmon1/name nvme
+/sys/class/hwmon/hwmon2/name acpitz
+/sys/class/hwmon/hwmon3/name coretemp
+/sys/class/hwmon/hwmon4/name spd5118
+/sys/class/hwmon/hwmon5/name iwlwifi_1
+/sys/class/hwmon/hwmon0/temp1_input 48850
+/sys/class/hwmon/hwmon0/temp2_input 48850
+/sys/class/hwmon/hwmon1/temp1_input 48850
+/sys/class/hwmon/hwmon1/temp2_input 48850
+/sys/class/hwmon/hwmon2/temp1_input 27800
+/sys/class/hwmon/hwmon3/temp10_input 58000
+/sys/class/hwmon/hwmon3/temp14_input 58000
+/sys/class/hwmon/hwmon3/temp18_input 58000
+/sys/class/hwmon/hwmon3/temp1_input 65000
+/sys/class/hwmon/hwmon3/temp22_input 59000
+/sys/class/hwmon/hwmon3/temp26_input 53000
+/sys/class/hwmon/hwmon3/temp2_input 60000
+/sys/class/hwmon/hwmon3/temp30_input 55000
+/sys/class/hwmon/hwmon3/temp34_input 58000
+/sys/class/hwmon/hwmon3/temp35_input 58000
+/sys/class/hwmon/hwmon3/temp3_input 64000
+/sys/class/hwmon/hwmon3/temp4_input 64000
+/sys/class/hwmon/hwmon3/temp5_input 62000
+/sys/class/hwmon/hwmon3/temp6_input 59000
+/sys/class/hwmon/hwmon3/temp7_input 58000
+/sys/class/hwmon/hwmon3/temp8_input 58000
+/sys/class/hwmon/hwmon3/temp9_input 59000
+/sys/class/hwmon/hwmon4/temp1_input 49250
+cat: /sys/class/hwmon/hwmon5/temp1_input: No data available
+/sys/class/hwmon/hwmon5/temp1_input 

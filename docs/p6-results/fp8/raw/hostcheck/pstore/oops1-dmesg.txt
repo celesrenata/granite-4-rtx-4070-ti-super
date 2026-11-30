@@ -1,0 +1,571 @@
+Oops#1 Part26
+<6>[137276.712159] cni0: port 49(veth6bc257b9) entered blocking state
+<6>[137276.712165] cni0: port 49(veth6bc257b9) entered disabled state
+<6>[137276.712179] veth6bc257b9: entered allmulticast mode
+<6>[137276.712266] veth6bc257b9: entered promiscuous mode
+<6>[137276.717341] cni0: port 49(veth6bc257b9) entered blocking state
+<6>[137276.717346] cni0: port 49(veth6bc257b9) entered forwarding state
+<6>[137276.858910] cni0: port 50(veth1c50082f) entered blocking state
+<6>[137276.858917] cni0: port 50(veth1c50082f) entered disabled state
+<6>[137276.858940] veth1c50082f: entered allmulticast mode
+<6>[137276.862629] veth1c50082f: entered promiscuous mode
+<6>[137276.867970] cni0: port 50(veth1c50082f) entered blocking state
+<6>[137276.867978] cni0: port 50(veth1c50082f) entered forwarding state
+<6>[137276.998660] cni0: port 51(vethbf53f299) entered blocking state
+<6>[137276.998666] cni0: port 51(vethbf53f299) entered disabled state
+<6>[137276.998680] vethbf53f299: entered allmulticast mode
+<6>[137276.998817] vethbf53f299: entered promiscuous mode
+<6>[137277.004574] cni0: port 51(vethbf53f299) entered blocking state
+<6>[137277.004579] cni0: port 51(vethbf53f299) entered forwarding state
+<6>[137277.325781] cni0: port 52(vethf28444fd) entered blocking state
+<6>[137277.325788] cni0: port 52(vethf28444fd) entered disabled state
+<6>[137277.325800] vethf28444fd: entered allmulticast mode
+<6>[137277.325889] vethf28444fd: entered promiscuous mode
+<6>[137277.331040] cni0: port 52(vethf28444fd) entered blocking state
+<6>[137277.331046] cni0: port 52(vethf28444fd) entered forwarding state
+<6>[137305.471990] cni0: port 53(vetha19fa090) entered disabled state
+Oops#1 Part25
+<6>[137305.472901] vetha19fa090 (unregistering): left allmulticast mode
+<6>[137305.472905] vetha19fa090 (unregistering): left promiscuous mode
+<6>[137305.472907] cni0: port 53(vetha19fa090) entered disabled state
+<6>[137305.474710] cni0: port 47(veth169a9dd4) entered disabled state
+<6>[137305.476175] veth169a9dd4 (unregistering): left allmulticast mode
+<6>[137305.476179] veth169a9dd4 (unregistering): left promiscuous mode
+<6>[137305.476182] cni0: port 47(veth169a9dd4) entered disabled state
+<6>[137305.870235] cni0: port 47(veth2817b2ae) entered blocking state
+<6>[137305.870241] cni0: port 47(veth2817b2ae) entered disabled state
+<6>[137305.870251] veth2817b2ae: entered allmulticast mode
+<6>[137305.870329] veth2817b2ae: entered promiscuous mode
+<6>[137305.874338] cni0: port 47(veth2817b2ae) entered blocking state
+<6>[137305.874344] cni0: port 47(veth2817b2ae) entered forwarding state
+<6>[137305.893211] cni0: port 53(veth7f19f484) entered blocking state
+<6>[137305.893217] cni0: port 53(veth7f19f484) entered disabled state
+<6>[137305.893229] veth7f19f484: entered allmulticast mode
+<6>[137305.893301] veth7f19f484: entered promiscuous mode
+<6>[137305.898434] cni0: port 53(veth7f19f484) entered blocking state
+<6>[137305.898441] cni0: port 53(veth7f19f484) entered forwarding state
+<6>[142712.073350] cni0: port 45(veth0e333ac9) entered disabled state
+<6>[142712.075035] veth0e333ac9 (unregistering): left allmulticast mode
+<6>[142712.075040] veth0e333ac9 (unregistering): left promiscuous mode
+<6>[142712.075043] cni0: port 45(veth0e333ac9) entered disabled state
+<6>[142712.500433] cni0: port 45(veth227d578c) entered blocking state
+Oops#1 Part24
+<6>[142712.500439] cni0: port 45(veth227d578c) entered disabled state
+<6>[142712.500454] veth227d578c: entered allmulticast mode
+<6>[142712.500544] veth227d578c: entered promiscuous mode
+<6>[142712.504705] cni0: port 45(veth227d578c) entered blocking state
+<6>[142712.504712] cni0: port 45(veth227d578c) entered forwarding state
+<6>[144069.513039] cni0: port 55(veth6fa554cc) entered blocking state
+<6>[144069.513045] cni0: port 55(veth6fa554cc) entered disabled state
+<6>[144069.513059] veth6fa554cc: entered allmulticast mode
+<6>[144069.513185] veth6fa554cc: entered promiscuous mode
+<6>[144069.518055] cni0: port 55(veth6fa554cc) entered blocking state
+<6>[144069.518059] cni0: port 55(veth6fa554cc) entered forwarding state
+<6>[144071.882992] cni0: port 55(veth6fa554cc) entered disabled state
+<6>[144071.883795] veth6fa554cc (unregistering): left allmulticast mode
+<6>[144071.883799] veth6fa554cc (unregistering): left promiscuous mode
+<6>[144071.883801] cni0: port 55(veth6fa554cc) entered disabled state
+<4>[144255.960503] NOTICE: Automounting of tracing to debugfs is deprecated and will be removed in 2030
+<6>[147669.430183] cni0: port 55(veth3eb5db16) entered blocking state
+<6>[147669.430189] cni0: port 55(veth3eb5db16) entered disabled state
+<6>[147669.430204] veth3eb5db16: entered allmulticast mode
+<6>[147669.430416] veth3eb5db16: entered promiscuous mode
+<6>[147669.436675] cni0: port 55(veth3eb5db16) entered blocking state
+<6>[147669.436680] cni0: port 55(veth3eb5db16) entered forwarding state
+<6>[147671.309049] cni0: port 55(veth3eb5db16) entered disabled state
+<6>[147671.310366] veth3eb5db16 (unregistering): left allmulticast mode
+Oops#1 Part23
+<6>[147671.310370] veth3eb5db16 (unregistering): left promiscuous mode
+<6>[147671.310373] cni0: port 55(veth3eb5db16) entered disabled state
+<6>[153974.906133] cni0: port 55(vethce8d3da3) entered blocking state
+<6>[153974.906140] cni0: port 55(vethce8d3da3) entered disabled state
+<6>[153974.906151] vethce8d3da3: entered allmulticast mode
+<6>[153974.906283] vethce8d3da3: entered promiscuous mode
+<6>[153974.913250] cni0: port 55(vethce8d3da3) entered blocking state
+<6>[153974.913256] cni0: port 55(vethce8d3da3) entered forwarding state
+<6>[154477.619723] cni0: port 50(veth1c50082f) entered disabled state
+<6>[154477.627216] veth1c50082f (unregistering): left allmulticast mode
+<6>[154477.627226] veth1c50082f (unregistering): left promiscuous mode
+<6>[154477.627241] cni0: port 50(veth1c50082f) entered disabled state
+<6>[154477.664595] cni0: port 51(vethbf53f299) entered disabled state
+<6>[154477.676059] vethbf53f299 (unregistering): left allmulticast mode
+<6>[154477.676070] vethbf53f299 (unregistering): left promiscuous mode
+<6>[154477.676077] cni0: port 51(vethbf53f299) entered disabled state
+<6>[154477.681585] cni0: port 49(veth6bc257b9) entered disabled state
+<6>[154477.685078] veth6bc257b9 (unregistering): left allmulticast mode
+<6>[154477.685089] veth6bc257b9 (unregistering): left promiscuous mode
+<6>[154477.685095] cni0: port 49(veth6bc257b9) entered disabled state
+<6>[154477.707427] cni0: port 52(vethf28444fd) entered disabled state
+<6>[154477.719205] vethf28444fd (unregistering): left allmulticast mode
+<6>[154477.719213] vethf28444fd (unregistering): left promiscuous mode
+<6>[154477.719218] cni0: port 52(vethf28444fd) entered disabled state
+Oops#1 Part22
+<6>[154478.326482] cni0: port 49(veth6972d2a7) entered blocking state
+<6>[154478.326492] cni0: port 49(veth6972d2a7) entered disabled state
+<6>[154478.326531] veth6972d2a7: entered allmulticast mode
+<6>[154478.326658] veth6972d2a7: entered promiscuous mode
+<6>[154478.336717] cni0: port 49(veth6972d2a7) entered blocking state
+<6>[154478.336726] cni0: port 49(veth6972d2a7) entered forwarding state
+<6>[154478.741984] cni0: port 50(veth27c206b4) entered blocking state
+<6>[154478.741993] cni0: port 50(veth27c206b4) entered disabled state
+<6>[154478.742043] veth27c206b4: entered allmulticast mode
+<6>[154478.757447] veth27c206b4: entered promiscuous mode
+<6>[154478.876817] cni0: port 50(veth27c206b4) entered blocking state
+<6>[154478.876826] cni0: port 50(veth27c206b4) entered forwarding state
+<6>[154478.882627] cni0: port 51(vethd08e050c) entered blocking state
+<6>[154478.882640] cni0: port 51(vethd08e050c) entered disabled state
+<6>[154478.882670] vethd08e050c: entered allmulticast mode
+<6>[154478.883433] vethd08e050c: entered promiscuous mode
+<6>[154478.903106] cni0: port 51(vethd08e050c) entered blocking state
+<6>[154478.903122] cni0: port 51(vethd08e050c) entered forwarding state
+<6>[154869.370275] cni0: port 52(veth933a1f89) entered blocking state
+<6>[154869.370282] cni0: port 52(veth933a1f89) entered disabled state
+<6>[154869.370319] veth933a1f89: entered allmulticast mode
+<6>[154869.370445] veth933a1f89: entered promiscuous mode
+<6>[154869.383092] cni0: port 52(veth933a1f89) entered blocking state
+<6>[154869.383102] cni0: port 52(veth933a1f89) entered forwarding state
+<6>[154872.650318] cni0: port 52(veth933a1f89) entered disabled state
+Oops#1 Part21
+<6>[154872.652075] veth933a1f89 (unregistering): left allmulticast mode
+<6>[154872.652079] veth933a1f89 (unregistering): left promiscuous mode
+<6>[154872.652083] cni0: port 52(veth933a1f89) entered disabled state
+<6>[154940.905484] cni0: port 45(veth227d578c) entered disabled state
+<6>[154940.906661] veth227d578c (unregistering): left allmulticast mode
+<6>[154940.906663] veth227d578c (unregistering): left promiscuous mode
+<6>[154940.906665] cni0: port 45(veth227d578c) entered disabled state
+<6>[154940.913669] cni0: port 46(veth27a29b46) entered disabled state
+<6>[154940.914573] veth27a29b46 (unregistering): left allmulticast mode
+<6>[154940.914577] veth27a29b46 (unregistering): left promiscuous mode
+<6>[154940.914579] cni0: port 46(veth27a29b46) entered disabled state
+<6>[154941.190377] cni0: port 51(vethd08e050c) entered disabled state
+<6>[154941.191216] vethd08e050c (unregistering): left allmulticast mode
+<6>[154941.191220] vethd08e050c (unregistering): left promiscuous mode
+<6>[154941.191222] cni0: port 51(vethd08e050c) entered disabled state
+<6>[154941.335047] cni0: port 45(veth7043de3f) entered blocking state
+<6>[154941.335060] cni0: port 45(veth7043de3f) entered disabled state
+<6>[154941.335096] veth7043de3f: entered allmulticast mode
+<6>[154941.335277] veth7043de3f: entered promiscuous mode
+<6>[154941.341498] cni0: port 45(veth7043de3f) entered blocking state
+<6>[154941.341506] cni0: port 45(veth7043de3f) entered forwarding state
+<6>[154941.645305] cni0: port 46(vetha5a6142f) entered blocking state
+<6>[154941.645313] cni0: port 46(vetha5a6142f) entered disabled state
+<6>[154941.645330] vetha5a6142f: entered allmulticast mode
+Oops#1 Part20
+<6>[154941.645433] vetha5a6142f: entered promiscuous mode
+<6>[154941.645969] cni0: port 51(vethfd83a7aa) entered blocking state
+<6>[154941.645974] cni0: port 51(vethfd83a7aa) entered disabled state
+<6>[154941.645991] vethfd83a7aa: entered allmulticast mode
+<6>[154941.646122] vethfd83a7aa: entered promiscuous mode
+<6>[154941.650755] cni0: port 46(vetha5a6142f) entered blocking state
+<6>[154941.650762] cni0: port 46(vetha5a6142f) entered forwarding state
+<6>[154941.652749] cni0: port 51(vethfd83a7aa) entered blocking state
+<6>[154941.652756] cni0: port 51(vethfd83a7aa) entered forwarding state
+<6>[154971.848833] cni0: port 53(veth7f19f484) entered disabled state
+<6>[154971.850141] veth7f19f484 (unregistering): left allmulticast mode
+<6>[154971.850145] veth7f19f484 (unregistering): left promiscuous mode
+<6>[154971.850147] cni0: port 53(veth7f19f484) entered disabled state
+<6>[154971.851695] cni0: port 47(veth2817b2ae) entered disabled state
+<6>[154971.852832] veth2817b2ae (unregistering): left allmulticast mode
+<6>[154971.852835] veth2817b2ae (unregistering): left promiscuous mode
+<6>[154971.852840] cni0: port 47(veth2817b2ae) entered disabled state
+<6>[154972.270751] cni0: port 47(veth408077d9) entered blocking state
+<6>[154972.270756] cni0: port 47(veth408077d9) entered disabled state
+<6>[154972.270773] veth408077d9: entered allmulticast mode
+<6>[154972.270858] veth408077d9: entered promiscuous mode
+<6>[154972.279036] cni0: port 47(veth408077d9) entered blocking state
+<6>[154972.279044] cni0: port 47(veth408077d9) entered forwarding state
+<6>[154972.280907] cni0: port 52(veth694ca102) entered blocking state
+Oops#1 Part19
+<6>[154972.280914] cni0: port 52(veth694ca102) entered disabled state
+<6>[154972.280929] veth694ca102: entered allmulticast mode
+<6>[154972.283334] veth694ca102: entered promiscuous mode
+<6>[154972.288856] cni0: port 52(veth694ca102) entered blocking state
+<6>[154972.288863] cni0: port 52(veth694ca102) entered forwarding state
+<6>[158469.149547] cni0: port 53(veth7034d6db) entered blocking state
+<6>[158469.149555] cni0: port 53(veth7034d6db) entered disabled state
+<6>[158469.149573] veth7034d6db: entered allmulticast mode
+<6>[158469.150180] veth7034d6db: entered promiscuous mode
+<6>[158469.155301] cni0: port 53(veth7034d6db) entered blocking state
+<6>[158469.155307] cni0: port 53(veth7034d6db) entered forwarding state
+<6>[158471.847754] cni0: port 53(veth7034d6db) entered disabled state
+<6>[158471.849162] veth7034d6db (unregistering): left allmulticast mode
+<6>[158471.849165] veth7034d6db (unregistering): left promiscuous mode
+<6>[158471.849167] cni0: port 53(veth7034d6db) entered disabled state
+<6>[162511.485307] cni0: port 53(veth311b5e79) entered blocking state
+<6>[162511.485312] cni0: port 53(veth311b5e79) entered disabled state
+<6>[162511.485325] veth311b5e79: entered allmulticast mode
+<6>[162511.485406] veth311b5e79: entered promiscuous mode
+<6>[162511.489227] cni0: port 53(veth311b5e79) entered blocking state
+<6>[162511.489232] cni0: port 53(veth311b5e79) entered forwarding state
+<5>[164404.648295] Fence expiration time out i915-0000:00:02.0:python3.14[1123]:12bb2!
+<6>[186978.749642] traps: viz-engine-loop[2807522] general protection fault ip:535645 sp:7ed9bf7fcb20 error:0 in python3.14[135645,422000+386000]
+Oops#1 Part18
+<6>[188866.285124] cni0: port 53(veth311b5e79) entered disabled state
+<6>[188866.286555] veth311b5e79 (unregistering): left allmulticast mode
+<6>[188866.286558] veth311b5e79 (unregistering): left promiscuous mode
+<6>[188866.286560] cni0: port 53(veth311b5e79) entered disabled state
+<6>[198068.066540] cni0: port 53(veth09d6ac99) entered blocking state
+<6>[198068.066550] cni0: port 53(veth09d6ac99) entered disabled state
+<6>[198068.066572] veth09d6ac99: entered allmulticast mode
+<6>[198068.066820] veth09d6ac99: entered promiscuous mode
+<6>[198068.071165] cni0: port 53(veth09d6ac99) entered blocking state
+<6>[198068.071170] cni0: port 53(veth09d6ac99) entered forwarding state
+<6>[198070.883235] cni0: port 53(veth09d6ac99) entered disabled state
+<6>[198070.884107] veth09d6ac99 (unregistering): left allmulticast mode
+<6>[198070.884110] veth09d6ac99 (unregistering): left promiscuous mode
+<6>[198070.884113] cni0: port 53(veth09d6ac99) entered disabled state
+<6>[201667.989967] cni0: port 53(vetha45b2619) entered blocking state
+<6>[201667.989974] cni0: port 53(vetha45b2619) entered disabled state
+<6>[201667.989990] vetha45b2619: entered allmulticast mode
+<6>[201667.990158] vetha45b2619: entered promiscuous mode
+<6>[201667.994881] cni0: port 53(vetha45b2619) entered blocking state
+<6>[201667.994886] cni0: port 53(vetha45b2619) entered forwarding state
+<6>[201670.553497] cni0: port 53(vetha45b2619) entered disabled state
+<6>[201670.555011] vetha45b2619 (unregistering): left allmulticast mode
+<6>[201670.555015] vetha45b2619 (unregistering): left promiscuous mode
+<6>[201670.555018] cni0: port 53(vetha45b2619) entered disabled state
+Oops#1 Part17
+<6>[205267.884506] cni0: port 53(veth6c2db0f0) entered blocking state
+<6>[205267.884511] cni0: port 53(veth6c2db0f0) entered disabled state
+<6>[205267.884521] veth6c2db0f0: entered allmulticast mode
+<6>[205267.884616] veth6c2db0f0: entered promiscuous mode
+<6>[205267.889078] cni0: port 53(veth6c2db0f0) entered blocking state
+<6>[205267.889083] cni0: port 53(veth6c2db0f0) entered forwarding state
+<6>[205270.044904] cni0: port 53(veth6c2db0f0) entered disabled state
+<6>[205270.045771] veth6c2db0f0 (unregistering): left allmulticast mode
+<6>[205270.045777] veth6c2db0f0 (unregistering): left promiscuous mode
+<6>[205270.045781] cni0: port 53(veth6c2db0f0) entered disabled state
+<6>[219667.493235] cni0: port 53(veth04416b8a) entered blocking state
+<6>[219667.493243] cni0: port 53(veth04416b8a) entered disabled state
+<6>[219667.493257] veth04416b8a: entered allmulticast mode
+<6>[219667.493389] veth04416b8a: entered promiscuous mode
+<6>[219667.497580] cni0: port 53(veth04416b8a) entered blocking state
+<6>[219667.497589] cni0: port 53(veth04416b8a) entered forwarding state
+<6>[219669.406938] cni0: port 53(veth04416b8a) entered disabled state
+<6>[219669.408030] veth04416b8a (unregistering): left allmulticast mode
+<6>[219669.408035] veth04416b8a (unregistering): left promiscuous mode
+<6>[219669.408038] cni0: port 53(veth04416b8a) entered disabled state
+<6>[223267.413145] cni0: port 53(vethf3db8f4f) entered blocking state
+<6>[223267.413151] cni0: port 53(vethf3db8f4f) entered disabled state
+<6>[223267.413167] vethf3db8f4f: entered allmulticast mode
+<6>[223267.413309] vethf3db8f4f: entered promiscuous mode
+<6>[223267.418182] cni0: port 53(vethf3db8f4f) entered blocking state
+Oops#1 Part16
+<6>[223267.418190] cni0: port 53(vethf3db8f4f) entered forwarding state
+<6>[223269.733227] cni0: port 53(vethf3db8f4f) entered disabled state
+<6>[223269.734187] vethf3db8f4f (unregistering): left allmulticast mode
+<6>[223269.734193] vethf3db8f4f (unregistering): left promiscuous mode
+<6>[223269.734195] cni0: port 53(vethf3db8f4f) entered disabled state
+<6>[230467.200502] cni0: port 53(vethc1a3225b) entered blocking state
+<6>[230467.200507] cni0: port 53(vethc1a3225b) entered disabled state
+<6>[230467.200520] vethc1a3225b: entered allmulticast mode
+<6>[230467.200663] vethc1a3225b: entered promiscuous mode
+<6>[230467.205415] cni0: port 53(vethc1a3225b) entered blocking state
+<6>[230467.205422] cni0: port 53(vethc1a3225b) entered forwarding state
+<6>[230469.672363] cni0: port 53(vethc1a3225b) entered disabled state
+<6>[230469.673748] vethc1a3225b (unregistering): left allmulticast mode
+<6>[230469.673753] vethc1a3225b (unregistering): left promiscuous mode
+<6>[230469.673756] cni0: port 53(vethc1a3225b) entered disabled state
+<6>[255666.550602] cni0: port 53(veth1688dd1b) entered blocking state
+<6>[255666.550608] cni0: port 53(veth1688dd1b) entered disabled state
+<6>[255666.550632] veth1688dd1b: entered allmulticast mode
+<6>[255666.550731] veth1688dd1b: entered promiscuous mode
+<6>[255666.555284] cni0: port 53(veth1688dd1b) entered blocking state
+<6>[255666.555289] cni0: port 53(veth1688dd1b) entered forwarding state
+<6>[255668.346140] cni0: port 53(veth1688dd1b) entered disabled state
+<6>[255668.347580] veth1688dd1b (unregistering): left allmulticast mode
+<6>[255668.347585] veth1688dd1b (unregistering): left promiscuous mode
+Oops#1 Part15
+<6>[255668.347587] cni0: port 53(veth1688dd1b) entered disabled state
+<6>[259266.474772] cni0: port 53(veth6760d566) entered blocking state
+<6>[259266.474780] cni0: port 53(veth6760d566) entered disabled state
+<6>[259266.474791] veth6760d566: entered allmulticast mode
+<6>[259266.474896] veth6760d566: entered promiscuous mode
+<6>[259266.479879] cni0: port 53(veth6760d566) entered blocking state
+<6>[259266.479885] cni0: port 53(veth6760d566) entered forwarding state
+<6>[259268.900106] cni0: port 53(veth6760d566) entered disabled state
+<6>[259268.901510] veth6760d566 (unregistering): left allmulticast mode
+<6>[259268.901514] veth6760d566 (unregistering): left promiscuous mode
+<6>[259268.901517] cni0: port 53(veth6760d566) entered disabled state
+<6>[262866.372597] cni0: port 53(vethdcc4e677) entered blocking state
+<6>[262866.372603] cni0: port 53(vethdcc4e677) entered disabled state
+<6>[262866.372612] vethdcc4e677: entered allmulticast mode
+<6>[262866.372690] vethdcc4e677: entered promiscuous mode
+<6>[262866.378365] cni0: port 53(vethdcc4e677) entered blocking state
+<6>[262866.378372] cni0: port 53(vethdcc4e677) entered forwarding state
+<6>[262868.710793] cni0: port 53(vethdcc4e677) entered disabled state
+<6>[262868.712382] vethdcc4e677 (unregistering): left allmulticast mode
+<6>[262868.712388] vethdcc4e677 (unregistering): left promiscuous mode
+<6>[262868.712390] cni0: port 53(vethdcc4e677) entered disabled state
+<6>[288065.734020] cni0: port 53(veth0558464f) entered blocking state
+<6>[288065.734028] cni0: port 53(veth0558464f) entered disabled state
+<6>[288065.734050] veth0558464f: entered allmulticast mode
+Oops#1 Part14
+<6>[288065.734188] veth0558464f: entered promiscuous mode
+<6>[288065.743442] cni0: port 53(veth0558464f) entered blocking state
+<6>[288065.743449] cni0: port 53(veth0558464f) entered forwarding state
+<6>[288067.723597] cni0: port 53(veth0558464f) entered disabled state
+<6>[288067.725552] veth0558464f (unregistering): left allmulticast mode
+<6>[288067.725558] veth0558464f (unregistering): left promiscuous mode
+<6>[288067.725562] cni0: port 53(veth0558464f) entered disabled state
+<6>[298865.415857] cni0: port 53(veth7806a969) entered blocking state
+<6>[298865.415862] cni0: port 53(veth7806a969) entered disabled state
+<6>[298865.415879] veth7806a969: entered allmulticast mode
+<6>[298865.415986] veth7806a969: entered promiscuous mode
+<6>[298865.421171] cni0: port 53(veth7806a969) entered blocking state
+<6>[298865.421177] cni0: port 53(veth7806a969) entered forwarding state
+<6>[298867.600882] cni0: port 53(veth7806a969) entered disabled state
+<6>[298867.601681] veth7806a969 (unregistering): left allmulticast mode
+<6>[298867.601684] veth7806a969 (unregistering): left promiscuous mode
+<6>[298867.601686] cni0: port 53(veth7806a969) entered disabled state
+<6>[306065.242350] cni0: port 53(vethd915291b) entered blocking state
+<6>[306065.242356] cni0: port 53(vethd915291b) entered disabled state
+<6>[306065.242369] vethd915291b: entered allmulticast mode
+<6>[306065.242466] vethd915291b: entered promiscuous mode
+<6>[306065.247243] cni0: port 53(vethd915291b) entered blocking state
+<6>[306065.247249] cni0: port 53(vethd915291b) entered forwarding state
+<6>[306067.328321] cni0: port 53(vethd915291b) entered disabled state
+Oops#1 Part13
+<6>[306067.330286] vethd915291b (unregistering): left allmulticast mode
+<6>[306067.330292] vethd915291b (unregistering): left promiscuous mode
+<6>[306067.330295] cni0: port 53(vethd915291b) entered disabled state
+<6>[316864.949884] cni0: port 53(veth1588562a) entered blocking state
+<6>[316864.949891] cni0: port 53(veth1588562a) entered disabled state
+<6>[316864.949906] veth1588562a: entered allmulticast mode
+<6>[316864.950034] veth1588562a: entered promiscuous mode
+<6>[316864.954289] cni0: port 53(veth1588562a) entered blocking state
+<6>[316864.954294] cni0: port 53(veth1588562a) entered forwarding state
+<6>[316867.398026] cni0: port 53(veth1588562a) entered disabled state
+<6>[316867.399076] veth1588562a (unregistering): left allmulticast mode
+<6>[316867.399079] veth1588562a (unregistering): left promiscuous mode
+<6>[316867.399081] cni0: port 53(veth1588562a) entered disabled state
+<6>[318611.998211] cni0: port 53(vethca3bedee) entered blocking state
+<6>[318611.998223] cni0: port 53(vethca3bedee) entered disabled state
+<6>[318611.998248] vethca3bedee: entered allmulticast mode
+<6>[318611.998467] vethca3bedee: entered promiscuous mode
+<6>[318612.003783] cni0: port 53(vethca3bedee) entered blocking state
+<6>[318612.003788] cni0: port 53(vethca3bedee) entered forwarding state
+<6>[318615.852303] cni0: port 53(vethca3bedee) entered disabled state
+<6>[318615.853642] vethca3bedee (unregistering): left allmulticast mode
+<6>[318615.853646] vethca3bedee (unregistering): left promiscuous mode
+<6>[318615.853648] cni0: port 53(vethca3bedee) entered disabled state
+<6>[318617.289122] cni0: port 55(vethce8d3da3) entered disabled state
+Oops#1 Part12
+<6>[318617.289919] vethce8d3da3 (unregistering): left allmulticast mode
+<6>[318617.289923] vethce8d3da3 (unregistering): left promiscuous mode
+<6>[318617.289926] cni0: port 55(vethce8d3da3) entered disabled state
+<6>[318617.300496] cni0: port 53(vethf3bdf924) entered blocking state
+<6>[318617.300509] cni0: port 53(vethf3bdf924) entered disabled state
+<6>[318617.300521] vethf3bdf924: entered allmulticast mode
+<6>[318617.300599] vethf3bdf924: entered promiscuous mode
+<6>[318617.306152] cni0: port 53(vethf3bdf924) entered blocking state
+<6>[318617.306158] cni0: port 53(vethf3bdf924) entered forwarding state
+<6>[318617.406280] cni0: port 55(vethe8d9bd93) entered blocking state
+<6>[318617.406286] cni0: port 55(vethe8d9bd93) entered disabled state
+<6>[318617.406303] vethe8d9bd93: entered allmulticast mode
+<6>[318617.406418] vethe8d9bd93: entered promiscuous mode
+<6>[318617.411371] cni0: port 55(vethe8d9bd93) entered blocking state
+<6>[318617.411377] cni0: port 55(vethe8d9bd93) entered forwarding state
+<6>[319104.774159] cni0: port 50(veth27c206b4) entered disabled state
+<6>[319104.775717] veth27c206b4 (unregistering): left allmulticast mode
+<6>[319104.775721] veth27c206b4 (unregistering): left promiscuous mode
+<6>[319104.775725] cni0: port 50(veth27c206b4) entered disabled state
+<6>[319104.944908] cni0: port 49(veth6972d2a7) entered disabled state
+<6>[319104.946501] veth6972d2a7 (unregistering): left allmulticast mode
+<6>[319104.946505] veth6972d2a7 (unregistering): left promiscuous mode
+<6>[319104.946508] cni0: port 49(veth6972d2a7) entered disabled state
+<6>[319105.269581] cni0: port 51(vethfd83a7aa) entered disabled state
+Oops#1 Part11
+<6>[319105.271272] vethfd83a7aa (unregistering): left allmulticast mode
+<6>[319105.271276] vethfd83a7aa (unregistering): left promiscuous mode
+<6>[319105.271278] cni0: port 51(vethfd83a7aa) entered disabled state
+<6>[319105.424718] cni0: port 49(veth59edc507) entered blocking state
+<6>[319105.424725] cni0: port 49(veth59edc507) entered disabled state
+<6>[319105.424743] veth59edc507: entered allmulticast mode
+<6>[319105.424827] veth59edc507: entered promiscuous mode
+<6>[319105.429000] cni0: port 49(veth59edc507) entered blocking state
+<6>[319105.429007] cni0: port 49(veth59edc507) entered forwarding state
+<6>[319105.875327] cni0: port 50(veth6c82b20a) entered blocking state
+<6>[319105.875334] cni0: port 50(veth6c82b20a) entered disabled state
+<6>[319105.875346] veth6c82b20a: entered allmulticast mode
+<6>[319105.875423] veth6c82b20a: entered promiscuous mode
+<6>[319105.880876] cni0: port 50(veth6c82b20a) entered blocking state
+<6>[319105.880885] cni0: port 50(veth6c82b20a) entered forwarding state
+<6>[319586.171975] cni0: port 46(vetha5a6142f) entered disabled state
+<6>[319586.173098] vetha5a6142f (unregistering): left allmulticast mode
+<6>[319586.173103] vetha5a6142f (unregistering): left promiscuous mode
+<6>[319586.173106] cni0: port 46(vetha5a6142f) entered disabled state
+<6>[319586.177799] cni0: port 45(veth7043de3f) entered disabled state
+<6>[319586.178735] veth7043de3f (unregistering): left allmulticast mode
+<6>[319586.178740] veth7043de3f (unregistering): left promiscuous mode
+<6>[319586.178744] cni0: port 45(veth7043de3f) entered disabled state
+<6>[319586.368730] cni0: port 50(veth6c82b20a) entered disabled state
+Oops#1 Part10
+<6>[319586.369995] veth6c82b20a (unregistering): left allmulticast mode
+<6>[319586.369999] veth6c82b20a (unregistering): left promiscuous mode
+<6>[319586.370001] cni0: port 50(veth6c82b20a) entered disabled state
+<6>[319586.588457] cni0: port 45(veth9f30616c) entered blocking state
+<6>[319586.588466] cni0: port 45(veth9f30616c) entered disabled state
+<6>[319586.588485] veth9f30616c: entered allmulticast mode
+<6>[319586.588670] veth9f30616c: entered promiscuous mode
+<6>[319586.592811] cni0: port 45(veth9f30616c) entered blocking state
+<6>[319586.592820] cni0: port 45(veth9f30616c) entered forwarding state
+<6>[319586.799479] cni0: port 46(vethd293c7d2) entered blocking state
+<6>[319586.799487] cni0: port 46(vethd293c7d2) entered disabled state
+<6>[319586.799509] vethd293c7d2: entered allmulticast mode
+<6>[319586.799603] vethd293c7d2: entered promiscuous mode
+<6>[319586.806730] cni0: port 46(vethd293c7d2) entered blocking state
+<6>[319586.806740] cni0: port 46(vethd293c7d2) entered forwarding state
+<6>[319616.090810] cni0: port 47(veth408077d9) entered disabled state
+<6>[319616.092153] veth408077d9 (unregistering): left allmulticast mode
+<6>[319616.092157] veth408077d9 (unregistering): left promiscuous mode
+<6>[319616.092160] cni0: port 47(veth408077d9) entered disabled state
+<6>[319616.093644] cni0: port 52(veth694ca102) entered disabled state
+<6>[319616.094806] veth694ca102 (unregistering): left allmulticast mode
+<6>[319616.094809] veth694ca102 (unregistering): left promiscuous mode
+<6>[319616.094814] cni0: port 52(veth694ca102) entered disabled state
+<6>[319616.538640] cni0: port 47(veth364ff746) entered blocking state
+Oops#1 Part9
+<6>[319616.538646] cni0: port 47(veth364ff746) entered disabled state
+<6>[319616.538661] veth364ff746: entered allmulticast mode
+<6>[319616.538745] veth364ff746: entered promiscuous mode
+<6>[319616.539297] cni0: port 50(veth7a0e0b3b) entered blocking state
+<6>[319616.539301] cni0: port 50(veth7a0e0b3b) entered disabled state
+<6>[319616.539316] veth7a0e0b3b: entered allmulticast mode
+<6>[319616.539475] veth7a0e0b3b: entered promiscuous mode
+<6>[319616.543769] cni0: port 47(veth364ff746) entered blocking state
+<6>[319616.543779] cni0: port 47(veth364ff746) entered forwarding state
+<6>[319616.545022] cni0: port 50(veth7a0e0b3b) entered blocking state
+<6>[319616.545027] cni0: port 50(veth7a0e0b3b) entered forwarding state
+<6>[324064.777693] cni0: port 51(vethf0b7ce59) entered blocking state
+<6>[324064.777698] cni0: port 51(vethf0b7ce59) entered disabled state
+<6>[324064.777710] vethf0b7ce59: entered allmulticast mode
+<6>[324064.777785] vethf0b7ce59: entered promiscuous mode
+<6>[324064.783192] cni0: port 51(vethf0b7ce59) entered blocking state
+<6>[324064.783199] cni0: port 51(vethf0b7ce59) entered forwarding state
+<6>[324066.535538] cni0: port 51(vethf0b7ce59) entered disabled state
+<6>[324066.536842] vethf0b7ce59 (unregistering): left allmulticast mode
+<6>[324066.536847] vethf0b7ce59 (unregistering): left promiscuous mode
+<6>[324066.536850] cni0: port 51(vethf0b7ce59) entered disabled state
+<6>[327664.681701] cni0: port 51(veth6180d53c) entered blocking state
+<6>[327664.681710] cni0: port 51(veth6180d53c) entered disabled state
+<6>[327664.681731] veth6180d53c: entered allmulticast mode
+<6>[327664.681931] veth6180d53c: entered promiscuous mode
+Oops#1 Part8
+<6>[327664.686751] cni0: port 51(veth6180d53c) entered blocking state
+<6>[327664.686758] cni0: port 51(veth6180d53c) entered forwarding state
+<6>[327667.043192] cni0: port 51(veth6180d53c) entered disabled state
+<6>[327667.044440] veth6180d53c (unregistering): left allmulticast mode
+<6>[327667.044444] veth6180d53c (unregistering): left promiscuous mode
+<6>[327667.044445] cni0: port 51(veth6180d53c) entered disabled state
+<6>[331264.586598] cni0: port 51(veth3cf3d062) entered blocking state
+<6>[331264.586605] cni0: port 51(veth3cf3d062) entered disabled state
+<6>[331264.586617] veth3cf3d062: entered allmulticast mode
+<6>[331264.586765] veth3cf3d062: entered promiscuous mode
+<6>[331264.591141] cni0: port 51(veth3cf3d062) entered blocking state
+<6>[331264.591145] cni0: port 51(veth3cf3d062) entered forwarding state
+<6>[331266.620434] cni0: port 51(veth3cf3d062) entered disabled state
+<6>[331266.622676] veth3cf3d062 (unregistering): left allmulticast mode
+<6>[331266.622683] veth3cf3d062 (unregistering): left promiscuous mode
+<6>[331266.622686] cni0: port 51(veth3cf3d062) entered disabled state
+<6>[333627.716036] cni0: port 51(vethc2a42dae) entered blocking state
+<6>[333627.716047] cni0: port 51(vethc2a42dae) entered disabled state
+<6>[333627.716073] vethc2a42dae: entered allmulticast mode
+<6>[333627.716268] vethc2a42dae: entered promiscuous mode
+<6>[333627.721527] cni0: port 51(vethc2a42dae) entered blocking state
+<6>[333627.721534] cni0: port 51(vethc2a42dae) entered forwarding state
+<6>[333663.033631] cni0: port 61(vetha136ccf8) entered disabled state
+<6>[333663.034691] vetha136ccf8 (unregistering): left allmulticast mode
+Oops#1 Part7
+<6>[333663.034697] vetha136ccf8 (unregistering): left promiscuous mode
+<6>[333663.034700] cni0: port 61(vetha136ccf8) entered disabled state
+<6>[334371.178821] cni0: port 52(veth0b78e20c) entered blocking state
+<6>[334371.178828] cni0: port 52(veth0b78e20c) entered disabled state
+<6>[334371.178841] veth0b78e20c: entered allmulticast mode
+<6>[334371.178944] veth0b78e20c: entered promiscuous mode
+<6>[334371.182974] cni0: port 52(veth0b78e20c) entered blocking state
+<6>[334371.182978] cni0: port 52(veth0b78e20c) entered forwarding state
+<6>[334406.449864] cni0: port 51(vethc2a42dae) entered disabled state
+<6>[334406.451279] vethc2a42dae (unregistering): left allmulticast mode
+<6>[334406.451282] vethc2a42dae (unregistering): left promiscuous mode
+<6>[334406.451285] cni0: port 51(vethc2a42dae) entered disabled state
+<6>[345664.224110] cni0: port 51(veth117e42cb) entered blocking state
+<6>[345664.224120] cni0: port 51(veth117e42cb) entered disabled state
+<6>[345664.224143] veth117e42cb: entered allmulticast mode
+<6>[345664.224453] veth117e42cb: entered promiscuous mode
+<6>[345664.237818] cni0: port 51(veth117e42cb) entered blocking state
+<6>[345664.237828] cni0: port 51(veth117e42cb) entered forwarding state
+<6>[345664.239396] cni0: port 61(vethfde6ac5c) entered blocking state
+<6>[345664.239403] cni0: port 61(vethfde6ac5c) entered disabled state
+<6>[345664.239421] vethfde6ac5c: entered allmulticast mode
+<6>[345664.239550] vethfde6ac5c: entered promiscuous mode
+<6>[345664.244668] cni0: port 61(vethfde6ac5c) entered blocking state
+<6>[345664.244677] cni0: port 61(vethfde6ac5c) entered forwarding state
+<6>[345667.035835] cni0: port 51(veth117e42cb) entered disabled state
+Oops#1 Part6
+<6>[345667.037263] veth117e42cb (unregistering): left allmulticast mode
+<6>[345667.037270] veth117e42cb (unregistering): left promiscuous mode
+<6>[345667.037274] cni0: port 51(veth117e42cb) entered disabled state
+<6>[345670.976092] cni0: port 61(vethfde6ac5c) entered disabled state
+<6>[345670.977657] vethfde6ac5c (unregistering): left allmulticast mode
+<6>[345670.977661] vethfde6ac5c (unregistering): left promiscuous mode
+<6>[345670.977663] cni0: port 61(vethfde6ac5c) entered disabled state
+<6>[349264.118529] cni0: port 51(veth53337704) entered blocking state
+<6>[349264.118537] cni0: port 51(veth53337704) entered disabled state
+<6>[349264.118577] veth53337704: entered allmulticast mode
+<6>[349264.118715] veth53337704: entered promiscuous mode
+<6>[349264.126217] cni0: port 51(veth53337704) entered blocking state
+<6>[349264.126226] cni0: port 51(veth53337704) entered forwarding state
+<6>[349266.411902] cni0: port 51(veth53337704) entered disabled state
+<6>[349266.413806] veth53337704 (unregistering): left allmulticast mode
+<6>[349266.413812] veth53337704 (unregistering): left promiscuous mode
+<6>[349266.413816] cni0: port 51(veth53337704) entered disabled state
+<6>[352864.047211] cni0: port 51(veth389aadd9) entered blocking state
+<6>[352864.047217] cni0: port 51(veth389aadd9) entered disabled state
+<6>[352864.047227] veth389aadd9: entered allmulticast mode
+<6>[352864.047317] veth389aadd9: entered promiscuous mode
+<6>[352864.047733] cni0: port 61(veth6ac556be) entered blocking state
+<6>[352864.047738] cni0: port 61(veth6ac556be) entered disabled state
+<6>[352864.047749] veth6ac556be: entered allmulticast mode
+<6>[352864.047866] veth6ac556be: entered promiscuous mode
+Oops#1 Part5
+<6>[352864.051847] cni0: port 61(veth6ac556be) entered blocking state
+<6>[352864.051852] cni0: port 61(veth6ac556be) entered forwarding state
+<6>[352864.053133] cni0: port 51(veth389aadd9) entered blocking state
+<6>[352864.053138] cni0: port 51(veth389aadd9) entered forwarding state
+<6>[352866.018655] cni0: port 51(veth389aadd9) entered disabled state
+<6>[352866.020107] veth389aadd9 (unregistering): left allmulticast mode
+<6>[352866.020110] veth389aadd9 (unregistering): left promiscuous mode
+<6>[352866.020112] cni0: port 51(veth389aadd9) entered disabled state
+<6>[352911.346939] cni0: port 61(veth6ac556be) entered disabled state
+<6>[352911.348064] veth6ac556be (unregistering): left allmulticast mode
+<6>[352911.348068] veth6ac556be (unregistering): left promiscuous mode
+<6>[352911.348071] cni0: port 61(veth6ac556be) entered disabled state
+<0>[391122.579979] traps: PANIC: double fault, error_code: 0x0
+<4>[391122.579984] Oops: double fault: 0000 [#1] SMP NOPTI
+<4>[391122.579988] CPU: 14 UID: 0 PID: 66011 Comm: k3s-server Tainted: G     U  W  OE       7.3.5 #1-NixOS PREEMPT(lazy) 
+<4>[391122.579992] Tainted: [U]=USER, [W]=WARN, [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+<4>[391122.579992] Hardware name: AZW GTi14/GTi14, BIOS GTi14T105 09/04/2024
+<4>[391122.579993] RIP: 0010:seq_read_iter+0x39/0x4f0
+<4>[391122.580001] Code: 6c 24 28 31 ed 48 83 7e 18 00 75 11 48 89 e8 48 8b 6c 24 28 48 83 c4 40 c3 cc cc cc cc 4c 89 64 24 30 49 89 fc 48 89 dc 24 20 <4c> 89 7c 24 48 48 8b 07 48 89 74 24 08 48 8b 58 18 48 8d 43 38 48
+<4>[391122.580002] RSP: 0018:0000296dd0f67800 EFLAGS: 00010246
+<4>[391122.580004] RAX: ffff8b2dca844400 RBX: 0000296dd0f67800 RCX: 0000000000000000
+Oops#1 Part4
+<4>[391122.580005] RDX: 0000000000000200 RSI: ffffd402f7fd7ba8 RDI: ffffd402f7fd7bd0
+<4>[391122.580006] RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000004
+<4>[391122.580006] R10: 0000000000000000 R11: 0000000000000000 R12: ffffd402f7fd7bd0
+<4>[391122.580007] R13: ffff8b32b3d775c0 R14: 0000000000000001 R15: 0000000000000000
+<4>[391122.580008] FS:  000075489dffb6c0(0000) GS:ffff8b442b614000(0000) knlGS:0000000000000000
+<4>[391122.580009] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+<4>[391122.580010] CR2: 0000296dd0f677f8 CR3: 000000070f6a1005 CR4: 0000000000f72ef0
+<4>[391122.580011] PKRU: 55555554
+<4>[391122.580012] Call Trace:
+<4>[391122.580013] Modules linked in: unix_diag(E) tcp_diag(E) inet_diag(E) ext4(E) mbcache(E) jbd2(E) sd_mod(E) vhost_net(E) vhost(E) vhost_iotlb(E) tap(E) nft_log(E) nft_limit(E) xt_physdev(E) xt_NFLOG(E) nfnetlink_log(E) xt_limit(E) ip_set_hash_net(E) ip_set_hash_ip(E) rpcsec_gss_krb5(E) krb5(E) auth_rpcgss(E) nfsv4(E) dns_resolver(E) nfs(E) lockd(E) grace(E) nfs_localio(E) netfs(E) xt_multiport(E) vxlan(E) ip6_udp_tunnel(E) udp_tunnel(E) xt_statistic(E) xt_mark(E) xt_nfacct(E) ipt_REJECT(E) nf_reject_ipv4(E) xt_comment(E) nfnetlink_acct(E) sr_mod(E) cdrom(E) joydev(E) uas(E) usb_storage(E) mousedev(E) input_leds(E) nf_conntrack_netlink(E) xt_MASQUERADE(E) xfrm_user(E) xfrm_algo(E) xt_set(E) ip_set(E) xt_addrtype(E) nft_nat(E) nft_ct(E) nft_fib_inet(E) nft_fib_ipv4(E) nft_fib_ipv6(E) nft_fib(E) nft_masq(E) nft_chain_nat(E) overlay(E) af_packet(E) msr(E) bonding(E) tls(E) sunrpc(E) xt_conntrack(E) iwlmld(E) snd_sof_pci_intel_mtl(E) snd_sof_intel_hda_generic(E) xt_tcpudp(E) soundwire_intel(E) ip6t_rpfilter(E)
+Oops#1 Part3
+<4>[391122.580053]  snd_sof_intel_hda_sdw_bpt(E) ipt_rpfilter(E) snd_sof_intel_hda_common(E) mac80211(E) snd_soc_hdac_hda(E) xt_pkttype(E) snd_sof_intel_hda_mlink(E) nft_compat(E) snd_sof_intel_hda(E) soundwire_cadence(E) snd_sof_pci(E) snd_sof_xtensa_dsp(E) snd_hda_codec_intelhdmi(E) snd_sof(E) snd_hda_codec_conexant(E) snd_hda_codec_generic(E) snd_sof_utils(E) snd_hda_ext_core(E) snd_soc_acpi_intel_match(E) snd_hda_codec_nvhdmi(E) intel_ipu6_isys(E) snd_hda_codec_hdmi(E) snd_soc_acpi_intel_sdca_quirks(E) nf_tables(E) soundwire_generic_allocation(E) v4l2_fwnode(E) snd_soc_sdw_utils(E) videobuf2_dma_sg(E) videobuf2_memops(E) libarc4(E) videobuf2_v4l2(E) snd_soc_acpi(E) videobuf2_common(E) soundwire_bus(E) v4l2_async(E) snd_soc_sdca(E) sch_fq_codel(E) snd_usb_audio(E) videodev(E) snd_hda_intel(E) iwlwifi(E) btusb(E) snd_soc_core(E) snd_hda_codec(E) btrtl(E) nvidia_drm(OE) btintel(E) snd_hda_core(E) btmtk(E) snd_ump(E) btbcm(E) snd_usbmidi_lib(E) snd_compress(E) intel_rapl_msr(E) snd_intel_dspcfg(E) snd_rawmidi(E)
+Oops#1 Part2
+<4>[391122.580085]  nvidia_modeset(OE) nvidia_uvm(OE) intel_rapl_common(E) snd_intel_sdw_acpi(E) ac97_bus(E) ofpart(E) snd_pcm_dmaengine(E) snd_hwdep(E) snd_seq_device(E) cmdlinepart(E) bluetooth(E) igc(E) cfg80211(E) intel_uncore_frequency(E) snd_pcm(E) intel_uncore_frequency_common(E) spi_nor(E) drm_gpusvm_helper(E) mei_gsc_proxy(E) gpu_sched(E) nls_iso8859_1(E) intel_pmc_core(E) 8250_dw(E) x86_pkg_temp_thermal(E) nls_cp437(E) ptp(E) snd_timer(E) mtd(E) drm_gpuvm(E) intel_powerclamp(E) pmt_telemetry(E) intel_lpss_pci(E) iTCO_wdt(E) pmt_discovery(E) drm_exec(E) snd(E) intel_lpss(E) intel_ipu6(E) mei_me(E) spd5118(E) pmt_class(E) coretemp(E) intel_pmc_bxt(E) drm_suballoc_helper(E) vfat(E) idma64(E) igen6_edac(E) spi_intel_pci(E) pps_core(E) evdev(E) regmap_i3c(E) rapl(E) fat(E) intel_cstate(E) intel_uncore(E) rtc_cmos(E) intel_pmc_ssram_telemetry(E) rfkill(E) led_class(E) onboard_usb_dev(E) crc16(E) mac_hid(E) pinctrl_meteorlake(E) acpi_pad(E) tiny_power_button(E) intel_pmc_pwrm_telemetry(E) intel_vpu(E) drm_ttm_helper(E)
+Oops#1 Part1
+<4>[391122.580120]  mei(E) thermal(E) fan(E) soundcore(E) mc(E) crc8(E) virt_dma(E) spi_intel(E) acpi_tad(E) edac_core(E) ipu_bridge(E) intel_vsec(E) button(E) i3c(E) watchdog(E) wmi_bmof(E) kvm_intel(E) nvidia(OE) i915(OE) drm_buddy(E) iscsi_tcp(E) kvm(E) ttm(E) siw(E) xt_nat(E) ctr(E) libiscsi_tcp(E) x_tables(E) gcm(E) aes(E) libiscsi(E) nf_nat(E) aesni_intel(E) br_netfilter(E) vfio_pci(E) drm_display_helper(E) gf128mul(E) vfio_pci_core(E) nf_conntrack(E) scsi_transport_iscsi(E) ib_core(E) cec(E) ucsi_acpi(E) vfio_iommu_type1(E) bridge(E) typec_ucsi(E) intel_gtt(E) nf_defrag_ipv6(E) intel_pmc_mux(E) vfio(E) nf_defrag_ipv4(E) roles(E) jitterentropy_rng(E) typec_thunderbolt(E) i2c_algo_bit(E) scsi_mod(E) iommufd(E) atkbd(E) video(E) fuse(E) drbg(E) veth(E) i2c_i801(E) rng(E) libps2(E) wmi(E) typec(E) i2c_smbus(E) ecdh_generic(E) tun(E) thunderbolt_net(E) serio(E) stp(E) loop(E) i2c_dev(E) aead(E) i2c_mux(E) llc(E) cpufreq_ondemand(E) vivaldi_fmap(E) irqbypass(E) scsi_common(E) dmi_sysfs(E) hid_generic(E) usbhid(E) hid(E)
+<4>[391122.580164]  rtsx_pci_sdmmc(E) mmc_core(E) xhci_pci(E) thunderbolt(E) xhci_hcd(E) rtsx_pci(E) btrfs(E) nvme(E) nvme_core(E) nvme_keyring(E) nvme_auth(E) raid0(E) libblake2b(E) md_mod(E) dm_mod(E) raid6_pq(E) gpu_unlock(OE) vmd(E) xor(E) configfs(E) efivarfs(E) autofs4(E)
+<4>[391122.580177] ---[ end trace 0000000000000000 ]---

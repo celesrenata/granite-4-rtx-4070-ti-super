@@ -1,0 +1,17 @@
+total 0
+drwxr-x---  2 root root 0 Nov 30 12:38 .
+drwxr-xr-x 10 root root 0 Nov 30 12:38 ..
+total 0
+drwxr-xr-x 1 root root 220 Nov 30 12:38 .
+drwxr-xr-x 1 root root 194 Sep 20 02:17 ..
+drwxr-xr-x 1 root root  36 Sep 20 02:17 1789895780
+drwxr-xr-x 1 root root  12 Sep 20 02:17 1789895781
+drwxr-xr-x 1 root root  18 Sep 20 02:17 1789895783
+drwxr-xr-x 1 root root   6 Oct  9 01:30 1791534574
+drwxr-xr-x 1 root root  18 Oct  9 01:30 1791534576
+drwxr-xr-x 1 root root  18 Oct  9 01:30 1791534577
+drwxr-xr-x 1 root root   6 Oct  9 01:30 1791534578
+drwxr-xr-x 1 root root  18 Nov 30 12:38 1796071060
+drwxr-xr-x 1 root root   6 Nov 30 12:38 1796071062
+drwxr-xr-x 1 root root  12 Nov 30 12:38 1796071063
+drwxr-xr-x 1 root root   6 Nov 30 12:38 1796071064

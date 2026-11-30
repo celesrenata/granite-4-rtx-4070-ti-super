@@ -1,0 +1,68 @@
+Oops#3 Part3
+<4>[391122.648920]  vhost_iotlb(E)
+<4>[391122.649428]  ? kmem_cache_free+0xc3/0x430
+<4>[391122.649431]  ? __x64_sys_close+0x47/0xa0
+<4>[391122.649928]  tap(E)
+<4>[391122.653359]  ? __fput+0x190/0x2e0
+<4>[391122.653362]  ? __x64_sys_close+0x47/0xa0
+<4>[391122.653842]  nft_log(E)
+<4>[391122.654313]  ? do_syscall_64+0x159/0x5f0
+<4>[391122.654315]  ? do_syscall_64+0x90/0x5f0
+<4>[391122.654777]  nft_limit(E)
+<4>[391122.655233]  ? entry_SYSCALL_64_after_hwframe+0x77/0x7f
+<4>[391122.655239]  </TASK>
+<4>[391122.663359]  xt_physdev(E)
+<4>[391122.668575] Modules linked in: unix_diag(E) tcp_diag(E) inet_diag(E) ext4(E) mbcache(E) jbd2(E) sd_mod(E)
+<4>[391122.673839]  xt_NFLOG(E)
+<4>[391122.679130]  vhost_net(E) vhost(E) vhost_iotlb(E) tap(E) nft_log(E) nft_limit(E) xt_physdev(E) xt_NFLOG(E) nfnetlink_log(E) xt_limit(E)
+<4>[391122.683716]  nfnetlink_log(E)
+<4>[391122.684190]  ip_set_hash_net(E)
+<4>[391122.684664]  xt_limit(E)
+<4>[391122.685619]  ip_set_hash_ip(E) rpcsec_gss_krb5(E) krb5(E) auth_rpcgss(E) nfsv4(E) dns_resolver(E) nfs(E) lockd(E)
+<4>[391122.686829]  ip_set_hash_net(E)
+<0>[391122.690639] traps: PANIC: double fault, error_code: 0x0
+<4>[391122.690848]  grace(E) nfs_localio(E) netfs(E) xt_multiport(E) vxlan(E) ip6_udp_tunnel(E) udp_tunnel(E) xt_statistic(E) xt_mark(E) xt_nfacct(E) ipt_REJECT(E) nf_reject_ipv4(E) xt_comment(E) nfnetlink_acct(E) sr_mod(E) cdrom(E) joydev(E) uas(E)
+<4>[391122.691581]  ip_set_hash_ip(E)
+<0>[391122.691996] traps: PANIC: double fault, error_code: 0x0
+<4>[391122.692277]  usb_storage(E) mousedev(E) input_leds(E) nf_conntrack_netlink(E) xt_MASQUERADE(E) xfrm_user(E) xfrm_algo(E) xt_set(E) ip_set(E) xt_addrtype(E)
+Oops#3 Part2
+<4>[391122.692950]  rpcsec_gss_krb5(E)
+<4>[391122.696521]  nft_nat(E) nft_ct(E) nft_fib_inet(E) nft_fib_ipv4(E) nft_fib_ipv6(E) nft_fib(E) nft_masq(E) nft_chain_nat(E) overlay(E) af_packet(E) msr(E) bonding(E) tls(E) sunrpc(E)
+<4>[391122.696975]  krb5(E)
+<4>[391122.697412]  xt_conntrack(E) iwlmld(E) snd_sof_pci_intel_mtl(E) snd_sof_intel_hda_generic(E) xt_tcpudp(E)
+<4>[391122.697843]  auth_rpcgss(E)
+<4>[391122.698271]  soundwire_intel(E) ip6t_rpfilter(E) snd_sof_intel_hda_sdw_bpt(E) ipt_rpfilter(E) snd_sof_intel_hda_common(E) mac80211(E)
+<0>[391122.701398] traps: PANIC: double fault, error_code: 0x0
+<4>[391122.701629]  nfsv4(E)
+<4>[391122.702105]  snd_soc_hdac_hda(E)
+<4>[391122.702698]  dns_resolver(E)
+<4>[391122.703285]  xt_pkttype(E) snd_sof_intel_hda_mlink(E) nft_compat(E) snd_sof_intel_hda(E) soundwire_cadence(E)
+<4>[391122.703770]  nfs(E)
+<4>[391122.707254]  snd_sof_pci(E) snd_sof_xtensa_dsp(E) snd_hda_codec_intelhdmi(E) snd_sof(E) snd_hda_codec_conexant(E) snd_hda_codec_generic(E) snd_sof_utils(E) snd_hda_ext_core(E) snd_soc_acpi_intel_match(E) snd_hda_codec_nvhdmi(E) intel_ipu6_isys(E) snd_hda_codec_hdmi(E) snd_soc_acpi_intel_sdca_quirks(E) nf_tables(E) soundwire_generic_allocation(E) v4l2_fwnode(E) snd_soc_sdw_utils(E) videobuf2_dma_sg(E) videobuf2_memops(E) libarc4(E) videobuf2_v4l2(E) snd_soc_acpi(E) videobuf2_common(E)
+<4>[391122.707690]  lockd(E)
+<4>[391122.708109]  soundwire_bus(E)
+<4>[391122.708642]  grace(E)
+<4>[391122.712625]  v4l2_async(E) snd_soc_sdca(E) sch_fq_codel(E) snd_usb_audio(E) videodev(E) snd_hda_intel(E) iwlwifi(E) btusb(E)
+Oops#3 Part1
+<4>[391122.713173]  nfs_localio(E)
+<4>[391122.713597]  snd_soc_core(E) snd_hda_codec(E) btrtl(E) nvidia_drm(OE) btintel(E) snd_hda_core(E)
+<4>[391122.714022]  netfs(E)
+<4>[391122.714441]  btmtk(E) snd_ump(E) btbcm(E) snd_usbmidi_lib(E) snd_compress(E) intel_rapl_msr(E)
+<4>[391122.717785]  xt_multiport(E)
+<4>[391122.718205]  snd_intel_dspcfg(E)
+<4>[391122.718768]  vxlan(E)
+<4>[391122.719350]  snd_rawmidi(E) nvidia_modeset(OE) nvidia_uvm(OE) intel_rapl_common(E) snd_intel_sdw_acpi(E) ac97_bus(E) ofpart(E)
+<4>[391122.719964]  ip6_udp_tunnel(E)
+<4>[391122.723137] RIP: 0010:seq_read_iter+0x39/0x4f0
+<4>[391122.723143] Code: 6c 24 28 31 ed 48 83 7e 18 00 75 11 48 89 e8 48 8b 6c 24 28 48 83 c4 40 c3 cc cc cc cc 4c 89 64 24 30 49 89 fc 48 89 dc 24 20 <4c> 89 7c 24 48 48 8b 07 48 89 74 24 08 48 8b 58 18 48 8d 43 38 48
+<4>[391122.723145] RSP: 0018:0000296dd0f67800 EFLAGS: 00010246
+<4>[391122.723146] RAX: ffff8b2dca844400 RBX: 0000296dd0f67800 RCX: 0000000000000000
+<4>[391122.723147] RDX: 0000000000000200 RSI: ffffd402f7fd7ba8 RDI: ffffd402f7fd7bd0
+<4>[391122.723148] RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000004
+<4>[391122.723149] R10: 0000000000000000 R11: 0000000000000000 R12: ffffd402f7fd7bd0
+<4>[391122.723149] R13: ffff8b32b3d775c0 R14: 0000000000000001 R15: 0000000000000000
+<4>[391122.723150] FS:  000075489dffb6c0(0000) GS:ffff8b442b614000(0000) knlGS:0000000000000000
+<4>[391122.723151] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+<4>[391122.723152] CR2: 0000296dd0f677f8 CR3: 000000070f6a1005 CR4: 0000000000f72ef0
+<4>[391122.723153] PKRU: 55555554
+<0>[391122.723154] Kernel panic - not syncing: Fatal exception in interrupt
