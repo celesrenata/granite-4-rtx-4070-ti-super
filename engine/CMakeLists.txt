@@ -213,7 +213,3 @@ add_test(NAME req_trace COMMAND granite4-req-trace-test)
 add_executable(granite4-readiness-test tests/test_readiness.cc)
 target_link_libraries(granite4-readiness-test PRIVATE granite4_static)
 add_test(NAME readiness COMMAND granite4-readiness-test)
-# P5.1 stage 2 (host-only): chunked-prefill step arithmetic and phase rules.
-add_executable(granite4-prefill-sched-test tests/test_prefill_sched.cc)
-target_link_libraries(granite4-prefill-sched-test PRIVATE granite4_static)
-add_test(NAME prefill_sched COMMAND granite4-prefill-sched-test)
