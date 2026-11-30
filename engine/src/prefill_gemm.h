@@ -120,8 +120,13 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
 // kResidual only; same split-K workspace contract as prefill_gemm; needs K % 64 == 0, lda % 16 == 0, 16-byte aligned A8 and W.
 bool prefill_w8a8_rows_ok(int M);
 int prefill_quant_rows(const std::uint16_t* x, int K, int ldx, int M, std::uint8_t* q, int ldq, float* scale);
+// P6 Stage 6 mitigation modes (default 0 = the Stage 3c kernel unchanged): kPrefillW8a8Grouped = a_scale is [M][K/64] (from
+// prefill_quant_rows_grouped), applied per 64-element K group when the tile is promoted; kPrefillW8a8Promote32 = the accumulator is
+// promoted after every k32 mma. Any other value returns -1.
+constexpr int kPrefillW8a8Grouped = 1, kPrefillW8a8Promote32 = 2;
+int prefill_quant_rows_grouped(const std::uint16_t* x, int K, int ldx, int M, std::uint8_t* q, int ldq, float* scale);
 int prefill_gemm_w8a8(GemmOut out, const std::uint8_t* A8, int lda, const float* a_scale, const std::uint8_t* W, int M, int N, int K,
-                      const GemmEpilogue& ep, float* ws = nullptr, std::size_t ws_bytes = 0);
+                      const GemmEpilogue& ep, float* ws = nullptr, std::size_t ws_bytes = 0, int mode = 0);
 // act[r][i] = bf16(silu(gu[r][i]) * gu[r][I + i]).
 int prefill_silu_mul(const float* gu, int I, int rows, std::uint16_t* act);
 
