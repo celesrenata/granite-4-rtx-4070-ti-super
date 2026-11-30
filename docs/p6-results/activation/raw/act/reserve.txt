@@ -1,0 +1,7 @@
+AV1 peak_used_MiB=15545 reserve_MiB=831
+AV2 peak_used_MiB=15565 reserve_MiB=811
+AV3 peak_used_MiB=15537 reserve_MiB=839
+AV4 peak_used_MiB=15529 reserve_MiB=847
+AV5 peak_used_MiB=15549 reserve_MiB=827
+AC1 peak_used_MiB=15461 reserve_MiB=915
+AC2 peak_used_MiB=15461 reserve_MiB=915

@@ -1,0 +1,29 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+09:53:05 switch start (/nix/store/drxgbp10rdhyrsaf1z6j0swhji231k44-nixos-system-gremlin-1-26.11.20261121.2786a2a)
+09:53:17 nixos-rebuild switch rc=4
+09:53:17 switch rc 4 accepted: only the pre-existing failed prometheus-nut-exporter
+09:53:29 engine ready after switch
+09:53:29 smoke ok: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Paris"},"finish_reason":"stop"}],"usage":{"prompt_tokens":27,"completion_tokens":2,"total_tokens":29}}
+== AV1 09:53:29
+AV1 worst rc=0 09:55:12
+09:55:31 restart ready
+== AV2 09:55:31
+AV2 worst rc=0 09:57:14
+09:57:33 restart ready
+== AV3 09:57:33
+AV3 worst rc=0 09:59:16
+09:59:35 restart ready
+== AV4 09:59:35
+AV4 worst rc=0 10:01:28
+10:01:48 restart ready
+== AV5 10:01:48
+AV5 worst rc=0 10:03:31
+10:03:50 restart ready
+== AC1 10:03:50
+AC1 c9 rc=0 10:16:50
+10:17:10 restart ready
+== AC2 10:17:10
+AC2 c9 rc=0 10:29:55
+10:30:20 all checks passed
+10:30:21 ACT done pass=1

@@ -1,0 +1,109 @@
+# pre-switch checks 2026-11-30T09:48:56Z, gen 810 still active
+new toplevel /nix/store/drxgbp10rdhyrsaf1z6j0swhji231k44-nixos-system-gremlin-1-26.11.20261121.2786a2a
+== nix store diff-closures
+granite4-api: [31;1m20.6 KiB[0m
+granite4-engine: [31;1m15.1 KiB[0m
+granite4-engine-cuda: [31;1m6.3 MiB[0m
+== unit diff (live unit vs new)
+3a4,5
+> StartLimitBurst=5
+> StartLimitIntervalSec=600
+6a9
+> Environment="G4_ATTN_SPLIT_TPS=9"
+8a12,17
+> Environment="G4_MIN_RESERVE_MIB=256"
+> Environment="G4_PREFILL_ALIAS=1"
+> Environment="G4_PREFILL_ATTN_VEC=1"
+> Environment="G4_PREFILL_GEMM_BM=128"
+> Environment="G4_REQUIRE_PREFILL_SCRATCH=1"
+> Environment="G4_SELFCHECK_PREFILL=1"
+12,14c21,23
+< Environment="GRANITE4_KV_POOL_TOKENS=147456"
+< Environment="GRANITE4_MAX_CONTEXT=147456"
+< Environment="GRANITE4_SESSIONS=1"
+---
+> Environment="GRANITE4_KV_POOL_TOKENS=139264"
+> Environment="GRANITE4_MAX_CONTEXT=65536"
+> Environment="GRANITE4_SESSIONS=3"
+26c35
+< ExecStart=/nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/granite4-api --host 0.0.0.0 --port 2701
+---
+> ExecStart=/nix/store/zhvr22d38i9ihzwlsv6phzlwkb31vxzi-granite4-api-0.0.1/bin/granite4-api --host 0.0.0.0 --port 2701
+28c37
+< ExecStartPre=-/nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/granite4-parity-gate --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --engine /nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer --prompt 'The capital of France is' --max-tokens 24 --gpu --mode teacher-forced --reference /nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/lib/reference/granite/parity_ref.json --ulp-tolerance 2 --min-match 1.000000 --gate-out /var/lib/granite4-rtx/parity_gate.json --out /var/lib/granite4-rtx/parity_report.json
+---
+> ExecStartPre=-/nix/store/zhvr22d38i9ihzwlsv6phzlwkb31vxzi-granite4-api-0.0.1/bin/granite4-parity-gate --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --engine /nix/store/bnhrcjz4vkdd3rlsh9x1l5za2r550qdr-granite4-engine-cuda-0.0.1/bin/granite4-infer --prompt 'The capital of France is' --max-tokens 24 --gpu --mode teacher-forced --reference /nix/store/zhvr22d38i9ihzwlsv6phzlwkb31vxzi-granite4-api-0.0.1/lib/reference/granite/parity_ref.json --ulp-tolerance 2 --min-match 1.000000 --gate-out /var/lib/granite4-rtx/parity_gate.json --out /var/lib/granite4-rtx/parity_report.json
+== arcforge unit diff (pending commit c57b224 of /etc/nixos, not part of P6)
+16c16
+< Environment=PATH=/nix/store/wvqgnkbishchcmkw3dcgh5b7zgysc3w4-espeak-ng-1.52.0.1-unstable-2025-09-09/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin
+---
+> Environment=PATH=/nix/store/wvqgnkbishchcmkw3dcgh5b7zgysc3w4-espeak-ng-1.52.0.1-unstable-2025-09-09/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin:/nix/store/qmjllrv5znaiy0bfj63160rxc8qs8nxl-curl-8.23.0-bin/bin
+== new engine
+07454d2b0a5d477f18dbaa2e5312600ceda63dd9c6bd247b44eec53eee7c7b5b  /nix/store/bnhrcjz4vkdd3rlsh9x1l5za2r550qdr-granite4-engine-cuda-0.0.1/bin/granite4-infer
+== dry-activate new
+Not checking switch inhibitors (action = dry-activate)
+would stop the following units: arcforge-audio-model-fetch.service, granite4-rtx.service, polkit.service
+would activate the configuration...
+would reload the following units: dbus-broker.service
+would start the following units: arcforge-audio-model-fetch.service, granite4-rtx.service, polkit.service
+== rollback target dry-activate (gen 810)
+Not checking switch inhibitors (action = dry-activate)
+would activate the configuration...
+gen 810 closure valid
+== git archive tree
+c5ca3ab
+3314 /opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab.MANIFEST.sha256
+== /etc/nixos working tree diff
+ flake.lock                       | 15 ++++++---------
+ flake.nix                        |  2 +-
+ hosts/gremlin-1/granite4-rtx.nix | 18 +++++++++++++++---
+ 3 files changed, 22 insertions(+), 13 deletions(-)
+diff --git a/flake.nix b/flake.nix
+index 6cc3974..49ef044 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -7,7 +7,7 @@
+     # Replacement for the exo distributed inference cluster (decommissioned
+     # 2026-10-22): Granite 4.2 8B API service on gremlin-1, configured in
+     # hosts/gremlin-1/granite4-rtx.nix (reached there through `inputs`).
+-    granite4.url = "github:celesrenata/granite-4-rtx-4070-ti-super";
++    granite4.url = "path:/opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab";  # P6 stage 4: git archive of Granite p6 c5ca3ab (tracked files, MANIFEST beside it); was github:celesrenata/granite-4-rtx-4070-ti-super (rev 9b0371c)
+     sops-nix.url = "github:Mic92/sops-nix";
+     i915-sriov.url = "github:strongtz/i915-sriov-dkms?ref=2026.11.05";
+   };
+diff --git a/hosts/gremlin-1/granite4-rtx.nix b/hosts/gremlin-1/granite4-rtx.nix
+index a2b1b60..1be577a 100644
+--- a/hosts/gremlin-1/granite4-rtx.nix
++++ b/hosts/gremlin-1/granite4-rtx.nix
+@@ -61,9 +61,9 @@ in
+       # Roll back: services.granite4-rtx.kv4 = true; kvPoolTokens = 122880;
+       # (or `nixos-rebuild switch --rollback`).
+       kv5 = true;
+-      maxContext = 147456;     # positions per request: the checkpoint window (2026-11-10)
+-      sessions = 1;
+-      kvPoolTokens = 147456;   # < 3 x 131072: oversubscribed on purpose; largest pool that fits (150528 starves prefill scratch); peak 15.9 of 16.0 GiB
++      maxContext = 65536;      # P6 stage 4 (was 147456): shipped reader shape, 3 sessions x 64K
++      sessions = 3;
++      kvPoolTokens = 139264;   # P6 stage 4 (was 147456): shipped reader shape pool; reserve verified >= 512 MiB at the worst workload
+ 
+       # Speculative decoding: EAGLE r15long head (r12 + long-context records, 96d3459). Tree drafting uses its tuned
+       # trees (k 4 and 5 measured identical). int4 draft KV: ~1% accept rate,
+@@ -73,6 +73,18 @@ in
+         k = 4;
+         draftKv = 4;
+       };
++      # P6 stage 4 (2026-11-30): engine flag stack of the shipped reader shape (granite4 docs/p6.md,
++      # docs/p6-results/staging). Prefix cache stays ON: G4_FORCE_REPREFILL is not set here.
++      # Cache-off is one line: add G4_FORCE_REPREFILL = "1"; below. Roll back to the pre-P6 shape: nixos-rebuild switch --rollback (gen 810).
++      extraEnvironment = {
++        G4_ATTN_SPLIT_TPS = "9";
++        G4_REQUIRE_PREFILL_SCRATCH = "1";
++        G4_SELFCHECK_PREFILL = "1";
++        G4_MIN_RESERVE_MIB = "256";
++        G4_PREFILL_ATTN_VEC = "1";
++        G4_PREFILL_GEMM_BM = "128";
++        G4_PREFILL_ALIAS = "1";
++      };
+     };
+   })
+   ];
