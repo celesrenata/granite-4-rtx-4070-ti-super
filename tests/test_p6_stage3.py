@@ -46,3 +46,12 @@ def test_peers_flags_only_non_local(tmp_path: Path) -> None:
     assert r["contaminated"] is True
     log.write_text("t1 none\nt2 127.0.0.1:50000\n")
     assert s3.peers(log, tmp_path / "o.json")["contaminated"] is False
+
+def test_baseline_picks_live_arms_only() -> None:
+    blk = {"value": 0.7, "ci_low": 0.6, "ci_high": 0.8, "n_cases": 200, "extra": 1}
+    unit = {m: dict(blk) for m in ("risk_accuracy", "contradiction_fp_rate", "validated_rate")}
+    diag = {"units": {"L2": unit, "X1": unit}}
+    r = s3.baseline(diag, {"live_gen810_baseline": {"labels": ["BL1"]}})
+    assert list(r["c9_accuracy_live_fresh_process"]) == ["L2"]
+    assert r["c9_accuracy_live_fresh_process"]["L2"]["risk_accuracy"] == {"value": 0.7, "ci_low": 0.6, "ci_high": 0.8, "n_cases": 200}
+    assert r["worst_workload_live"] == {"labels": ["BL1"]}

@@ -1,0 +1,42 @@
+{
+ "cases": 720,
+ "schema_valid_rate": 0.9916666666666667,
+ "outcomes": {
+  "valid": 714,
+  "non-json": 1,
+  "invalid-schema": 5
+ },
+ "citation_precision": 0.9614855570839065,
+ "requirement_coverage_recall": 0.94,
+ "contradiction_precision": 0.7975708502024291,
+ "contradiction_recall": 0.985,
+ "contradiction_false_positive_rate": 0.4166666666666667,
+ "no_findings_ok_cases": 100,
+ "no_findings_ok_abstained": 58,
+ "false_pass_count": 0,
+ "risk_accuracy_model_alone": 0.645,
+ "risk_underrate_rate": 0.07,
+ "per_class": {
+  "conflicting-requirements": {
+   "cases": 320,
+   "valid": 320
+  },
+  "missing-evidence": {
+   "cases": 100,
+   "valid": 100
+  },
+  "risk": {
+   "cases": 200,
+   "valid": 200
+  },
+  "simple-extraction": {
+   "cases": 100,
+   "valid": 94
+  }
+ },
+ "finish_reason_length": 48,
+ "http_errors": 0,
+ "mean_completion_tokens": 64.66944444444445,
+ "mean_elapsed_s": 1.1034847222222222,
+ "replies_with_reasoning": 0
+}

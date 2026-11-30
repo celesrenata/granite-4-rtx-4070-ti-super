@@ -1,0 +1,7 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+restart ready 09:04:03
+== L3r 09:04:03
+L3r c9 rc=0 09:16:47
+sequence finished 09:17:29
+LW done 09:17:30

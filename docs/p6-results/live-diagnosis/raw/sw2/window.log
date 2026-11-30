@@ -1,0 +1,10 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== X3r c9 seed:20261202  09:20:28
+X3r ready 09:20:45
+X3r c9 rc=0 09:33:32
+sequence finished 09:33:56
+end ok: granite4-rtx active, inference available
+end rc=0
+sw2 done 09:35:04

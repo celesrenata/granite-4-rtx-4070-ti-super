@@ -1,0 +1,133 @@
+{
+ "schema": "p6.stage3.baseline.v1",
+ "unit": "live granite4-rtx, NixOS generation 810, sessions 1, pool 147456, K5:V4, EAGLE r15long k4, prefix cache on",
+ "c9_accuracy_live_fresh_process": {
+  "L2": {
+   "risk_accuracy": {
+    "value": 0.755,
+    "ci_low": 0.695,
+    "ci_high": 0.815,
+    "n_cases": 200
+   },
+   "contradiction_fp_rate": {
+    "value": 0.4166666666666667,
+    "ci_low": 0.3333333333333333,
+    "ci_high": 0.5083333333333333,
+    "n_cases": 120
+   },
+   "validated_rate": {
+    "value": 0.8347222222222223,
+    "ci_low": 0.8069444444444445,
+    "ci_high": 0.8611111111111112,
+    "n_cases": 720
+   }
+  },
+  "L3": {
+   "risk_accuracy": {
+    "value": 0.645,
+    "ci_low": 0.575,
+    "ci_high": 0.71,
+    "n_cases": 200
+   },
+   "contradiction_fp_rate": {
+    "value": 0.4166666666666667,
+    "ci_low": 0.325,
+    "ci_high": 0.5,
+    "n_cases": 120
+   },
+   "validated_rate": {
+    "value": 0.7944444444444444,
+    "ci_low": 0.7652777777777777,
+    "ci_high": 0.8236111111111111,
+    "n_cases": 720
+   }
+  },
+  "L3r": {
+   "risk_accuracy": {
+    "value": 0.575,
+    "ci_low": 0.505,
+    "ci_high": 0.645,
+    "n_cases": 200
+   },
+   "contradiction_fp_rate": {
+    "value": 0.425,
+    "ci_low": 0.3333333333333333,
+    "ci_high": 0.5083333333333333,
+    "n_cases": 120
+   },
+   "validated_rate": {
+    "value": 0.7694444444444445,
+    "ci_low": 0.7388888888888889,
+    "ci_high": 0.8,
+    "n_cases": 720
+   }
+  }
+ },
+ "worst_workload_live": {
+  "labels": [
+   "BL1",
+   "BL2",
+   "BL3",
+   "BL4",
+   "BL5"
+  ],
+  "cold3_wall_s": {
+   "n": 5,
+   "median": 46.855,
+   "min": 46.823,
+   "max": 46.899
+  },
+  "cached3_wall_s": {
+   "n": 5,
+   "median": 45.726,
+   "min": 34.168,
+   "max": 45.742
+  },
+  "cold3b_wall_s": {
+   "n": 5,
+   "median": 47.717,
+   "min": 47.707,
+   "max": 47.764
+  },
+  "cold1_wall_s": {
+   "n": 5,
+   "median": 15.514,
+   "min": 15.499,
+   "max": 15.521
+  },
+  "reader_tasks_per_gpu_hour": {
+   "n": 5,
+   "median": 116.64,
+   "min": 116.58,
+   "max": 133.35
+  },
+  "sweep_walls_s": {
+   "4": {
+    "n": 5,
+    "median": 11.88,
+    "min": 0.352,
+    "max": 11.895
+   },
+   "16": {
+    "n": 5,
+    "median": 0.382,
+    "min": 0.369,
+    "max": 0.384
+   },
+   "64": {
+    "n": 5,
+    "median": 0.983,
+    "min": 0.972,
+    "max": 1.0
+   },
+   "256": {
+    "n": 5,
+    "median": 3.61,
+    "min": 3.597,
+    "max": 3.617
+   }
+  },
+  "non_200_total": 0
+ },
+ "note": "L3 and L3r are the same order (seed:20261202) and differ from each other; see README. Worst-workload ranges are min to max over n runs, no interval."
+}

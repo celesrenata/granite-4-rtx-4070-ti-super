@@ -1,0 +1,14 @@
+  cold3 reader0: 200 15.74s pt=32001 ct=223
+  cold3 reader1: 200 31.70s pt=32001 ct=256
+  cold3 reader2: 200 46.90s pt=32001 ct=256
+  cached3 reader0: 200 15.73s pt=32006 ct=256
+  cached3 reader2: 200 30.70s pt=32006 ct=256
+  cached3 reader1: 200 45.74s pt=32006 ct=256
+  cold3b reader1: 200 15.96s pt=32001 ct=256
+  cold3b reader2: 200 31.74s pt=32001 ct=256
+  cold3b reader0: 200 47.76s pt=32001 ct=256
+  sweep 4: 200 0.35s pt=32006 ct=4
+  sweep 16: 200 0.37s pt=32006 ct=16
+  sweep 64: 200 0.97s pt=32006 ct=64
+  sweep 256: 200 3.60s pt=32006 ct=256
+  cold1: 200 15.52s pt=32001 ct=256
