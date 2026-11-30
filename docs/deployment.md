@@ -137,6 +137,7 @@ What the module does with a checkpoint:
 | --- | --- |
 | `ExecStartPre` | remove the previous gate artifact, then `granite4-parity-gate --gpu --mode teacher-forced --reference <api>/lib/reference/granite/parity_ref.json` (one GPU forward, ~10 s); writes `/var/lib/granite4-rtx/parity_gate.json` on PASS and `parity_report.json` always. A failing gate does not fail the unit (`-` prefix). |
 | `ExecStart` | `granite4-api` with `GRANITE4_GATE` / `GRANITE4_MAX_CONTEXT`; on a passing GPU gate it starts the resident engine in the background (load + warm-up ~8 s) |
+| `/v1/models`, `/metrics` context | `context_length` and `max_model_len` (vLLM name) report the served per-request window (`GRANITE4_MAX_CONTEXT`, e.g. 65536); `native_context_length` and `architecture.max_context_length` stay the checkpoint's 131072 |
 | sandbox | `ProtectSystem=strict`, `ProtectHome`, `NoNewPrivileges`, `DevicePolicy=closed` with only the NVIDIA device nodes allowed, `StateDirectory=granite4-rtx` |
 
 The gate (`scripts/parity_gate.py`) compares the engine against a shipped
