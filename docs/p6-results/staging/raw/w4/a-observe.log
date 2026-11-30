@@ -1,0 +1,91 @@
+t=5s 06:09:22 unit=ActiveState=active SubState=running Result=success NRestarts=0 ExecMainStatus=0 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-1.json' for reading: No such file or directory
+  chat: 000 
+t=10s 06:09:27 unit=ActiveState=active SubState=running Result=success NRestarts=0 ExecMainStatus=0 
+  health: 200 {"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+  chat: 503 {"error":{"message":"engine failed to start: engine process exited","type":"server_error","code":"engine_unavailable"}}
+t=15s 06:09:48 unit=ActiveState=activating SubState=auto-restart Result=exit-code NRestarts=0 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-3.json' for reading: No such file or directory
+  chat: 000 
+t=20s 06:09:53 unit=ActiveState=active SubState=running Result=success NRestarts=1 ExecMainStatus=0 
+  health: 200 {"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+  chat: 503 {"error":{"message":"engine failed to start: engine process exited","type":"server_error","code":"engine_unavailable"}}
+t=25s 06:10:16 unit=ActiveState=activating SubState=auto-restart Result=exit-code NRestarts=1 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-5.json' for reading: No such file or directory
+  chat: 000 
+t=30s 06:10:21 unit=ActiveState=active SubState=running Result=success NRestarts=2 ExecMainStatus=0 
+  health: 200 {"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+  chat: 503 {"error":{"message":"engine failed to start: engine process exited","type":"server_error","code":"engine_unavailable"}}
+t=35s 06:10:46 unit=ActiveState=activating SubState=auto-restart Result=exit-code NRestarts=2 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-7.json' for reading: No such file or directory
+  chat: 000 
+t=40s 06:10:51 unit=ActiveState=active SubState=running Result=success NRestarts=3 ExecMainStatus=0 
+  health: 200 {"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+  chat: 503 {"error":{"message":"engine failed to start: engine process exited","type":"server_error","code":"engine_unavailable"}}
+t=45s 06:11:14 unit=ActiveState=activating SubState=auto-restart Result=exit-code NRestarts=3 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-9.json' for reading: No such file or directory
+  chat: 000 
+t=50s 06:11:20 unit=ActiveState=active SubState=running Result=success NRestarts=4 ExecMainStatus=0 
+  health: 200 {"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+  chat: 503 {"error":{"message":"engine failed to start: engine process exited","type":"server_error","code":"engine_unavailable"}}
+t=55s 06:11:41 unit=ActiveState=activating SubState=auto-restart Result=exit-code NRestarts=4 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-11.json' for reading: No such file or directory
+  chat: 000 
+t=60s 06:11:46 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-12.json' for reading: No such file or directory
+  chat: 000 
+t=65s 06:11:51 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-13.json' for reading: No such file or directory
+  chat: 000 
+t=70s 06:11:56 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-14.json' for reading: No such file or directory
+  chat: 000 
+t=75s 06:12:01 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-15.json' for reading: No such file or directory
+  chat: 000 
+t=80s 06:12:06 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-16.json' for reading: No such file or directory
+  chat: 000 
+t=85s 06:12:11 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-17.json' for reading: No such file or directory
+  chat: 000 
+t=90s 06:12:16 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-18.json' for reading: No such file or directory
+  chat: 000 
+t=95s 06:12:21 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-19.json' for reading: No such file or directory
+  chat: 000 
+t=100s 06:12:26 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-20.json' for reading: No such file or directory
+  chat: 000 
+t=105s 06:12:31 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-21.json' for reading: No such file or directory
+  chat: 000 
+t=110s 06:12:36 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-22.json' for reading: No such file or directory
+  chat: 000 
+t=115s 06:12:41 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-23.json' for reading: No such file or directory
+  chat: 000 
+t=120s 06:12:46 unit=ActiveState=failed SubState=failed Result=start-limit-hit NRestarts=5 ExecMainStatus=3 
+  health: 000 
+head: cannot open '/root/p6-stage/raw/w4/a-chat-24.json' for reading: No such file or directory
+  chat: 000 

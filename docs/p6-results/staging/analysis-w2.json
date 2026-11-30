@@ -1,0 +1,1087 @@
+{
+ "schema": "p6.stage2.w2.v1",
+ "total_mib": 16376,
+ "rule_min_reserve_mib": 512,
+ "growth_bound_mib": 106,
+ "launches": {
+  "S1": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "691a35ef6264ab51ac9817f20fbd6673252e027e6439bc3431ac3b88bd510e9e",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 216.9
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14670.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14746.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14760.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14774.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15274.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15368.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15372.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15376.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15428.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15446.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15454.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15458.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15474.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15486.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15498.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15504.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15516.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15530.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15536.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15544.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15546.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15546.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15546.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15550.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15550.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15550.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 540,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 256,
+    "ms": 1483
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15553,
+   "reserve_mib": 823,
+   "meets_512": true,
+   "used_at_ready_mib": 15459,
+   "growth_after_ready_mib": 94,
+   "reserve_at_ready_mib": 917,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15501,
+     "reserve_mib": 875
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15531,
+     "reserve_mib": 845
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15547,
+     "reserve_mib": 829
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15553,
+     "reserve_mib": 823
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15553,
+     "reserve_mib": 823
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -283,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377,
+   "phase_wall": {
+    "cold3": {
+     "wall_s": 38.195,
+     "request_walls_s": [
+      37.444,
+      37.571,
+      38.193
+     ]
+    },
+    "cached3": {
+     "wall_s": 6.268,
+     "request_walls_s": [
+      5.394,
+      5.969,
+      6.267
+     ]
+    },
+    "cold3b": {
+     "wall_s": 38.205,
+     "request_walls_s": [
+      37.646,
+      38.183,
+      38.204
+     ]
+    },
+    "sweep": {
+     "wall_s": 5.269,
+     "request_walls_s": [
+      0.346,
+      0.361,
+      0.963,
+      3.597
+     ]
+    },
+    "cold1": {
+     "wall_s": 14.721,
+     "request_walls_s": [
+      14.721
+     ]
+    }
+   },
+   "reader_tasks_per_gpu_hour": 242.9,
+   "sweep_walls_s": {
+    "4": 0.346,
+    "16": 0.361,
+    "64": 0.963,
+    "256": 3.597
+   },
+   "replies": {
+    "cold3/0": "e19120bacdbb45565bce91960c1cd3ebc34ecc09617910fd214038e19937c4c1",
+    "cold3/2": "03be85718a3270f2c43db6d12b29efab2552a6470707c7531d865348e2531ae9",
+    "cold3/1": "594971657783e07ccf3ffadd5ccafe0823c138367a03d27843e03aae208aaabb",
+    "cached3/2": "408d8945f701b89b01c8978df9b9bae82d1a0dfb35734716a5e53d6d64f50ce0",
+    "cached3/1": "a232b286269a16a4918cebe123e0b100cb0632b4a76c7e2c2aa1a393f632b8f1",
+    "cached3/0": "16a04ff4ac6bbe54648e5c5557e8698e542548ef5bcda6f008309b8761b8d36d",
+    "cold3b/1": "a50b2185627694bd8d72e4e12e81e2c32dd02fffce8bc634830ddfe8d35777de",
+    "cold3b/2": "28d4d46b07ffe329c7c37e3b842bf037a5bdc97ca8ccf78ea687fe8591001499",
+    "cold3b/0": "91d66d333ee952d9f6c9625b69908cb644ab63880a8fe7f7c534ebeb32246ceb",
+    "sweep/4": "040444f09b7ad564bda5804d4a5135b944086f572b16db08dcc4ca0bc831195f",
+    "sweep/16": "da15a26a20ca9fb3262eb69210989032a04227f73fa945d3b84823bd24d8e4b6",
+    "sweep/64": "304681cd28cb2b0aef53f3873dea9e72337f8c6916434f6190b07c3eacf4b1ab",
+    "sweep/256": "fd15c6aa58fce968cba2defb26e5091675a6d12035f10c227a0d519f9d0dbd1d",
+    "cold1/": "5bb0416d8fdccd8f04781597dd51de8cf51dae21764e5b9182a62cd4b0a462e1"
+   },
+   "non_200": []
+  },
+  "S2": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "691a35ef6264ab51ac9817f20fbd6673252e027e6439bc3431ac3b88bd510e9e",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 606.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14670.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14746.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14760.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14774.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15274.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15368.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15372.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15376.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15428.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15446.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15454.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15458.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15474.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15486.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15492.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15504.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15504.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15518.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15524.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15528.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15530.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15530.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15530.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15530.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15530.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15534.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 540,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 256,
+    "ms": 1489
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15533,
+   "reserve_mib": 843,
+   "meets_512": true,
+   "used_at_ready_mib": 15459,
+   "growth_after_ready_mib": 74,
+   "reserve_at_ready_mib": 917,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15493,
+     "reserve_mib": 883
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15519,
+     "reserve_mib": 857
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15531,
+     "reserve_mib": 845
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15533,
+     "reserve_mib": 843
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15533,
+     "reserve_mib": 843
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -303,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377,
+   "phase_wall": {
+    "cold3": {
+     "wall_s": 38.228,
+     "request_walls_s": [
+      37.511,
+      37.637,
+      38.226
+     ]
+    },
+    "cached3": {
+     "wall_s": 6.37,
+     "request_walls_s": [
+      5.463,
+      6.165,
+      6.37
+     ]
+    },
+    "cold3b": {
+     "wall_s": 38.252,
+     "request_walls_s": [
+      37.671,
+      38.18,
+      38.251
+     ]
+    },
+    "sweep": {
+     "wall_s": 5.248,
+     "request_walls_s": [
+      0.349,
+      0.349,
+      0.957,
+      3.592
+     ]
+    },
+    "cold1": {
+     "wall_s": 14.516,
+     "request_walls_s": [
+      14.516
+     ]
+    }
+   },
+   "reader_tasks_per_gpu_hour": 242.16,
+   "sweep_walls_s": {
+    "4": 0.349,
+    "16": 0.349,
+    "64": 0.957,
+    "256": 3.592
+   },
+   "replies": {
+    "cold3/0": "e19120bacdbb45565bce91960c1cd3ebc34ecc09617910fd214038e19937c4c1",
+    "cold3/2": "03be85718a3270f2c43db6d12b29efab2552a6470707c7531d865348e2531ae9",
+    "cold3/1": "594971657783e07ccf3ffadd5ccafe0823c138367a03d27843e03aae208aaabb",
+    "cached3/2": "408d8945f701b89b01c8978df9b9bae82d1a0dfb35734716a5e53d6d64f50ce0",
+    "cached3/1": "a232b286269a16a4918cebe123e0b100cb0632b4a76c7e2c2aa1a393f632b8f1",
+    "cached3/0": "16a04ff4ac6bbe54648e5c5557e8698e542548ef5bcda6f008309b8761b8d36d",
+    "cold3b/1": "a50b2185627694bd8d72e4e12e81e2c32dd02fffce8bc634830ddfe8d35777de",
+    "cold3b/2": "28d4d46b07ffe329c7c37e3b842bf037a5bdc97ca8ccf78ea687fe8591001499",
+    "cold3b/0": "91d66d333ee952d9f6c9625b69908cb644ab63880a8fe7f7c534ebeb32246ceb",
+    "sweep/4": "040444f09b7ad564bda5804d4a5135b944086f572b16db08dcc4ca0bc831195f",
+    "sweep/16": "da15a26a20ca9fb3262eb69210989032a04227f73fa945d3b84823bd24d8e4b6",
+    "sweep/64": "304681cd28cb2b0aef53f3873dea9e72337f8c6916434f6190b07c3eacf4b1ab",
+    "sweep/256": "fd15c6aa58fce968cba2defb26e5091675a6d12035f10c227a0d519f9d0dbd1d",
+    "cold1/": "5bb0416d8fdccd8f04781597dd51de8cf51dae21764e5b9182a62cd4b0a462e1"
+   },
+   "non_200": []
+  },
+  "S3": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "691a35ef6264ab51ac9817f20fbd6673252e027e6439bc3431ac3b88bd510e9e",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 562.0
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14670.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14746.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14760.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14774.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15274.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15368.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15372.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15376.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15428.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15446.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15454.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15458.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15474.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15486.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15498.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15508.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15520.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15530.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15536.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15544.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15546.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15550.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15554.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15558.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15558.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15558.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 540,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 256,
+    "ms": 1486
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15561,
+   "reserve_mib": 815,
+   "meets_512": true,
+   "used_at_ready_mib": 15459,
+   "growth_after_ready_mib": 102,
+   "reserve_at_ready_mib": 917,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15499,
+     "reserve_mib": 877
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15531,
+     "reserve_mib": 845
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15553,
+     "reserve_mib": 823
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15561,
+     "reserve_mib": 815
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15561,
+     "reserve_mib": 815
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -275,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377,
+   "phase_wall": {
+    "cold3": {
+     "wall_s": 38.327,
+     "request_walls_s": [
+      37.576,
+      37.704,
+      38.326
+     ]
+    },
+    "cached3": {
+     "wall_s": 6.269,
+     "request_walls_s": [
+      5.423,
+      6.095,
+      6.268
+     ]
+    },
+    "cold3b": {
+     "wall_s": 38.233,
+     "request_walls_s": [
+      37.676,
+      38.212,
+      38.232
+     ]
+    },
+    "sweep": {
+     "wall_s": 5.273,
+     "request_walls_s": [
+      0.33,
+      0.368,
+      0.967,
+      3.607
+     ]
+    },
+    "cold1": {
+     "wall_s": 14.505,
+     "request_walls_s": [
+      14.505
+     ]
+    }
+   },
+   "reader_tasks_per_gpu_hour": 242.17,
+   "sweep_walls_s": {
+    "4": 0.33,
+    "16": 0.368,
+    "64": 0.967,
+    "256": 3.607
+   },
+   "replies": {
+    "cold3/0": "e19120bacdbb45565bce91960c1cd3ebc34ecc09617910fd214038e19937c4c1",
+    "cold3/2": "03be85718a3270f2c43db6d12b29efab2552a6470707c7531d865348e2531ae9",
+    "cold3/1": "594971657783e07ccf3ffadd5ccafe0823c138367a03d27843e03aae208aaabb",
+    "cached3/2": "408d8945f701b89b01c8978df9b9bae82d1a0dfb35734716a5e53d6d64f50ce0",
+    "cached3/1": "a232b286269a16a4918cebe123e0b100cb0632b4a76c7e2c2aa1a393f632b8f1",
+    "cached3/0": "16a04ff4ac6bbe54648e5c5557e8698e542548ef5bcda6f008309b8761b8d36d",
+    "cold3b/1": "a50b2185627694bd8d72e4e12e81e2c32dd02fffce8bc634830ddfe8d35777de",
+    "cold3b/2": "28d4d46b07ffe329c7c37e3b842bf037a5bdc97ca8ccf78ea687fe8591001499",
+    "cold3b/0": "91d66d333ee952d9f6c9625b69908cb644ab63880a8fe7f7c534ebeb32246ceb",
+    "sweep/4": "040444f09b7ad564bda5804d4a5135b944086f572b16db08dcc4ca0bc831195f",
+    "sweep/16": "da15a26a20ca9fb3262eb69210989032a04227f73fa945d3b84823bd24d8e4b6",
+    "sweep/64": "304681cd28cb2b0aef53f3873dea9e72337f8c6916434f6190b07c3eacf4b1ab",
+    "sweep/256": "fd15c6aa58fce968cba2defb26e5091675a6d12035f10c227a0d519f9d0dbd1d",
+    "cold1/": "5bb0416d8fdccd8f04781597dd51de8cf51dae21764e5b9182a62cd4b0a462e1"
+   },
+   "non_200": []
+  },
+  "N1": {
+   "sessions": 3,
+   "pool": 139264,
+   "max_context": 65536,
+   "split_tps": 9,
+   "engine_sha256": "691a35ef6264ab51ac9817f20fbd6673252e027e6439bc3431ac3b88bd510e9e",
+   "stages": [
+    {
+     "stage": "cuda context",
+     "used_mib": 216.9
+    },
+    {
+     "stage": "weights",
+     "used_mib": 8210.9
+    },
+    {
+     "stage": "kv arena",
+     "used_mib": 14670.9
+    },
+    {
+     "stage": "session 0",
+     "used_mib": 14746.9
+    },
+    {
+     "stage": "session 1",
+     "used_mib": 14760.9
+    },
+    {
+     "stage": "session 2",
+     "used_mib": 14774.9
+    },
+    {
+     "stage": "eagle head + draft kv",
+     "used_mib": 15274.9
+    },
+    {
+     "stage": "eagle forks",
+     "used_mib": 15278.9
+    },
+    {
+     "stage": "warm-up 0",
+     "used_mib": 15368.9
+    },
+    {
+     "stage": "warm-up 1",
+     "used_mib": 15372.9
+    },
+    {
+     "stage": "warm-up 2",
+     "used_mib": 15376.9
+    },
+    {
+     "stage": "self-check 0",
+     "used_mib": 15428.9
+    },
+    {
+     "stage": "self-check 1",
+     "used_mib": 15446.9
+    },
+    {
+     "stage": "self-check 2",
+     "used_mib": 15454.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15458.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15474.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15486.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15492.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15512.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15524.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15526.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15540.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15556.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15562.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15566.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15570.9
+    },
+    {
+     "stage": "after a request",
+     "used_mib": 15578.9
+    }
+   ],
+   "selfcheck": {
+    "prefill_ok": true,
+    "tokens": 2049,
+    "sessions": 3,
+    "eagle": true,
+    "reserve_mib": 540,
+    "card_total_mib": 15995,
+    "min_reserve_mib": 256,
+    "ms": 1516
+   },
+   "requests": 14,
+   "statuses": [
+    "200"
+   ],
+   "refused_or_failed_start": null,
+   "nvidia_smi_peak_mib": 15573,
+   "reserve_mib": 803,
+   "meets_512": true,
+   "used_at_ready_mib": 15459,
+   "growth_after_ready_mib": 114,
+   "reserve_at_ready_mib": 917,
+   "phases": {
+    "cold3": {
+     "requests": 3,
+     "peak_mib": 15493,
+     "reserve_mib": 883
+    },
+    "cached3": {
+     "requests": 3,
+     "peak_mib": 15527,
+     "reserve_mib": 849
+    },
+    "cold3b": {
+     "requests": 3,
+     "peak_mib": 15563,
+     "reserve_mib": 813
+    },
+    "sweep": {
+     "requests": 4,
+     "peak_mib": 15573,
+     "reserve_mib": 803
+    },
+    "cold1": {
+     "requests": 1,
+     "peak_mib": 15573,
+     "reserve_mib": 803
+    }
+   },
+   "prompt_tokens": [
+    32001,
+    32006
+   ],
+   "selfcheck_minus_worst_mib": -263,
+   "nvsmi_reserve_at_ready_minus_selfcheck_mib": 377,
+   "phase_wall": {
+    "cold3": {
+     "wall_s": 39.053,
+     "request_walls_s": [
+      38.324,
+      38.46,
+      39.05
+     ]
+    },
+    "cached3": {
+     "wall_s": 38.134,
+     "request_walls_s": [
+      37.98,
+      38.106,
+      38.132
+     ]
+    },
+    "cold3b": {
+     "wall_s": 39.041,
+     "request_walls_s": [
+      38.389,
+      38.996,
+      39.039
+     ]
+    },
+    "sweep": {
+     "wall_s": 48.994,
+     "request_walls_s": [
+      10.916,
+      11.001,
+      11.862,
+      15.213
+     ]
+    },
+    "cold1": {
+     "wall_s": 14.519,
+     "request_walls_s": [
+      14.519
+     ]
+    }
+   },
+   "reader_tasks_per_gpu_hour": 139.92,
+   "sweep_walls_s": {
+    "4": 10.916,
+    "16": 11.001,
+    "64": 11.862,
+    "256": 15.213
+   },
+   "replies": {
+    "cold3/0": "e19120bacdbb45565bce91960c1cd3ebc34ecc09617910fd214038e19937c4c1",
+    "cold3/2": "03be85718a3270f2c43db6d12b29efab2552a6470707c7531d865348e2531ae9",
+    "cold3/1": "594971657783e07ccf3ffadd5ccafe0823c138367a03d27843e03aae208aaabb",
+    "cached3/2": "d2f47b4367533f1086ae5adf8bdd77085688815a021f58ba3d7aaff4ba6c006f",
+    "cached3/1": "2fbe52b664068db4e9b505a086c54f8d58d9633ade7c9b6ed376fd12ceffae75",
+    "cached3/0": "56aed50afd32cdf41604cdba1db51ff6285c46679e75739ad6c82fc80c0ee06b",
+    "cold3b/1": "a50b2185627694bd8d72e4e12e81e2c32dd02fffce8bc634830ddfe8d35777de",
+    "cold3b/2": "28d4d46b07ffe329c7c37e3b842bf037a5bdc97ca8ccf78ea687fe8591001499",
+    "cold3b/0": "91d66d333ee952d9f6c9625b69908cb644ab63880a8fe7f7c534ebeb32246ceb",
+    "sweep/4": "040444f09b7ad564bda5804d4a5135b944086f572b16db08dcc4ca0bc831195f",
+    "sweep/16": "3ca6756e8d91a9b7316bab85757c0cd8529e937b94ec91e603ab40e7a8470e7c",
+    "sweep/64": "00d783b86ce461196723fcb40f7f87dc9dca2468ed3822dae2f2035ce660f3d6",
+    "sweep/256": "1001230173522e68f0d741730e758ddeb459a3b1f4192db60020df41ab82d05b",
+    "cold1/": "5bb0416d8fdccd8f04781597dd51de8cf51dae21764e5b9182a62cd4b0a462e1"
+   },
+   "non_200": []
+  }
+ },
+ "G1_reserves_mib": [
+  823,
+  843,
+  815
+ ],
+ "G1_pass": true,
+ "G2_pass": true,
+ "G3_growth_mib": [
+  94,
+  74,
+  102
+ ],
+ "G3_pass": true,
+ "G7_selfcheck_reserves_mib": [
+  540,
+  540,
+  540
+ ],
+ "G7_min_selfcheck_mib": 540,
+ "G7_keep_256": true,
+ "G7_literal_512_engine_units_would_pass": true,
+ "R1": {
+  "cached3_wall_s": {
+   "on": [
+    6.268,
+    6.37,
+    6.269
+   ],
+   "off": [
+    38.134
+   ]
+  },
+  "cached3_median_s": {
+   "on": 6.269,
+   "off": 38.134
+  },
+  "reader_tasks_per_gpu_hour": {
+   "on": [
+    242.9,
+    242.16,
+    242.17
+   ],
+   "off": [
+    139.92
+   ]
+  },
+  "reader_tasks_per_gpu_hour_median": {
+   "on": 242.17,
+   "off": 139.92
+  },
+  "sweep_walls_s": {
+   "on": {
+    "4": [
+     0.346,
+     0.349,
+     0.33
+    ],
+    "16": [
+     0.361,
+     0.349,
+     0.368
+    ],
+    "64": [
+     0.963,
+     0.957,
+     0.967
+    ],
+    "256": [
+     3.597,
+     3.592,
+     3.607
+    ]
+   },
+   "off": {
+    "4": [
+     10.916
+    ],
+    "16": [
+     11.001
+    ],
+    "64": [
+     11.862
+    ],
+    "256": [
+     15.213
+    ]
+   }
+  }
+ },
+ "R3_reply_identity": {
+  "S1_vs_S2": {
+   "identical": 14,
+   "of": 14
+  },
+  "S1_vs_S3": {
+   "identical": 14,
+   "of": 14
+  },
+  "S2_vs_S3": {
+   "identical": 14,
+   "of": 14
+  }
+ }
+}

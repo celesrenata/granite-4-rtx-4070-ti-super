@@ -1,0 +1,3 @@
+granite4-rtx-scaffold: 127.0.0.1:2711 (inference: available)
+granite4: GPU engine warm-up failed: engine failed to start: engine process exited
+granite4: engine failed (engine process exited); exiting with code 3

@@ -1,0 +1,2 @@
+/sys/devices/system/edac/mc/mc0 ce=0 ue=0 ce_noinfo=0 ue_noinfo=0
+/sys/devices/system/edac/mc/mc1 ce=0 ue=0 ce_noinfo=0 ue_noinfo=0

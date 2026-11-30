@@ -1,0 +1,8 @@
+Nov 29 22:20:05 gremlin-1 systemd[1]: Starting [systemd-run] /root/p6-stage/api-p6.sh --host 127.0.0.1 --port 2711...
+Nov 29 22:20:05 gremlin-1 systemd[1]: Started [systemd-run] /root/p6-stage/api-p6.sh --host 127.0.0.1 --port 2711.
+Nov 29 22:20:08 gremlin-1 systemd[1]: p6-stage-fc.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Nov 29 22:20:08 gremlin-1 systemd[1]: p6-stage-fc.service: Failed with result 'exit-code'.
+Nov 29 22:20:08 gremlin-1 systemd[1]: p6-stage-fc.service: Consumed 4.177s CPU time over 2.236s wall clock time, 1.8G memory peak, 2.3K incoming IP traffic, 2.5K outgoing IP traffic.
+Nov 29 22:20:13 gremlin-1 systemd[1]: p6-stage-fc.service: Scheduled restart job, restart counter is at 1.
+Nov 29 22:20:13 gremlin-1 systemd[1]: Starting [systemd-run] /root/p6-stage/api-p6.sh --host 127.0.0.1 --port 2711...
+Nov 29 22:20:13 gremlin-1 systemd[1]: Started [systemd-run] /root/p6-stage/api-p6.sh --host 127.0.0.1 --port 2711.

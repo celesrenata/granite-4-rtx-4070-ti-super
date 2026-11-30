@@ -1,0 +1,55 @@
+{
+ "schema": "p6.stage2.w1.v1",
+ "device_exit_codes": {
+  "granite4-kernel-test": 0,
+  "granite4-verify-gemv-test": 0,
+  "granite4-skinny-test": 0
+ },
+ "bit_identical_lines": 57,
+ "differs_lines": 0,
+ "G6_pass": true,
+ "p4_runs": [
+  "full/eagle",
+  "full/plain",
+  "nflag/eagle",
+  "nflag/plain",
+  "none/eagle",
+  "none/plain",
+  "stack/eagle",
+  "stack/plain"
+ ],
+ "p4_tokens_per_prompt": {
+  "30": 96,
+  "40": 96
+ },
+ "p4_all_equal": {
+  "30": true,
+  "40": true
+ },
+ "G5_pass": true,
+ "parity": {
+  "none": {
+   "rc": "parity none rc=0",
+   "pass_line": "PARITY PASS (min-match 100.0%)"
+  },
+  "full": {
+   "rc": "parity full rc=0",
+   "pass_line": "PARITY PASS (min-match 100.0%)"
+  }
+ },
+ "G4_pass": true,
+ "checkpoint_cache_vs_disk": {
+  "before": [
+   "equal",
+   "equal",
+   "equal",
+   "equal"
+  ],
+  "after": [
+   "equal",
+   "equal",
+   "equal",
+   "equal"
+  ]
+ }
+}

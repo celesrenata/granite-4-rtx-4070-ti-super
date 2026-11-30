@@ -1,0 +1,22 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== O1 order=file  05:48:19
+launch O1 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+c9 rc=0
+stopped O1; gpu apps: 
+== O3 order=file G4_FORCE_REPREFILL=1 05:53:05
+launch O3 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+c9 rc=0
+stopped O3; gpu apps: 
+== O2 order=seed:20261202  05:56:30
+launch O2 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+c9 rc=0
+stopped O2; gpu apps: 
+== O4 order=seed:20261202 G4_FORCE_REPREFILL=1 06:01:15
+launch O4 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+c9 rc=0
+stopped O4; gpu apps: 
+end ok: granite4-rtx active, inference available
+end rc=0
+w3 done 06:05:59
