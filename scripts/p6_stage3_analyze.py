@@ -2,6 +2,7 @@
 """P6 stage 3 analysis helpers (stdlib only). Protocol: docs/p6-protocols/live-diagnosis-PROTOCOL-2026-11-30.md.
   p6_stage3_analyze.py envdiff A.json B.json OUT.json     differences between two {"env": {NAME: value}, "argv": {...}} snapshots
   p6_stage3_analyze.py worst DIR OUT.json                 worst-workload baseline: DIR/<LABEL>.jsonl for BL1.. (live) and XW1, XW2 (exact-copy staging)
+  p6_stage3_analyze.py baseline DIAG.json WORST.json OUT.json  the generation-810 baseline record for FEAT-004 and FEAT-007
   p6_stage3_analyze.py peers PEERS.log OUT.json           non-local peers seen on :2701 by the window sampler
 Accuracy arms (c9, frozen scorer) are scored by Bonsai benchmarks/p6/p6_s3_diag_analyze.py, which needs the scorer."""
 from __future__ import annotations
@@ -69,10 +70,23 @@ def peers(log: Path, out: Path) -> dict:
     res = {"schema": "p6.stage3.peers.v1", "samples": samples, "non_local_peers": seen, "contaminated": bool(seen)}
     out.write_text(json.dumps(res, indent=1) + "\n")
     return res
+def baseline(diag: dict, worst_doc: dict) -> dict:
+    """Generation-810 baseline (protocol section 5): c9 risk accuracy of the live arms L2 (file order) and the seed-order live arms L3, L3r with intervals, and the live worst-workload group."""
+    acc = {}
+    for lab in ("L2", "L3", "L3r"):
+        u = diag["units"].get(lab)
+        if u:
+            acc[lab] = {m: {k: u[m].get(k) for k in ("value", "ci_low", "ci_high", "n_cases")} for m in ("risk_accuracy", "contradiction_fp_rate", "validated_rate")}
+    return {"schema": "p6.stage3.baseline.v1", "unit": "live granite4-rtx, NixOS generation 810, sessions 1, pool 147456, K5:V4, EAGLE r15long k4, prefix cache on",
+            "c9_accuracy_live_fresh_process": acc, "worst_workload_live": worst_doc["live_gen810_baseline"],
+            "note": "L3 and L3r are the same order (seed:20261202) and differ from each other; see README. Worst-workload ranges are min to max over n runs, no interval."}
 def main(argv: list[str]) -> int:
     cmd = argv[1] if len(argv) > 1 else ""
     if cmd == "envdiff" and len(argv) == 5:
         r = envdiff(json.loads(Path(argv[2]).read_text()), json.loads(Path(argv[3]).read_text()))
+        Path(argv[4]).write_text(json.dumps(r, indent=1) + "\n")
+    elif cmd == "baseline" and len(argv) == 5:
+        r = baseline(json.loads(Path(argv[2]).read_text()), json.loads(Path(argv[3]).read_text()))
         Path(argv[4]).write_text(json.dumps(r, indent=1) + "\n")
     elif cmd == "worst" and len(argv) == 4:
         r = worst(Path(argv[2]), Path(argv[3]))

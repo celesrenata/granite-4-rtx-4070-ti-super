@@ -1,0 +1,8 @@
+{
+ "schema": "p6.stage3.peers.v1",
+ "samples": 250,
+ "non_local_peers": {
+  "10.1.1.14": 1
+ },
+ "contaminated": true
+}

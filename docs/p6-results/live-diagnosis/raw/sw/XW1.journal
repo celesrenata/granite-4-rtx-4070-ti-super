@@ -1,0 +1,13 @@
+Nov 30 00:52:50 gremlin-1 systemd[1]: Starting [systemd-run] /nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/granite4-api --host 127.0.0.1 --port 2711...
+Nov 30 00:52:58 gremlin-1 granite4-parity-gate[3346416]: gate status written: /var/lib/granite4-diag/parity_gate.json
+Nov 30 00:52:58 gremlin-1 granite4-parity-gate[3346416]: prompt: 'The capital of France is'
+Nov 30 00:52:58 gremlin-1 granite4-parity-gate[3346416]: prompt ids: [791, 6864, 315, 9822, 374]
+Nov 30 00:52:58 gremlin-1 granite4-parity-gate[3346416]: teacher-forced: 24/24 within 2 bf16 ULP (100.0%); exact top-1 21/24
+Nov 30 00:52:58 gremlin-1 granite4-parity-gate[3346416]:   pos 6: engine=1217 (17.75) reference=7754 (17.75) 0 ULP
+Nov 30 00:52:58 gremlin-1 granite4-parity-gate[3346416]:   pos 15: engine=13 (21.75) reference=430 (21.75) 0 ULP
+Nov 30 00:52:58 gremlin-1 granite4-parity-gate[3346416]:   pos 18: engine=1210 (22.5) reference=9193 (22.25) 2 ULP
+Nov 30 00:52:58 gremlin-1 granite4-parity-gate[3346416]: PARITY PASS (min-match 100.0%)
+Nov 30 00:52:58 gremlin-1 systemd[1]: Started [systemd-run] /nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/granite4-api --host 127.0.0.1 --port 2711.
+Nov 30 00:52:58 gremlin-1 granite4-api[3369774]: granite4-rtx-scaffold: 127.0.0.1:2711 (inference: available)
+Nov 30 00:53:07 gremlin-1 granite4-api[3369829]: granite4: serve ready: 1 session(s) x 147456 positions, KV pool 147456 positions (2304 pages), main KV 6.68 GiB, draft KV 0.15 GiB
+Nov 30 00:53:07 gremlin-1 granite4-api[3369774]: granite4: GPU engine ready

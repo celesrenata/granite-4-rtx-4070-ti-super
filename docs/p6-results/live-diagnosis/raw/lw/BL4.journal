@@ -1,0 +1,2 @@
+Nov 29 23:51:18 gremlin-1 granite4-api[2689763]: granite4: serve ready: 1 session(s) x 147456 positions, KV pool 147456 positions (2304 pages), main KV 6.68 GiB, draft KV 0.15 GiB
+Nov 29 23:51:18 gremlin-1 granite4-api[2689678]: granite4: GPU engine ready

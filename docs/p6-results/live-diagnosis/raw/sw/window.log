@@ -1,0 +1,25 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== X1 c9 file  08:00:27
+X1 ready 08:00:48
+X1 c9 rc=0 08:13:49
+== X3 c9 seed:20261202  08:13:49
+X3 ready 08:14:06
+X3 c9 rc=0 08:26:54
+== X2 c9 file G4_FORCE_REPREFILL=1 08:26:54
+X2 ready 08:27:30
+X2 c9 rc=0 08:39:50
+== X4 c9 seed:20261202 G4_FORCE_REPREFILL=1 08:39:50
+X4 ready 08:40:30
+X4 c9 rc=0 08:52:50
+== XW1 worst -  08:52:50
+XW1 ready 08:53:08
+XW1 worst rc=0 08:55:49
+== XW2 worst - G4_FORCE_REPREFILL=1 08:55:49
+XW2 ready 08:56:07
+XW2 worst rc=0 08:59:36
+sequence finished 09:00:00
+end ok: granite4-rtx active, inference available
+end rc=0
+sw done 09:01:09
