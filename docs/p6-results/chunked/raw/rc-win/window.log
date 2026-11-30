@@ -1,0 +1,11 @@
+2026-11-30T10:40:20Z window RC start
+/root/p6-stage/host_gpu_session.sh: line 27: python3: command not found
+/root/p6-stage/host_gpu_session.sh: line 27: python3: command not found
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+cmd rc=0
+/root/p6-stage/host_gpu_session.sh: line 27: python3: command not found
+end ok: granite4-rtx active, inference available
+end rc=0
+2026-11-30T11:27:57Z window RC done

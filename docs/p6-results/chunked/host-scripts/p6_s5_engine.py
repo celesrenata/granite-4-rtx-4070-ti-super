@@ -2,7 +2,7 @@
 """P6 stage 5 engine-level driver (stdlib only, gremlin-1 inside a GPU window). Reuses the P5.1 Stage 2 Engine class
 (docs/p5-1-results/s2/host-scripts/p5_1_s2_engine.py, copied beside this file on the host) with the P6 build and the shipped flag stack.
   p6_s5_engine.py rc OUTDIR NAME[,NAME...]    root-cause arms (protocol chunked-prefill-rootcause-PROTOCOL-2026-11-30.md), see ARMS
-Arm name = <config>-<mode>: config in ser, c3, c3r (repeat of c3), c2, off3; mode E (EAGLE k4) or P (plain). Prefix S3 = synchronous admit,
+Arm name = <sched>-<config>-<mode>: config in ser, serr (repeat of ser), c3, c3r (repeat of c3), c2, off3, optionally with suffix m0 (G4_EAGLE_MIN_ACCEPT=0); mode E (EAGLE k4) or P (plain). Prefix S3 = synchronous admit,
 C1024 = G4_PREFILL_BUDGET=1024. Example: C1024-c3-E. Each arm writes OUTDIR/<arm>.json (turn ids, traces) plus the engine's logs."""
 from __future__ import annotations
 import json
@@ -25,6 +25,8 @@ SHIPPED = {"G4_REQUIRE_PREFILL_SCRATCH": "1", "G4_SELFCHECK_PREFILL": "1", "G4_M
 
 def arm_env(sched: str, config: str) -> dict:
     env = dict(SHIPPED)
+    if config.endswith("m0"):
+        env["G4_EAGLE_MIN_ACCEPT"] = "0"  # EAGLE adaptive policy off (always draft): removes its wall-clock decisions (RC2 addendum)
     if sched.startswith("C"):
         env["G4_PREFILL_BUDGET"] = sched[1:]
     if config == "off3":
@@ -35,7 +37,7 @@ def arm_env(sched: str, config: str) -> dict:
 def run_arm(outdir: Path, arm: str) -> None:
     sched, config, mode = arm.split("-")
     ek = 4 if mode == "E" else 0
-    group = {"ser": 1, "c3": 3, "c3r": 3, "c2": 2, "off3": 3}[config]
+    group = {"ser": 1, "serr": 1, "c3": 3, "c3r": 3, "c2": 2, "off3": 3}[config.removesuffix("m0")]
     P = load_prompts()
     firsts = [idx_of(P, L, 0) for L in sorted({r["length"] for r in P.values()})]
     e = Engine(arm, outdir, binary=base.BIN, eagle=ek > 0, env=arm_env(sched, config))
