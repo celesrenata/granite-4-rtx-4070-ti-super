@@ -1,0 +1,414 @@
+{
+ "runs": [
+  {
+   "label": "B9-G",
+   "dataset": "c9",
+   "paths": [
+    "/Users/celes/sources/celesrenata/bonsai-2.5-rtx-4070-ti-super/.worktrees/p5-1-tools/benchmarks/b9/raw/G-c9.json"
+   ]
+  },
+  {
+   "label": "P5.0-P810live",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-0-results/c/raw/P810live-c9.json"
+   ]
+  },
+  {
+   "label": "P5.0-S810ctl",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-0-results/c/raw/S810ctl-c9.json"
+   ]
+  },
+  {
+   "label": "P5.0-S810bf16",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-0-results/c/raw/S810bf16-c9.json"
+   ]
+  },
+  {
+   "label": "P5.0-S810int8",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-0-results/c/raw/S810int8-c9.json"
+   ]
+  },
+  {
+   "label": "P5.0-S801",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-0-results/c/raw/S801-c9.json"
+   ]
+  },
+  {
+   "label": "P5.0-S793",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-0-results/c/raw/S793-c9.json"
+   ]
+  },
+  {
+   "label": "W8-bf16-r1",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s3c/raw-w8/bf16-r1-c9.json"
+   ]
+  },
+  {
+   "label": "W8-bf16-r2",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s3c/raw-w8/bf16-r2-c9.json"
+   ]
+  },
+  {
+   "label": "W8-bf16-r3",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s3c/raw-w8/bf16-r3-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e1",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e1-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e2",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e2-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e3",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e3-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e4",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e4-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e5",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e5-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e6",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e6-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e7",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e7-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e8",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e8-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e9",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e9-c9.json"
+   ]
+  },
+  {
+   "label": "4a-e10",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw/e10-c9.json"
+   ]
+  },
+  {
+   "label": "4a-g1",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw-w7a2/g1-c9.json"
+   ]
+  },
+  {
+   "label": "4a-g2",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw-w7a2/g2-c9.json"
+   ]
+  },
+  {
+   "label": "4a-g3",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw-w7a2/g3-c9.json"
+   ]
+  },
+  {
+   "label": "4a-g4",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw-w7a2/g4-c9.json"
+   ]
+  },
+  {
+   "label": "4a-g5",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw-w7a2/g5-c9.json"
+   ]
+  },
+  {
+   "label": "4a-g6",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4a/raw-w7a2/g6-c9.json"
+   ]
+  },
+  {
+   "label": "4b-k5v4-r1",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r1-c9.json"
+   ]
+  },
+  {
+   "label": "4b-k5v4-r2",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r2-c9.json"
+   ]
+  },
+  {
+   "label": "4b-k5v4-r3",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r3-c9.json"
+   ]
+  },
+  {
+   "label": "4b-k5v4-rp",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/k5v4-rp-c9.json"
+   ]
+  },
+  {
+   "label": "4b-int8-r1",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/int8-r1-c9.json"
+   ]
+  },
+  {
+   "label": "4b-int8-r2",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/int8-r2-c9.json"
+   ]
+  },
+  {
+   "label": "4b-int8-r3",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/int8-r3-c9.json"
+   ]
+  },
+  {
+   "label": "4b-int8-rp",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/int8-rp-c9.json"
+   ]
+  },
+  {
+   "label": "4b-bf16-r1",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/bf16-r1-c9.json"
+   ]
+  },
+  {
+   "label": "4b-bf16-r2",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/bf16-r2-c9.json"
+   ]
+  },
+  {
+   "label": "4b-bf16-r3",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/bf16-r3-c9.json"
+   ]
+  },
+  {
+   "label": "4b-bf16-rp",
+   "dataset": "c9",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/bf16-rp-c9.json"
+   ]
+  },
+  {
+   "label": "P5.0-P810live-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-0-results/c/raw/P810live-real50dev.json",
+    "docs/p5-0-results/c/raw/P810live-real50held.json"
+   ]
+  },
+  {
+   "label": "P5.0-S810ctl-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-0-results/c/raw/S810ctl-real50dev.json",
+    "docs/p5-0-results/c/raw/S810ctl-real50held.json"
+   ]
+  },
+  {
+   "label": "P5.0-S810bf16-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-0-results/c/raw/S810bf16-real50dev.json",
+    "docs/p5-0-results/c/raw/S810bf16-real50held.json"
+   ]
+  },
+  {
+   "label": "P5.0-S810int8-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-0-results/c/raw/S810int8-real50dev.json",
+    "docs/p5-0-results/c/raw/S810int8-real50held.json"
+   ]
+  },
+  {
+   "label": "P5.0-S801-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-0-results/c/raw/S801-real50dev.json",
+    "docs/p5-0-results/c/raw/S801-real50held.json"
+   ]
+  },
+  {
+   "label": "P5.0-S793-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-0-results/c/raw/S793-real50dev.json",
+    "docs/p5-0-results/c/raw/S793-real50held.json"
+   ]
+  },
+  {
+   "label": "W8-bf16-r1-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s3c/raw-w8/bf16-r1-real50dev.json",
+    "docs/p5-1-results/s3c/raw-w8/bf16-r1-real50held.json"
+   ]
+  },
+  {
+   "label": "W8-bf16-r2-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s3c/raw-w8/bf16-r2-real50dev.json",
+    "docs/p5-1-results/s3c/raw-w8/bf16-r2-real50held.json"
+   ]
+  },
+  {
+   "label": "W8-bf16-r3-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s3c/raw-w8/bf16-r3-real50dev.json",
+    "docs/p5-1-results/s3c/raw-w8/bf16-r3-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-k5v4-r1-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r1-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r1-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-k5v4-r2-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r2-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r2-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-k5v4-r3-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r3-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/k5v4-r3-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-int8-r1-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/int8-r1-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/int8-r1-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-int8-r2-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/int8-r2-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/int8-r2-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-int8-r3-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/int8-r3-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/int8-r3-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-bf16-r1-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/bf16-r1-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/bf16-r1-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-bf16-r2-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/bf16-r2-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/bf16-r2-real50held.json"
+   ]
+  },
+  {
+   "label": "4b-bf16-r3-real50",
+   "dataset": "real50",
+   "paths": [
+    "docs/p5-1-results/s4b/raw-acc/bf16-r3-real50dev.json",
+    "docs/p5-1-results/s4b/raw-acc/bf16-r3-real50held.json"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+p4-default-eagle {'30': 96, '40': 96}
+p4-default-plain {'30': 96, '40': 96}
+p4-stack-eagle {'30': 96, '40': 96}
+p4-stack-plain {'30': 96, '40': 96}
+p4-nflag-eagle {'30': 96, '40': 96}
+p4-nflag-plain {'30': 96, '40': 96}
+p4: PASS

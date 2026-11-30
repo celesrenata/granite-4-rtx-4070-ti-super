@@ -106,8 +106,10 @@ __device__ __forceinline__ void cp_async_wait() {
 // Short tiles are weight-latency bound (deep pipeline); 64-row tiles are MMA
 // bound and prefer two resident blocks per SM over pipeline depth (measured:
 // 3 or 4 stages at BM = 64 cost 13-15% on 500- and 2000-token prompts).
+// Pipeline depth per tile height (G4_PREFILL_GEMM_BM=128, P5.1 3b T1, runs the 128-row tile with 2; a 3-stage
+// 64-row tile was 19.7% slower in the micro screen and was removed).
 template <int BM>
-constexpr int stages() {
+constexpr int default_stages() {
   return BM == 16 ? 4 : 2;
 }
 constexpr int kAPitch = kBK + 8;      // bf16 elements
@@ -116,11 +118,10 @@ template <int BM>
 constexpr int stage_bytes() {
   return BM * kAPitch * 2 + kBN * kWPitch;
 }
-template <int BM>
+template <int BM, int ST>
 constexpr int smem_bytes() {
-  return stages<BM>() * stage_bytes<BM>();
+  return ST * stage_bytes<BM>();
 }
-
 // Split-K (gridDim.z > 1): block z covers k-tiles [z * kt_per, (z + 1) *
 // kt_per) and stores its raw f32 accumulators to partial[z][M][N]; a second
 // kernel sums the splits in z order and applies the epilogue, so the result
@@ -131,12 +132,12 @@ constexpr int smem_bytes() {
 // tile would spend 4x the tensor-core work per weight byte on zero padding.
 // Global loads run kStages - 1 tiles ahead through cp.async; the weight tile
 // stays fp8 in shared memory and is decoded to bf16 per MMA fragment.
-template <GemmOut Out, int BM>
+template <GemmOut Out, int BM, int ST>
 __global__ void __launch_bounds__(kThreads)
     gemm_fp8w_kernel(const std::uint16_t* __restrict__ A, int lda,
                      const std::uint8_t* __restrict__ W, int M, int N, int K,
                      int kt_per, float* __restrict__ partial, GemmEpilogue ep) {
-  constexpr int kWarpsM = BM == 64 ? 2 : 1;
+  constexpr int kWarpsM = BM >= 64 ? 2 : 1;
   constexpr int kWarpsN = 8 / kWarpsM;
   constexpr int MI = BM / kWarpsM / 16;   // m16 fragments per warp
   constexpr int NI = kBN / kWarpsN / 8;   // n8 fragments per warp
@@ -144,7 +145,7 @@ __global__ void __launch_bounds__(kThreads)
   constexpr int kWarpN = kBN / kWarpsN;   // cols per warp
   constexpr int kAChunks = BM * kBK / 8;  // 16-byte chunks per A tile
   constexpr int kWChunks = kBN * kBK / 16;
-  constexpr int kStages = stages<BM>();
+  constexpr int kStages = ST;
   extern __shared__ __align__(16) std::uint8_t smem[];
 
   const int tid = threadIdx.x;
@@ -1015,7 +1016,38 @@ __device__ __forceinline__ void pq_store(std::uint16_t (*Ks)[kPqP], std::uint16_
   }
 }
 
-template <bool Int8, bool K5, int W>
+// Page-aligned 16-byte loads (G4_PREFILL_ATTN_VEC=1, KV4 / K5:V4 only): one item is a position and
+// 32 dims, so a K nibble row segment (16 bytes), the V segment (16 bytes) and the K5 high-bit plane
+// segment (4 bytes) are one vector load each, split into the two 16-dim halves pq_store consumes.
+// The bytes and the halves are the ones the 8-byte path reads, so the tile contents are identical.
+template <bool K5>
+__device__ __forceinline__ void pq_load_vec(PqRaw& a, PqRaw& b, int row, int q,
+                                            const std::uint8_t* k4, const std::uint8_t* v4,
+                                            const float* ksc, const float* vsc) {
+  if (q == 0) {
+    a.sk = ksc[row];
+    a.sv = vsc[row];
+  }
+  const std::size_t kb = K5 ? static_cast<std::size_t>(row) * dev::kK5RowBytes + q * 16
+                            : static_cast<std::size_t>(row) * 64 + q * 16;
+  const uint4 kr = *reinterpret_cast<const uint4*>(k4 + kb);
+  const uint4 vr = *reinterpret_cast<const uint4*>(v4 + static_cast<std::size_t>(row) * 64 + q * 16);
+  a.k.x = kr.x;
+  a.k.y = kr.y;
+  b.k.x = kr.z;
+  b.k.y = kr.w;
+  a.v.x = vr.x;
+  a.v.y = vr.y;
+  b.v.x = vr.z;
+  b.v.y = vr.w;
+  if (K5) {
+    const std::uint32_t hb = *reinterpret_cast<const std::uint32_t*>(
+        k4 + static_cast<std::size_t>(row) * dev::kK5RowBytes + dev::kK5NibbleBytes + q * 4);
+    a.hib = hb & 0xffffu;
+    b.hib = hb >> 16;
+  }
+}
+template <bool Int8, bool K5, int W, bool Vec = false>
 __global__ void __launch_bounds__(W * 32)
     prefill_attention_q_kernel(const std::uint16_t* __restrict__ q_rot, float scale, int Hq,
                                int base_pos, int rows, int stride, std::uint16_t* __restrict__ out,
@@ -1080,16 +1112,30 @@ __global__ void __launch_bounds__(W * 32)
   const float* const ksc = k_scale + static_cast<std::size_t>(hkv) * stride;
   const float* const vsc = v_scale + static_cast<std::size_t>(hkv) * stride;
 
-  PqRaw raw[kItems];
-  bool rv[kItems];
+  constexpr bool kVec = Vec && !Int8;
+  constexpr int kItemsV = (KT * 4 + W * 32 - 1) / (W * 32);  // vector items: (position, 32 dims)
+  constexpr int kRaw = kVec ? kItemsV : kItems;
+  PqRaw raw[kRaw], raw2[kVec ? kItemsV : 1];
+  bool rv[kRaw];
   auto load_tile = [&](int j0) {
+    if constexpr (kVec) {
 #pragma unroll
-    for (int i = 0; i < kItems; ++i) {
-      const int it = threadIdx.x + i * W * 32;
-      const int j = j0 + (it >> 3);
-      rv[i] = j < kv_end;
-      const int row = rv[i] ? (d_pt != nullptr ? d_pt[j] : j) : 0;
-      pq_load<Int8, K5>(raw[i], row, rv[i], it & 7, k8, v8, k4, v4, ksc, vsc);
+      for (int i = 0; i < kItemsV; ++i) {
+        const int it = threadIdx.x + i * W * 32;
+        const int j = j0 + (it >> 2);
+        rv[i] = it < KT * 4 && j < kv_end;
+        const int row = rv[i] ? (d_pt != nullptr ? d_pt[j] : j) : 0;
+        if (rv[i]) pq_load_vec<K5>(raw[i], raw2[i], row, it & 3, k4, v4, ksc, vsc);
+      }
+    } else {
+#pragma unroll
+      for (int i = 0; i < kItems; ++i) {
+        const int it = threadIdx.x + i * W * 32;
+        const int j = j0 + (it >> 3);
+        rv[i] = j < kv_end;
+        const int row = rv[i] ? (d_pt != nullptr ? d_pt[j] : j) : 0;
+        pq_load<Int8, K5>(raw[i], row, rv[i], it & 7, k8, v8, k4, v4, ksc, vsc);
+      }
     }
   };
   const int j_first = window > 0 ? (max(0, base_pos + p0 + 1 - window) / KT) * KT : 0;
@@ -1097,10 +1143,21 @@ __global__ void __launch_bounds__(W * 32)
   const int mj = lane >> 3, mr = lane & 7;
   for (int j0 = j_first; j0 < kv_end; j0 += KT) {
     __syncthreads();  // the previous tile's readers are done
+    if constexpr (kVec) {
 #pragma unroll
-    for (int i = 0; i < kItems; ++i) {
-      const int it = threadIdx.x + i * W * 32;
-      pq_store<Int8, K5>(Ks, Vs, ksc_s, vsc_s, it >> 3, it & 7, raw[i], rv[i]);
+      for (int i = 0; i < kItemsV; ++i) {
+        const int it = threadIdx.x + i * W * 32;
+        if (it < KT * 4) {
+          pq_store<Int8, K5>(Ks, Vs, ksc_s, vsc_s, it >> 2, 2 * (it & 3), raw[i], rv[i]);
+          pq_store<Int8, K5>(Ks, Vs, ksc_s, vsc_s, it >> 2, 2 * (it & 3) + 1, raw2[i], rv[i]);
+        }
+      }
+    } else {
+#pragma unroll
+      for (int i = 0; i < kItems; ++i) {
+        const int it = threadIdx.x + i * W * 32;
+        pq_store<Int8, K5>(Ks, Vs, ksc_s, vsc_s, it >> 3, it & 7, raw[i], rv[i]);
+      }
     }
     __syncthreads();
     if (j0 + KT < kv_end) load_tile(j0 + KT);
@@ -1216,27 +1273,29 @@ __global__ void silu_mul_rows_kernel(const float* gu, int I, int rows,
 
 namespace {
 
+template <GemmOut Out, int BM, int ST>
+void launch_tile(dim3 grid, const std::uint16_t* A, int lda, const std::uint8_t* W, int M, int N,
+                 int K, int kt_per, float* partial, const GemmEpilogue& ep) {
+  // Dynamic shared memory beyond the 48 KiB default needs a one-time opt-in.
+  static const bool opted = cudaFuncSetAttribute(gemm_fp8w_kernel<Out, BM, ST>,
+                                                 cudaFuncAttributeMaxDynamicSharedMemorySize,
+                                                 smem_bytes<BM, ST>()) == cudaSuccess;
+  (void)opted;
+  gemm_fp8w_kernel<Out, BM, ST><<<grid, kThreads, smem_bytes<BM, ST>()>>>(A, lda, W, M, N, K, kt_per,
+                                                                           partial, ep);
+}
+// bm = launch tile height (16, 64 or 128).
 template <GemmOut Out>
 void launch_gemm(int bm, dim3 grid, int splits, int kt_per, const std::uint16_t* A,
                  int lda, const std::uint8_t* W, int M, int N, int K, float* ws,
                  const GemmEpilogue& ep) {
   float* const partial = splits > 1 ? ws : nullptr;
-  // Dynamic shared memory beyond the 48 KiB default needs a one-time opt-in.
-  static const bool opted = [] {
-    return cudaFuncSetAttribute(gemm_fp8w_kernel<Out, 16>,
-                                cudaFuncAttributeMaxDynamicSharedMemorySize,
-                                smem_bytes<16>()) == cudaSuccess &&
-           cudaFuncSetAttribute(gemm_fp8w_kernel<Out, 64>,
-                                cudaFuncAttributeMaxDynamicSharedMemorySize,
-                                smem_bytes<64>()) == cudaSuccess;
-  }();
-  (void)opted;
   if (bm == 16)
-    gemm_fp8w_kernel<Out, 16><<<grid, kThreads, smem_bytes<16>()>>>(A, lda, W, M, N, K,
-                                                                    kt_per, partial, ep);
+    launch_tile<Out, 16, default_stages<16>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
+  else if (bm == 128)
+    launch_tile<Out, 128, default_stages<128>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
   else
-    gemm_fp8w_kernel<Out, 64><<<grid, kThreads, smem_bytes<64>()>>>(A, lda, W, M, N, K,
-                                                                    kt_per, partial, ep);
+    launch_tile<Out, 64, default_stages<64>()>(grid, A, lda, W, M, N, K, kt_per, partial, ep);
   if (splits > 1) {
     const std::size_t pairs = static_cast<std::size_t>(M) * N / 2;
     splitk_reduce_kernel<Out><<<static_cast<unsigned>((pairs + 255) / 256), 256>>>(
@@ -1257,9 +1316,46 @@ std::size_t prefill_gemm_workspace_bytes(int M, int N) {
   return static_cast<std::size_t>(kMaxSplits) * M * N * sizeof(float);
 }
 
+namespace {
+// Tile and split-K choice. The split count and the K partition are decided from the default tile
+// geometry (64-row tiles; 16-row below kSmallM) whatever the launch tile is, so every output element is
+// accumulated in the same order for every PrefillGemmOptions value (the bit-identity claim of B4).
+struct GemmPlan {
+  int bm = 64;        // launch tile height
+  int splits = 1;
+  int kt_per = 0;
+  dim3 grid;
+};
+GemmPlan plan_gemm(int M, int N, int K, float* ws, std::size_t ws_bytes, const PrefillGemmOptions& op) {
+  GemmPlan p;
+  const int bm0 = M <= kSmallM ? 16 : 64;
+  const int gm0 = (M + bm0 - 1) / bm0, gn = (N + kBN - 1) / kBN;
+  const int ktiles = K / kBK;
+  int splits = 1;
+  if (ws != nullptr && gm0 * gn < kTargetBlocks) {
+    splits = std::min({kMaxSplits, (kTargetBlocks + gm0 * gn - 1) / (gm0 * gn),
+                       std::max(1, ktiles / kMinKTilesPerSplit)});
+    while (splits > 1 &&
+           static_cast<std::size_t>(splits) * M * N * sizeof(float) > ws_bytes)
+      --splits;
+  }
+  p.kt_per = (ktiles + splits - 1) / splits;
+  p.splits = (ktiles + p.kt_per - 1) / p.kt_per;
+  p.bm = bm0 == 16 ? 16 : (op.bm == 128 ? 128 : 64);
+  const int gm = (M + p.bm - 1) / p.bm;
+  p.grid = dim3(static_cast<unsigned>(gm), static_cast<unsigned>(gn), static_cast<unsigned>(p.splits));
+  return p;
+}
+}  // namespace
+PrefillGemmOptions prefill_gemm_options_from_env() {
+  PrefillGemmOptions o;
+  const char* b = std::getenv("G4_PREFILL_GEMM_BM");
+  o.bm = (b != nullptr && std::atoi(b) == 128) ? 128 : 0;
+  return o;
+}
 int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W,
                  int M, int N, int K, const GemmEpilogue& ep, float* ws,
-                 std::size_t ws_bytes) {
+                 std::size_t ws_bytes, const PrefillGemmOptions* opts) {
   if (A == nullptr || W == nullptr || M <= 0 || N <= 0 || K <= 0 || (K % kBK) != 0 ||
       (lda % 8) != 0 || lda < K || (N & 1) != 0 || (ep.ldc & 1) != 0 || ep.ldc < N ||
       (reinterpret_cast<std::uintptr_t>(A) & 15u) != 0 ||
@@ -1267,36 +1363,23 @@ int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_
       (out == GemmOut::kF32 ? ep.out_f32 == nullptr : ep.out_bf16 == nullptr) ||
       (out == GemmOut::kResidual && ep.residual == nullptr))
     return -1;
-  const int bm = M <= kSmallM ? 16 : 64;
-  const int gm = (M + bm - 1) / bm, gn = (N + kBN - 1) / kBN;
-  const int ktiles = K / kBK;
-  int splits = 1;
-  if (ws != nullptr && gm * gn < kTargetBlocks) {
-    splits = std::min({kMaxSplits, (kTargetBlocks + gm * gn - 1) / (gm * gn),
-                       std::max(1, ktiles / kMinKTilesPerSplit)});
-    while (splits > 1 &&
-           static_cast<std::size_t>(splits) * M * N * sizeof(float) > ws_bytes)
-      --splits;
-  }
-  const int kt_per = (ktiles + splits - 1) / splits;
-  splits = (ktiles + kt_per - 1) / kt_per;
-  const dim3 grid(static_cast<unsigned>(gm), static_cast<unsigned>(gn),
-                  static_cast<unsigned>(splits));
+  static const PrefillGemmOptions env_opts = prefill_gemm_options_from_env();
+  const GemmPlan pl = plan_gemm(M, N, K, ws, ws_bytes, opts != nullptr ? *opts : env_opts);
   switch (out) {
     case GemmOut::kBf16:
-      launch_gemm<GemmOut::kBf16>(bm, grid, splits, kt_per, A, lda, W, M, N, K, ws, ep);
+      launch_gemm<GemmOut::kBf16>(pl.bm, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws, ep);
       break;
     case GemmOut::kF32:
-      launch_gemm<GemmOut::kF32>(bm, grid, splits, kt_per, A, lda, W, M, N, K, ws, ep);
+      launch_gemm<GemmOut::kF32>(pl.bm, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws, ep);
       break;
     case GemmOut::kResidual:
-      launch_gemm<GemmOut::kResidual>(bm, grid, splits, kt_per, A, lda, W, M, N, K, ws, ep);
+      launch_gemm<GemmOut::kResidual>(pl.bm, pl.grid, pl.splits, pl.kt_per, A, lda, W, M, N, K, ws,
+                                      ep);
       break;
   }
   G4_PF_CHECK();
   return 0;
 }
-
 int prefill_embed_rows(const std::int32_t* d_tokens, int start, int rows,
                        const std::uint16_t* emb, float mult, std::uint16_t* out, int H) {
   if (rows <= 0 || rows > 65535 || H <= 0) return -1;
@@ -1389,13 +1472,22 @@ int prefill_rope_split_append_k5v4(const std::uint16_t* qkv, const float* cos_tb
   G4_PF_CHECK();
   return 0;
 }
+PrefillAttnOptions prefill_attn_options_from_env() {
+  PrefillAttnOptions o;
+  const char* w = std::getenv("G4_PREFILL_ATTN_WARPS");
+  o.warps = w == nullptr ? 0 : (w[0] == '4' ? 4 : (w[0] == '8' ? 8 : 0));
+  const char* v = std::getenv("G4_PREFILL_ATTN_VEC");
+  o.vec = v != nullptr && v[0] == '1';
+  return o;
+}
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                       const std::uint16_t* cache_v, float scale, int Hq, int Hk, int d,
                       int base_pos, int rows, int stride, std::uint16_t* out,
                       const std::int8_t* cache_k8, const std::int8_t* cache_v8,
                       const float* k_scale, const float* v_scale, bool int8,
                       const std::uint8_t* cache_k4, const std::uint8_t* cache_v4,
-                      bool int4, const int* d_pt, bool k5, int window) {
+                      bool int4, const int* d_pt, bool k5, int window,
+                      const PrefillAttnOptions* opts) {
   if (q_rot == nullptr || out == nullptr || !std::isfinite(scale) || Hk <= 0 ||
       Hq % Hk != 0 || rows <= 0 || base_pos < 0 || stride < base_pos + rows ||
       d != 128 || Hq / Hk != 4 ||
@@ -1414,10 +1506,9 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
   // amortize it over twice the queries (KV8 30k prefill: -7% vs 4); the bf16
   // fill is a plain copy and 4 warps keep more blocks resident (+3% vs 8).
   // G4_PREFILL_ATTN_WARPS=4|8 overrides (A/B).
-  static const int forced = [] {
-    const char* e = std::getenv("G4_PREFILL_ATTN_WARPS");
-    return e == nullptr ? 0 : (e[0] == '4' ? 4 : (e[0] == '8' ? 8 : 0));
-  }();
+  static const PrefillAttnOptions env_opts = prefill_attn_options_from_env();
+  const PrefillAttnOptions& op = opts != nullptr ? *opts : env_opts;
+  const int forced = op.warps;
   const int warps = forced != 0 ? forced : ((int8 || int4) ? 8 : 4);
   static const bool codes = [] {
     const char* e = std::getenv("G4_PREFILL_ATTN_CODES");
@@ -1428,34 +1519,42 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
     constexpr int kPosPerBlock = Wn * (16 / 4);
     const dim3 grid(static_cast<unsigned>((rows + kPosPerBlock - 1) / kPosPerBlock),
                     static_cast<unsigned>(Hk));
-    if (codes && int8)
-      prefill_attention_q_kernel<true, false, Wn><<<grid, Wn * 32>>>(
-          q_rot, scale, Hq, base_pos, rows, stride, out, cache_k8, cache_v8, k_scale, v_scale,
-          nullptr, nullptr, d_pt, window);
-    else if (codes && int4 && k5)
-      prefill_attention_q_kernel<false, true, Wn><<<grid, Wn * 32>>>(
-          q_rot, scale, Hq, base_pos, rows, stride, out, nullptr, nullptr, k_scale, v_scale,
-          cache_k4, cache_v4, d_pt, window);
-    else if (codes && int4)
-      prefill_attention_q_kernel<false, false, Wn><<<grid, Wn * 32>>>(
-          q_rot, scale, Hq, base_pos, rows, stride, out, nullptr, nullptr, k_scale, v_scale,
-          cache_k4, cache_v4, d_pt, window);
-    else if (int8)
+    const bool vc = op.vec;
+    auto q_launch = [&](auto i8, auto k5t, auto vct) {
+      prefill_attention_q_kernel<decltype(i8)::value, decltype(k5t)::value, Wn, decltype(vct)::value>
+          <<<grid, Wn * 32>>>(q_rot, scale, Hq, base_pos, rows, stride, out,
+                              int8 ? cache_k8 : nullptr, int8 ? cache_v8 : nullptr, k_scale,
+                              v_scale, int8 ? nullptr : cache_k4, int8 ? nullptr : cache_v4, d_pt,
+                              window);
+    };
+    using T = std::true_type;
+    using F = std::false_type;
+    if (codes && (int8 || int4)) {
+      if (int8)  // Vec does not apply to the int8 kernel (its loads are already 16 bytes)
+        q_launch(T{}, F{}, F{});
+      else if (k5)
+        vc ? q_launch(F{}, T{}, T{}) : q_launch(F{}, T{}, F{});
+      else
+        vc ? q_launch(F{}, F{}, T{}) : q_launch(F{}, F{}, F{});
+    }
+    else {
+      if (int8)
       prefill_attention_kernel<128, 4, true, false, Wn><<<grid, Wn * 32>>>(
           q_rot, cache_k, cache_v, scale, Hq, base_pos, rows, stride, out, cache_k8,
           cache_v8, k_scale, v_scale, nullptr, nullptr, d_pt, window);
-    else if (int4 && k5)
+      else if (int4 && k5)
       prefill_attention_kernel<128, 4, false, true, Wn, true><<<grid, Wn * 32>>>(
           q_rot, cache_k, cache_v, scale, Hq, base_pos, rows, stride, out, nullptr,
           nullptr, k_scale, v_scale, cache_k4, cache_v4, d_pt, window);
-    else if (int4)
+      else if (int4)
       prefill_attention_kernel<128, 4, false, true, Wn><<<grid, Wn * 32>>>(
           q_rot, cache_k, cache_v, scale, Hq, base_pos, rows, stride, out, nullptr,
           nullptr, k_scale, v_scale, cache_k4, cache_v4, d_pt, window);
-    else
+      else
       prefill_attention_kernel<128, 4, false, false, Wn><<<grid, Wn * 32>>>(
           q_rot, cache_k, cache_v, scale, Hq, base_pos, rows, stride, out, nullptr,
           nullptr, nullptr, nullptr, nullptr, nullptr, d_pt, window);
+    }
   };
   if (warps == 4)
     launch(std::integral_constant<int, 4>{});

@@ -175,6 +175,11 @@ int attn_split(const std::uint16_t* q, const std::uint16_t* cache_k,
                const int* row_grp = nullptr, int ngroups = 0,
                const int* row_tbase = nullptr, const int* row_tail = nullptr,
                int kv_hint = 0, bool k5 = false, int window = 0);
+// Same layout as prefill_gemm.h (this file declares the launchers itself).
+struct PrefillAttnOptions {
+  int warps = 0;
+  bool vec = false;
+};
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                       const std::uint16_t* cache_v, float scale, int Hq, int Hk, int d,
                       int base_pos, int rows, int stride, std::uint16_t* out,
@@ -183,7 +188,27 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                       const float* k_scale = nullptr, const float* v_scale = nullptr,
                       bool int8 = false, const std::uint8_t* cache_k4 = nullptr,
                       const std::uint8_t* cache_v4 = nullptr, bool int4 = false,
-                      const int* d_pt = nullptr, bool k5 = false, int window = 0);
+                      const int* d_pt = nullptr, bool k5 = false, int window = 0,
+                      const PrefillAttnOptions* opts = nullptr);
+// P5.1 Stage 3b GEMM launchers, same layout as prefill_gemm.h.
+enum class GemmOut { kBf16, kF32, kResidual };
+struct GemmEpilogue {
+  float scale0 = 1.0f, scale1 = 1.0f, scale2 = 1.0f;
+  int seg1 = INT32_MAX, seg2 = INT32_MAX;
+  std::uint16_t* out_bf16 = nullptr;
+  float* out_f32 = nullptr;
+  const std::uint16_t* residual = nullptr;
+  float resid_scale = 1.0f;
+  int ldc = 0;
+};
+struct PrefillGemmOptions {
+  int bm = 0;
+};
+int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W, int M, int N,
+                 int K, const GemmEpilogue& ep, float* ws = nullptr, std::size_t ws_bytes = 0,
+                 const PrefillGemmOptions* opts = nullptr);
+std::size_t prefill_gemm_workspace_bytes(int M, int N);
+int prefill_silu_mul(const float* gu, int I, int rows, std::uint16_t* act);
 int prefill_rope_split_append_int4(const std::uint16_t* qkv, const float* cos_tbl,
                                    const float* sin_tbl, int base_pos, int rows, int Hq, int Hk,
                                    int d, int stride, std::uint16_t* q_rot, std::uint8_t* cache_k,
@@ -897,6 +922,238 @@ static void test_k5v4_attn_split_device() {
     cudaFree(p);
 }
 
+// P5.1 Stage 3a: every prefill-attention option (16-byte loads, block width) must give the SAME BITS
+// as the default kernel, on a K5:V4 cache behind a shuffled page table, with a ragged key count, a
+// window, and one page whose rows are not contiguous.
+static void test_prefill_attn_variants_device() {
+  const int Hq = 8, Hk = 2, d = 128, stride = 4096, pages = stride / 64;
+  Xorshift64 rng(0x35a1);
+  const std::size_t cn = static_cast<std::size_t>(Hk) * stride * d;
+  std::vector<std::uint16_t> ck(cn), cv(cn);
+  for (auto& x : ck) x = f32_to_bf16_host(rng.next_float_range(2.0));
+  for (auto& x : cv) x = f32_to_bf16_host(rng.next_float_range(2.0));
+  const K5V4Cache c = host_build_k5v4(ck, cv, Hk, stride, d);
+  std::uint8_t *d5k, *d5v;
+  float *d5sk, *d5sv;
+  if (cudaMalloc(&d5k, c.k.size()) || cudaMalloc(&d5v, c.v.size()) ||
+      cudaMalloc(&d5sk, c.sk.size() * 4) || cudaMalloc(&d5sv, c.sv.size() * 4)) {
+    ++g_failures;
+    return;
+  }
+  CUDA_CHECK(cudaMemcpy(d5k, c.k.data(), c.k.size(), cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d5v, c.v.data(), c.v.size(), cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d5sk, c.sk.data(), c.sk.size() * 4, cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d5sv, c.sv.data(), c.sv.size() * 4, cudaMemcpyHostToDevice));
+  std::vector<int> perm(pages);
+  for (int i = 0; i < pages; ++i) perm[i] = i;
+  for (int i = pages - 1; i > 0; --i) std::swap(perm[i], perm[rng.next() % (i + 1)]);
+  struct Case { const char* name; int base, rows, window; bool shuffled, broken; };
+  const Case cases[] = {{"identity table", 1536, 512, 0, false, false},
+                        {"shuffled pages, ragged", 1861, 301, 0, true, false},
+                        {"shuffled, broken page", 1861, 301, 0, true, true},
+                        {"window", 2300, 512, 700, true, false},
+                        {"short chunk", 100, 77, 0, true, false}};
+  struct Var { const char* name; granite4::PrefillAttnOptions o; };
+  std::vector<Var> vars;
+  auto add = [&](const char* n, int w, bool vc) {
+    granite4::PrefillAttnOptions o;
+    o.warps = w; o.vec = vc;
+    vars.push_back({n, o});
+  };
+  add("vec", 0, true);
+  add("warps4", 4, false);
+  add("warps8", 8, false);
+  add("warps4+vec", 4, true);
+  add("warps8+vec", 8, true);
+  for (const Case& cs : cases) {
+    const int n = cs.base + cs.rows;
+    std::vector<int> pt(n);
+    for (int j = 0; j < n; ++j)
+      pt[j] = cs.shuffled ? perm[j / 64] * 64 + j % 64 : j;
+    if (cs.broken) std::swap(pt[3 * 64 + 5], pt[3 * 64 + 9]);
+    const std::size_t qn = static_cast<std::size_t>(cs.rows) * Hq * d;
+    std::vector<std::uint16_t> q(qn);
+    for (auto& x : q) x = f32_to_bf16_host(rng.next_float_range(2.0));
+    std::uint16_t *dq, *dref, *dgot;
+    int* dpt;
+    if (cudaMalloc(&dq, qn * 2) || cudaMalloc(&dref, qn * 2) || cudaMalloc(&dgot, qn * 2) ||
+        cudaMalloc(&dpt, n * 4)) {
+      ++g_failures;
+      return;
+    }
+    CUDA_CHECK(cudaMemcpy(dq, q.data(), qn * 2, cudaMemcpyHostToDevice));
+    CUDA_CHECK(cudaMemcpy(dpt, pt.data(), n * 4, cudaMemcpyHostToDevice));
+    const granite4::PrefillAttnOptions base_opts;
+    auto run = [&](std::uint16_t* out, const granite4::PrefillAttnOptions& o) {
+      return granite4::prefill_attention(dq, nullptr, nullptr, 0.0078125f, Hq, Hk, d, cs.base,
+                                         cs.rows, stride, out, nullptr, nullptr, d5sk, d5sv,
+                                         false, d5k, d5v, true, dpt, true, cs.window, &o);
+    };
+    expect(run(dref, base_opts) == 0, "prefill attention variants: baseline launch");
+    std::vector<std::uint16_t> ref(qn), got(qn);
+    CUDA_CHECK(cudaMemcpy(ref.data(), dref, qn * 2, cudaMemcpyDeviceToHost));
+    for (const Var& v : vars) {
+      CUDA_CHECK(cudaMemset(dgot, 0xA5, qn * 2));
+      const int rc = run(dgot, v.o);
+      CUDA_CHECK(cudaMemcpy(got.data(), dgot, qn * 2, cudaMemcpyDeviceToHost));
+      const bool same = rc == 0 && std::memcmp(ref.data(), got.data(), qn * 2) == 0;
+      std::printf("  prefill attention variant [%s] %s: %s\n", cs.name, v.name,
+                  same ? "bit-identical" : "DIFFERS");
+      expect(same, "prefill attention variant is bit-identical to the default kernel");
+    }
+    cudaFree(dq); cudaFree(dref); cudaFree(dgot); cudaFree(dpt);
+  }
+  cudaFree(d5k); cudaFree(d5v); cudaFree(d5sk); cudaFree(d5sv);
+}
+// P5.1 Stage 3b: GEMM tile options (B4) against the default GEMM path, memcmp. Ragged M and N, with and without the
+// split-K workspace (K = 2048 gives two splits for the small grids).
+static void test_prefill_gemm_variants_device() {
+  using granite4::GemmEpilogue;
+  using granite4::GemmOut;
+  using granite4::PrefillGemmOptions;
+  const int I = 640, K = 2048;
+  Xorshift64 rng(0x3b6e);
+  std::vector<std::uint8_t> w(static_cast<std::size_t>(2 * I) * K);
+  for (auto& x : w) x = fp8_e4m3_encode(rng.next_float_range(2.0), nullptr);
+  std::uint8_t* dw = nullptr;
+  if (cudaMalloc(&dw, w.size())) {
+    ++g_failures;
+    return;
+  }
+  CUDA_CHECK(cudaMemcpy(dw, w.data(), w.size(), cudaMemcpyHostToDevice));
+  const std::size_t ws_bytes = granite4::prefill_gemm_workspace_bytes(512, 2 * I);
+  float* dws = nullptr;
+  CUDA_CHECK(cudaMalloc(&dws, ws_bytes));
+  PrefillGemmOptions o128;
+  o128.bm = 128;
+  struct Var { const char* name; PrefillGemmOptions o; };
+  const Var vars[] = {{"bm128", o128}};
+  for (const int M : {17, 48, 49, 70, 512}) {
+    std::vector<std::uint16_t> a(static_cast<std::size_t>(M) * K), res(static_cast<std::size_t>(M) * 2 * I);
+    for (auto& x : a) x = gen_bf16(rng);
+    for (auto& x : res) x = gen_bf16(rng);
+    std::uint16_t *da, *dres, *dref, *dgot;
+    float *dgu, *dgu2;
+    const std::size_t cn = static_cast<std::size_t>(M) * 2 * I;
+    CUDA_CHECK(cudaMalloc(&da, a.size() * 2));
+    CUDA_CHECK(cudaMalloc(&dres, cn * 2));
+    CUDA_CHECK(cudaMalloc(&dref, cn * 2));
+    CUDA_CHECK(cudaMalloc(&dgot, cn * 2));
+    CUDA_CHECK(cudaMalloc(&dgu, cn * 4));
+    CUDA_CHECK(cudaMalloc(&dgu2, cn * 4));
+    CUDA_CHECK(cudaMemcpy(da, a.data(), a.size() * 2, cudaMemcpyHostToDevice));
+    CUDA_CHECK(cudaMemcpy(dres, res.data(), cn * 2, cudaMemcpyHostToDevice));
+    for (const bool use_ws : {false, true}) {
+      float* const ws = use_ws ? dws : nullptr;
+      const std::size_t wsb = use_ws ? ws_bytes : 0;
+      // residual GEMM (N = 2I, K = 2048) and f32 GEMM: default tile vs each variant
+      for (int mode = 0; mode < 2; ++mode) {
+        GemmEpilogue ep;
+        ep.scale0 = 0.0123f; ep.scale1 = 0.0071f; ep.scale2 = 0.0099f;
+        ep.seg1 = I; ep.seg2 = 2 * I;
+        ep.ldc = 2 * I;
+        ep.residual = dres;
+        ep.resid_scale = 0.5f;
+        auto run = [&](std::uint16_t* ob, float* of, const PrefillGemmOptions* o) {
+          ep.out_bf16 = ob; ep.out_f32 = of;
+          return granite4::prefill_gemm(mode == 0 ? GemmOut::kResidual : GemmOut::kF32, da, K, dw, M, 2 * I, K,
+                                        ep, ws, wsb, o);
+        };
+        const PrefillGemmOptions none;
+        expect(run(dref, dgu, &none) == 0, "prefill gemm variants: baseline launch");
+        std::vector<std::uint16_t> ref16(cn), got16(cn);
+        std::vector<float> ref32(cn), got32(cn);
+        if (mode == 0) CUDA_CHECK(cudaMemcpy(ref16.data(), dref, cn * 2, cudaMemcpyDeviceToHost));
+        else CUDA_CHECK(cudaMemcpy(ref32.data(), dgu, cn * 4, cudaMemcpyDeviceToHost));
+        for (const Var& v : vars) {
+          CUDA_CHECK(cudaMemset(dgot, 0xA5, cn * 2));
+          CUDA_CHECK(cudaMemset(dgu2, 0xA5, cn * 4));
+          const int rc = run(dgot, dgu2, &v.o);
+          bool same = rc == 0;
+          if (mode == 0) {
+            CUDA_CHECK(cudaMemcpy(got16.data(), dgot, cn * 2, cudaMemcpyDeviceToHost));
+            same = same && std::memcmp(ref16.data(), got16.data(), cn * 2) == 0;
+          } else {
+            CUDA_CHECK(cudaMemcpy(got32.data(), dgu2, cn * 4, cudaMemcpyDeviceToHost));
+            same = same && std::memcmp(ref32.data(), got32.data(), cn * 4) == 0;
+          }
+          std::printf("  prefill gemm variant [M=%d %s %s] %s: %s\n", M, use_ws ? "split-K ws" : "no ws",
+                      mode == 0 ? "residual" : "f32", v.name, same ? "bit-identical" : "DIFFERS");
+          expect(same, "prefill gemm tile variant is bit-identical to the default tile");
+        }
+      }
+    }
+    cudaFree(da); cudaFree(dres); cudaFree(dref); cudaFree(dgot); cudaFree(dgu); cudaFree(dgu2);
+  }
+  cudaFree(dw); cudaFree(dws);
+}
+// P5.1 Stage 3b (B1): which GEMMs give the same bits when the chunk grid changes. The split-K plan is chosen
+// from the number of output tiles, which depends on M, and is limited by the workspace (the engine sizes it for
+// a quarter of the widest split), so only calls with few rows split K and are summed in another order. At the
+// engine's workspace a 1,024-row call and two 512-row calls agree; four 256-row calls split the N = H GEMMs
+// and do not. The N = H results are reported, not asserted; the gate|up shape never splits and is asserted.
+// Production shapes (H 4096, I 12800).
+static void test_prefill_chunk_grid_device() {
+  using granite4::GemmEpilogue;
+  using granite4::GemmOut;
+  const int H = 4096, I = 12800;
+  Xorshift64 rng(0x3b0c);
+  const std::size_t ws_bytes = granite4::prefill_gemm_workspace_bytes(64, 2 * I) / 4;
+  float* dws = nullptr;
+  std::uint16_t *da = nullptr, *dwhole = nullptr, *dparts = nullptr;
+  const int R = 1024;
+  struct Shape { const char* name; int N, K; bool expect_same; };
+  const Shape shapes[] = {{"O projection-like N=H K=H", H, H, false}, {"gate|up-like N=2I K=H", 2 * I, H, true}};
+  if (cudaMalloc(&dws, ws_bytes) || cudaMalloc(&da, static_cast<std::size_t>(R) * H * 2)) {
+    ++g_failures;
+    return;
+  }
+  std::vector<std::uint16_t> a(static_cast<std::size_t>(R) * H);
+  for (auto& x : a) x = gen_bf16(rng);
+  CUDA_CHECK(cudaMemcpy(da, a.data(), a.size() * 2, cudaMemcpyHostToDevice));
+  for (const Shape& sh : shapes) {
+    std::vector<std::uint8_t> w(static_cast<std::size_t>(sh.N) * sh.K);
+    for (auto& x : w) x = fp8_e4m3_encode(rng.next_float_range(2.0), nullptr);
+    std::uint8_t* dw = nullptr;
+    const std::size_t cn = static_cast<std::size_t>(R) * sh.N;
+    if (cudaMalloc(&dw, w.size()) || cudaMalloc(&dwhole, cn * 2) || cudaMalloc(&dparts, cn * 2)) {
+      ++g_failures;
+      return;
+    }
+    CUDA_CHECK(cudaMemcpy(dw, w.data(), w.size(), cudaMemcpyHostToDevice));
+    GemmEpilogue ep;
+    ep.scale0 = ep.scale1 = ep.scale2 = 0.01f;
+    ep.ldc = sh.N;
+    ep.out_bf16 = dwhole;
+    expect(granite4::prefill_gemm(GemmOut::kBf16, da, sh.K, dw, R, sh.N, sh.K, ep, dws, ws_bytes) == 0,
+           "chunk grid: whole launch");
+    std::vector<std::uint16_t> whole(cn), parts(cn);
+    CUDA_CHECK(cudaMemcpy(whole.data(), dwhole, cn * 2, cudaMemcpyDeviceToHost));
+    for (const int piece : {512, 256}) {
+      CUDA_CHECK(cudaMemset(dparts, 0xA5, cn * 2));
+      bool ok = true;
+      for (int r0 = 0; r0 < R; r0 += piece) {
+        GemmEpilogue e2 = ep;
+        e2.out_bf16 = dparts + static_cast<std::size_t>(r0) * sh.N;
+        ok = ok && granite4::prefill_gemm(GemmOut::kBf16, da + static_cast<std::size_t>(r0) * sh.K, sh.K, dw, piece,
+                                          sh.N, sh.K, e2, dws, ws_bytes) == 0;
+      }
+      CUDA_CHECK(cudaMemcpy(parts.data(), dparts, cn * 2, cudaMemcpyDeviceToHost));
+      std::size_t diff = 0;
+      for (std::size_t i = 0; i < cn; ++i) diff += whole[i] != parts[i];
+      const bool same = ok && diff == 0;
+      std::printf("  chunk grid [%s] 1x%d rows vs %dx%d rows: %s (%zu of %zu elements differ)\n", sh.name, R,
+                  R / piece, piece, same ? "bit-identical" : "not bit-identical (split-K plan depends on M; expected)",
+                  diff, cn);
+      if (sh.expect_same) expect(same, "chunk grid: a GEMM that never splits K is chunk-size independent");
+    }
+    cudaFree(dw);
+    cudaFree(dwhole);
+    cudaFree(dparts);
+  }
+  cudaFree(da);
+  cudaFree(dws);
+}
 // Prefill: attention over a K5:V4 cache == bf16 prefill attention over the dequantized cache, and
 // the prefill append agrees with the int4 append where it should (q_rot, V) and within one
 // quantization step per K element.
@@ -3810,6 +4067,9 @@ int main() {
     test_k5v4_append_device();
     test_k5v4_attn_split_device();
     test_k5v4_prefill_device();
+    test_prefill_attn_variants_device();
+    test_prefill_gemm_variants_device();
+    test_prefill_chunk_grid_device();
     cudaDeviceSynchronize();
     if (g_failures == 0) std::printf("k5v4 device kernel tests passed\n");
     return g_failures == 0 ? 0 : 1;
@@ -3823,6 +4083,9 @@ int main() {
   test_k5v4_append_device();
   test_k5v4_attn_split_device();
   test_k5v4_prefill_device();
+  test_prefill_attn_variants_device();
+  test_prefill_gemm_variants_device();
+  test_prefill_chunk_grid_device();
   test_rmsnorm_device();
   test_rope_device();
   test_softmax_device();

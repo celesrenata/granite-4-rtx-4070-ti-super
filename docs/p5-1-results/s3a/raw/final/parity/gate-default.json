@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "checkpoint_sha": "17cec0a4e56f0423",
+  "checkpoint": "/opt/granite4-rtx-4070-ti-super/ckpt",
+  "prompt": "The capital of France is",
+  "prompt_ids": [
+    791,
+    6864,
+    315,
+    9822,
+    374
+  ],
+  "max_tokens": 24,
+  "min_match": 1.0,
+  "matched": 24,
+  "rate": 1.0,
+  "engine": "/root/p5-1-stage/build-s3a-final/engine/granite4-infer",
+  "gpu": true,
+  "mode": "teacher-forced",
+  "ulp_tolerance": 2,
+  "exact_rate": 0.875,
+  "utc": "2026-11-29T13:15:42.219346+00:00"
+}

@@ -2054,6 +2054,59 @@ int gpu_serve_cmd(const Args& cli) {
       return fail("warm-up[" + std::to_string(i) + "]: " + err);
     mem_mark(("warm-up " + std::to_string(i)).c_str());
   }
+  // 5a. P5.1 startup self-check (G4_SELFCHECK_PREFILL=1, default off): a real multi-chunk prefill
+  //     (plus EAGLE k4 rounds when a head is loaded) through the production session path on every
+  //     session, then the session is emptied again. Reports the free memory (the reserve) after the
+  //     largest allocations have happened and refuses to start when the prefill fails or the
+  //     reserve is below G4_MIN_RESERVE_MIB. Without the flag nothing runs.
+  std::string selfcheck_json;
+  if (selfcheck_from(std::getenv("G4_SELFCHECK_PREFILL"))) {
+    const int n_tok = selfcheck_tokens_from(std::getenv("G4_SELFCHECK_TOKENS"), cli.max_context);
+    const long min_reserve = min_reserve_mib_from(std::getenv("G4_MIN_RESERVE_MIB"));
+    const auto t_sc = std::chrono::steady_clock::now();
+    bool sc_ok = n_tok > 512;
+    std::string sc_detail = sc_ok ? std::string() : "--max-context too small for the self-check";
+    double reserve_mib = 1e18, total_mib = 0.0;
+    for (int i = 0; sc_ok && i < n_sessions; ++i) {
+      Args w;
+      w.tokens.resize(static_cast<std::size_t>(n_tok));
+      for (int t = 0; t < n_tok; ++t) w.tokens[t] = 100 + (t * 7919 + i) % 40000;
+      w.max_tokens = 8;
+      w.eagle_k = heads[i] != nullptr ? 4 : 0;
+      Generation g;
+      std::string e2;
+      if (!prepare(i, n_tok + 16, &e2) || !gpu_generate(sessions[i], w, &g, &e2, heads[i])) {
+        sc_ok = false;
+        sc_detail = "session " + std::to_string(i) + ": " + e2;
+        break;
+      }
+      std::size_t free_b = 0, total_b = 0;
+      cudaMemGetInfo(&free_b, &total_b);
+      reserve_mib = std::min(reserve_mib, static_cast<double>(free_b) / (1024.0 * 1024.0));
+      total_mib = static_cast<double>(total_b) / (1024.0 * 1024.0);
+      mem_mark(("self-check " + std::to_string(i)).c_str());
+      sessions[i].truncate(0);
+      eagle_truncate(heads[i], 0);
+      pool.drop(slot[i]);
+    }
+    if (reserve_mib > 1e17) reserve_mib = 0.0;
+    const double sc_ms =
+        std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t_sc).count();
+    const std::string why = selfcheck_error(sc_ok, sc_detail, reserve_mib, min_reserve);
+    char jb[320];
+    std::snprintf(jb, sizeof jb,
+                  "{\"prefill_ok\":%s,\"tokens\":%d,\"sessions\":%d,\"eagle\":%s,"
+                  "\"reserve_mib\":%.0f,\"card_total_mib\":%.0f,\"min_reserve_mib\":%ld,"
+                  "\"ms\":%.0f}",
+                  sc_ok ? "true" : "false", n_tok, n_sessions, have_eagle ? "true" : "false",
+                  reserve_mib, total_mib, min_reserve, sc_ms);
+    selfcheck_json = jb;
+    std::fprintf(stderr, "granite4: selfcheck %s\n", jb);
+    if (!why.empty()) return fail(why);
+  } else if (min_reserve_mib_from(std::getenv("G4_MIN_RESERVE_MIB")) > 0) {
+    return fail("G4_MIN_RESERVE_MIB needs G4_SELFCHECK_PREFILL=1 (the reserve is measured by the "
+                "self-check)");
+  }
   std::fprintf(stderr,
                "granite4: serve ready: %d session(s) x %d positions, KV pool %d positions "
                "(%d pages), main KV %.2f GiB, draft KV %.2f GiB\n",
@@ -2061,8 +2114,9 @@ int gpu_serve_cmd(const Args& cli) {
                static_cast<double>(gpu_kv_arena_bytes(arena)) / (1024.0 * 1024.0 * 1024.0),
                static_cast<double>(eagle_kv_bytes(heads[0])) / (1024.0 * 1024.0 * 1024.0));
   std::printf("{\"ready\":true,\"max_context\":%d,\"sessions\":%d,\"kv_pool_tokens\":%d,"
-              "\"eagle\":%s}\n",
-              cli.max_context, n_sessions, pool_rows, have_eagle ? "true" : "false");
+              "\"eagle\":%s%s%s}\n",
+              cli.max_context, n_sessions, pool_rows, have_eagle ? "true" : "false",
+              selfcheck_json.empty() ? "" : ",\"selfcheck\":", selfcheck_json.c_str());
   std::fflush(stdout);
   // 5b. Warm-up left each session's watermark advanced past the synthetic
   //     8-token prompt. Reset so the first serve request starts from an

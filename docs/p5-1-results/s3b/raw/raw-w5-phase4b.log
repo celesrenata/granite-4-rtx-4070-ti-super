@@ -1,0 +1,24 @@
+p5_1_s3b_ckpt_check.sh: line 9: raw/s3b/final2/ckpt-before.txt: No such file or directory
+cat: raw/s3b/final2/ckpt-before.txt: No such file or directory
+== device tests 16:46:04
+granite4-kernel-test rc=0
+all device kernel tests passed
+granite4-verify-gemv-test rc=0
+verify_gemv: PASS (4 tokens x 9 rows x 256 K)
+granite4-skinny-test rc=0
+skinny: all tests passed
+bit-identical lines: 57
+== micro final 16:46:10
+rc=0
+== e2e final 16:50:39
+rc=0
+== task 17:11:04
+rc=0
+== P4 17:24:36
+rc=0
+== P5 17:26:21
+parity default rc=0
+parity stack rc=0
+p5_1_s3b_ckpt_check.sh: line 9: raw/s3b/final2/ckpt-after.txt: No such file or directory
+cat: raw/s3b/final2/ckpt-after.txt: No such file or directory
+W5 phase 4b done 17:26:35

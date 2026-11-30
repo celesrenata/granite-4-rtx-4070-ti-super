@@ -1,0 +1,124 @@
+{
+ "schema": "p5-1.s3b.mem.v1",
+ "source": "docs/p5-1-results/s3b/raw/mem",
+ "ref": "base",
+ "arms": {
+  "alias": {
+   "launches": 3,
+   "ready_ok": 3,
+   "prefill_ok": true,
+   "reserve_mib": [
+    128,
+    128,
+    128
+   ],
+   "reserve_median_mib": 128,
+   "reserve_min_mib": 128,
+   "reserve_max_mib": 128,
+   "smi_used_mib_after_ready": [
+    15867,
+    15867,
+    15867
+   ],
+   "chunk": 512,
+   "alias": true,
+   "scratch_mib_arithmetic": 84.500244140625,
+   "scratch_delta_mib_vs_ref": -12.5,
+   "reserve_delta_median_mib_vs_ref": 12,
+   "alias_saving_arithmetic_mib": 12.5,
+   "alias_meets_80pct_of_saving": true
+  },
+  "base": {
+   "launches": 3,
+   "ready_ok": 3,
+   "prefill_ok": true,
+   "reserve_mib": [
+    116,
+    116,
+    116
+   ],
+   "reserve_median_mib": 116,
+   "reserve_min_mib": 116,
+   "reserve_max_mib": 116,
+   "smi_used_mib_after_ready": [
+    15879,
+    15879,
+    15879
+   ],
+   "chunk": 512,
+   "alias": false,
+   "scratch_mib_arithmetic": 97.000244140625,
+   "scratch_delta_mib_vs_ref": 0.0,
+   "reserve_delta_median_mib_vs_ref": 0
+  },
+  "bm128": {
+   "launches": 3,
+   "ready_ok": 3,
+   "prefill_ok": true,
+   "reserve_mib": [
+    116,
+    116,
+    116
+   ],
+   "reserve_median_mib": 116,
+   "reserve_min_mib": 116,
+   "reserve_max_mib": 116,
+   "smi_used_mib_after_ready": [
+    15879,
+    15879,
+    15879
+   ],
+   "chunk": 512,
+   "alias": false,
+   "scratch_mib_arithmetic": 97.000244140625,
+   "scratch_delta_mib_vs_ref": 0.0,
+   "reserve_delta_median_mib_vs_ref": 0
+  },
+  "c1024": {
+   "launches": 3,
+   "ready_ok": 3,
+   "prefill_ok": true,
+   "reserve_mib": [
+    32,
+    32,
+    32
+   ],
+   "reserve_median_mib": 32,
+   "reserve_min_mib": 32,
+   "reserve_max_mib": 32,
+   "smi_used_mib_after_ready": [
+    15963,
+    15963,
+    15963
+   ],
+   "chunk": 1024,
+   "alias": false,
+   "scratch_mib_arithmetic": 181.500244140625,
+   "scratch_delta_mib_vs_ref": 84.5,
+   "reserve_delta_median_mib_vs_ref": -84
+  },
+  "c256": {
+   "launches": 3,
+   "ready_ok": 3,
+   "prefill_ok": true,
+   "reserve_mib": [
+    158,
+    162,
+    162
+   ],
+   "reserve_median_mib": 162,
+   "reserve_min_mib": 158,
+   "reserve_max_mib": 162,
+   "smi_used_mib_after_ready": [
+    15837,
+    15833,
+    15833
+   ],
+   "chunk": 256,
+   "alias": false,
+   "scratch_mib_arithmetic": 54.750244140625,
+   "scratch_delta_mib_vs_ref": -42.25,
+   "reserve_delta_median_mib_vs_ref": 46
+  }
+ }
+}

@@ -1,0 +1,2 @@
+granite4: WARNING: prefill scratch (351 MiB) does not fit (270 MiB free); long prompts fall back to the per-position forward and will be very slow. Lower --kv-pool-tokens or --max-context.
+prefill scratch does not fit (needs about 351 MiB, 270 MiB free); G4_REQUIRE_PREFILL_SCRATCH=1 refuses the slow per-position fallback. Lower --kv-pool-tokens / --max-context / --sessions.

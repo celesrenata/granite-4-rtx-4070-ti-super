@@ -1,0 +1,50 @@
+# P5.1 Stage 4a protocol: cause of the risk-accuracy drift (pre-registered 2026-11-29, before any Stage 4a measurement run)
+Written and committed before window W7a. Nothing below changes after a result is seen; deviations go to `docs/p5-1-results/s4a/README.md` under "Deviations". Tooling: Bonsai `benchmarks/p5-1/` commit 46d94c8 (`p5_1_s4_run.py`, `p5_1_s4a.sh`, `p5_1_s4a_analyze.py`). The frozen B9 files (`benchmarks/b9`, `FROZEN.txt`) and the scorer are read only and unchanged. Production activation is not authorized and not done.
+## 1. Question
+The frozen B9 run (2026-11-28, live production, c9, verifier v2) gave risk accuracy 0.777; a rerun on 2026-11-29 on the same K5:V4 generation-810 stack gave 0.610 (paired -0.167, interval -0.235 to -0.097, 200 risk cases; P5.0 `crossed.json`). Which controllable factor moves risk accuracy, and by how much?
+## 2. What was already known before this registration (offline, no GPU; these are not results of this protocol)
+All from stored raw replies, scored with the frozen scorer:
+- B9 stored run, three passes in file order, risk accuracy per pass 0.810, 0.765, 0.755. Reply byte-identity between pass 1 and pass 0: 589 of 720 cases; pass 2 against pass 0: 517 of 720. The B9 passes are not repeatable.
+- P5.0 live rerun (P810live), three passes in file order: risk 0.610 in each pass, replies byte-identical across passes in 720 of 720 cases. The rerun is repeatable.
+- B9 pass 0 against P810live pass 0 (same order, same case list): 184 of 720 replies byte-identical.
+- Stage 3c W8, bf16 arm (the production stack, build `build-s3c3`, default numerics), three fresh launches in the seeded orders 20261201, 20261202, 20261203: risk accuracy 0.735, 0.575, 0.775. Replies byte-identical between order 1 and order 2 in 165 of 720 cases, order 1 and order 3 in 522, order 2 and order 3 in 173. Neither the launch number nor the order was separated, because each order was run once.
+- The B9 run went to the long-lived live service (process started before the window; engine memory rose from 15,872 to 15,984 MiB across the run, `benchmarks/b9/host-state-before.json`, `raw/host-state-begin.json`), after an unscored shakedown set (`s9-`, 72 cases). The B9-time engine process cannot be recreated.
+- The engine keeps a prefix cache: a request resumes from the longest matching prefix of the previous conversation (`target_prefix_matched` in `G4_REQ_TRACE`; `G4_FORCE_REPREFILL=1` disables it, `infer_main.cc` line 2448). In the Stage 3c traces a c9 request matches 97 tokens of the system prompt in about 68% of requests and about 430 tokens when the previous request was the same case family.
+- The API ignores sampling: `frontend/engine_service.py` sends `"seed": 0` (greedy) to the engine whatever the request says, and `frontend/api.py` validates `temperature` without using it.
+## 3. Hypotheses (ranked, all testable here)
+- H1 (launch determinism). With the same order and flags, a fresh launch reproduces the replies byte for byte.
+- H2 (prefix reuse). Replies depend on the order of requests only through the resumed prefix (KV of the previous request's tokens computed in a different chunk shape): with the cache disabled (`G4_FORCE_REPREFILL=1`) the replies are independent of the order.
+- H3 (engine state). A long-lived engine (earlier traffic, repeated passes) changes replies beyond what the previous request explains.
+- H4 (sampling). Sampling parameters or a seed change replies.
+Not tested (stated up front): a prompt nonce (changing the prompt changes the experiment; the cache effect is covered by H2), the B9-time process state, concurrent traffic during the run, GPU clocks and temperature.
+## 4. Design
+Engine and shape for every new launch: Stage 3c build `build-s3c3` (sha256 recorded), default numerics (`G4_PREFILL_FP8` unset; the kept Stage 3a/3b flags `G4_PREFILL_ATTN_VEC=1 G4_PREFILL_GEMM_BM=128 G4_PREFILL_ALIAS=1` are bit-identical to the default and are the same as in the W8 bf16 launches), `G4_REQ_TRACE=1`, the production `granite4-api` of generation 810 on staging port 2711, production shape (1 session, pool 147,456, max-context 147,456, `G4_DRAFT_KV=4 G4_KV8=5`, EAGLE r15long k4). One c9 pass = 720 calls, concurrency 1, `max_tokens` 400, no retries, `--final` with the B9 protocol (the driver verifies the frozen files). Ten fresh launches in this order (the order is fixed so that no condition sits at the start or the end of the window):
+| launch | request order | extra | passes | what it tests |
+| --- | --- | --- | ---: | --- |
+| e1 | file order | none | 1 | fresh launch in the order B9 and the rerun used |
+| e2 | seed 20261201 | `G4_FORCE_REPREFILL=1` | 1 | cache off |
+| e3 | seed 20261202 | none | 1 | rerun of W8 bf16-r2 (same order, new launch) |
+| e4 | file order | none; first the unscored s9 shakedown (72 cases), then c9 three passes | 3 | B9 emulation: long-lived process, repeated passes |
+| e5 | seed 20261202 | `G4_FORCE_REPREFILL=1` | 1 | cache off |
+| e6 | seed 20261201 | none | 1 | rerun of W8 bf16-r1 |
+| e7 | file order | `G4_FORCE_REPREFILL=1` | 1 | cache off, file order |
+| e8 | seed 20261203 | `G4_FORCE_REPREFILL=1` | 1 | cache off |
+| e9 | file order | request body adds `"temperature":0.7,"seed":99` | 1 | sampling control (H4) |
+| e10 | seed 20261201 | `G4_FORCE_REPREFILL=1` | 1 | rerun of e2 |
+Seeded orders are `random.Random(seed).shuffle` of the c9 file order, the same as Stage 3c (the driver reproduces the W8 order; checked against `bf16-r1-c9.json`). Existing runs reused as comparators, declared here and not re-run: Stage 3c W8 `bf16-r1..r3` (same build and flags, seeds 20261201 to 20261203), P5.0 `P810live-c9` (live engine, file order, three passes), frozen stored `B9 G-c9` (three passes). They differ from the new launches in the window and, for the last two, in the engine build; every comparison names which it uses.
+Factors covered: repeat (e1/e4 pass 0, e3/e6 against W8, e2/e10), seed/sampling (e9; the engine path is greedy, so a random seed has no role: tested, not assumed), request order (file and three seeded orders), nonce/cache (cache off arms), engine state (fresh against e4 passes 1 and 2 after the shakedown and an earlier pass).
+## 5. Endpoints and decision rules
+Scoring: frozen `golden_eval.score_case` + `b6_summary.call_values`, verifier v2, through `p5c_accuracy.score_run`. Unit: the case (one call per case per launch or pass). Risk accuracy is on the 200 risk cases (19 templates). Intervals: 95% percentile bootstrap, 10,000 resamples, seed 20261128; for paired differences of risk accuracy two intervals are reported, resampling cases and resampling the 19 risk templates. Identity: the fraction of the 720 cases whose reply text is byte-identical between two runs.
+- **R1 (H1) holds** if reply identity is at least 0.99 for each of: e3 against W8 bf16-r2, e6 against W8 bf16-r1, e1 against e4 pass 0, e10 against e2.
+- **R2a** (cache off removes order dependence) holds if reply identity is at least 0.99 for all six pairs among e2, e5, e8 (orders 1, 2, 3) and e7 (file order). **R2b** (the cache on does depend on order) holds if at least one of the order pairs among W8 bf16-r1, r2, r3, e6 against e1, e3 against e1 has identity below 0.90. H2 is supported if R1, R2a and R2b all hold; it is then the isolated mechanism for order dependence, with its limits stated (one engine, one prompt family).
+- **R3** (H3 not needed) holds if e4 pass 1 and pass 2 each have identity at least 0.99 against e4 pass 0. If R3 fails, the long-lived state matters and the prefix-reuse mechanism alone does not explain the B9 passes.
+- **R4** (H4 not supported) holds if e9 against e1 has identity at least 0.99.
+- **R5** (the drift is explained in size) holds if the range (max - min) of risk accuracy over the cache-off launches (e2, e5, e7, e8, e10) is at most 0.03 and the range over the cache-on seeded launches (W8 bf16-r1..r3, e3, e6) is at least 0.10.
+- **Attribution rule for the B9-against-rerun gap.** If R2a, R2b and R5 hold, the report states: the order of requests moves risk accuracy by up to the cache-on range, through the prefix cache; both 0.777 and 0.610 lie inside (or outside) that range (stated from the numbers); the B9-time process state was not recreated, so the exact cause of the stored B9 value is "not isolated" even if the size is explained. If R2a fails: order dependence is not (only) the prefix cache; the cause is not isolated and the candidates not tested are named. If R1 fails: launches are not reproducible even for equal order, and no order or cache attribution is made.
+- Everything else (the paired differences listed in `p5_1_s4a_analyze.py` `PAIRED`, per-run metrics with intervals, the traces: prefix-match counts per launch) is descriptive. Seven paired comparisons of risk accuracy are reported without multiplicity correction and none is read as a finding on its own.
+## 6. Validity
+A launch is invalid and repeated (never partially used) if it does not reach health ok, records fewer than 720 c9 calls, or the frozen-file check refuses. A launch with http errors is kept and counted (an error is a failed call, as in the frozen scorer). If Granite cannot be restored, the stage stops.
+## 7. What may not be claimed
+Greedy decoding, one model, one prompt template, one card; c9 is a synthetic confirmatory set (19 risk templates, so the effective sample for risk is smaller than 200). The launches differ from B9 in the engine build and process age. "Equal reply" is byte identity, not semantic equality. A cause stated here is a cause of order dependence in this engine and prompt family; it is not a claim about other prompts, models or long-context requests.
+## 8. Window protocol
+`host_gpu_session.sh status`, `begin`, all work in `/root/p5-1-stage` (raw under `raw/s4a`), `end` restores Granite (trap), then `:2701/health` ok and no `granite-restore-guard` timer. Host state JSON files are committed. Nothing under `/etc/nixos` is touched. Prior state recorded: Granite active, health ok, no restore-guard timer (checked 2026-11-29 20:2x UTC before this registration).

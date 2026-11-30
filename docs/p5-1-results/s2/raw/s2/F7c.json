@@ -1,0 +1,9 @@
+{
+ "test": "F7c",
+ "conv0_equals_ref": true,
+ "resumed_conv1_equals_F7_resent": true,
+ "resumed_conv1_equals_cold_ref": false,
+ "resumed_target_prefix_matched": 8005,
+ "engine_rc": 0,
+ "pass": true
+}

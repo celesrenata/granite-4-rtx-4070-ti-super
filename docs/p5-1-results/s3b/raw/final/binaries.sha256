@@ -1,0 +1,4 @@
+d5cd727303a5fe791ca71e806cf52eca2f4637ff0d7f1446f3d34076f2f2b71e  build-s3b-final/engine/granite4-infer
+4ee05a430654d52ba648b58c80bd05454fcba201175e06bb5e9755ca9931e9e8  build-s3b-final/engine/granite4-prefill-gemm-bench
+c524dad529ea95cd3a244a415c33031b42591ebb7da5d2f49442e3c455246304  build-s3b-final/engine/granite4-kernel-test
+cff15ea3324bd284e83fab5fb6a55cc9f225ca89

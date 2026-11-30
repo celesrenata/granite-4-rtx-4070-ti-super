@@ -1,0 +1,116 @@
+{
+ "schema": "p5-1.s3b.micro.v1",
+ "source": "docs/p5-1-results/s3b/raw/final/micro/final.jsonl",
+ "config": {
+  "kind": "config",
+  "tokens": 29651,
+  "layers": 40,
+  "rounds": 15,
+  "sets": 4,
+  "gemm_flops": 472588200000000.0,
+  "H": 4096,
+  "I": 12800,
+  "arms": [
+   {
+    "name": "base",
+    "chunk": 512,
+    "fuse": 0,
+    "bm": 0
+   },
+   {
+    "name": "base2",
+    "chunk": 512,
+    "fuse": 0,
+    "bm": 0
+   },
+   {
+    "name": "bm128",
+    "chunk": 512,
+    "fuse": 128,
+    "bm": 0
+   }
+  ]
+ },
+ "ref": "base",
+ "hashes": {
+  "base": "6252a320cfc9a07b",
+  "base2": "6252a320cfc9a07b",
+  "bm128": "6252a320cfc9a07b"
+ },
+ "arms": {
+  "base": {
+   "chunk": 512,
+   "fuse": 0,
+   "bm": 0,
+   "stages": 0,
+   "rounds": 15,
+   "median_total_ms": 5297.43213,
+   "min_total_ms": 5264.88867,
+   "max_total_ms": 5301.65576,
+   "median_tflops": 89.21080787872219,
+   "median_pct_of_bf16_peak": 46.70722925587549,
+   "reaches_80pct_target": false,
+   "hash_anchor": "base",
+   "hash_equal_anchor": true
+  },
+  "base2": {
+   "chunk": 512,
+   "fuse": 0,
+   "bm": 0,
+   "stages": 0,
+   "rounds": 15,
+   "median_total_ms": 5298.5127,
+   "min_total_ms": 5270.63916,
+   "max_total_ms": 5301.59033,
+   "median_tflops": 89.19261437270877,
+   "median_pct_of_bf16_peak": 46.697703860056954,
+   "reaches_80pct_target": false,
+   "total": {
+    "n": 15,
+    "median_imp": -0.00018902046166169306,
+    "ci_lo": -0.0004493637311184795,
+    "ci_hi": 1.2341427463757881e-05,
+    "half_width": 0.0002308525792911187,
+    "min": -0.001092233921823782,
+    "max": 0.0013122841010881903,
+    "median_imp_pct": -0.018902046166169306,
+    "ci_lo_pct": -0.04493637311184795,
+    "ci_hi_pct": 0.0012341427463757881
+   },
+   "hash_anchor": "base",
+   "hash_equal_anchor": true
+  },
+  "bm128": {
+   "chunk": 512,
+   "fuse": 128,
+   "bm": 0,
+   "stages": 0,
+   "rounds": 15,
+   "median_total_ms": 4906.46924,
+   "min_total_ms": 4891.24414,
+   "max_total_ms": 4908.51123,
+   "median_tflops": 96.31940543868568,
+   "median_pct_of_bf16_peak": 50.429008083081506,
+   "reaches_80pct_target": false,
+   "total": {
+    "n": 15,
+    "median_imp": 0.07370558916090941,
+    "ci_lo": 0.07355715947605734,
+    "ci_hi": 0.07394066416324707,
+    "half_width": 0.00019175234359486426,
+    "min": 0.07096912269561828,
+    "max": 0.074564982695142,
+    "median_imp_pct": 7.370558916090941,
+    "ci_lo_pct": 7.355715947605734,
+    "ci_hi_pct": 7.394066416324707
+   },
+   "hash_anchor": "base",
+   "hash_equal_anchor": true,
+   "screen_pass": true
+  }
+ },
+ "breakdown_ms": {},
+ "aa_noise_half_width": 0.0002308525792911187,
+ "screen_threshold": 0.02,
+ "hash_ok_same_chunk_as_ref": true
+}

@@ -1,0 +1,31 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== fit-int8-69632-a sessions=3 pool=69632 maxctx=65536 doc_tokens=22016 00:57:10
+stopped fit-int8-69632-a; gpu apps: 
+fit-int8-69632-a reserve=1759 non200=0
+== fit-int8-73728-a sessions=3 pool=73728 maxctx=65536 doc_tokens=23552 00:58:33
+stopped fit-int8-73728-a; gpu apps: 
+fit-int8-73728-a reserve=1403 non200=0
+== fit-int8-77824-a sessions=3 pool=77824 maxctx=65536 doc_tokens=25088 01:00:19
+stopped fit-int8-77824-a; gpu apps: 
+fit-int8-77824-a reserve=1103 non200=0
+== fit-int8-81920-a sessions=3 pool=81920 maxctx=65536 doc_tokens=26112 01:02:20
+stopped fit-int8-81920-a; gpu apps: 
+fit-int8-81920-a reserve=763 non200=0
+== fit-int8-86016-a sessions=3 pool=86016 maxctx=65536 doc_tokens=27648 01:04:19
+stopped fit-int8-86016-a; gpu apps: 
+fit-int8-86016-a reserve=411 non200=0
+== fit-int8-81920-b sessions=3 pool=81920 maxctx=65536 doc_tokens=26112 01:06:03
+stopped fit-int8-81920-b; gpu apps: 
+fit-int8-81920-b reserve=751 non200=0
+== fit-int8-81920-c sessions=3 pool=81920 maxctx=65536 doc_tokens=26112 01:08:17
+stopped fit-int8-81920-c; gpu apps: 
+fit-int8-81920-c reserve=751 non200=0
+== fit-bf16-45056-a sessions=3 pool=45056 maxctx=45056 doc_tokens=13824 01:10:30
+stopped fit-bf16-45056-a; gpu apps: 
+fit-bf16-45056-a reserve=385 non200=0
+fit extension finished 01:11:29
+end ok: granite4-rtx active, inference available
+end rc=0
+W7b2 done 01:12:37

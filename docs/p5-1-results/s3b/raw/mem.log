@@ -1,0 +1,15 @@
+m0-base {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 116, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 523} 15879
+m0-alias {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 128, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 523} 15867
+m0-bm128 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 116, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 504} 15879
+m0-c256 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 158, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 543} 15837
+m0-c1024 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 32, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 515} 15963
+m1-alias {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 128, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 524} 15867
+m1-bm128 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 116, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 502} 15879
+m1-c256 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 162, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 561} 15833
+m1-c1024 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 32, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 515} 15963
+m1-base {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 116, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 526} 15879
+m2-bm128 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 116, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 506} 15879
+m2-c256 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 162, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 562} 15833
+m2-c1024 {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 32, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 516} 15963
+m2-base {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 116, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 525} 15879
+m2-alias {'prefill_ok': True, 'tokens': 2049, 'sessions': 1, 'eagle': True, 'reserve_mib': 128, 'card_total_mib': 15995, 'min_reserve_mib': 0, 'ms': 524} 15867

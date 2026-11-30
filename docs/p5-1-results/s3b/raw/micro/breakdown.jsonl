@@ -1,0 +1,9 @@
+{"kind":"config","tokens":29651,"layers":40,"rounds":0,"sets":4,"gemm_flops":4.725882e+14,"H":4096,"I":12800,"arms":[{"name":"base","chunk":512,"fuse":0,"bm":0,"stages":0},{"name":"fuse","chunk":512,"fuse":1,"bm":0,"stages":0},{"name":"bm128","chunk":512,"fuse":0,"bm":128,"stages":0},{"name":"st3","chunk":512,"fuse":0,"bm":0,"stages":3}]}
+{"kind":"breakdown","arm":"base","qkv_ms":659.103,"o_ms":477.019,"gate_up_silu_ms":2812.183,"down_ms":1363.258}
+{"kind":"breakdown","arm":"fuse","qkv_ms":661.063,"o_ms":478.209,"gate_up_silu_ms":2587.569,"down_ms":1366.282}
+{"kind":"breakdown","arm":"bm128","qkv_ms":595.167,"o_ms":440.502,"gate_up_silu_ms":2662.777,"down_ms":1227.465}
+{"kind":"breakdown","arm":"st3","qkv_ms":785.719,"o_ms":555.399,"gate_up_silu_ms":3405.993,"down_ms":1605.867}
+{"kind":"hash","arm":"base","chunk":512,"fnv1a":"6252a320cfc9a07b"}
+{"kind":"hash","arm":"fuse","chunk":512,"fnv1a":"6252a320cfc9a07b"}
+{"kind":"hash","arm":"bm128","chunk":512,"fnv1a":"6252a320cfc9a07b"}
+{"kind":"hash","arm":"st3","chunk":512,"fnv1a":"6252a320cfc9a07b"}

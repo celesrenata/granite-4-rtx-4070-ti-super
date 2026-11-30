@@ -1,0 +1,23 @@
+{
+ "schema": "bonsai.b5.host-state.v1",
+ "utc": "2026-11-29T20:11:07Z",
+ "granite4_rtx": {
+  "is_active": "active",
+  "main_pid": "3515854",
+  "health": {
+   "status": "ok",
+   "inference": "available",
+   "model": "granite-4.2-8b",
+   "gpu_target": "sm_89",
+   "version": "v1"
+  },
+  "granite4_infer_mib": null
+ },
+ "compute_apps": [],
+ "bonsai_units": "",
+ "system_profile": "system-810-link",
+ "nixos_generation_path": "/nix/store/m3056j8p9qfnr9p9x5c4yy39a078g4v9-nixos-system-gremlin-1-26.11.20261121.2786a2a",
+ "xid_count_in_kernel_log": 0,
+ "etc_nixos_touched": false,
+ "nixos_rebuild_run": false
+}

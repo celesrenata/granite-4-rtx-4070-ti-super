@@ -56,6 +56,8 @@
 #include "model_config.h"     // ModelConfig, ForwardSpec
 #include "attention_gpu.h"
 #include "prefill_gemm.h"
+#include "prefill_sched.h"  // prefill_chunk_from
+#include "readiness.h"
 
 #define GRANITE_CUDA 1
 #include "device_math.cuh"
@@ -2661,8 +2663,25 @@ int emit_rows(const GpuForwardOut& out, int first, int end, const std::uint16_t*
 // attention is the causal fused GQA over all rows of the chunk, and the
 // lm_head runs only for the rows whose logits were requested.
 // ---------------------------------------------------------------------------
-constexpr int kPrefillChunk = 512;
-
+// Rows per prefill chunk: 512 unless G4_PREFILL_CHUNK=256|1024|2048 (P5.1 Stage 3b, B1; a different
+// grid is not bit-identical to the 512 one in general). Read once; an invalid value warns and uses 512.
+int prefill_chunk_rows() {
+  static const int v = [] {
+    const char* e = std::getenv("G4_PREFILL_CHUNK");
+    const int c = prefill_chunk_from(e);
+    if (c == 0) {
+      std::fprintf(stderr, "granite4: WARNING: G4_PREFILL_CHUNK=%s is not 256, 512, 1024 or 2048; using 512\n", e);
+      return 512;
+    }
+    return c;
+  }();
+  return v;
+}
+// G4_PREFILL_ALIAS=1 (B3), read once; default off.
+bool prefill_alias_flag() {
+  static const bool v = [] { const char* e = std::getenv("G4_PREFILL_ALIAS"); return e != nullptr && e[0] == '1'; }();
+  return v;
+}
 struct PrefillScratch {
   std::uint16_t* hidden;  // [C][H]
   std::uint16_t* normed;  // [C][H]
@@ -2683,9 +2702,17 @@ std::size_t prefill_ws_bytes(const GpuCtx* g) {
   return prefill_gemm_workspace_bytes(64, 2 * g->I) / 4;
 }
 
+// B3: the act buffer shares the start of the qkv | q_rot | attn region (dead once the O projection has
+// run, and contiguous, so it needs (Hq + 2Hk) d + 2 Hq d >= I elements per row).
+bool prefill_alias_act(const GpuCtx* g) {
+  return prefill_alias_flag() &&
+         static_cast<std::size_t>(g->Hq + 2 * g->Hk) * g->d + 2u * static_cast<std::size_t>(g->Hq) * g->d >=
+             static_cast<std::size_t>(g->I);
+}
 std::size_t prefill_row_bytes(const GpuCtx* g) {
   const std::size_t bf16_elems = 2u * g->H + static_cast<std::size_t>(g->Hq + 2 * g->Hk) * g->d +
-                                 2u * static_cast<std::size_t>(g->Hq) * g->d + g->I;
+                                 2u * static_cast<std::size_t>(g->Hq) * g->d +
+                                 (prefill_alias_act(g) ? 0u : static_cast<std::size_t>(g->I));
   return bf16_elems * sizeof(std::uint16_t) + 2u * g->I * sizeof(float);
 }
 
@@ -2706,14 +2733,23 @@ PrefillScratch prefill_scratch(const GpuCtx* g) {
   p += C * g->Hq * g->d;
   s.attn = p;
   p += C * g->Hq * g->d;
-  s.act = p;
-  p += C * g->I;
+  if (prefill_alias_act(g)) {
+    s.act = s.qkv;  // shares the dead qkv | q_rot | attn rows
+  } else {
+    s.act = p;
+    p += C * g->I;
+  }
   s.ws = reinterpret_cast<float*>(
       (reinterpret_cast<std::uintptr_t>(p) + 255u) & ~std::uintptr_t(255));
   s.ws_bytes = prefill_ws_bytes(g);
   return s;
 }
 
+// G4_REQUIRE_PREFILL_SCRATCH=1 (read once): no silent per-position fallback in forward().
+bool strict_prefill() {
+  static const bool v = require_prefill_scratch_from(std::getenv("G4_REQUIRE_PREFILL_SCRATCH"));
+  return v;
+}
 bool ensure_prefill_scratch(GpuCtx* g) {
   if (g->prefill != nullptr) return true;
   if (g->prefill_owner != nullptr) {
@@ -2723,7 +2759,7 @@ bool ensure_prefill_scratch(GpuCtx* g) {
     g->prefill_rows = g->prefill_owner->prefill_rows;
     return true;
   }
-  const int rows = std::min(kPrefillChunk, g->max_pos);
+  const int rows = std::min(prefill_chunk_rows(), g->max_pos);
   if (cudaMalloc(&g->prefill, prefill_row_bytes(g) * rows + 256 + prefill_ws_bytes(g)) !=
       cudaSuccess) {
     cudaGetLastError();  // clear the sticky-free allocation error
@@ -2833,12 +2869,11 @@ int forward_prefill(GpuCtx* g, const std::int32_t* d_tokens, int start, int end,
         return -1;
       if (prefill_gemm(GemmOut::kResidual, s.attn, nq, lw.wo, M, H, nq, o, s.ws,
                        s.ws_bytes) != 0 ||
-          granite4_kernel_rmsnorm(s.hidden, lw.ffn_norm, rms_eps, M, H, s.normed) != 0 ||
-          prefill_gemm(GemmOut::kF32, s.normed, H, lw.wg, M, 2 * I, H, gu, s.ws,
-                       s.ws_bytes) != 0 ||
+          granite4_kernel_rmsnorm(s.hidden, lw.ffn_norm, rms_eps, M, H, s.normed) != 0)
+        return -1;
+      if (prefill_gemm(GemmOut::kF32, s.normed, H, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes) != 0 ||
           prefill_silu_mul(s.gu, I, M, s.act) != 0 ||
-          prefill_gemm(GemmOut::kResidual, s.act, I, lw.wd, M, H, I, down, s.ws,
-                       s.ws_bytes) != 0)
+          prefill_gemm(GemmOut::kResidual, s.act, I, lw.wd, M, H, I, down, s.ws, s.ws_bytes) != 0)
         return -1;
       if (out.d_layer_feat != nullptr) {
         // Multi-layer draft features: residual stream after this layer.
@@ -2910,11 +2945,20 @@ int forward_impl(GpuCtx* g, const std::int32_t* d_tokens, int end,
       env_enabled("G4_BATCH_VERIFY")) {
     rc = forward_rows_batched(g, d_tokens, start, end, out);
     path = " (batched)";
-  } else if (!bucketed && direct && rows > kMaxVerifyRows && env_enabled("G4_PREFILL_GEMM") &&
-             ensure_prefill_scratch(g)) {
-    rc = forward_prefill(g, d_tokens, start, end, out);
-    path = " (prefill)";
+  } else if (!bucketed && direct && rows > kMaxVerifyRows && env_enabled("G4_PREFILL_GEMM")) {
+    if (ensure_prefill_scratch(g)) {
+      rc = forward_prefill(g, d_tokens, start, end, out);
+      path = " (prefill)";
+    } else if (strict_prefill()) {
+      return seterr("prefill scratch unavailable; G4_REQUIRE_PREFILL_SCRATCH=1 refuses the "
+                    "per-position fallback");
+    }
   }
+  // G4_REQUIRE_PREFILL_SCRATCH=1: a batched path that was selected and failed is an error, not a
+  // silent switch to the (much slower, differently rounded) per-position forward.
+  if (rc != 0 && path[0] != '\0' && strict_prefill())
+    return seterr("batched forward failed; G4_REQUIRE_PREFILL_SCRATCH=1 refuses the per-position "
+                  "fallback");
   if (rc != 0 && out.d_layer_feat != nullptr)
     return seterr("layer features need the prefill path (>= 17 rows)");
   if (rc != 0) {
@@ -3615,11 +3659,12 @@ const int* gpu_ctx_kv_rows_device(const GpuCtx* ctx) {
 // Readiness probe (G4_REQUIRE_PREFILL_SCRATCH): 1 when the batched-prefill scratch is (or can be)
 // allocated, 0 when it does not fit. *need_mib (optional) = its size. Allocates exactly what the
 // first prefill would, so it changes nothing but the time of the allocation.
+int gpu_prefill_chunk_rows() { return prefill_chunk_rows(); }
 int gpu_ctx_prefill_ready(GpuCtx* ctx, double* need_mib) {
   if (ctx == nullptr) return 0;
   const GpuCtx* sized = ctx->prefill_owner != nullptr ? ctx->prefill_owner : ctx;
   if (need_mib != nullptr) {
-    const int rows = std::min(kPrefillChunk, sized->max_pos);
+    const int rows = std::min(prefill_chunk_rows(), sized->max_pos);
     *need_mib = static_cast<double>(prefill_row_bytes(sized) * rows + 256 + prefill_ws_bytes(sized)) /
                 (1024.0 * 1024.0);
   }

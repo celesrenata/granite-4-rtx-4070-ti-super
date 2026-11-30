@@ -1,0 +1,10 @@
+##### 08:52:11 resume-diag
+RESUME-S3-E-r2 rc 0
+RESUME-S3-E-r3 rc 0
+RESUME-C1024-E-r2 rc 0
+resume-diag-summary: done
+##### 09:02:19 fault F6r
+F6r: PASS
+##### 09:03:01 fault F7c
+F7c: PASS
+DIAG DONE 09:03:17

@@ -1,0 +1,15 @@
+{
+ "i_thr_lo_n4": {
+  "sync": 1.026170660097887,
+  "stag": 1.0258205844816253
+ },
+ "i_pass": true,
+ "ii_p95_hi_n3": {
+  "sync": 1.0000429511496067,
+  "stag": 1.0000006383333002
+ },
+ "ii_pass": true,
+ "iii_reserve_s4_min_mib": 587,
+ "iii_pass": true,
+ "recommend_4": true
+}
