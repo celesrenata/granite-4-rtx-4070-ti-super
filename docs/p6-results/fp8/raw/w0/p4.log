@@ -1,0 +1,13 @@
+p4-none-eagle {'30': 96, '40': 96}
+p4-none-plain {'30': 96, '40': 96}
+p4-stack-eagle {'30': 96, '40': 96}
+p4-stack-plain {'30': 96, '40': 96}
+p4-fp8-eagle {'30': 96, '40': 96}
+p4-fp8-plain {'30': 96, '40': 96}
+p4-fp8down-eagle {'30': 96, '40': 96}
+p4-fp8down-plain {'30': 96, '40': 96}
+p4-fp8p32-eagle {'30': 96, '40': 96}
+p4-fp8p32-plain {'30': 96, '40': 96}
+p4-fp8grp-eagle {'30': 96, '40': 96}
+p4-fp8grp-plain {'30': 96, '40': 96}
+p4: FAIL

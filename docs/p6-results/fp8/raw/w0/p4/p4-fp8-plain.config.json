@@ -1,0 +1,28 @@
+{
+ "label": "p4-fp8-plain",
+ "binary": "/opt/granite4-rtx-4070-ti-super/staging-p6s6-8e9d307/build/engine/granite4-infer",
+ "args": [
+  "serve",
+  "--checkpoint",
+  "/opt/granite4-rtx-4070-ti-super/ckpt",
+  "--gpu",
+  "1",
+  "--max-context",
+  "147456",
+  "--sessions",
+  "1",
+  "--kv-pool-tokens",
+  "147456"
+ ],
+ "env": {
+  "G4_DRAFT_KV": "4",
+  "G4_KV8": "5",
+  "G4_ATTN_SPLIT_TPS": "9",
+  "G4_SCHED_TRACE": "1",
+  "G4_REQ_TRACE": "1",
+  "G4_PREFILL_ATTN_VEC": "1",
+  "G4_PREFILL_GEMM_BM": "128",
+  "G4_PREFILL_ALIAS": "1",
+  "G4_PREFILL_FP8": "1"
+ }
+}

@@ -1,0 +1,5 @@
+{"ready":true,"max_context":147456,"sessions":1,"kv_pool_tokens":147456,"eagle":true}
+{"id":1,"generated":[271,198,334,13221,68063,198,12,5560,264,49926,1160,320,16,2637,220,17],"draft":{"steps":5,"proposed":65,"accepted":4,"accept_rate":0.0615384615}}
+{"id":2,"generated":[198,198,334,13221,68063,198,12,15832,387,264,49926,1160,13,198,12,9062],"draft":{"steps":5,"proposed":65,"accepted":6,"accept_rate":0.0923076923}}
+{"id":3,"generated":[271,198,29815,389,279,3984,1495,11,8356,264,64694,12399,430,6089,11503,25],"draft":{"steps":7,"proposed":76,"accepted":8,"accept_rate":0.105263158}}
+{"id":4,"generated":[198,198,334,13221,68063,198,12,5560,14733,6498,23719,13,198,12,3234,539],"draft":{"steps":7,"proposed":78,"accepted":8,"accept_rate":0.102564103}}
