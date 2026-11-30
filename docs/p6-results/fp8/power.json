@@ -1,0 +1,99 @@
+{
+ "schema": "granite.p6.s6.power.v1",
+ "z_alpha": 1.96,
+ "z_beta": 0.84,
+ "source": "P5.1 Stage 3c c9 runs (cache ON), per-call paired difference fp8 - bf16",
+ "metrics": {
+  "contradiction_fp_rate": {
+   "n_cases": 120,
+   "repeats_per_case": 4,
+   "calls": 480,
+   "margin": 0.05,
+   "kind": "upper",
+   "per_call_sd_by_replicate_pair": [
+    0.4069,
+    0.4394,
+    0.4116
+   ],
+   "sd_used": 0.4394,
+   "se": 0.0201,
+   "ci_halfwidth": 0.0393,
+   "power_at_true_diff_0": 0.703,
+   "min_margin_80pct_power": 0.0562,
+   "meets_80pct_at_margin": false
+  },
+  "risk_accuracy": {
+   "n_cases": 200,
+   "repeats_per_case": 3,
+   "calls": 600,
+   "margin": -0.05,
+   "kind": "lower",
+   "per_call_sd_by_replicate_pair": [
+    0.5064,
+    0.5286,
+    0.4681
+   ],
+   "sd_used": 0.5286,
+   "se": 0.0216,
+   "ci_halfwidth": 0.0423,
+   "power_at_true_diff_0": 0.64,
+   "min_margin_80pct_power": 0.0604,
+   "meets_80pct_at_margin": false
+  },
+  "contradiction_recall": {
+   "n_cases": 200,
+   "repeats_per_case": 1,
+   "calls": 200,
+   "margin": -0.05,
+   "kind": "lower",
+   "per_call_sd_by_replicate_pair": [
+    0.1732,
+    0.1224,
+    0.158
+   ],
+   "sd_used": 0.1732,
+   "se": 0.0122,
+   "ci_halfwidth": 0.024,
+   "power_at_true_diff_0": 0.983,
+   "min_margin_80pct_power": 0.0343,
+   "meets_80pct_at_margin": true
+  },
+  "schema_first_try": {
+   "n_cases": 520,
+   "repeats_per_case": 2.4615384615384617,
+   "calls": 1280,
+   "margin": -0.02,
+   "kind": "lower",
+   "per_call_sd_by_replicate_pair": [
+    0.1706,
+    0.1117,
+    0.1785
+   ],
+   "sd_used": 0.1785,
+   "se": 0.005,
+   "ci_halfwidth": 0.0098,
+   "power_at_true_diff_0": 0.98,
+   "min_margin_80pct_power": 0.014,
+   "meets_80pct_at_margin": true
+  },
+  "validated_rate": {
+   "n_cases": 520,
+   "repeats_per_case": 2.4615384615384617,
+   "calls": 1280,
+   "margin": -0.05,
+   "kind": "lower",
+   "per_call_sd_by_replicate_pair": [
+    0.4051,
+    0.4061,
+    0.4067
+   ],
+   "sd_used": 0.4067,
+   "se": 0.0114,
+   "ci_halfwidth": 0.0223,
+   "power_at_true_diff_0": 0.993,
+   "min_margin_80pct_power": 0.0318,
+   "meets_80pct_at_margin": true
+  }
+ },
+ "calls_per_arm": 1280
+}
