@@ -1,0 +1,60 @@
+Nov 25 23:58:55 gremlin-1 kernel:  ? sched_clock_cpu+0xf/0x200
+Nov 25 23:58:55 gremlin-1 kernel:  ? sched_clock+0x11/0x30
+Nov 25 23:58:55 gremlin-1 kernel:  ? irqtime_account_irq+0x33/0xd0
+Nov 25 23:58:55 gremlin-1 kernel:  ? irqentry_exit+0x4b/0x6a0
+Nov 25 23:58:55 gremlin-1 kernel:  ? do_syscall_64+0x90/0x5f0
+Nov 25 23:58:55 gremlin-1 kernel:  ? __irq_exit_rcu+0x4c/0x110
+Nov 25 23:58:55 gremlin-1 kernel:  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Nov 25 23:58:55 gremlin-1 kernel: RIP: 0033:0x7f86999295ed
+Nov 25 23:58:55 gremlin-1 kernel: Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 90 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 8b 0d d3 07 0e 00 f7 d8 64 89 01 48
+Nov 25 23:58:55 gremlin-1 kernel: RSP: 002b:00007f86977f9b18 EFLAGS: 00000246 ORIG_RAX: 0000000000000139
+Nov 25 23:58:55 gremlin-1 kernel: RAX: ffffffffffffffda RBX: 00007f867c001460 RCX: 00007f86999295ed
+Nov 25 23:58:55 gremlin-1 kernel: RDX: 0000000000000000 RSI: 00007f867c006890 RDI: 0000000000000008
+Nov 25 23:58:55 gremlin-1 kernel: RBP: 00007f86977f9b60 R08: 0000000000000000 R09: 00007f867c006830
+Nov 25 23:58:55 gremlin-1 kernel: R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+Nov 25 23:58:55 gremlin-1 kernel: R13: 0000000000020000 R14: 00007f867c006890 R15: 00007f867c001590
+Nov 25 23:58:55 gremlin-1 kernel:  </TASK>
+Nov 25 23:58:55 gremlin-1 kernel: ---[ end trace 0000000000000000 ]---
+Nov 25 23:58:56 gremlin-1 kernel: ACPI: thermal: [Firmware Bug]: No valid trip points!
+Nov 25 23:58:57 gremlin-1 kernel: NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  620.70.06  Release Build  (nixbld@)  
+Nov 25 23:58:57 gremlin-1 kernel: caller igen6_probe+0x9e/0xc19 [igen6_edac] mapping multiple BARs
+Nov 25 23:58:57 gremlin-1 kernel: caller igen6_probe+0x9e/0xc19 [igen6_edac] mapping multiple BARs
+Nov 25 23:58:57 gremlin-1 kernel: caller igen6_probe+0x15e/0xc19 [igen6_edac] mapping multiple BARs
+Nov 25 23:58:57 gremlin-1 kernel: caller igen6_probe+0x27a/0xc19 [igen6_edac] mapping multiple BARs
+Nov 25 23:58:57 gremlin-1 kernel: spi-nor spi0.0: supply vcc not found, using dummy regulator
+Nov 25 23:58:57 gremlin-1 kernel: Module xe is blacklisted
+Nov 25 23:58:57 gremlin-1 kernel: usb 3-7: Warning! Unlikely small volume range (=100), linear volume or custom curve?
+Nov 25 23:58:57 gremlin-1 kernel: usb 3-7: [12] FU [Mic Capture Volume] ch = 1, val = 0/100/1
+Nov 25 23:59:01 gremlin-1 kernel: bond0: Warning: No 802.3ad response from the link partner for any adapters in the bond
+Nov 25 23:59:04 gremlin-1 kernel: Module xe is blacklisted
+Nov 25 23:59:04 gremlin-1 kernel: Module xe is blacklisted
+Nov 25 23:59:55 gremlin-1 kernel: sr 0:0:0:0: Power-on or device reset occurred
+Nov 26 00:12:48 gremlin-1 kernel: sd 0:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 1:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 2:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 3:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 4:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 5:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 6:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 7:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 8:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 9:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 10:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 11:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 12:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 13:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 14:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 15:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 16:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:49 gremlin-1 kernel: sd 17:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:50 gremlin-1 kernel: sd 18:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:52 gremlin-1 kernel: sd 19:0:0:1: Power-on or device reset occurred
+Nov 26 00:12:55 gremlin-1 kernel: sd 20:0:0:1: Power-on or device reset occurred
+Nov 26 00:13:00 gremlin-1 kernel: sd 0:0:0:1: Power-on or device reset occurred
+Nov 26 00:13:02 gremlin-1 kernel: sd 2:0:0:1: Power-on or device reset occurred
+Nov 26 00:13:14 gremlin-1 kernel: sd 3:0:0:1: Power-on or device reset occurred
+Nov 26 00:13:30 gremlin-1 kernel: sd 4:0:0:1: Power-on or device reset occurred
+Nov 26 00:13:31 gremlin-1 kernel: sd 9:0:0:1: Power-on or device reset occurred
+Nov 26 00:13:38 gremlin-1 kernel: sd 10:0:0:1: Power-on or device reset occurred
+Nov 26 00:20:50 gremlin-1 kernel: sr 14:0:0:0: Power-on or device reset occurred
+Nov 27 16:03:06 gremlin-1 kernel: NOTICE: Automounting of tracing to debugfs is deprecated and will be removed in 2030

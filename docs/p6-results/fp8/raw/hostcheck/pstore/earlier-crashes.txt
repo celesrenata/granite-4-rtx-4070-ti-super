@@ -1,0 +1,8 @@
+<1>[  728.024806] BUG: kernel NULL pointer dereference, address: 0000000000000028
+<4>[  728.024875] Oops: Oops: 0000 [#1] SMP NOPTI
+<4>[  728.024890] CPU: 18 UID: 0 PID: 81827 Comm: kworker/u89:2 Tainted: G     U  W  O        7.2.5 #1-NixOS PREEMPT(lazy) 
+<4>[  728.024944] RIP: 0010:fscrypt_setup_filename+0x40/0x330
+<1>[  728.028077] BUG: kernel NULL pointer dereference, address: 0000000000000028
+<4>[687852.681429] RIP: 0033:0x7f2ac209915e
+<1>[687852.677443] BUG: kernel NULL pointer dereference, address: 0000000000000058
+<4>[687852.677674] Oops: Oops: 0000 [#1] SMP NOPTI

@@ -1,0 +1,82 @@
+Nov 30 12:38:23 gremlin-1 kernel: Command line: initrd=\EFI\nixos\m7mczvvskfm64w8ajp7n4hkqs9025sw9-initrd-linux-7.3.5-initrd.efi init=/nix/store/drxgbp10rdhyrsaf1z6j0swhji231k44-nixos-system-gremlin-1-26.11.20261121.2786a2a/init gpu_unlock.targets=all i915.enable_guc=3 i915.max_vfs=7 i915.force_probe=7d55 module_blacklist=xe i915.reset=1 i915.request_timeout_ms=30000 intel_iommu=on iommu=pt boot.shell_on_fail nmi_watchdog=0 softlockup_panic=0 nvidia-drm.modeset=0 root=fstab loglevel=4 lsm=landlock,yama,bpf
+Nov 30 12:38:23 gremlin-1 kernel: Kernel command line: initrd=\EFI\nixos\m7mczvvskfm64w8ajp7n4hkqs9025sw9-initrd-linux-7.3.5-initrd.efi init=/nix/store/drxgbp10rdhyrsaf1z6j0swhji231k44-nixos-system-gremlin-1-26.11.20261121.2786a2a/init gpu_unlock.targets=all i915.enable_guc=3 i915.max_vfs=7 i915.force_probe=7d55 module_blacklist=xe i915.reset=1 i915.request_timeout_ms=30000 intel_iommu=on iommu=pt boot.shell_on_fail nmi_watchdog=0 softlockup_panic=0 nvidia-drm.modeset=0 root=fstab loglevel=4 lsm=landlock,yama,bpf
+Nov 30 12:38:23 gremlin-1 kernel: simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+Nov 30 12:38:23 gremlin-1 kernel: pstore: Using crash dump compression: deflate
+Nov 30 12:38:23 gremlin-1 kernel: pstore: Registered efi_pstore as persistent store backend
+Nov 30 12:38:23 gremlin-1 kernel: pci 0000:01:00.0: gpu_unlock: pass=1/4 attempt=1 target=0x1fa7cc value=0xfffff0ff before=0x4cb8f after=0xfffff0ff wpr2=0x3f4c000:0x3ff6e00 reset_plm=0xffffffff mbox=0x0:0x67b00001 ret=0
+Nov 30 12:38:23 gremlin-1 kernel: pci 0000:01:00.0: gpu_unlock: pass=2/4 attempt=1 target=0x9a0148 value=0xffffffff before=0x4cb8f after=0xffffff0f wpr2=0x3f4c000:0x3ff6e00 reset_plm=0xffffffff mbox=0x0:0x67b00001 ret=0
+Nov 30 12:38:23 gremlin-1 kernel: pci 0000:01:00.0: gpu_unlock: pass=3/4 attempt=1 target=0x1fa7c4 value=0xffffffff before=0x4cb8f after=0xffffffff wpr2=0x3f4c000:0x3ff6e00 reset_plm=0xffffffff mbox=0x0:0x67b00001 ret=0
+Nov 30 12:38:23 gremlin-1 kernel: pci 0000:01:00.0: gpu_unlock: pass=4/4 attempt=1 target=0x823804 value=0xffffffff before=0x4cb8f after=0xffffffff wpr2=0x3f4c000:0x3ff6e00 reset_plm=0xffffffff mbox=0x0:0x67b00001 ret=0
+Nov 30 12:38:26 gremlin-1 kernel: sr 0:0:0:0: Power-on or device reset occurred
+Nov 30 12:38:30 gremlin-1 systemd[1]: Listening on Factory Reset Management.
+Nov 30 12:38:30 gremlin-1 systemd[1]: Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+Nov 30 12:38:31 gremlin-1 kernel: Setting dangerous option reset - tainting kernel
+Nov 30 12:38:31 gremlin-1 kernel: EDAC MC: Ver: 3.0.0
+Nov 30 12:38:31 gremlin-1 kernel: Modules linked in: idma64(E) spi_intel_pci(E) rfkill(E) crc8(E) spi_intel(E) mei(E) virt_dma(E) led_class(E) mc(E) onboard_usb_dev(E) crc16(E) thermal(E) fan(E) fjes(E-) intel_vpu(E+) acpi_tad(E) pinctrl_meteorlake(E) acpi_pad(E) mac_hid(E) soundcore(E) edac_core(E) uas(E) ipu_bridge(E) intel_vsec(E) button(E) drm_ttm_helper(E) i3c(E) watchdog(E) wmi_bmof(E) nvidia(OE+) i915(OE+) kvm_intel(E) drm_buddy(E) ttm(E) drm_display_helper(E) siw(E) ctr(E) kvm(E) gcm(E) xt_nat(E) x_tables(E) aes(E) aesni_intel(E) nf_nat(E) br_netfilter(E) vfio_pci(E) gf128mul(E) vfio_pci_core(E) iscsi_tcp(E) nf_conntrack(E) cec(E) libiscsi_tcp(E) ib_core(E) ucsi_acpi(E) bridge(E) vfio_iommu_type1(E) intel_gtt(E) typec_ucsi(E) libiscsi(E) i2c_algo_bit(E) intel_pmc_mux(E) nf_defrag_ipv6(E) vfio(E) jitterentropy_rng(E) video(E) nf_defrag_ipv4(E) roles(E) typec_thunderbolt(E) drbg(E) iommufd(E) atkbd(E) scsi_transport_iscsi(E) fuse(E) rng(E) i2c_i801(E) veth(E) wmi(E) libps2(E) ecdh_generic(E) typec(E) i2c_smbus(E) stp(E) tun(E)
+Nov 30 12:38:31 gremlin-1 kernel: i915 0000:00:02.0: [drm] Registered 4 planes with drm panic
+Nov 30 12:38:32 gremlin-1 kernel: NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  620.70.06  Release Build  (nixbld@)  
+Nov 30 12:38:32 gremlin-1 kernel: caller igen6_probe+0x9e/0xc19 [igen6_edac] mapping multiple BARs
+Nov 30 12:38:32 gremlin-1 kernel: caller igen6_probe+0x9e/0xc19 [igen6_edac] mapping multiple BARs
+Nov 30 12:38:32 gremlin-1 kernel: caller igen6_probe+0x15e/0xc19 [igen6_edac] mapping multiple BARs
+Nov 30 12:38:32 gremlin-1 kernel: caller igen6_probe+0x27a/0xc19 [igen6_edac] mapping multiple BARs
+Nov 30 12:38:32 gremlin-1 kernel: EDAC MC0: Giving out device to module igen6_edac controller Intel_client_SoC MC#0: DEV 0000:00:00.0 (INTERRUPT)
+Nov 30 12:38:32 gremlin-1 kernel: EDAC MC1: Giving out device to module igen6_edac controller Intel_client_SoC MC#1: DEV 0000:00:00.0 (INTERRUPT)
+Nov 30 12:38:32 gremlin-1 kernel: EDAC igen6: v2.5.1
+Nov 30 12:38:32 gremlin-1 kernel: Bluetooth: hci0: DSM reset method type: 0x01
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.1: [drm] i915: fake watchdog armed on rcs'0 (sem ggtt 0xfec68200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.1: [drm] i915: fake watchdog armed on bcs'0 (sem ggtt 0xfec56200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.1: [drm] i915: fake watchdog armed on ccs'0 (sem ggtt 0xfebcc200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.1: [drm] i915: fake watchdog armed on vcs'0 (sem ggtt 0xfeb0b200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.1: [drm] i915: fake watchdog armed on vcs'2 (sem ggtt 0xfeb05200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.1: [drm] i915: fake watchdog armed on vecs'0 (sem ggtt 0xfeaff200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.2: [drm] i915: fake watchdog armed on rcs'0 (sem ggtt 0x25871200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.2: [drm] i915: fake watchdog armed on bcs'0 (sem ggtt 0x2585f200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.2: [drm] i915: fake watchdog armed on ccs'0 (sem ggtt 0x257d5200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.2: [drm] i915: fake watchdog armed on vcs'0 (sem ggtt 0x25714200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.2: [drm] i915: fake watchdog armed on vcs'2 (sem ggtt 0x2570e200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.2: [drm] i915: fake watchdog armed on vecs'0 (sem ggtt 0x25708200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.3: [drm] i915: fake watchdog armed on rcs'0 (sem ggtt 0x49120200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.3: [drm] i915: fake watchdog armed on bcs'0 (sem ggtt 0x4910e200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.3: [drm] i915: fake watchdog armed on ccs'0 (sem ggtt 0x49084200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.3: [drm] i915: fake watchdog armed on vcs'0 (sem ggtt 0x48fc3200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.3: [drm] i915: fake watchdog armed on vcs'2 (sem ggtt 0x48fbd200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.3: [drm] i915: fake watchdog armed on vecs'0 (sem ggtt 0x48fb7200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.4: [drm] i915: fake watchdog armed on rcs'0 (sem ggtt 0x6c9cf200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.4: [drm] i915: fake watchdog armed on bcs'0 (sem ggtt 0x6c9bd200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.4: [drm] i915: fake watchdog armed on ccs'0 (sem ggtt 0x6c933200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.4: [drm] i915: fake watchdog armed on vcs'0 (sem ggtt 0x6c872200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.4: [drm] i915: fake watchdog armed on vcs'2 (sem ggtt 0x6c86c200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.4: [drm] i915: fake watchdog armed on vecs'0 (sem ggtt 0x6c866200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.5: [drm] i915: fake watchdog armed on rcs'0 (sem ggtt 0x9027e200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.5: [drm] i915: fake watchdog armed on bcs'0 (sem ggtt 0x9026c200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.5: [drm] i915: fake watchdog armed on ccs'0 (sem ggtt 0x901e2200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.5: [drm] i915: fake watchdog armed on vcs'0 (sem ggtt 0x90121200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.5: [drm] i915: fake watchdog armed on vcs'2 (sem ggtt 0x9011b200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.5: [drm] i915: fake watchdog armed on vecs'0 (sem ggtt 0x90115200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.6: [drm] i915: fake watchdog armed on rcs'0 (sem ggtt 0xb3b2d200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.6: [drm] i915: fake watchdog armed on bcs'0 (sem ggtt 0xb3b1b200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.6: [drm] i915: fake watchdog armed on ccs'0 (sem ggtt 0xb3a91200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.6: [drm] i915: fake watchdog armed on vcs'0 (sem ggtt 0xb39d0200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.6: [drm] i915: fake watchdog armed on vcs'2 (sem ggtt 0xb39ca200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.6: [drm] i915: fake watchdog armed on vecs'0 (sem ggtt 0xb39c4200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.7: [drm] i915: fake watchdog armed on rcs'0 (sem ggtt 0xd73dc200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.7: [drm] i915: fake watchdog armed on bcs'0 (sem ggtt 0xd73ca200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.7: [drm] i915: fake watchdog armed on ccs'0 (sem ggtt 0xd7340200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.7: [drm] i915: fake watchdog armed on vcs'0 (sem ggtt 0xd727f200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.7: [drm] i915: fake watchdog armed on vcs'2 (sem ggtt 0xd7279200)
+Nov 30 12:38:38 gremlin-1 kernel: i915 0000:00:02.7: [drm] i915: fake watchdog armed on vecs'0 (sem ggtt 0xd7273200)
+Nov 30 12:39:10 gremlin-1 kernel: sd 1:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:11 gremlin-1 kernel: sd 2:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:11 gremlin-1 kernel: sd 3:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:11 gremlin-1 kernel: sd 4:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:11 gremlin-1 kernel: sd 5:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:12 gremlin-1 kernel: sd 6:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:12 gremlin-1 kernel: sd 7:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:12 gremlin-1 kernel: sd 8:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:12 gremlin-1 kernel: sd 9:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:12 gremlin-1 kernel: sd 10:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:12 gremlin-1 kernel: sd 11:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:12 gremlin-1 kernel: sd 12:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:12 gremlin-1 kernel: sd 13:0:0:1: Power-on or device reset occurred
+Nov 30 12:39:13 gremlin-1 kernel: sd 14:0:0:1: Power-on or device reset occurred
+Nov 30 12:40:44 gremlin-1 kernel: sd 6:0:0:1: Power-on or device reset occurred
