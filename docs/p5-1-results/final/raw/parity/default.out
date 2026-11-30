@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/root/p5-1-stage/src-merge/scripts/parity_gate.py", line 315, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root/p5-1-stage/src-merge/scripts/parity_gate.py", line 221, in main
+    from frontend import tokenizer as granite_tokenizer
+ModuleNotFoundError: No module named 'frontend'
