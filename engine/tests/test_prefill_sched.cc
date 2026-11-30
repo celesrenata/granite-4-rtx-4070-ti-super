@@ -61,6 +61,29 @@ int main() {
       if (budget == 512 && plen == 29651) check(steps >= 58, "29,651 tokens take 58 or more steps");
     }
   }
+  // P6 stage 5: the budget grid follows G4_PREFILL_CHUNK. With every allowed chunk, a budget rounded to that chunk
+  // starts each step on the chunk grid of the unsplit forward (a fixed 512 would break this for 1024 and 2048
+  // when the budget is not a multiple of the chunk).
+  for (int chunk : {256, 512, 1024, 2048}) {
+    for (const char* b : {"1", "300", "1000", "1024", "3000"}) {
+      const int budget = gv::prefill_budget_from(b, chunk);
+      check(budget > 0 && budget % chunk == 0, "budget is a multiple of the chunk");
+      for (int plen : {1, 17, 600, 2049, 4097, 32001}) {
+        int s0 = 0;
+        bool grid = true;
+        while (s0 < plen) {
+          const int pe = gv::eagle_piece_end(s0, plen, 2048);
+          int cur = s0;
+          while (cur < pe) {
+            if ((cur - s0) % chunk != 0) grid = false;
+            cur = gv::step_end(cur, pe, budget, 16);
+          }
+          s0 = pe;
+        }
+        check(grid, "every step starts on the chunk grid for this chunk size");
+      }
+    }
+  }
   check(gv::cancel_action(gv::JobPhase::kQueued) == gv::CancelAction::kDropQueued, "queued drop");
   check(gv::cancel_action(gv::JobPhase::kPrefill) == gv::CancelAction::kRelease, "prefill release");
   check(gv::cancel_action(gv::JobPhase::kDecode) == gv::CancelAction::kRelease, "decode release");

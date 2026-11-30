@@ -1,0 +1,81 @@
+{
+ "Q1 C1024-E == S3-E": {
+  "compared": 60,
+  "diverged": 0,
+  "ids": [],
+  "pass": true
+ },
+ "Q2 DEF-E == Stage1 S3-E": {
+  "compared": 60,
+  "diverged": 0,
+  "ids": [],
+  "pass": true
+ },
+ "Q1 C1024-P == S3-P": {
+  "compared": 60,
+  "diverged": 0,
+  "ids": [],
+  "pass": true
+ },
+ "Q2 DEF-P == Stage1 S3-P": {
+  "compared": 60,
+  "diverged": 0,
+  "ids": [],
+  "pass": true
+ },
+ "Q1 S3 EAGLE == plain": {
+  "compared": 60,
+  "diverged": 0,
+  "ids": [],
+  "pass": true
+ },
+ "Q1 C1024 EAGLE == plain": {
+  "compared": 60,
+  "diverged": 0,
+  "ids": [],
+  "pass": true
+ },
+ "Q1 interleave C1024-E": {
+  "dec_events_between_pf_and_pfdone": 953,
+  "pass": true
+ },
+ "Q1 interleave C1024-P": {
+  "dec_events_between_pf_and_pfdone": 554,
+  "pass": true
+ },
+ "errors": {
+  "S3-E": [],
+  "S3-P": [],
+  "C1024-E": [],
+  "C1024-P": [],
+  "DEF-E": [],
+  "DEF-P": []
+ },
+ "all_pass": true,
+ "exit": {
+  "S3-E": {
+   "exit_code": 0,
+   "wall_s": 524
+  },
+  "S3-P": {
+   "exit_code": 0,
+   "wall_s": 525
+  },
+  "C1024-E": {
+   "exit_code": 0,
+   "wall_s": 568
+  },
+  "C1024-P": {
+   "exit_code": 0,
+   "wall_s": 559
+  },
+  "DEF-E": {
+   "exit_code": 0,
+   "wall_s": 569
+  },
+  "DEF-P": {
+   "exit_code": 0,
+   "wall_s": 569
+  }
+ }
+}

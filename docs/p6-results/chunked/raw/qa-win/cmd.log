@@ -1,0 +1,17 @@
+granite4-kernel-test rc=0
+granite4-verify-gemv-test rc=0
+granite4-skinny-test rc=0
+parity default rc=0
+##### 11:59:08 S3-E
+== S3-E rc=0 wall=524s lines=61
+##### 12:07:52 C1024-E
+== C1024-E rc=0 wall=568s lines=61
+##### 12:17:21 DEF-E
+== DEF-E rc=0 wall=569s lines=61
+##### 12:26:50 S3-P
+== S3-P rc=0 wall=525s lines=61
+##### 12:35:36 C1024-P
+== C1024-P rc=0 wall=559s lines=61
+##### 12:44:55 DEF-P
+== DEF-P rc=0 wall=569s lines=61
+QA DONE 12:54:25
