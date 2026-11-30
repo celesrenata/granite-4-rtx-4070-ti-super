@@ -1,0 +1,11 @@
+{
+ "test": "F3",
+ "cancel_reply": "cancelled",
+ "queued_log": [],
+ "first_equals_ref": true,
+ "follow_equals_ref": true,
+ "pf_events_for_cancelled": 0,
+ "trace_for_cancelled": null,
+ "engine_rc": 0,
+ "pass": false
+}

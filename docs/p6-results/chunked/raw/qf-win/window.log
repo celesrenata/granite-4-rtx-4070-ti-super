@@ -1,0 +1,8 @@
+2026-11-30T15:53:03Z window Qf start
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+cmd rc=0
+end ok: granite4-rtx active, inference available
+end rc=0
+2026-11-30T15:54:33Z window Qf done

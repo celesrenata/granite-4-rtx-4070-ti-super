@@ -142,6 +142,38 @@ def fault_p6(outdir: Path, test: str) -> None:
             ev["engine_rc"] = e.close()
         ev["pass"] = bool(ok) and ev["engine_rc"] == 0 and ev["control_engine_rc"] == 0
         save(outdir, test, ev)
+    elif test == "F3":
+        # The P5.1 check read the engine's `cancel ... queued` log line right after the reply arrived on stdout; the engine writes the
+        # reply first and the log line after it, and the two pipes are read by separate threads (window Qc: F3 failed on that race
+        # with the log line present, 1796048499.444457). Same test and pass condition, the log line is waited for (30 s).
+        big = P[idx_of(P, 32768, 0)]["tokens"]
+        big2 = P[idx_of(P, 32768, 1)]["tokens"]
+        iso = base.read_out(base.ISO_REF)
+        ev = {"test": "F3"}
+        e = ShippedEngine("F3", outdir, env={"G4_PREFILL_BUDGET": "512"})
+        try:
+            e.request(1, big, 96)
+            e.request(2, big2, 96)
+            e.wait_err(r'"ev":"pf","t_us":\d+,"id":1', count=2)
+            e.send({"cancel": 2})
+            r2 = e.wait_reply(2)
+            ev["cancel_reply"] = r2.get("error")
+            try:
+                e.wait_err(r"granite4: cancel id=2 queued", timeout=30)
+            except RuntimeError:
+                pass
+            ev["queued_log"] = e.err_lines(r"granite4: cancel id=2 queued")
+            ev["first_equals_ref"] = gen(e.wait_reply(1)) == iso[idx_of(P, 32768, 0)]
+            e.request(3, dec[1], 1500)
+            ev["follow_equals_ref"] = gen(e.wait_reply(3)) == refs["dec1"]
+            ev["pf_events_for_cancelled"] = len(e.err_lines(r'"ev":"pf","t_us":\d+,"id":2'))
+            ev["trace_for_cancelled"] = e.req_trace(2)
+            ok = r2.get("error") == "cancelled" and len(ev["queued_log"]) == 1 and ev["first_equals_ref"] and ev["follow_equals_ref"] \
+                and ev["pf_events_for_cancelled"] == 0 and ev["trace_for_cancelled"] is None
+        finally:
+            ev["engine_rc"] = e.close()
+        ev["pass"] = bool(ok) and ev["engine_rc"] == 0
+        save(outdir, test, ev)
     else:
         base.fault(outdir, test)
         if test == "F1":  # precondition: the cancel really arrived mid-prefill

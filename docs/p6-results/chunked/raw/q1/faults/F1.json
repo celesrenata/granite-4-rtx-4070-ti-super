@@ -1,0 +1,13 @@
+{
+ "test": "F1",
+ "cancel_reply": "cancelled",
+ "cancel_log": "granite4: cancel id=2 session=1 written=0 head=0 pool_pages=0 busy=0",
+ "post_state_ok": true,
+ "pf_events_before_cancel": 5,
+ "decoder_equals_ref": true,
+ "rerun_equals_ref": true,
+ "rerun_target_prefix_matched": 0,
+ "engine_rc": 0,
+ "pass": true,
+ "precondition_pf_events_ge_5": true
+}

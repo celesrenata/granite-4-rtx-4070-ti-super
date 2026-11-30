@@ -1,0 +1,23 @@
+{
+  "label": "S3-P",
+  "engine": "/opt/granite4-rtx-4070-ti-super/staging-p6s5-a/build/engine/granite4-infer",
+  "engine_sha256": "ad0d894f7388cb6f89c5a03fafb15db839cc376573d11dc2141b5296b6793889",
+  "env": [
+    "G4_DRAFT_KV=4",
+    "G4_KV8=5",
+    "GRANITE4_GATE=/root/p6-stage/run/gate-S3-P.json",
+    "GRANITE4_SESSIONS=3",
+    "GRANITE4_KV_POOL_TOKENS=139264",
+    "GRANITE4_MAX_CONTEXT=65536",
+    "GRANITE4_EAGLE_K=4",
+    "G4_ATTN_SPLIT_TPS=9",
+    "G4_SCHED_TRACE=1",
+    "G4_REQ_TRACE=1",
+    "G4_REQUIRE_PREFILL_SCRATCH=1",
+    "G4_SELFCHECK_PREFILL=1",
+    "G4_MIN_RESERVE_MIB=256",
+    "G4_PREFILL_ATTN_VEC=1",
+    "G4_PREFILL_GEMM_BM=128",
+    "G4_PREFILL_ALIAS=1"
+  ]
+}

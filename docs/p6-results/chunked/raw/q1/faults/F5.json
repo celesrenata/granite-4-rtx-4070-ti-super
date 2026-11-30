@@ -1,0 +1,9 @@
+{
+ "test": "F5",
+ "failed_reply": "injected OOM at prefill step 3 (G4_FAULT_INJECT)",
+ "decoder_equals_ref": true,
+ "followup_equals_ref": true,
+ "followup_target_prefix_matched": 0,
+ "engine_rc": 0,
+ "pass": true
+}
