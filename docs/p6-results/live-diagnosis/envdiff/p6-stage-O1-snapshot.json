@@ -1,0 +1,29 @@
+{
+ "schema": "p6.stage3.envsnap.v1",
+ "source": "logs/O1.config.json",
+ "env": {
+  "G4_DRAFT_KV": "4",
+  "G4_KV8": "5",
+  "GRANITE4_GATE": "/root/p6-stage/run/gate-O1.json",
+  "GRANITE4_SESSIONS": "3",
+  "GRANITE4_KV_POOL_TOKENS": "139264",
+  "GRANITE4_MAX_CONTEXT": "65536",
+  "GRANITE4_EAGLE_K": "4",
+  "G4_ATTN_SPLIT_TPS": "9",
+  "G4_REQUIRE_PREFILL_SCRATCH": "1",
+  "G4_SELFCHECK_PREFILL": "1",
+  "G4_MIN_RESERVE_MIB": "256",
+  "G4_PREFILL_ATTN_VEC": "1",
+  "G4_PREFILL_GEMM_BM": "128",
+  "G4_PREFILL_ALIAS": "1",
+  "G4_MEM_LOG": "1",
+  "G4_REQ_TRACE": "1",
+  "GRANITE4_EAGLE_HEAD": "/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+ },
+ "argv": {
+  "engine_exe": "/opt/granite4-rtx-4070-ti-super/staging-20261130-050912/build/engine/granite4-infer"
+ },
+ "unit": {
+  "engine_sha256": "691a35ef6264ab51ac9817f20fbd6673252e027e6439bc3431ac3b88bd510e9e"
+ }
+}
