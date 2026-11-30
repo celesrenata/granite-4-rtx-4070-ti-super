@@ -1,0 +1,112 @@
+8:    # 2026-10-22): Granite 4.2 8B API service on gremlin-1, configured in
+9:    # hosts/gremlin-1/granite4-rtx.nix (reached there through `inputs`).
+55:      gremlin-1 = mkSystem { hostname = "gremlin-1"; intel = true; nvidia = true; sriov = true; };
+59:      gremlin-1-reset = mkSystem { hostname = "gremlin-1"; intel = true; nvidia = true; sriov = true; resetMode = true; };
+# P6 stage 4 prior state, 2026-11-30T09:45:02Z (read-only, before any change)
+## system profile
+system-810-link
+/nix/store/m3056j8p9qfnr9p9x5c4yy39a078g4v9-nixos-system-gremlin-1-26.11.20261121.2786a2a
+Generation  Build-date           NixOS version           Kernel  Configuration Revision  Specialisation  Current
+810         2026-11-26 03:58:38  26.11.20261121.2786a2a  7.3.5   Unknown                 []              True
+809         2026-11-18 04:00:37  26.11.20261113.d5cc683  7.3.4   Unknown                 []              False
+808         2026-11-18 04:00:37  26.11.20261113.d5cc683  7.3.4   Unknown                 []              False
+807         2026-11-18 04:00:37  26.11.20261113.d5cc683  7.3.4   Unknown                 []              False
+806         2026-11-18 04:00:35  26.11.20261113.d5cc683  7.3.4   Unknown                 []              False
+## systemctl cat granite4-rtx
+# /etc/systemd/system/granite4-rtx.service -> /nix/store/hz8l7pdm29chvm5w7crkb8hv59mk3s72-unit-granite4-rtx.service/granite4-rtx.service
+[Unit]
+After=network.target nvidia-persistenced.service
+Description=Granite 4.2 8B API (GPU engine, parity-gated)
+Wants=nvidia-persistenced.service
+
+[Service]
+Environment="G4_DRAFT_KV=4"
+Environment="G4_KV8=5"
+Environment="GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+Environment="GRANITE4_EAGLE_K=4"
+Environment="GRANITE4_GATE=/var/lib/granite4-rtx/parity_gate.json"
+Environment="GRANITE4_KV_POOL_TOKENS=147456"
+Environment="GRANITE4_MAX_CONTEXT=147456"
+Environment="GRANITE4_SESSIONS=1"
+Environment="LOCALE_ARCHIVE=/nix/store/rbvrn9kch96rr5nm7jdp3913d51nm09g-glibc-locales-2.44-57/lib/locale/locale-archive"
+Environment="PATH=/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/bin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/bin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/bin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/sbin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/sbin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/sbin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/sbin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/sbin"
+Environment="TZDIR=/nix/store/s92hlmg73b3zlw38dfgm13v9cah2bm80-tzdata-2026f/share/zoneinfo"
+CapabilityBoundingSet=
+DeviceAllow=/dev/nvidiactl rw
+DeviceAllow=/dev/nvidia0 rw
+DeviceAllow=/dev/nvidia-uvm rw
+DeviceAllow=/dev/nvidia-uvm-tools rw
+DeviceAllow=/dev/nvidia-modeset rw
+DeviceAllow=char-nvidia-caps r
+DevicePolicy=closed
+ExecStart=/nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/granite4-api --host 0.0.0.0 --port 2701
+ExecStartPre=/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin/rm -f /var/lib/granite4-rtx/parity_gate.json
+ExecStartPre=-/nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/granite4-parity-gate --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --engine /nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer --prompt 'The capital of France is' --max-tokens 24 --gpu --mode teacher-forced --reference /nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/lib/reference/granite/parity_ref.json --ulp-tolerance 2 --min-match 1.000000 --gate-out /var/lib/granite4-rtx/parity_gate.json --out /var/lib/granite4-rtx/parity_report.json
+Group=granite4-rtx
+LimitMEMLOCK=infinity
+NoNewPrivileges=true
+PrivateDevices=false
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+Restart=on-failure
+RestartSec=5
+RestrictAddressFamilies=AF_INET
+RestrictAddressFamilies=AF_INET6
+RestrictAddressFamilies=AF_UNIX
+StateDirectory=granite4-rtx
+TimeoutStartSec=900
+User=granite4-rtx
+
+[Install]
+WantedBy=multi-user.target
+## unit state
+active
+ActiveEnterTimestamp=Mon 2026-11-30 01:34:03 PST
+MainPID=3861887
+NRestarts=0
+## engine store path
+/nix/store/1pragfyxg6nkpjjbbv1xijblh6v5d17w-granite4-engine-cuda-0.0.1
+/nix/store/3am8536cp0icjdbcqwdz54dgaz69vir4-granite4-engine-cuda-0.0.1
+/nix/store/3xaljqwsnsp0hv5vlml1jh81pjidr5gc-granite4-engine-cuda-0.0.1
+/nix/store/4r9nchwbl1crwiidj5ksdjd3lxs9z7gb-granite4-engine-cuda-0.0.1
+/nix/store/4ys4az17f67vzzraic0bl198r404m8zq-granite4-engine-cuda-0.0.1
+/nix/store/60ybssx9kzc36qqrfpcr7m6s0qsmxb0v-granite4-engine-cuda-0.0.1
+/nix/store/6pip9xb62hvzca494825gkzsw2ini37w-granite4-engine-cuda-0.0.1
+/nix/store/8i2nhryriahpvn78nqcjny0micnfz1xk-granite4-engine-cuda-0.0.1
+/nix/store/cq3vllcy209kzn79vi87ml2yg6i4k30s-granite4-engine-cuda-0.0.1
+/nix/store/gdmfl822r0gp4zxh4z16c6m5pzfkcgmm-granite4-engine-cuda-0.0.1
+/nix/store/gfs7h3lg0vf70i0v81kvh8hdm27p9hmf-granite4-engine-cuda-0.0.1
+/nix/store/k98gschnzpvc2zdr1snxkq52m1hwvz09-granite4-engine-cuda-0.0.1
+/nix/store/m1wlq4ha544rgrlbqvg55i6yfcbvz4yp-granite4-engine-cuda-0.0.1
+/nix/store/ni0nls48ga5r977x6cg0v16qxa7hdxsc-granite4-engine-cuda-0.0.1
+/nix/store/pgyi4yp1c8wkqq94xamcqcnn12l5djab-granite4-engine-cuda-0.0.1
+/nix/store/v5f5gnw1afgckdyrbib0814jn6g9f8dx-granite4-engine-cuda-0.0.1
+/nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1
+/nix/store/vgk3k66cs7bk5dmhc5db4js2sjb1q1ds-granite4-engine-cuda-0.0.1
+/nix/store/y0p7a3x2dk0ldmxbmx06mrrlc4p56qx5-granite4-engine-cuda-0.0.1
+/nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer
+/nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer
+## flake.lock granite4 pin
+{"inputs":{"nixpkgs":"nixpkgs"},"locked":{"lastModified":1794332631,"narHash":"sha256-U+2j8FlwaWq6o6dgor9enTX1pFBxBqK76pjqorWdQ4U=","owner":"celesrenata","repo":"granite-4-rtx-4070-ti-super","rev":"9b0371c352fd6b4eba7c743bc9056fe09e9d737b","type":"github"},"original":{"owner":"celesrenata","repo":"granite-4-rtx-4070-ti-super","type":"github"}}
+d5aa308000cfdeebf1109cae7154bde7acce58ae3a61acea4d081d2a1e39468a  flake.lock
+b9219c2ab48ade34189d023d35de23bf0f827e5eea3a54835c925376e1c45082  flake.nix
+d42b4b04070b85eb01e581d30d16af2e9b9322ab23880ca20ade0034710e886e  hosts/gremlin-1/granite4-rtx.nix
+## /etc/nixos git
+c57b224bf2ac6197dae3fbc81da170d73a1975e9
+dev
+origin	git@github.com:celesrenata/nixos-k3s-configs (fetch)
+origin	git@github.com:celesrenata/nixos-k3s-configs (push)
+## health
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+## nvidia-smi
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4070 Ti SUPER, 15729 MiB, 16376 MiB
+pid, process_name, used_gpu_memory [MiB]
+3861944, /nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer, 15722 MiB
+## connections :2701
+0
+## timers
+0
+## Xid
+0
