@@ -113,15 +113,6 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                        int window = 0, const PrefillAttnOptions* opts = nullptr);
 // window > 0: row p attends only to keys (p - window, p] (the draft head, G4_EAGLE_WINDOW).
 
-// EXPERIMENTAL native FP8 W8A8 prefill (P5.1 Stage 3c, prefill_fp8.cu; forward_gpu.cu uses it only for the prefill MLP GEMMs when
-// G4_PREFILL_FP8=1, default off). Not bit-identical to the BF16-operand prefill_gemm. prefill_w8a8_rows_ok(M): chunks of 48 rows or
-// fewer stay on the BF16 path. prefill_quant_rows: per-token e4m3 quantization of x[M][K] (bf16, pitch ldx) into q (pitch ldq bytes)
-// and scale[M] = amax / 448. prefill_gemm_w8a8: C = (A8 x W^T) with the epilogue y = a_scale[m] * scale(n) * acc; out is kF32 or
-// kResidual only; same split-K workspace contract as prefill_gemm; needs K % 64 == 0, lda % 16 == 0, 16-byte aligned A8 and W.
-bool prefill_w8a8_rows_ok(int M);
-int prefill_quant_rows(const std::uint16_t* x, int K, int ldx, int M, std::uint8_t* q, int ldq, float* scale);
-int prefill_gemm_w8a8(GemmOut out, const std::uint8_t* A8, int lda, const float* a_scale, const std::uint8_t* W, int M, int N, int K,
-                      const GemmEpilogue& ep, float* ws = nullptr, std::size_t ws_bytes = 0);
 // act[r][i] = bf16(silu(gu[r][i]) * gu[r][I + i]).
 int prefill_silu_mul(const float* gu, int I, int rows, std::uint16_t* act);
 
