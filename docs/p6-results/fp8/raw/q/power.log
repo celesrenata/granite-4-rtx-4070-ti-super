@@ -1,0 +1,12 @@
+2026-11-30T21:39:31Z power limit before: 295 W; setting 250 W
+Power limit for GPU 00000000:01:00.0 was set to 250.00 W from 295.00 W.
+All done.
+Power limit for GPU 00000000:01:00.0 was set to 295.00 W from 250.00 W.
+All done.
+2026-11-30T21:56:26Z power limit restored: 295.00 W
+2026-11-30T22:09:29Z power limit before: 295 W; setting 250 W
+Power limit for GPU 00000000:01:00.0 was set to 250.00 W from 295.00 W.
+All done.
+Power limit for GPU 00000000:01:00.0 was set to 295.00 W from 250.00 W.
+All done.
+2026-11-30T22:26:05Z power limit restored: 295.00 W

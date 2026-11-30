@@ -1,0 +1,25 @@
+{
+ "schema": "bonsai.b5.host-state.v1",
+ "utc": "2026-11-30T22:09:29Z",
+ "granite4_rtx": {
+  "is_active": "active",
+  "main_pid": "535612",
+  "health": {
+   "status": "ok",
+   "inference": "available",
+   "model": "granite-4.2-8b",
+   "gpu_target": "sm_89",
+   "version": "v1"
+  },
+  "granite4_infer_mib": 15452
+ },
+ "compute_apps": [
+  "535720, /nix/store/bnhrcjz4vkdd3rlsh9x1l5za2r550qdr-granite4-engine-cuda-0.0.1/bin/granite4-infer, 15452 MiB"
+ ],
+ "bonsai_units": "",
+ "system_profile": "system-811-link",
+ "nixos_generation_path": "/nix/store/drxgbp10rdhyrsaf1z6j0swhji231k44-nixos-system-gremlin-1-26.11.20261121.2786a2a",
+ "xid_count_in_kernel_log": 0,
+ "etc_nixos_touched": false,
+ "nixos_rebuild_run": false
+}
