@@ -9,6 +9,7 @@ anything else and rejects the checkpoint on mismatch.
 
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass
 
 
@@ -65,3 +66,13 @@ def validate(cfg: ModelConfig) -> None:
         issues.append("num_attention_heads * head_dim must equal hidden_size")
     if issues:
         raise ConfigError("; ".join(issues))
+
+def evidence_filter_level() -> int | None:
+    """Evidence post-filter setting from GRANITE4_EVIDENCE_FILTER: None (off, the default; also for an empty, "0", "off" or unrecognised value),
+    0 ("f0": two anchors and the verifier), 1 ("f1", "1", "on", "true": F0 plus the unit-conversion number check)."""
+    v = os.environ.get("GRANITE4_EVIDENCE_FILTER", "").strip().lower()
+    if v == "f0":
+        return 0
+    if v in ("f1", "1", "on", "true"):
+        return 1
+    return None

@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from frontend import chat_template, tokenizer, tool_calls
+from frontend import chat_template, config, evidence_filter, tokenizer, tool_calls
 
 # Hard ceiling per request on the host-oracle path (its forward replays the
 # whole context every step). The GPU engine allows up to its context
@@ -90,8 +90,15 @@ class ServeProcess:
     reply, and a reader thread routes reply lines to the waiting request. A
     reply without an id (an engine that predates ids) goes to the only request
     in flight. The process is started on first use; a timeout, a malformed
-    reply, or a dead process kills it (failing every request in flight), and
-    the next request starts a fresh one.
+    reply, or a dead process kills it (failing every request in flight with
+    503, or 504 for a timeout), and the next request or the watchdog starts a
+    fresh one.
+
+    Fail closed: when a start fails (the engine refuses, exits before it is
+    ready, or cannot be executed) the failure is sticky. `health()` reports it,
+    every request is refused with 503 `engine_unavailable` without spawning the
+    engine again, and `supervise()` returns False so the API process can exit
+    non-zero and let systemd restart the whole unit.
     """
 
     def __init__(self, cmd: list[str], *, startup_timeout_s: float = _SERVE_STARTUP_TIMEOUT_S):
@@ -104,8 +111,41 @@ class ServeProcess:
         self._wlock = threading.Lock()       # _waiters
         self._next_id = 0
         self._ready = False
+        self._failed: str | None = None      # sticky start failure (reason)
+        self._expect_up = False              # the engine has been ready and was not closed on purpose
+
+    def health(self) -> tuple[bool, str | None]:
+        """(ok, reason). Never blocks: it reads state only. An engine that has not been started yet is ok (it loads on warm-up or first use)."""
+        if self._failed:
+            return False, self._failed
+        proc = self._proc
+        if self._expect_up and (proc is None or proc.poll() is not None):
+            return False, "engine process is not running"
+        return True, None
+
+    def supervise(self) -> bool:
+        """One watchdog step: restart an engine that died after it was ready. False when the engine has failed to start (sticky)."""
+        if self._failed:
+            return False
+        if not self.health()[0]:
+            try:
+                self.warm()
+            except ServingError:
+                return False
+        return True
 
     def _start(self) -> None:
+        try:
+            self._spawn()
+        except ServingError as e:
+            self._failed = e.message
+            raise ServingError(503, "engine_unavailable", f"engine failed to start: {e.message}") from e
+        except OSError as e:
+            self._failed = f"engine could not be executed: {e.__class__.__name__}"
+            raise ServingError(503, "engine_unavailable", self._failed) from e
+        self._expect_up = True
+
+    def _spawn(self) -> None:
         proc = subprocess.Popen(self._cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                 text=True, bufsize=1)
         lines: queue.Queue[str | None] = queue.Queue()
@@ -153,15 +193,15 @@ class ServeProcess:
                                "engine did not finish within the deadline")
         if line is None:
             self.close()
-            raise ServingError(500, "engine_failed", "engine process exited")
+            raise ServingError(503, "engine_failed", "engine process exited")
         try:
             doc = json.loads(line)
         except json.JSONDecodeError:
             self.close()
-            raise ServingError(500, "engine_malformed", "engine emitted non-JSON output")
+            raise ServingError(503, "engine_malformed", "engine emitted non-JSON output")
         if not isinstance(doc, dict):
             self.close()
-            raise ServingError(500, "engine_malformed", "engine emitted a non-object")
+            raise ServingError(503, "engine_malformed", "engine emitted a non-object")
         doc.pop("id", None)
         return doc
 
@@ -171,12 +211,16 @@ class ServeProcess:
     def warm(self) -> None:
         """Start the engine (load the model) if it is not running."""
         with self._lock:
+            if self._failed:
+                raise ServingError(503, "engine_unavailable", f"engine failed to start: {self._failed}")
             if self._proc is None or self._proc.poll() is not None:
                 self._start()
 
     def request(self, payload: dict[str, Any], timeout_s: float) -> dict[str, Any]:
         mine: queue.Queue[str | None] = queue.Queue()
         with self._lock:
+            if self._failed:
+                raise ServingError(503, "engine_unavailable", f"engine failed to start: {self._failed}")
             if self._proc is None or self._proc.poll() is not None:
                 self._start()
             assert self._proc is not None and self._proc.stdin is not None
@@ -191,14 +235,16 @@ class ServeProcess:
                 with self._wlock:
                     self._waiters.pop(rid, None)
                 self.close()
-                raise ServingError(500, "engine_failed", "engine process exited")
+                raise ServingError(503, "engine_failed", "engine process exited")
         try:
             return self._read_queue(mine, timeout_s)
         finally:
             with self._wlock:
                 self._waiters.pop(rid, None)
 
-    def close(self) -> None:
+    def close(self, final: bool = False) -> None:
+        if final:
+            self._expect_up = False
         proc, self._proc = self._proc, None
         with self._wlock:
             waiters = list(self._waiters.values())
@@ -397,7 +443,15 @@ class EngineService:
     def close(self) -> None:
         """Stop the persistent engine, if one is running."""
         if self._serve is not None:
-            self._serve.close()
+            self._serve.close(final=True)
+
+    def health(self) -> tuple[bool, str | None]:
+        """(ok, reason) of the serving engine; the host path has no persistent process and is always ok."""
+        return self._serve.health() if self._serve is not None else (True, None)
+
+    def supervise(self) -> bool:
+        """One watchdog step (see ServeProcess.supervise); True for the host path."""
+        return self._serve.supervise() if self._serve is not None else True
 
     def chat_completions(self, body: dict[str, Any], request_id: str) -> dict[str, Any]:
         messages = body.get("messages")
@@ -444,6 +498,9 @@ class EngineService:
         text_out = self._tok.decode(text_ids) if text_ids else ""
         finish = "stop" if stopped or (gen_ids and len(gen_ids) < max_tokens) else "length"
         reasoning, text_out, calls = tool_calls.parse_output(text_out, thinking, tools)
+        level = config.evidence_filter_level()
+        if level is not None and not calls and text_out:
+            text_out = evidence_filter.apply_to_content(messages, text_out, level)
         message: dict[str, Any] = {"role": "assistant", "content": text_out}
         if reasoning:
             message["reasoning_content"] = reasoning
