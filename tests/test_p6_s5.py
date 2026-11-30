@@ -38,3 +38,37 @@ def test_cmd_rc_runs(tmp_path):
     m.cmd_rc(tmp_path, out)
     d = json.loads(out.read_text())
     assert d["comparisons"]["R1 D S3-ser vs C1024-ser E"]["n_differ"] == 0
+
+
+def test_ident_verdict():
+    mk = lambda t: {i: [i, t] for i in range(60)}
+    arms = {f"{a}-{m}": mk(0) for a in ("S3", "C1024", "DEF") for m in "EP"}
+    st1 = {"E": mk(0), "P": mk(0)}
+    v = m.ident_verdict(arms, st1, {"C1024-E": 150, "C1024-P": 150})
+    assert v["all_pass"]
+    arms["C1024-E"][7] = [7, 1]
+    v = m.ident_verdict(arms, st1, {"C1024-E": 150, "C1024-P": 99})
+    assert not v["all_pass"] and v["Q1 C1024-E == S3-E"]["diverged"] == 1 and not v["Q1 interleave C1024-P"]["pass"]
+
+
+def _arm(t2, pos, rc=0):
+    return doc(t2, pos, rc)
+
+
+def test_resume_verdict_bounds():
+    same = {str(i): [1] for i in range(4)}
+    pos = {str(i): 5 for i in range(4)}
+    arms = {}
+    for s in ("S3", "C1024"):
+        for c in ("c3", "off3", "serm0"):
+            for md in "EP":
+                arms[f"{s}-{c}-{md}"] = _arm(dict(same), dict(pos))
+    for c in ("c2", "ser"):
+        for md in "EP":
+            arms[f"S3-{c}-{md}"] = _arm({**same, "0": [9]}, {**pos, "0": 6})  # controls differ on 1 turn
+    v = m.resume_verdict(arms)
+    assert v["Q3a pass"] and v["Q3b pass"] and v["Q3c pass"] and v["Q3d pass"] and v["all_pass"]
+    arms["C1024-c3-E"] = _arm({**same, "1": [8], "2": [8]}, {**pos, "1": 7, "2": 7})  # 2 differ > control min 1
+    assert not m.resume_verdict(arms)["Q3d pass"]
+    arms["C1024-c3-E"] = _arm({**same, "1": [8]}, dict(pos))  # differs with equal position
+    assert not m.resume_verdict(arms)["Q3d pass"]
