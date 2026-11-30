@@ -444,3 +444,8 @@ The live engine is built from the `github:` source of Granite commit c5ca3ab (`c
 Granite `main` (1a1e8b2 and later) is ahead of c5ca3ab in `engine/` and `frontend/` (flag-gated chunked prefill `G4_PREFILL_BUDGET`, default off, plus the P5.1 scheduler changes). Production deliberately stays on c5ca3ab. Moving to `main` needs a new pin, a parity gate and a device-test window.
 Rollback: `nixos-rebuild switch --rollback` goes to generation 811, and 810 is the pre-P6 shape (generations are kept). Env-only rollback is in the Stage 4 section above. A backup of `/etc/nixos` from before the pin is in `/root/backups/` on the host.
 Not part of `main`: branches `p5-1` (unmerged Stage 2/3c work) and `p6-fp8` (FP8 prefill, not shown non-inferior) are local only.
+
+## Release pin (NixOS generation 813)
+The live engine and API are built from the `github:` source of Granite commit 030cb67 (`030cb673ea8ac8e8f0e54035e6e26f3e80bf04ef`, tag `granite-gen813-models-ctx`), pinned by rev and narHash in `/etc/nixos/flake.lock`. The change over the previous pin is `/v1/models` and `/metrics` reporting the served context window (`frontend/api.py`); the engine is unchanged.
+Previous pin: `c5ca3ab4ed281524a3b653243eb204292b9e13b5`, tag `granite-gen812-p6` (generation 812).
+Rollback: `ssh root@10.1.1.12 "nixos-rebuild switch --rollback"` returns to generation 812. Then restore the backed-up `/etc/nixos/flake.nix` and `/etc/nixos/flake.lock` so the working tree matches the running generation. Confirm with `systemctl is-active granite4-rtx; curl -s localhost:2701/health`.
