@@ -68,7 +68,6 @@
 #include "draft_lookup.h"
 #include "json.h"
 #include "kernel_math.h"
-#include "prefill_sched.h"
 #include "readiness.h"
 #include "req_trace.h"
 #include "speculative_verify.h"
@@ -991,20 +990,7 @@ class EagleRun {
   // d_tokens[L + 1]). The shared prompt-feature buffer is used only here.
   // *done is set when the request already finished. false = error.
   bool start(int prefix, bool* done, std::string* error) {
-    // The synchronous prefill: begin() then steps of unlimited size (whole pieces).
-    if (!begin(prefix, error)) return false;
-    bool prefilled = false;
     *done = false;
-    while (!prefilled)
-      if (!step(0, &prefilled, done, error)) return false;
-    return true;
-  }
-  // Resumable prefill (P5.1 stage 2). begin() parses the resume point, truncates and uploads;
-  // each step(budget) then forwards at most `budget` target rows of the current piece (0 = the
-  // whole piece, which is exactly the synchronous call sequence), runs the head catch-up when a
-  // piece completes, and on the last row produces the first token and the head's final catch-up.
-  // At every return the target KV holds [0, cursor) and the head holds [0, head_valid_).
-  bool begin(int prefix, std::string* error) {
     if (head_ == nullptr) {
       *error = "eagle: no head loaded (start with --eagle HEAD)";
       return false;
@@ -1012,7 +998,8 @@ class EagleRun {
     seq_ = a_.tokens;
     const int plen = static_cast<int>(seq_.size());
     out_->drafted = true;
-    if (!s_.feature_buffers(&f_prompt_, &f_verify_, &f_chain_, error)) return false;
+    std::uint16_t* f_prompt = nullptr;
+    if (!s_.feature_buffers(&f_prompt, &f_verify_, &f_chain_, error)) return false;
     // Resume from the session's cached conversation. The target KV holds
     // [0, prefix); the head holds entries [0, eagle_written) (built from true
     // target features, so valid whenever they lie inside the cached prefix).
@@ -1026,82 +1013,47 @@ class EagleRun {
     trace.target_prefix_matched = std::max(prefix, 0);
     trace.eagle_written_before = eagle_written(head_);
     if (prefix > 0) hq0 = std::max(0, std::min({prefix, eagle_written(head_), plen - 1}));
+    std::vector<std::int32_t> ids;
+    // G4_REQ_TRACE: phase timings need a device sync at each boundary (trace only).
+    const bool tr_on = req_trace_level() > 0;
+    using TClock = std::chrono::steady_clock;
+    auto tr_ms = [](TClock::time_point since) {
+      cudaStreamSynchronize(cudaStreamPerThread);
+      return std::chrono::duration<double, std::milli>(TClock::now() - since).count();
+    };
     trace.eagle_resume_position = hq0;
     trace.target_tokens_recomputed = plen - hq0;
     trace.draft_tokens_recomputed = plen - hq0;
-    tr_on_ = req_trace_level() > 0;
-    if (tr_on_) trace.target_prefill_ms = trace.eagle_catchup_ms = 0.0;
+    if (tr_on) trace.target_prefill_ms = trace.eagle_catchup_ms = 0.0;
     if (!s_.truncate(hq0) || !s_.upload(seq_, 0, plen, error)) return false;
     eagle_truncate(head_, hq0);
     started_ = true;
     head_valid_ = hq0;
-    plen_ = plen;
-    piece_s0_ = cur_ = hq0;
-    in_piece_ = false;
-    return true;
-  }
-  // Rows of target prefill still to run (the scheduler reports progress with it).
-  int prefill_cursor() const { return cur_; }
-  bool step(int budget, bool* prefilled, bool* done, std::string* error) {
-    *prefilled = false;
-    *done = false;
-    using TClock = std::chrono::steady_clock;
-    // G4_REQ_TRACE: phase timings need a device sync at each boundary (trace only).
-    auto tr_ms = [](TClock::time_point since) {
-      cudaStreamSynchronize(cudaStreamPerThread);
-      return std::chrono::duration<double, std::milli>(TClock::now() - since).count();
-    };
     // Long prompts: target + head catch-up piece by piece (see kCatchupPiece), so the feature
     // buffer only ever holds one piece. The last piece (C..2C rows) yields the first token.
     constexpr int C = GpuSession::kCatchupPiece;
-    const std::size_t H = static_cast<std::size_t>(s_.hidden());
-    if (!in_piece_) {
-      piece_end_ = eagle_piece_end(piece_s0_, plen_, C);
-      in_piece_ = true;
+    int s0 = hq0;
+    std::int32_t* const d_tok0 = s_.d_tokens();
+    while (plen - s0 > 2 * C) {
+      const auto tt = TClock::now();
+      if (!s_.forward(s0 + C, s0 + C, error, f_prompt, s0)) return false;
+      if (tr_on) trace.target_prefill_ms += tr_ms(tt);
+      const auto th = TClock::now();
+      if (eagle_forward(head_, d_tok0, s0, C, f_prompt, f_prompt, nullptr) != 0) {
+        *error = "eagle: head forward failed";
+        return false;
+      }
+      if (tr_on) trace.eagle_catchup_ms += tr_ms(th);
+      s0 += C;
+      head_valid_ = s0;
     }
-    const bool last = piece_end_ == plen_;
-    const int end = step_end(cur_, piece_end_, budget, kMaxVerifyRows);
-    const bool piece_done = end == piece_end_;
-    std::uint16_t* const feat = f_prompt_ + static_cast<std::size_t>(cur_ - piece_s0_) * H;
-    const auto tt = TClock::now();
-    if (!last) {
-      if (!s_.forward(end, end, error, feat, cur_)) return false;
-    } else {
-      std::vector<std::int32_t> ids;
-      if (!s_.forward(end, piece_done ? plen_ - 1 : end, error, feat, cur_)) return false;
-      if (piece_done && !s_.argmax(1, &ids, error)) return false;
-      if (tr_on_) trace.target_prefill_ms += tr_ms(tt);
-      cur_ = end;
-      if (!piece_done) return true;
-      return finish_prefill(ids[0], done, prefilled, error);
-    }
-    if (tr_on_) trace.target_prefill_ms += tr_ms(tt);
-    cur_ = end;
-    if (!piece_done) return true;
-    const auto th = TClock::now();
-    if (eagle_forward(head_, s_.d_tokens(), piece_s0_, C, f_prompt_, f_prompt_, nullptr) != 0) {
-      *error = "eagle: head forward failed";
+    const auto tt_last = TClock::now();
+    if (!s_.forward(plen, plen - 1, error, f_prompt, s0) || !s_.argmax(1, &ids, error))
       return false;
-    }
-    if (tr_on_) trace.eagle_catchup_ms += tr_ms(th);
-    piece_s0_ = cur_;
-    in_piece_ = false;
-    head_valid_ = piece_s0_;
-    return true;
-  }
- private:
-  // The last target row is done (`first` = its greedy id): emit it, then the head's catch-up over
-  // [hq0, L) of the last piece, which also drafts d_1.
-  bool finish_prefill(std::int32_t first, bool* done, bool* prefilled, std::string* error) {
-    using TClock = std::chrono::steady_clock;
-    auto tr_ms = [](TClock::time_point since) {
-      cudaStreamSynchronize(cudaStreamPerThread);
-      return std::chrono::duration<double, std::milli>(TClock::now() - since).count();
-    };
-    *prefilled = true;
-    L_ = plen_;
-    hq_ = piece_s0_;
-    if (emit(first)) {
+    if (tr_on) trace.target_prefill_ms += tr_ms(tt_last);
+    L_ = plen;
+    hq_ = s0;
+    if (emit(ids[0])) {
       *done = true;
       return true;
     }
@@ -1120,18 +1072,18 @@ class EagleRun {
     const int rows = L_ - hq_;
     std::int32_t* const d_tok = s_.d_tokens();
     const auto th_last = TClock::now();
-    if (eagle_forward(head_, d_tok, hq_, rows, f_prompt_, f_prompt_, d_tok + L_ + 1) != 0 ||
-        cudaMemcpyAsync(d_last_, f_prompt_ + static_cast<std::size_t>(rows - 1) * H, H * 2,
+    if (eagle_forward(head_, d_tok, hq_, rows, f_prompt, f_prompt, d_tok + L_ + 1) != 0 ||
+        cudaMemcpyAsync(d_last_, f_prompt + static_cast<std::size_t>(rows - 1) * H, H * 2,
                         cudaMemcpyDeviceToDevice, cudaStreamPerThread) != cudaSuccess) {
       *error = "eagle: head forward failed";
       return false;
     }
-    if (tr_on_) trace.eagle_catchup_ms += tr_ms(th_last);
+    if (tr_on) trace.eagle_catchup_ms += tr_ms(th_last);
     head_valid_ = L_;
     step1_done_ = true;
     return true;
   }
- public:
+
   // ---- one round, in phases (so a scheduler can batch sessions) ----------
   // plan_k: drafts this round (0 = verify the anchor alone).
   // cap: batched rounds draft fewer tokens (eagle_batched_k).
@@ -1588,9 +1540,7 @@ class EagleRun {
   DraftReport& report_;
   EaglePolicy* policy_;
   std::vector<std::int32_t> seq_, drafts_;
-  std::uint16_t *f_verify_ = nullptr, *f_chain_ = nullptr, *f_prompt_ = nullptr;
-  int plen_ = 0, piece_s0_ = 0, piece_end_ = 0, cur_ = 0;  // resumable prefill cursor
-  bool in_piece_ = false, tr_on_ = false;
+  std::uint16_t *f_verify_ = nullptr, *f_chain_ = nullptr;
   std::uint16_t* d_last_ = nullptr;      // start()'s last catch-up feature (own copy)
   std::uint16_t* f_node_ = nullptr;      // tree rounds: head feature per node
   DraftTree tr_;                         // this round's tree
@@ -2227,13 +2177,6 @@ int gpu_serve_cmd(const Args& cli) {
     inq.eof = true;
     inq.cv.notify_one();
   });
-  // P5.1 stage 2: G4_PREFILL_BUDGET=N (target rows per scheduler iteration, rounded up to the
-  // 512-row prefill chunk) runs one job's prefill in steps between the other sessions' decode
-  // rounds, and enables the {"cancel": id} request line. 0 / unset = today's synchronous admit.
-  const int prefill_budget = prefill_budget_from(std::getenv("G4_PREFILL_BUDGET"), gpu_prefill_chunk_rows());
-  if (prefill_budget > 0)
-    std::fprintf(stderr, "granite4: chunked prefill on, budget %d rows per iteration\n",
-                 prefill_budget);
   struct Job {
     long long id = 0;
     bool has_id = false;
@@ -2245,13 +2188,10 @@ int gpu_serve_cmd(const Args& cli) {
     std::unique_ptr<EagleRun> eagle;  // non-null while drafting
     bool plain = false;               // plain greedy decode (batchable)
     bool done = false;
-    JobPhase phase = JobPhase::kDecode;  // kPrefill only under G4_PREFILL_BUDGET
-    int pcur = 0;                        // plain job: next prompt row to forward
-    long steps = 0;                      // prefill steps run (fault-injection hook)
     std::string err;
     // G4_REQ_TRACE bookkeeping (never read when the flag is off).
     ReqTrace trace;
-    std::chrono::steady_clock::time_point t_enq{}, t_admit{}, t_prefill_done{}, t_pf{};
+    std::chrono::steady_clock::time_point t_enq{}, t_admit{}, t_prefill_done{};
   };
   std::chrono::steady_clock::time_point cur_enq{};  // enqueue time of the line admit() is parsing
   std::list<std::unique_ptr<Job>> jobs;  // stable addresses (EagleRun keeps refs)
@@ -2331,7 +2271,6 @@ int gpu_serve_cmd(const Args& cli) {
       }
     }
     busy[picked] = false;
-    j.phase = JobPhase::kDone;
     j.done = true;
   };
   // Plain greedy start: prefill (from the resume point) and the first token;
@@ -2356,38 +2295,6 @@ int gpu_serve_cmd(const Args& cli) {
       finish(j);
     return true;
   };
-  // P5.1 stage 2 (G4_PREFILL_BUDGET > 0): the same prefill as start_plain, resumable. begin sets
-  // the cursor; each step forwards at most `prefill_budget` rows from it (the same 512-row chunk
-  // grid as the unsplit forward, see prefill_sched.h); the last step emits the first token.
-  auto begin_plain = [&](Job& j) -> bool {
-    GpuSession& s = sessions[j.sess];
-    const int plen = static_cast<int>(j.a.tokens.size());
-    const int p = j.resume > 0 ? j.resume : 0;
-    j.t_pf = std::chrono::steady_clock::now();
-    j.trace.target_tokens_recomputed = plen - p;
-    j.pcur = p;
-    return s.truncate(p) && s.upload(j.a.tokens, p, plen, &j.err);
-  };
-  auto plain_step = [&](Job& j, bool* prefilled) -> bool {
-    GpuSession& s = sessions[j.sess];
-    const int plen = static_cast<int>(j.a.tokens.size());
-    const int end = step_end(j.pcur, plen, prefill_budget, kMaxVerifyRows);
-    const bool last = end == plen;
-    *prefilled = false;
-    if (!s.forward(end, last ? plen - 1 : end, &j.err)) return false;
-    j.pcur = end;
-    if (!last) return true;
-    std::vector<std::int32_t> first;
-    if (!s.argmax_to_token(plen, &j.err) || !s.tokens(plen, plen + 1, &first, &j.err))
-      return false;  // (the readback has synced the stream)
-    j.t_prefill_done = std::chrono::steady_clock::now();
-    j.trace.target_prefill_ms =
-        std::chrono::duration<double, std::milli>(j.t_prefill_done - j.t_pf).count();
-    j.g.ids.push_back(first[0]);
-    j.plain = true;
-    *prefilled = true;
-    return true;
-  };
   auto active_count = [&] {
     int n = 0;
     for (auto& j : jobs)
@@ -2396,13 +2303,7 @@ int gpu_serve_cmd(const Args& cli) {
   };
   // Parse one request line and start it on an idle session. false = no
   // idle session (the line stays queued).
-  auto prefill_job_active = [&] {
-    for (auto& jp : jobs)
-      if (!jp->done && jp->phase == JobPhase::kPrefill) return true;
-    return false;
-  };
   auto admit = [&](const std::string& line) -> bool {
-    if (prefill_budget > 0 && !may_start_prefill(prefill_job_active())) return false;
     int idle = -1;
     for (int i = 0; i < n_sessions; ++i)
       if (!busy[i]) idle = i;
@@ -2499,18 +2400,10 @@ int gpu_serve_cmd(const Args& cli) {
     if (greedy && a.eagle_k > 0 && heads[jr.sess] != nullptr && !policy[jr.sess].off) {
       jr.eagle = std::make_unique<EagleRun>(s, heads[jr.sess], jr.a, &jr.g, &policy[jr.sess]);
       jr.eagle->trace.id = jr.trace.id;
-      if (prefill_budget > 0) {
-        jr.phase = JobPhase::kPrefill;
-        ok = jr.eagle->begin(jr.resume, &jr.err);
-      } else {
-        bool done = false;
-        ok = jr.eagle->start(jr.resume, &done, &jr.err);
-        jr.t_prefill_done = std::chrono::steady_clock::now();
-        if (ok && done) finish(jr);
-      }
-    } else if (greedy && prefill_budget > 0) {
-      jr.phase = JobPhase::kPrefill;
-      ok = begin_plain(jr);
+      bool done = false;
+      ok = jr.eagle->start(jr.resume, &done, &jr.err);
+      jr.t_prefill_done = std::chrono::steady_clock::now();
+      if (ok && done) finish(jr);
     } else if (greedy) {
       ok = start_plain(jr);
     } else {
@@ -2858,114 +2751,8 @@ int gpu_serve_cmd(const Args& cli) {
       }
     }
   };
-  // G4_SCHED_TRACE=1 (default off): one stderr line per scheduler event with a wall-clock stamp, so
-  // a decoder's inter-token gaps can be read off the log: "dec" = these jobs just advanced (every
-  // decode path ends in a host readback, so the stamp is when their tokens existed), "pf" = a
-  // prefill step is about to run, "pfdone" = a job finished its prefill.
-  const bool sched_trace = [] {
-    const char* v = std::getenv("G4_SCHED_TRACE");
-    return v != nullptr && v[0] == '1';
-  }();
-  auto sched_log = [&](const char* ev, const std::vector<Job*>* js, long long id) {
-    if (!sched_trace) return;
-    const long long us = std::chrono::duration_cast<std::chrono::microseconds>(
-                             std::chrono::system_clock::now().time_since_epoch()).count();
-    std::string line = std::string("granite4: sched {\"ev\":\"") + ev + "\",\"t_us\":" +
-                       std::to_string(us);
-    if (id >= -1) line += ",\"id\":" + std::to_string(id);
-    if (js != nullptr) {
-      line += ",\"ids\":[";
-      for (std::size_t k = 0; k < js->size(); ++k)
-        line += (k ? "," : "") + std::to_string((*js)[k]->has_id ? (*js)[k]->id : -1);
-      line += "]";
-    }
-    line += "}\n";
-    std::fputs(line.c_str(), stderr);
-  };
-  // One prefill step of the (single) job in the prefill phase. A failed step finishes the job with
-  // its error exactly as a failed synchronous start does.
-  auto prefill_step = [&](Job& j) {
-    bool ok = true, prefilled = false, done = false;
-    ++j.steps;
-    sched_log("pf", nullptr, j.has_id ? j.id : -1);
-#ifdef G4_FAULT_INJECT
-    {  // staging builds only: simulate an allocation failure at prefill step N of any job
-      const char* at = std::getenv("G4_FAULT_OOM_AT");
-      if (at != nullptr && std::atol(at) > 0 && j.steps == std::atol(at)) {
-        j.err = "injected OOM at prefill step " + std::to_string(j.steps) + " (G4_FAULT_INJECT)";
-        ok = false;
-      }
-    }
-#endif
-    if (ok && j.eagle != nullptr)
-      ok = j.eagle->step(prefill_budget, &prefilled, &done, &j.err);
-    else if (ok)
-      ok = plain_step(j, &prefilled);
-    if (!ok) {
-      if (j.err.empty()) j.err = "generation failed";
-      finish(j);
-      return;
-    }
-    if (!prefilled) return;
-    sched_log("pfdone", nullptr, j.has_id ? j.id : -1);
-    j.phase = JobPhase::kDecode;
-    if (j.eagle != nullptr) j.t_prefill_done = std::chrono::steady_clock::now();
-    if (j.eagle != nullptr ? done
-                           : (j.a.is_eos(j.g.ids.back()) ||
-                              static_cast<int>(j.g.ids.size()) >= j.a.max_tokens))
-      finish(j);
-  };
-  // {"cancel": id}: a queued request is dropped; a running one (prefill or decode) gives its
-  // session back empty: KV watermark 0, head entries 0, history cleared, pool pages released,
-  // policy reset. Both reply with the error "cancelled".
-  auto cancel_job = [&](Job& j) {
-    const int picked = j.sess;
-    j.eagle.reset();  // trims the head to its true-feature rows; emptied just below
-    hist[picked].clear();
-    sessions[picked].truncate(0);
-    eagle_truncate(heads[picked], 0);
-    pool.drop(slot[picked]);
-    policy[picked] = EaglePolicy{};
-    busy[picked] = false;
-    j.phase = JobPhase::kDone;
-    j.done = true;
-    send_error(j.has_id, j.id, "cancelled");
-    std::fprintf(stderr,
-                 "granite4: cancel id=%lld session=%d written=%d head=%d pool_pages=%zu busy=%d\n",
-                 j.id, picked, sessions[picked].written(), eagle_written(heads[picked]),
-                 pool.slot_pages(slot[picked]), static_cast<int>(busy[picked]));
-  };
   std::deque<std::string> pending;
   std::deque<std::chrono::steady_clock::time_point> pending_ts;
-  auto handle_cancel = [&](const std::string& line) {
-    json::Value req;
-    std::string perr;
-    if (!json::parse(line.data(), line.size(), &req, &perr) ||
-        req.kind != json::Value::Kind::Object || req.find("cancel") == nullptr)
-      return;
-    const long long cid = req.get_int("cancel", -1);
-    for (std::size_t i = 0; i < pending.size(); ++i) {
-      json::Value q;
-      std::string e2;
-      if (looks_like_cancel(pending[i]) ||
-          !json::parse(pending[i].data(), pending[i].size(), &q, &e2) ||
-          q.kind != json::Value::Kind::Object || q.find("id") == nullptr ||
-          q.get_int("id", -1) != cid)
-        continue;
-      pending.erase(pending.begin() + static_cast<long>(i));
-      pending_ts.erase(pending_ts.begin() + static_cast<long>(i));
-      send_error(true, cid, "cancelled");
-      std::fprintf(stderr, "granite4: cancel id=%lld queued (dropped before admit)\n", cid);
-      return;
-    }
-    for (auto& jp : jobs)
-      if (!jp->done && jp->has_id && jp->id == cid &&
-          cancel_action(jp->phase) == CancelAction::kRelease) {
-        cancel_job(*jp);
-        return;
-      }
-  };
-  std::vector<std::string> cancel_lines;
   for (;;) {
     if (bt.on) bt.top = Clock::now();
     {
@@ -2973,20 +2760,13 @@ int gpu_serve_cmd(const Args& cli) {
       if (active_count() == 0 && pending.empty())
         inq.cv.wait(lk, [&] { return !inq.q.empty() || inq.eof; });
       while (!inq.q.empty()) {
-        if (looks_like_cancel(inq.q.front())) {
-          // Handled below (flag on); dropped (flag off: the line type does not exist today).
-          if (prefill_budget > 0) cancel_lines.push_back(std::move(inq.q.front()));
-        } else {
-          pending.push_back(std::move(inq.q.front()));
-          pending_ts.push_back(inq.qts.front());
-        }
+        pending.push_back(std::move(inq.q.front()));
         inq.q.pop_front();
+        pending_ts.push_back(inq.qts.front());
         inq.qts.pop_front();
       }
       if (inq.eof && inq.q.empty() && pending.empty() && active_count() == 0) break;
     }
-    for (const std::string& cl : cancel_lines) handle_cancel(cl);
-    cancel_lines.clear();
     while (!pending.empty()) {
       cur_enq = pending_ts.front();
       if (!admit(pending.front())) break;
@@ -2995,19 +2775,11 @@ int gpu_serve_cmd(const Args& cli) {
     }
     jobs.remove_if([](const std::unique_ptr<Job>& j) { return j->done; });
     if (jobs.empty()) continue;
-    // At most one prefill step per iteration, then the decode round(s) below.
-    if (prefill_budget > 0)
-      for (auto& jp : jobs)
-        if (!jp->done && jp->phase == JobPhase::kPrefill) {
-          prefill_step(*jp);
-          break;
-        }
     // EAGLE jobs: a solo round when alone, else one batched round for all.
     {
       std::vector<Job*> ej;
       for (auto& jp : jobs)
-        if (!jp->done && jp->eagle != nullptr && !jp->plain && jp->phase != JobPhase::kPrefill)
-          ej.push_back(jp.get());
+        if (!jp->done && jp->eagle != nullptr && !jp->plain) ej.push_back(jp.get());
       if (ej.size() == 1) {
         Job& j = *ej[0];
         if (j.eagle->round(&j.err)) {
@@ -3021,7 +2793,6 @@ int gpu_serve_cmd(const Args& cli) {
       } else if (ej.size() >= 2) {
         batched_round(ej);
       }
-      if (!ej.empty()) sched_log("dec", &ej, -2);
     }
     // Plain jobs: one batched chunk for all of them.
     std::vector<Job*> pj;
@@ -3081,7 +2852,6 @@ int gpu_serve_cmd(const Args& cli) {
         }
       }
     }
-    sched_log("dec", &pj, -2);
   }
   reader.join();
   cudaFree(d_multi_hidden);

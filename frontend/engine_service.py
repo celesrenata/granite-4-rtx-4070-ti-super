@@ -25,7 +25,6 @@ import os
 import queue
 import subprocess
 import threading
-import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -80,27 +79,6 @@ class ServingError(Exception):
                 "code": self.code,
             }
         }
-
-
-# P5.1 stage 2: GRANITE_ENGINE_CANCEL=1 makes a request that outlives its client send the engine
-# {"cancel": id} (the engine needs G4_PREFILL_BUDGET > 0 to act on it; otherwise it drops the
-# line). Default off: a request then waits for its reply exactly as before.
-_CANCEL_POLL_S = 0.25
-_CANCEL_REPLY_WAIT_S = 30.0
-_probe = threading.local()
-
-
-def cancel_enabled() -> bool:
-    return os.environ.get("GRANITE_ENGINE_CANCEL", "") == "1"
-
-
-def set_disconnect_probe(fn) -> None:
-    """Per-thread callable returning True once the client of this thread's request is gone."""
-    _probe.fn = fn
-
-
-def clear_disconnect_probe() -> None:
-    _probe.fn = None
 
 
 class ServeProcess:
@@ -215,49 +193,10 @@ class ServeProcess:
                 self.close()
                 raise ServingError(500, "engine_failed", "engine process exited")
         try:
-            probe = getattr(_probe, "fn", None)
-            if probe is None or not cancel_enabled():
-                return self._read_queue(mine, timeout_s)
-            return self._read_cancellable(mine, rid, timeout_s, probe)
+            return self._read_queue(mine, timeout_s)
         finally:
             with self._wlock:
                 self._waiters.pop(rid, None)
-
-    def cancel(self, rid: int) -> bool:
-        """Write the engine's cancel line for request `rid`. False when it could not be written."""
-        with self._lock:
-            if self._proc is None or self._proc.stdin is None or self._proc.poll() is not None:
-                return False
-            try:
-                self._proc.stdin.write(json.dumps({"cancel": rid}) + "\n")
-                self._proc.stdin.flush()
-            except (BrokenPipeError, OSError):
-                return False
-        return True
-
-    def _read_cancellable(self, mine: "queue.Queue[str | None]", rid: int, timeout_s: float,
-                          probe) -> dict[str, Any]:
-        deadline = time.monotonic() + timeout_s
-        while True:
-            left = deadline - time.monotonic()
-            try:
-                line = mine.get(timeout=max(0.0, min(_CANCEL_POLL_S, left)))
-            except queue.Empty:
-                if left <= 0:
-                    return self._read_queue(mine, 0.0)  # raises the timeout error
-                if probe():
-                    break
-                continue
-            mine.put(line)  # hand the reply to the normal reader
-            return self._read_queue(mine, timeout_s)
-        # The client is gone: stop the engine's work for it, and wait for the acknowledgement so
-        # the session is free (and the id unused) before this thread ends.
-        self.cancel(rid)
-        try:
-            mine.get(timeout=_CANCEL_REPLY_WAIT_S)
-        except queue.Empty:
-            pass
-        raise ServingError(499, "client_closed", "client disconnected; request cancelled")
 
     def close(self) -> None:
         proc, self._proc = self._proc, None
