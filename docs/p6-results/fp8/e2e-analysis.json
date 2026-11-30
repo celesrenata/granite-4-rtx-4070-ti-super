@@ -1,0 +1,57 @@
+{
+ "arms": {
+  "base": {
+   "max_ms": 10614.953,
+   "median_prefill_ms": 10600.274,
+   "min_ms": 10572.929,
+   "n_cells": 15
+  },
+  "base2": {
+   "ci_high": 0.000627249226428761,
+   "ci_low": -0.0008709958294370601,
+   "improvement": -0.00013876999783235533,
+   "max_ms": 10615.052,
+   "median_prefill_ms": 10601.745,
+   "min_ms": 10575.173,
+   "n_cells": 15
+  },
+  "fp8": {
+   "ci_high": 0.16405198096941687,
+   "ci_low": 0.1623585705885746,
+   "improvement": 0.16315644293722964,
+   "max_ms": 8878.384,
+   "median_prefill_ms": 8870.771,
+   "min_ms": 8847.818,
+   "n_cells": 15
+  },
+  "fp8down": {
+   "ci_high": 0.11464796382138509,
+   "ci_low": 0.11334005118445234,
+   "improvement": 0.11399673737572447,
+   "max_ms": 9404.896,
+   "median_prefill_ms": 9393.042,
+   "min_ms": 9376.06,
+   "n_cells": 14
+  },
+  "fp8grp": {
+   "ci_high": 0.09532538790941703,
+   "ci_low": 0.0934949434745046,
+   "improvement": 0.09452699052873526,
+   "max_ms": 9606.56,
+   "median_prefill_ms": 9598.262,
+   "min_ms": 9580.177,
+   "n_cells": 15
+  },
+  "fp8p32": {
+   "ci_high": 0.125931220406156,
+   "ci_low": 0.1242865896044213,
+   "improvement": 0.124942996756499,
+   "max_ms": 9290.693,
+   "median_prefill_ms": 9275.844,
+   "min_ms": 9249.04,
+   "n_cells": 15
+  }
+ },
+ "base": "base",
+ "schema": "granite.p6.s6.e2e.v1"
+}

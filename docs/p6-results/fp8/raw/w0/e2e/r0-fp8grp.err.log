@@ -1,0 +1,28 @@
+1796055818.571710 granite4: serve ready: 1 session(s) x 147456 positions, KV pool 147456 positions (2304 pages), main KV 6.68 GiB, draft KV 0.15 GiB
+1796055818.573339 granite4: EXPERIMENTAL G4_PREFILL_FP8=1: prefill MLP GEMMs run FP8 W8A8 (not bit-identical to BF16 prefill)
+1796055818.573345 granite4: EXPERIMENTAL FP8 prefill variant: down=fp8 scale=per-64-group accumulator promotion=every 64
+1796055818.751714 granite4: sched {"ev":"dec","t_us":1796055818751638,"ids":[1]}
+1796055818.771313 granite4: sched {"ev":"dec","t_us":1796055818771289,"ids":[1]}
+1796055818.790893 granite4: sched {"ev":"dec","t_us":1796055818790839,"ids":[1]}
+1796055818.810516 granite4: sched {"ev":"dec","t_us":1796055818810450,"ids":[1]}
+1796055818.955598 granite4: req {"id":1,"session":0,"prompt_tokens":1024,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":1024,"draft_tokens_recomputed":1024,"tokenize_ms":null,"queue_ms":0.313,"target_prefill_ms":152.748,"eagle_catchup_ms":6.386,"decode_ms":223.450,"evicted_pages":0,"generated_tokens":16,"prompt_tps":6434.831,"eagle_rounds":5,"eagle_proposed":65,"eagle_accepted":2,"eagle_committed":7}
+1796055818.955634 granite4: sched {"ev":"dec","t_us":1796055818955577,"ids":[1]}
+1796055828.905779 granite4: sched {"ev":"dec","t_us":1796055828905710,"ids":[2]}
+1796055828.937026 granite4: sched {"ev":"dec","t_us":1796055828936960,"ids":[2]}
+1796055828.968184 granite4: sched {"ev":"dec","t_us":1796055828968141,"ids":[2]}
+1796055828.999358 granite4: sched {"ev":"dec","t_us":1796055828999302,"ids":[2]}
+1796055829.155931 granite4: req {"id":2,"session":0,"prompt_tokens":32768,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":32768,"draft_tokens_recomputed":32768,"tokenize_ms":null,"queue_ms":3.633,"target_prefill_ms":9587.433,"eagle_catchup_ms":320.857,"decode_ms":281.316,"evicted_pages":0,"generated_tokens":16,"prompt_tps":3307.130,"eagle_rounds":5,"eagle_proposed":65,"eagle_accepted":4,"eagle_committed":9}
+1796055829.155980 granite4: sched {"ev":"dec","t_us":1796055829155930,"ids":[2]}
+1796055839.122356 granite4: sched {"ev":"dec","t_us":1796055839122283,"ids":[3]}
+1796055839.153678 granite4: sched {"ev":"dec","t_us":1796055839153610,"ids":[3]}
+1796055839.184881 granite4: sched {"ev":"dec","t_us":1796055839184849,"ids":[3]}
+1796055839.216136 granite4: sched {"ev":"dec","t_us":1796055839216068,"ids":[3]}
+1796055839.246396 granite4: req {"id":3,"session":0,"prompt_tokens":32768,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":32768,"draft_tokens_recomputed":32768,"tokenize_ms":null,"queue_ms":4.886,"target_prefill_ms":9603.203,"eagle_catchup_ms":321.464,"decode_ms":154.968,"evicted_pages":0,"generated_tokens":16,"prompt_tps":3301.672,"eagle_rounds":5,"eagle_proposed":64,"eagle_accepted":10,"eagle_committed":15}
+1796055839.249048 granite4: sched {"ev":"dec","t_us":1796055839246499,"ids":[3]}
+1796055849.213449 granite4: sched {"ev":"dec","t_us":1796055849213371,"ids":[4]}
+1796055849.244597 granite4: sched {"ev":"dec","t_us":1796055849244563,"ids":[4]}
+1796055849.276026 granite4: sched {"ev":"dec","t_us":1796055849275942,"ids":[4]}
+1796055849.307301 granite4: sched {"ev":"dec","t_us":1796055849307153,"ids":[4]}
+1796055849.338706 granite4: sched {"ev":"dec","t_us":1796055849338525,"ids":[4]}
+1796055849.361713 granite4: req {"id":4,"session":0,"prompt_tokens":32768,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":32768,"draft_tokens_recomputed":32768,"tokenize_ms":null,"queue_ms":2.383,"target_prefill_ms":9605.113,"eagle_catchup_ms":321.662,"decode_ms":179.153,"evicted_pages":0,"generated_tokens":16,"prompt_tps":3300.971,"eagle_rounds":6,"eagle_proposed":69,"eagle_accepted":9,"eagle_committed":15}
+1796055849.361740 granite4: sched {"ev":"dec","t_us":1796055849361723,"ids":[4]}

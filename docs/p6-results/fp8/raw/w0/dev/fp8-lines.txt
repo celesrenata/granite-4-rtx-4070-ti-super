@@ -1,0 +1,32 @@
+  fp8 w8a8 gemm [M=49 N=2048 K=4096 f32 no ws mode 0] rel RMS vs granite4: KV arena does not fit this context (rows 192 < max_pos 193 or shape mismatch)
+  fp8 w8a8 gemm [M=49 N=2048 K=4096 f32 split-K ws mode 0] rel RMS vs host reference 7.430e-05
+  fp8 w8a8 gemm [M=49 N=2048 K=4096 f32 no ws promote32] rel RMS vs host reference 4.730e-05
+  fp8 w8a8 gemm [M=49 N=2048 K=4096 f32 split-K ws promote32] rel RMS vs host reference 4.730e-05
+  fp8 w8a8 gemm [M=70 N=2048 K=4096 f32 no ws mode 0] rel RMS vs host reference 7.471e-05
+  fp8 w8a8 gemm [M=70 N=2048 K=4096 f32 split-K ws mode 0] rel RMS vs host reference 7.471e-05
+  fp8 w8a8 gemm [M=70 N=2048 K=4096 f32 no ws promote32] rel RMS vs host reference 4.735e-05
+  fp8 w8a8 gemm [M=70 N=2048 K=4096 f32 split-K ws promote32] rel RMS vs host reference 4.735e-05
+  fp8 w8a8 gemm [M=130 N=2048 K=4096 f32 no ws mode 0] rel RMS vs host reference 7.460e-05
+  fp8 w8a8 gemm [M=130 N=2048 K=4096 f32 split-K ws mode 0] rel RMS vs host reference 7.460e-05
+  fp8 w8a8 gemm [M=130 N=2048 K=4096 f32 no ws promote32] rel RMS vs host reference 4.744e-05
+  fp8 w8a8 gemm [M=130 N=2048 K=4096 f32 split-K ws promote32] rel RMS vs host reference 4.744e-05
+  fp8 w8a8 gemm [M=49 N=1024 K=12800 residual no ws mode 0] rel RMS vs host reference 3.076e-04
+  fp8 w8a8 gemm [M=49 N=1024 K=12800 residual split-K ws mode 0] rel RMS vs host reference 3.076e-04
+  fp8 w8a8 gemm [M=49 N=1024 K=12800 residual no ws promote32] rel RMS vs host reference 2.334e-04
+  fp8 w8a8 gemm [M=49 N=1024 K=12800 residual split-K ws promote32] rel RMS vs host reference 2.334e-04
+  fp8 w8a8 gemm [M=70 N=1024 K=12800 residual no ws mode 0] rel RMS vs host reference 2.791e-04
+  fp8 w8a8 gemm [M=70 N=1024 K=12800 residual split-K ws mode 0] rel RMS vs host reference 2.791e-04
+  fp8 w8a8 gemm [M=70 N=1024 K=12800 residual no ws promote32] rel RMS vs host reference 2.248e-04
+  fp8 w8a8 gemm [M=70 N=1024 K=12800 residual split-K ws promote32] rel RMS vs host reference 2.248e-04
+  fp8 w8a8 gemm [M=130 N=1024 K=12800 residual no ws mode 0] rel RMS vs host reference 3.053e-04
+  fp8 w8a8 gemm [M=130 N=1024 K=12800 residual split-K ws mode 0] rel RMS vs host reference 3.053e-04
+  fp8 w8a8 gemm [M=130 N=1024 K=12800 residual no ws promote32] rel RMS vs host reference 2.171e-04
+  fp8 w8a8 gemm [M=130 N=1024 K=12800 residual split-K ws promote32] rel RMS vs host reference 2.171e-04
+  fp8 w8a8 gemm [M=49 N=2048 K=4096 f32 no ws grouped] rel RMS vs host reference 7.427e-05
+  fp8 w8a8 gemm [M=49 N=2048 K=4096 f32 split-K ws grouped] rel RMS vs host reference 7.427e-05
+  fp8 w8a8 gemm [M=130 N=2048 K=4096 f32 no ws grouped] rel RMS vs host reference 7.463e-05
+  fp8 w8a8 gemm [M=130 N=2048 K=4096 f32 split-K ws grouped] rel RMS vs host reference 7.463e-05
+  fp8 w8a8 gemm [M=49 N=1024 K=12800 residual no ws grouped] rel RMS vs host reference 2.657e-04
+  fp8 w8a8 gemm [M=49 N=1024 K=12800 residual split-K ws grouped] rel RMS vs host reference 2.657e-04
+  fp8 w8a8 gemm [M=130 N=1024 K=12800 residual no ws grouped] rel RMS vs host reference 2.682e-04
+  fp8 w8a8 gemm [M=130 N=1024 K=12800 residual split-K ws grouped] rel RMS vs host reference 2.682e-04

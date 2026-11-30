@@ -1,0 +1,120 @@
+{
+ "round": 1,
+ "pos": 4,
+ "arm": "fp8grp",
+ "env": {
+  "G4_PREFILL_ATTN_VEC": "1",
+  "G4_PREFILL_GEMM_BM": "128",
+  "G4_PREFILL_ALIAS": "1",
+  "G4_PREFILL_FP8": "1",
+  "G4_PREFILL_FP8_GROUP": "1"
+ },
+ "ready_s": 9.2,
+ "requests": [
+  {
+   "idx": 0,
+   "id": 1,
+   "generated": [
+    271,
+    198,
+    334,
+    13221,
+    68063,
+    198,
+    12,
+    5560,
+    264,
+    7173,
+    7017,
+    1160,
+    449,
+    264,
+    330,
+    2903
+   ],
+   "target_prefill_ms": null,
+   "prompt_tokens": null,
+   "target_prefix_matched": null,
+   "eagle_catchup_ms": null
+  },
+  {
+   "idx": 40,
+   "id": 2,
+   "generated": [
+    3234,
+    539,
+    2997,
+    904,
+    2082,
+    10215,
+    13,
+    198,
+    198,
+    8144,
+    279,
+    4320,
+    304,
+    279,
+    1376,
+    25
+   ],
+   "target_prefill_ms": 9582.25,
+   "prompt_tokens": 32768,
+   "target_prefix_matched": 0,
+   "eagle_catchup_ms": 320.585
+  },
+  {
+   "idx": 41,
+   "id": 3,
+   "generated": [
+    271,
+    198,
+    29815,
+    389,
+    279,
+    3984,
+    2246,
+    11,
+    1618,
+    374,
+    264,
+    11944,
+    49926,
+    12399,
+    315,
+    1202
+   ],
+   "target_prefill_ms": 9592.747,
+   "prompt_tokens": 32768,
+   "target_prefix_matched": 0,
+   "eagle_catchup_ms": 321.135
+  },
+  {
+   "idx": 42,
+   "id": 4,
+   "generated": [
+    198,
+    198,
+    16,
+    13,
+    578,
+    386,
+    4334,
+    1052,
+    6799,
+    449,
+    1595,
+    313,
+    9727,
+    12,
+    1337,
+    10165
+   ],
+   "target_prefill_ms": 9598.262,
+   "prompt_tokens": 32768,
+   "target_prefix_matched": 0,
+   "eagle_catchup_ms": 321.171
+  }
+ ],
+ "rc": 0
+}
