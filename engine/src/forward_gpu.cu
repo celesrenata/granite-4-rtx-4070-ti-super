@@ -2682,6 +2682,19 @@ bool prefill_alias_flag() {
   static const bool v = [] { const char* e = std::getenv("G4_PREFILL_ALIAS"); return e != nullptr && e[0] == '1'; }();
   return v;
 }
+// G4_PREFILL_FP8=1 (P5.1 Stage 3c, EXPERIMENTAL numerical mode), read once; default off. The prefill MLP GEMMs (gate|up, down) of chunks
+// of more than 48 rows run native FP8 W8A8 (per-token e4m3 activations); not bit-identical to the BF16-operand prefill. No extra scratch:
+// the quantized MLP input lives in the act buffer's bytes, the quantized activation in the gu buffer's bytes and the row scales in the
+// last C floats of the attn buffer, all dead at those points of a layer.
+bool prefill_fp8_flag() {
+  static const bool v = [] {
+    const char* e = std::getenv("G4_PREFILL_FP8");
+    const bool on = e != nullptr && e[0] == '1';
+    if (on) std::fprintf(stderr, "granite4: EXPERIMENTAL G4_PREFILL_FP8=1: prefill MLP GEMMs run FP8 W8A8 (not bit-identical to BF16 prefill)\n");
+    return on;
+  }();
+  return v;
+}
 struct PrefillScratch {
   std::uint16_t* hidden;  // [C][H]
   std::uint16_t* normed;  // [C][H]
@@ -2871,7 +2884,18 @@ int forward_prefill(GpuCtx* g, const std::int32_t* d_tokens, int start, int end,
                        s.ws_bytes) != 0 ||
           granite4_kernel_rmsnorm(s.hidden, lw.ffn_norm, rms_eps, M, H, s.normed) != 0)
         return -1;
-      if (prefill_gemm(GemmOut::kF32, s.normed, H, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes) != 0 ||
+      if (prefill_fp8_flag() && prefill_w8a8_rows_ok(M)) {
+        std::uint8_t* const n8 = reinterpret_cast<std::uint8_t*>(s.act);  // normed as e4m3 (live until gate|up has run)
+        std::uint8_t* const a8 = reinterpret_cast<std::uint8_t*>(s.gu);   // act as e4m3 (gu is dead after silu)
+        float* const rs = reinterpret_cast<float*>(s.attn + static_cast<std::size_t>(g->prefill_rows) * nq -
+                                                   2u * static_cast<std::size_t>(g->prefill_rows));  // C row scales
+        if (prefill_quant_rows(s.normed, H, H, M, n8, H, rs) != 0 ||
+            prefill_gemm_w8a8(GemmOut::kF32, n8, H, rs, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes) != 0 ||
+            prefill_silu_mul(s.gu, I, M, s.act) != 0 ||
+            prefill_quant_rows(s.act, I, I, M, a8, I, rs) != 0 ||
+            prefill_gemm_w8a8(GemmOut::kResidual, a8, I, rs, lw.wd, M, H, I, down, s.ws, s.ws_bytes) != 0)
+          return -1;
+      } else if (prefill_gemm(GemmOut::kF32, s.normed, H, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes) != 0 ||
           prefill_silu_mul(s.gu, I, M, s.act) != 0 ||
           prefill_gemm(GemmOut::kResidual, s.act, I, lw.wd, M, H, I, down, s.ws, s.ws_bytes) != 0)
         return -1;
