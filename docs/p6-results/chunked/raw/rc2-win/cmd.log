@@ -1,0 +1,10 @@
+S3-ser-E rc 0
+S3-serr-E rc 0
+C1024-ser-E rc 0
+C1024-serr-E rc 0
+S3-serm0-E rc 0
+S3-serrm0-E rc 0
+C1024-serm0-E rc 0
+S3-c3m0-E rc 0
+C1024-c3m0-E rc 0
+rc-summary-S3-ser-E_S3-serr-E_C1024-ser-E_C1024-serr-E_S3-serm0-E_S3-se: done
