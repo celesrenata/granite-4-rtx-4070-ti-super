@@ -1,0 +1,34 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== s4c-dev-r1 variants=V0 V1 V2 V3 V4 03:21:36
+launch s4c-dev-r1 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+V0 rc=0
+V1 rc=0
+V2 rc=0
+V3 rc=0
+V4 rc=0
+stopped s4c-dev-r1; gpu apps: 
+== s4c-dev-r2 variants=V1 V2 V3 V4 V0 03:38:35
+launch s4c-dev-r2 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+V1 rc=0
+V2 rc=0
+V3 rc=0
+V4 rc=0
+V0 rc=0
+stopped s4c-dev-r2; gpu apps: 
+== s4c-dev-r3 variants=V2 V3 V4 V0 V1 03:55:38
+launch s4c-dev-r3 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+V2 rc=0
+V3 rc=0
+V4 rc=0
+V0 rc=0
+V1 rc=0
+stopped s4c-dev-r3; gpu apps: 
+sequence finished 04:12:22
+end ok: granite4-rtx active, inference available
+end rc=0
+W8a done 04:13:31
