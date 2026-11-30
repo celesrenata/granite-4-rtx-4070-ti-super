@@ -1,0 +1,161 @@
+{
+ "api_env": {
+  "equal": false,
+  "a": {
+   "SHELL": "/run/current-system/sw/bin/nologin",
+   "GRANITE4_EAGLE_K": "4",
+   "PYTHONNOUSERSITE": "true",
+   "MEMORY_PRESSURE_WRITE": "c29tZSAyMDAwMDAgMjAwMDAwMAA=",
+   "IO_PRESSURE_WATCH": "/sys/fs/cgroup/system.slice/granite4-rtx.service/io.pressure",
+   "PWD": "/",
+   "IO_PRESSURE_WRITE": "c29tZSAyMDAwMDAgMjAwMDAwMAA=",
+   "LOGNAME": "granite4-rtx",
+   "SYSTEMD_EXEC_PID": "1839717",
+   "G4_DRAFT_KV": "4",
+   "HOME": "/var/empty",
+   "LANG": "en_US.UTF-8",
+   "MEMORY_PRESSURE_WATCH": "/sys/fs/cgroup/system.slice/granite4-rtx.service/memory.pressure",
+   "G4_KV8": "5",
+   "INVOCATION_ID": "f56bf7d0fc68482db8ef49c8eac19971",
+   "GRANITE4_EAGLE_HEAD": "/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors",
+   "GRANITE4_KV_POOL_TOKENS": "147456",
+   "GRANITE4_GATE": "/var/lib/granite4-rtx/parity_gate.json",
+   "USER": "granite4-rtx",
+   "TZDIR": "/nix/store/s92hlmg73b3zlw38dfgm13v9cah2bm80-tzdata-2026f/share/zoneinfo",
+   "SHLVL": "0",
+   "LOCALE_ARCHIVE": "/nix/store/rbvrn9kch96rr5nm7jdp3913d51nm09g-glibc-locales-2.44-57/lib/locale/locale-archive",
+   "STATE_DIRECTORY": "/var/lib/granite4-rtx",
+   "JOURNAL_STREAM": "12:182534018",
+   "GRANITE4_MAX_CONTEXT": "147456",
+   "PATH": "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/bin:/nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/bin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/bin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/bin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/sbin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/sbin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/sbin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/sbin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/sbin",
+   "GRANITE4_SESSIONS": "1"
+  },
+  "b": null
+ },
+ "argv": {
+  "only_a": {
+   "api": "/nix/store/a1ix6fp6hinpbnra6vwn43zvkvhsyam3-python3-3.13.15-env/bin/python3 /nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin/.granite4-api-wrapped --host 0.0.0.0 --port 2701",
+   "api_exe": "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/bin/python3.13",
+   "engine": "/nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer serve --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --gpu 1 --max-context 147456 --sessions 1 --kv-pool-tokens 147456 --eagle /opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors --eagle-k 4"
+  },
+  "only_b": {},
+  "changed": {
+   "engine_exe": {
+    "a": "/nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer",
+    "b": "/opt/granite4-rtx-4070-ti-super/staging-20261130-050912/build/engine/granite4-infer"
+   }
+  },
+  "same": []
+ },
+ "env": {
+  "only_a": {
+   "HOME": "/var/empty",
+   "INVOCATION_ID": "f56bf7d0fc68482db8ef49c8eac19971",
+   "IO_PRESSURE_WATCH": "/sys/fs/cgroup/system.slice/granite4-rtx.service/io.pressure",
+   "IO_PRESSURE_WRITE": "c29tZSAyMDAwMDAgMjAwMDAwMAA=",
+   "JOURNAL_STREAM": "12:182534018",
+   "LANG": "en_US.UTF-8",
+   "LOCALE_ARCHIVE": "/nix/store/rbvrn9kch96rr5nm7jdp3913d51nm09g-glibc-locales-2.44-57/lib/locale/locale-archive",
+   "LOGNAME": "granite4-rtx",
+   "MEMORY_PRESSURE_WATCH": "/sys/fs/cgroup/system.slice/granite4-rtx.service/memory.pressure",
+   "MEMORY_PRESSURE_WRITE": "c29tZSAyMDAwMDAgMjAwMDAwMAA=",
+   "PATH": "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/bin:/nix/store/5imr5rkwxgxk1p6xx3dm9ashwp12f5kp-granite4-api-0.0.1/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/bin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/bin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/bin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/sbin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/sbin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/sbin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/sbin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/sbin",
+   "PWD": "/",
+   "PYTHONNOUSERSITE": "true",
+   "SHELL": "/run/current-system/sw/bin/nologin",
+   "SHLVL": "0",
+   "STATE_DIRECTORY": "/var/lib/granite4-rtx",
+   "SYSTEMD_EXEC_PID": "1839717",
+   "TZDIR": "/nix/store/s92hlmg73b3zlw38dfgm13v9cah2bm80-tzdata-2026f/share/zoneinfo",
+   "USER": "granite4-rtx"
+  },
+  "only_b": {
+   "G4_ATTN_SPLIT_TPS": "9",
+   "G4_MEM_LOG": "1",
+   "G4_MIN_RESERVE_MIB": "256",
+   "G4_PREFILL_ALIAS": "1",
+   "G4_PREFILL_ATTN_VEC": "1",
+   "G4_PREFILL_GEMM_BM": "128",
+   "G4_REQUIRE_PREFILL_SCRATCH": "1",
+   "G4_REQ_TRACE": "1",
+   "G4_SELFCHECK_PREFILL": "1"
+  },
+  "changed": {
+   "GRANITE4_GATE": {
+    "a": "/var/lib/granite4-rtx/parity_gate.json",
+    "b": "/root/p6-stage/run/gate-O1.json"
+   },
+   "GRANITE4_KV_POOL_TOKENS": {
+    "a": "147456",
+    "b": "139264"
+   },
+   "GRANITE4_MAX_CONTEXT": {
+    "a": "147456",
+    "b": "65536"
+   },
+   "GRANITE4_SESSIONS": {
+    "a": "1",
+    "b": "3"
+   }
+  },
+  "same": [
+   "G4_DRAFT_KV",
+   "G4_KV8",
+   "GRANITE4_EAGLE_HEAD",
+   "GRANITE4_EAGLE_K"
+  ]
+ },
+ "schema": {
+  "equal": true,
+  "a": "p6.stage3.envsnap.v1",
+  "b": "p6.stage3.envsnap.v1"
+ },
+ "source": {
+  "equal": false,
+  "a": "live granite4-rtx",
+  "b": "logs/O1.config.json"
+ },
+ "unit": {
+  "only_a": {
+   "ActiveEnterTimestamp": "Sun 2026-11-29 22:22:11 PST",
+   "CapabilityBoundingSet": "",
+   "DevicePolicy": "closed",
+   "Group": "granite4-rtx",
+   "LimitMEMLOCK": "infinity",
+   "NRestarts": "0",
+   "NoNewPrivileges": "yes",
+   "PrivateDevices": "no",
+   "PrivateTmp": "yes",
+   "ProtectHome": "yes",
+   "ProtectSystem": "strict",
+   "Restart": "on-failure",
+   "RestartUSec": "5s",
+   "RestrictAddressFamilies": "AF_INET AF_INET6 AF_UNIX",
+   "StateDirectory": "granite4-rtx",
+   "TimeoutStartUSec": "15min",
+   "User": "granite4-rtx"
+  },
+  "only_b": {
+   "engine_sha256": "691a35ef6264ab51ac9817f20fbd6673252e027e6439bc3431ac3b88bd510e9e"
+  },
+  "changed": {},
+  "same": []
+ },
+ "unit_env": {
+  "equal": false,
+  "a": {
+   "G4_DRAFT_KV": "4",
+   "G4_KV8": "5",
+   "GRANITE4_EAGLE_HEAD": "/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors",
+   "GRANITE4_EAGLE_K": "4",
+   "GRANITE4_GATE": "/var/lib/granite4-rtx/parity_gate.json",
+   "GRANITE4_KV_POOL_TOKENS": "147456",
+   "GRANITE4_MAX_CONTEXT": "147456",
+   "GRANITE4_SESSIONS": "1",
+   "LOCALE_ARCHIVE": "/nix/store/rbvrn9kch96rr5nm7jdp3913d51nm09g-glibc-locales-2.44-57/lib/locale/locale-archive",
+   "PATH": "/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/bin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/bin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/bin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/bin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/bin:/nix/store/a50ml7za6h61m4mv4cdbvkl33c6sx5yn-coreutils-9.12/sbin:/nix/store/5zsc280i2i7bqgjn7kln87w1ss6li22f-findutils-4.11.0/sbin:/nix/store/5sgjjiqn90zmvlvlgadw7ss00nn3hpjb-gnugrep-3.12/sbin:/nix/store/x275j18p7dx6kv7vfj45saapbhbljia4-gnused-4.10/sbin:/nix/store/kh0kk4mi6hr0cdvsc8rzd0jvr2c2vhwk-systemd-262/sbin",
+   "TZDIR": "/nix/store/s92hlmg73b3zlw38dfgm13v9cah2bm80-tzdata-2026f/share/zoneinfo"
+  },
+  "b": null
+ }
+}
