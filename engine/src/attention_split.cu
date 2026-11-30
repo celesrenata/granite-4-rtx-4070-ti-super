@@ -38,6 +38,7 @@
 #include <cuda_runtime.h>
 
 #include "attention_gpu.h"
+#include "attn_layout.h"
 #include "device_math.cuh"
 #include "model_config.h"
 
@@ -70,9 +71,18 @@ int max_splits() {
 constexpr int kRowsPerBlock = 8;
 constexpr int kShortCtx = 1024;
 
+// G4_ATTN_SPLIT_TPS=N (N >= 1) pins the split width (tiles per split) so the summation order
+// does not depend on --max-context. Unset = today's width (ceil(tiles / max_splits)).
+int forced_tps() {
+  static const int v = [] {
+    const char* e = std::getenv("G4_ATTN_SPLIT_TPS");
+    const int x = e != nullptr ? std::atoi(e) : 0;
+    return x >= 1 && x <= 4096 ? x : 0;
+  }();
+  return v;
+}
 int tiles_per_split(int stride) {
-  const int tiles = (stride + kTile - 1) / kTile;
-  return (tiles + max_splits() - 1) / max_splits();
+  return attn_split_layout(stride, max_splits(), forced_tps()).tps;
 }
 
 // RB query rows share each block (RB = 1 for decode, kRowsPerBlock for a

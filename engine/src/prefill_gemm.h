@@ -31,13 +31,17 @@ struct GemmEpilogue {
 // Needs K % 32 == 0, lda % 8 == 0, even N / ldc, 16-byte aligned A and W.
 // With a workspace (f32, ws_bytes), GEMMs with too few output tiles to fill
 // the card split K across blocks and reduce deterministically.
+// Tile choice (P5.1 Stage 3b, B4). The split-K decision and the K partition do not depend on it, so every
+// output element is accumulated in the same order for every value (bit-identical outputs).
+struct PrefillGemmOptions {
+  int bm = 0;  // 0 = default (64-row tile above 48 rows); 128 = 128-row tile (G4_PREFILL_GEMM_BM=128)
+};
+PrefillGemmOptions prefill_gemm_options_from_env();
 int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_t* W,
                  int M, int N, int K, const GemmEpilogue& ep, float* ws = nullptr,
-                 std::size_t ws_bytes = 0);
-
+                 std::size_t ws_bytes = 0, const PrefillGemmOptions* opts = nullptr);
 // Workspace that lets prefill_gemm use its largest split for an M x N GEMM.
 std::size_t prefill_gemm_workspace_bytes(int M, int N);
-
 // out[r][:] = mult * emb[tokens[start + r]][:], r in [0, rows).
 int prefill_embed_rows(const std::int32_t* d_tokens, int start, int rows,
                        const std::uint16_t* emb, float mult, std::uint16_t* out, int H);
@@ -91,6 +95,14 @@ int prefill_rope_split_append_int4(const std::uint16_t* qkv, const float* cos_tb
 // int8/int4, the KV cache is read as int8/int4 codes + per-row scales
 // (cache_k8/cache_v8 [Hk][stride][d], cache_k4/cache_v4 [Hk][stride][d/2],
 // *_scale [Hk][stride]) and dequantized on load.
+// Prefill-attention kernel choices (P5.1 Stage 3a). Each field leaves every output row's arithmetic
+// unchanged (bit-identical outputs) and defaults to today's behaviour. prefill_attention reads these
+// from the environment once when no options are passed; the device tests and the A/B bench pass them.
+struct PrefillAttnOptions {
+  int warps = 0;     // 0 = default choice; else 4 or 8 warps per block (G4_PREFILL_ATTN_WARPS)
+  bool vec = false;  // G4_PREFILL_ATTN_VEC=1: 16-byte K/V loads (KV4 / K5:V4 code kernels). Verified for K5:V4 only.
+};
+PrefillAttnOptions prefill_attn_options_from_env();
 int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                        const std::uint16_t* cache_v, float scale, int Hq, int Hk, int d,
                        int base_pos, int rows, int stride, std::uint16_t* out,
@@ -98,7 +110,7 @@ int prefill_attention(const std::uint16_t* q_rot, const std::uint16_t* cache_k,
                        const float* k_scale, const float* v_scale, bool int8,
                        const std::uint8_t* cache_k4, const std::uint8_t* cache_v4,
                        bool int4, const int* d_pt = nullptr, bool k5 = false,
-                       int window = 0);
+                       int window = 0, const PrefillAttnOptions* opts = nullptr);
 // window > 0: row p attends only to keys (p - window, p] (the draft head, G4_EAGLE_WINDOW).
 
 // act[r][i] = bf16(silu(gu[r][i]) * gu[r][I + i]).

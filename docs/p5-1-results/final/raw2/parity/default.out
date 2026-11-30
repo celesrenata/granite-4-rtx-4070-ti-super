@@ -1,0 +1,8 @@
+gate status written: /root/p5-1-stage/raw/final2/parity/gate-default.json
+prompt: 'The capital of France is'
+prompt ids: [791, 6864, 315, 9822, 374]
+teacher-forced: 24/24 within 2 bf16 ULP (100.0%); exact top-1 21/24
+  pos 6: engine=1217 (17.75) reference=7754 (17.75) 0 ULP
+  pos 15: engine=13 (21.75) reference=430 (21.75) 0 ULP
+  pos 18: engine=1210 (22.5) reference=9193 (22.25) 2 ULP
+PARITY PASS (min-match 100.0%)

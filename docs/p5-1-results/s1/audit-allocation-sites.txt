@@ -1,0 +1,47 @@
+infer_main.cc:290:    G4_HOST_CUDA_CHECK(cudaMalloc(&d_tokens_, sizeof(std::int32_t) * max_pos));
+infer_main.cc:291:    G4_HOST_CUDA_CHECK(cudaMalloc(&d_argmax_, sizeof(std::int32_t) * logit_rows));
+infer_main.cc:292:    G4_HOST_CUDA_CHECK(cudaMalloc(&d_logits_, sizeof(std::uint16_t) *
+infer_main.cc:326:    G4_HOST_CUDA_CHECK(cudaMalloc(&d_tokens_, sizeof(std::int32_t) * max_pos));
+infer_main.cc:327:    G4_HOST_CUDA_CHECK(cudaMalloc(&d_argmax_, sizeof(std::int32_t) * logit_rows));
+infer_main.cc:328:    G4_HOST_CUDA_CHECK(cudaMalloc(&d_logits_, sizeof(std::uint16_t) *
+infer_main.cc:491:        G4_HOST_CUDA_CHECK(cudaMalloc(&d_feat_own_, 2 * H * 2 * kMaxVerifyRows));
+infer_main.cc:500:      G4_HOST_CUDA_CHECK(cudaMalloc(&d_feat_, 2 * H * (prompt_feat_rows() + 2 * kMaxVerifyRows)));
+infer_main.cc:1068:    if (d_last_ == nullptr && cudaMalloc(&d_last_, H * 2) != cudaSuccess) {
+infer_main.cc:1069:      *error = "eagle: cudaMalloc failed";
+infer_main.cc:1315:    if (cudaMalloc(&f_node_, sizeof(std::uint16_t) * kMaxVerifyRows * s_.hidden()) !=
+infer_main.cc:1317:      *error = "eagle: cudaMalloc failed";
+infer_main.cc:1744:  if (cudaMalloc(&d_hidden, cap * 2) != cudaSuccess ||
+infer_main.cc:1757:    if (cudaMalloc(&d_feat, cap * nf * 2) != cudaSuccess)
+infer_main.cc:1927:        if (shared_attn_bytes > 0 && cudaMalloc(&shared_attn, shared_attn_bytes) != cudaSuccess) {
+infer_main.cc:2429:  if (cudaMalloc(&d_multi_hidden, sizeof(std::uint16_t) * kMaxVerifyRows *
+infer_main.cc:2431:    return fail("cudaMalloc failed (batched EAGLE features)");
+forward_gpu.cu:1266:  if (cudaMalloc(&d_weights, bytes - P) != cudaSuccess)
+forward_gpu.cu:1267:    return seterr("cudaMalloc weights failed");
+forward_gpu.cu:1686:    if (e == cudaSuccess) e = cudaMalloc(&g->compact_k, compact_bytes);
+forward_gpu.cu:1687:    if (e == cudaSuccess) e = cudaMalloc(&g->compact_v, compact_bytes);
+forward_gpu.cu:1689:  if (e == cudaSuccess) e = cudaMalloc(&g->logits_scratch, token_scratch_bytes);
+forward_gpu.cu:1690:  if (e == cudaSuccess) e = cudaMalloc(&g->probs_scratch, token_scratch_bytes);
+forward_gpu.cu:1691:  if (e == cudaSuccess) e = cudaMalloc(&g->scratch, term);
+forward_gpu.cu:1692:  if (e == cudaSuccess) e = cudaMalloc(&g->scratch_batched, scratch_batched_bytes);
+forward_gpu.cu:1693:  if (e == cudaSuccess) e = cudaMalloc(&g->d_pos, sizeof(int));
+forward_gpu.cu:1698:    e = cudaMalloc(&g->d_pt, sizeof(int) * static_cast<std::size_t>(max_positions));
+forward_gpu.cu:1706:    e = cudaMalloc(&g->attn_scratch, attn_split_scratch_bytes(g->Hq, kMaxVerifyRows, max_positions));
+forward_gpu.cu:2733:  if (cudaMalloc(&g->prefill, prefill_row_bytes(g) * rows + 256 + prefill_ws_bytes(g)) !=
+forward_gpu.cu:2968:  const cudaError_t ie = cudaGraphInstantiate(&g->decode_graph, graph, 0);
+forward_gpu.cu:3240:    if (cudaMalloc(&g->d_multi, sizeof(MultiRows)) != cudaSuccess ||
+forward_gpu.cu:3241:        cudaMalloc(&g->d_multi_ids, sizeof(std::int32_t) * kMaxVerifyRows) != cudaSuccess)
+forward_gpu.cu:3242:      return seterr("multi-decode: cudaMalloc failed");
+forward_gpu.cu:3276:          cudaGraphInstantiate(&g->multi_graph, cg, 0) != cudaSuccess) {
+forward_gpu.cu:3330:    if (cudaMalloc(&g->d_multi, sizeof(MultiRows)) != cudaSuccess ||
+forward_gpu.cu:3331:        cudaMalloc(&g->d_multi_ids, sizeof(std::int32_t) * kMaxVerifyRows) != cudaSuccess)
+forward_gpu.cu:3332:      return seterr("multi-forward: cudaMalloc failed");
+forward_gpu.cu:3394:          cudaGraphInstantiate(&v.exec, cg, 0) != cudaSuccess)
+forward_gpu.cu:3463:    if (cudaMalloc(&g->d_multi, sizeof(MultiRows)) != cudaSuccess ||
+forward_gpu.cu:3464:        cudaMalloc(&g->d_multi_ids, sizeof(std::int32_t) * kMaxVerifyRows) != cudaSuccess)
+forward_gpu.cu:3465:      return seterr("tree-forward: cudaMalloc failed");
+forward_gpu.cu:3746:    return fail("cudaMalloc failed for the shared KV arena (pool too large for free VRAM)");
+eagle_gpu.cu:255:    if (!cuda_ok(cudaMalloc(reinterpret_cast<void**>(p), bytes), err != nullptr ? err : &dummy,
+eagle_gpu.cu:256:                 "eagle: cudaMalloc"))
+kernels_phase2.cu:857:  G4_CUDA_CHECK(cudaMalloc(&d_out_p, 256 * sizeof(float)));
+kernels_phase2.cu:883:  cudaError_t e = cudaMalloc(d_cos, bytes);
+kernels_phase2.cu:885:  e = cudaMalloc(d_sin, bytes);

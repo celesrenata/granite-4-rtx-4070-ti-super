@@ -1,0 +1,74 @@
+[remote] cmake=/nix/store/9xdayymn5yh1c98hg12d13d3ir0sxd4x-cmake-4.4.4
+[remote] ninja=/nix/store/9y163rb0n0prv0b5glzx0jf5zm8hxi0n-ninja-1.13.2
+[remote] g++  =/nix/store/6cqassbww1lfdxynpciibqskhwalvbnj-gcc-wrapper-14.4.0/bin/g++
+[remote] cuda =/nix/store/af2p7252rqmhinsijx76gfjyjwkg7fx6-cuda-merged-12.9
+[remote] device: NVIDIA GeForce RTX 4070 Ti SUPER
+-- The CXX compiler identification is GNU 14.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/6cqassbww1lfdxynpciibqskhwalvbnj-gcc-wrapper-14.4.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 14.4.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /nix/store/af2p7252rqmhinsijx76gfjyjwkg7fx6-cuda-merged-12.9/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /nix/store/8rhp0hs7dfsyfs9h16v4mg69h72xbvwz-cuda12.9-cuda_nvcc-12.9.86/include;/nix/store/8rhp0hs7dfsyfs9h16v4mg69h72xbvwz-cuda12.9-cuda_nvcc-12.9.86/nvvm/include (found version "12.9.86")
+-- Configuring done (2.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /root/p5-1-stage/build-s1
+[1/43] Scanning /root/p5-1-stage/src/engine/src/draft_lookup.cc for CXX dependencies
+[2/43] Scanning /root/p5-1-stage/src/engine/src/kv_pool.cc for CXX dependencies
+[3/43] Scanning /root/p5-1-stage/src/engine/src/checkpoint_sha256.cc for CXX dependencies
+[4/43] Scanning /root/p5-1-stage/src/engine/src/kv_pool_controller.cc for CXX dependencies
+[5/43] Scanning /root/p5-1-stage/src/engine/src/config_validation.cc for CXX dependencies
+[6/43] Scanning /root/p5-1-stage/src/engine/src/capi.cc for CXX dependencies
+[7/43] Scanning /root/p5-1-stage/src/engine/src/fp8_convert.cc for CXX dependencies
+[8/43] Scanning /root/p5-1-stage/src/engine/src/checkpoint_main.cc for CXX dependencies
+[9/43] Scanning /root/p5-1-stage/src/engine/src/safetensors.cc for CXX dependencies
+[10/43] Scanning /root/p5-1-stage/src/engine/src/serve_resume.cc for CXX dependencies
+[11/43] Scanning /root/p5-1-stage/src/engine/src/json.cc for CXX dependencies
+[12/43] Scanning /root/p5-1-stage/src/engine/src/speculative_verify.cc for CXX dependencies
+[13/43] Scanning /root/p5-1-stage/src/engine/src/weights.cc for CXX dependencies
+[14/43] Scanning /root/p5-1-stage/src/engine/src/gpu_pack.cc for CXX dependencies
+[15/43] Generating CXX dyndep file engine/CMakeFiles/granite4_static.dir/CXX.dd
+[16/43] Scanning /root/p5-1-stage/src/engine/src/infer_main.cc for CXX dependencies
+[17/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/config_validation.cc.o
+[18/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/kernels.cu.o
+[19/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/json.cc.o
+[20/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/capi.cc.o
+[21/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/fp8_convert.cc.o
+[22/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/checkpoint_sha256.cc.o
+[23/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/kv_pool.cc.o
+[24/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/safetensors.cc.o
+[25/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/kv_pool_controller.cc.o
+[26/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/kernels_phase3.cu.o
+[27/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/skinny_gemm.cu.o
+/root/p5-1-stage/src/engine/src/skinny_gemm.cu(42): warning #177-D: variable "<unnamed>::kMaxWarps" was declared but never referenced
+  constexpr int kMaxWarps = 8;
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[28/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/draft_lookup.cc.o
+[29/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/serve_resume.cc.o
+[30/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/speculative_verify.cc.o
+[31/43] Generating CXX dyndep file engine/CMakeFiles/granite4-infer.dir/CXX.dd
+[32/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/kernels_phase2.cu.o
+[33/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/checkpoint_main.cc.o
+[34/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/weights.cc.o
+[35/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/verify_gemv.cu.o
+[36/43] Building CXX object engine/CMakeFiles/granite4_static.dir/src/gpu_pack.cc.o
+[37/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/eagle_gpu.cu.o
+[38/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/prefill_gemm.cu.o
+[39/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/forward_gpu.cu.o
+[40/43] Building CXX object engine/CMakeFiles/granite4-infer.dir/src/infer_main.cc.o
+[41/43] Building CUDA object engine/CMakeFiles/granite4_static.dir/src/attention_split.cu.o
+[42/43] Linking CXX static library engine/libgranite4_static.a
+[43/43] Linking CXX executable engine/granite4-infer
+45426b35a8fe0f9948a902949099409015c15007a53f14df0917317a07ed2d3d  /root/p5-1-stage/build-s1/engine/granite4-infer

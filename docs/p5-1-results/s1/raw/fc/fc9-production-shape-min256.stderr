@@ -1,0 +1,10 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used  15050.9 MiB  delta  +6840.0 MiB
+granite4: mem session 0                    used  15216.9 MiB  delta   +166.0 MiB
+granite4: mem eagle head + draft kv        used  15724.9 MiB  delta   +508.0 MiB
+granite4: mem eagle forks                  used  15724.9 MiB  delta     +0.0 MiB
+granite4: mem warm-up 0                    used  15826.9 MiB  delta   +102.0 MiB
+granite4: mem self-check 0                 used  15878.9 MiB  delta    +52.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":1,"eagle":true,"reserve_mib":116,"card_total_mib":15995,"min_reserve_mib":256,"ms":528}
+startup self-check: reserve 116 MiB after a real prefill is below G4_MIN_RESERVE_MIB=256. Lower --kv-pool-tokens / --max-context / --sessions.

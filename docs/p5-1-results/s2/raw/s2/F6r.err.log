@@ -1,0 +1,475 @@
+1795942948.848576 granite4: serve ready: 3 session(s) x 65536 positions, KV pool 65536 positions (1024 pages), main KV 2.97 GiB, draft KV 0.07 GiB
+1795942948.848610 granite4: chunked prefill on, budget 512 rows per iteration
+1795942948.853516 G4_SERVE id=30 session=0 resume=0 prompt=16384 wm=0 free_pages=1024 active=0
+1795942948.853539 granite4: sched {"ev":"pf","t_us":1795942948853208,"id":30}
+1795942948.946650 granite4: sched {"ev":"pf","t_us":1795942948946595,"id":30}
+1795942949.043823 granite4: sched {"ev":"pf","t_us":1795942949043701,"id":30}
+1795942949.143682 granite4: sched {"ev":"pf","t_us":1795942949143628,"id":30}
+1795942949.259371 granite4: sched {"ev":"pf","t_us":1795942949259293,"id":30}
+1795942949.364905 granite4: sched {"ev":"pf","t_us":1795942949364843,"id":30}
+1795942949.473370 granite4: sched {"ev":"pf","t_us":1795942949473295,"id":30}
+1795942949.584447 granite4: sched {"ev":"pf","t_us":1795942949584367,"id":30}
+1795942949.712690 granite4: sched {"ev":"pf","t_us":1795942949712612,"id":30}
+1795942949.831557 granite4: sched {"ev":"pf","t_us":1795942949831470,"id":30}
+1795942949.953679 granite4: sched {"ev":"pf","t_us":1795942949953610,"id":30}
+1795942950.076899 granite4: sched {"ev":"pf","t_us":1795942950076823,"id":30}
+1795942950.217354 granite4: sched {"ev":"pf","t_us":1795942950217284,"id":30}
+1795942950.345004 granite4: sched {"ev":"pf","t_us":1795942950344945,"id":30}
+1795942950.475358 granite4: sched {"ev":"pf","t_us":1795942950475283,"id":30}
+1795942950.608565 granite4: sched {"ev":"pf","t_us":1795942950608469,"id":30}
+1795942950.760771 granite4: sched {"ev":"pf","t_us":1795942950760696,"id":30}
+1795942950.899261 granite4: sched {"ev":"pf","t_us":1795942950899185,"id":30}
+1795942951.040692 granite4: sched {"ev":"pf","t_us":1795942951040618,"id":30}
+1795942951.184842 granite4: sched {"ev":"pf","t_us":1795942951184770,"id":30}
+1795942951.348896 granite4: sched {"ev":"pf","t_us":1795942951348817,"id":30}
+1795942951.498562 granite4: sched {"ev":"pf","t_us":1795942951498488,"id":30}
+1795942951.651072 granite4: sched {"ev":"pf","t_us":1795942951650998,"id":30}
+1795942951.806016 granite4: sched {"ev":"pf","t_us":1795942951805946,"id":30}
+1795942951.982214 granite4: sched {"ev":"pf","t_us":1795942951982137,"id":30}
+1795942952.142542 granite4: sched {"ev":"pf","t_us":1795942952142402,"id":30}
+1795942952.305495 granite4: sched {"ev":"pf","t_us":1795942952305420,"id":30}
+1795942952.471239 granite4: sched {"ev":"pf","t_us":1795942952471170,"id":30}
+1795942952.639827 granite4: sched {"ev":"pf","t_us":1795942952639756,"id":30}
+1795942952.811154 granite4: sched {"ev":"pf","t_us":1795942952811082,"id":30}
+1795942952.985195 granite4: sched {"ev":"pf","t_us":1795942952985124,"id":30}
+1795942953.162000 granite4: sched {"ev":"pf","t_us":1795942953161917,"id":30}
+1795942953.382573 granite4: sched {"ev":"pfdone","t_us":1795942953382505,"id":30}
+1795942953.407169 granite4: sched {"ev":"dec","t_us":1795942953407071,"ids":[30]}
+1795942953.408001 G4_SERVE id=31 session=1 resume=0 prompt=16384 wm=0 free_pages=766 active=1
+1795942953.408049 granite4: sched {"ev":"pf","t_us":1795942953408037,"id":31}
+1795942953.528296 granite4: sched {"ev":"dec","t_us":1795942953528219,"ids":[30]}
+1795942953.528318 granite4: sched {"ev":"pf","t_us":1795942953528228,"id":31}
+1795942953.651156 granite4: sched {"ev":"dec","t_us":1795942953651075,"ids":[30]}
+1795942953.651184 granite4: sched {"ev":"pf","t_us":1795942953651081,"id":31}
+1795942953.776487 granite4: sched {"ev":"dec","t_us":1795942953776405,"ids":[30]}
+1795942953.776513 granite4: sched {"ev":"pf","t_us":1795942953776410,"id":31}
+1795942954.059266 G4_EAGLE probe: 0.75 accepted/round, eagle 68.8 tok/s, plain 56.4 tok/s -> eagle
+1795942954.060014 granite4: sched {"ev":"dec","t_us":1795942954060002,"ids":[30]}
+1795942954.060019 granite4: sched {"ev":"pf","t_us":1795942954060007,"id":31}
+1795942954.210122 granite4: sched {"ev":"dec","t_us":1795942954209981,"ids":[30]}
+1795942954.210146 granite4: sched {"ev":"pf","t_us":1795942954209987,"id":31}
+1795942954.343468 granite4: sched {"ev":"dec","t_us":1795942954343405,"ids":[30]}
+1795942954.343489 granite4: sched {"ev":"pf","t_us":1795942954343410,"id":31}
+1795942954.479191 granite4: sched {"ev":"dec","t_us":1795942954479111,"ids":[30]}
+1795942954.479212 granite4: sched {"ev":"pf","t_us":1795942954479119,"id":31}
+1795942954.631794 granite4: sched {"ev":"dec","t_us":1795942954631715,"ids":[30]}
+1795942954.631818 granite4: sched {"ev":"pf","t_us":1795942954631726,"id":31}
+1795942954.773302 granite4: sched {"ev":"dec","t_us":1795942954773215,"ids":[30]}
+1795942954.773324 granite4: sched {"ev":"pf","t_us":1795942954773223,"id":31}
+1795942954.917590 granite4: sched {"ev":"dec","t_us":1795942954917523,"ids":[30]}
+1795942954.917610 granite4: sched {"ev":"pf","t_us":1795942954917530,"id":31}
+1795942955.065129 granite4: sched {"ev":"dec","t_us":1795942955065059,"ids":[30]}
+1795942955.065151 granite4: sched {"ev":"pf","t_us":1795942955065066,"id":31}
+1795942955.230150 granite4: sched {"ev":"dec","t_us":1795942955230076,"ids":[30]}
+1795942955.230174 granite4: sched {"ev":"pf","t_us":1795942955230086,"id":31}
+1795942955.382825 granite4: sched {"ev":"dec","t_us":1795942955382665,"ids":[30]}
+1795942955.382858 granite4: sched {"ev":"pf","t_us":1795942955382674,"id":31}
+1795942955.537889 granite4: sched {"ev":"dec","t_us":1795942955537815,"ids":[30]}
+1795942955.537915 granite4: sched {"ev":"pf","t_us":1795942955537826,"id":31}
+1795942955.696113 granite4: sched {"ev":"dec","t_us":1795942955696022,"ids":[30]}
+1795942955.696141 granite4: sched {"ev":"pf","t_us":1795942955696033,"id":31}
+1795942955.873141 granite4: sched {"ev":"dec","t_us":1795942955873069,"ids":[30]}
+1795942955.873162 granite4: sched {"ev":"pf","t_us":1795942955873078,"id":31}
+1795942956.036656 granite4: sched {"ev":"dec","t_us":1795942956036583,"ids":[30]}
+1795942956.036679 granite4: sched {"ev":"pf","t_us":1795942956036591,"id":31}
+1795942956.203096 granite4: sched {"ev":"dec","t_us":1795942956203024,"ids":[30]}
+1795942956.203121 granite4: sched {"ev":"pf","t_us":1795942956203030,"id":31}
+1795942956.371819 granite4: sched {"ev":"dec","t_us":1795942956371748,"ids":[30]}
+1795942956.371845 granite4: sched {"ev":"pf","t_us":1795942956371753,"id":31}
+1795942956.560954 granite4: sched {"ev":"dec","t_us":1795942956560871,"ids":[30]}
+1795942956.560974 granite4: sched {"ev":"pf","t_us":1795942956560877,"id":31}
+1795942956.735252 granite4: sched {"ev":"dec","t_us":1795942956735171,"ids":[30]}
+1795942956.735274 granite4: sched {"ev":"pf","t_us":1795942956735180,"id":31}
+1795942956.912396 granite4: sched {"ev":"dec","t_us":1795942956912325,"ids":[30]}
+1795942956.912420 granite4: sched {"ev":"pf","t_us":1795942956912333,"id":31}
+1795942957.092332 granite4: sched {"ev":"dec","t_us":1795942957092250,"ids":[30]}
+1795942957.092358 granite4: sched {"ev":"pf","t_us":1795942957092256,"id":31}
+1795942957.293816 granite4: sched {"ev":"dec","t_us":1795942957293747,"ids":[30]}
+1795942957.293850 granite4: sched {"ev":"pf","t_us":1795942957293757,"id":31}
+1795942957.478994 granite4: sched {"ev":"dec","t_us":1795942957478925,"ids":[30]}
+1795942957.479075 granite4: sched {"ev":"pf","t_us":1795942957478941,"id":31}
+1795942957.667290 granite4: sched {"ev":"dec","t_us":1795942957667221,"ids":[30]}
+1795942957.667313 granite4: sched {"ev":"pf","t_us":1795942957667229,"id":31}
+1795942957.857882 granite4: sched {"ev":"dec","t_us":1795942957857812,"ids":[30]}
+1795942957.857918 granite4: sched {"ev":"pf","t_us":1795942957857820,"id":31}
+1795942958.051363 granite4: sched {"ev":"dec","t_us":1795942958051295,"ids":[30]}
+1795942958.051384 granite4: sched {"ev":"pf","t_us":1795942958051299,"id":31}
+1795942958.247609 granite4: sched {"ev":"dec","t_us":1795942958247540,"ids":[30]}
+1795942958.247633 granite4: sched {"ev":"pf","t_us":1795942958247545,"id":31}
+1795942958.446384 granite4: sched {"ev":"dec","t_us":1795942958446311,"ids":[30]}
+1795942958.446409 granite4: sched {"ev":"pf","t_us":1795942958446318,"id":31}
+1795942958.647986 granite4: sched {"ev":"dec","t_us":1795942958647899,"ids":[30]}
+1795942958.648009 granite4: sched {"ev":"pf","t_us":1795942958647907,"id":31}
+1795942958.868385 granite4: sched {"ev":"pfdone","t_us":1795942958868318,"id":31}
+1795942958.893533 granite4: sched {"ev":"dec","t_us":1795942958893502,"ids":[30,31]}
+1795942958.894234 G4_SERVE id=32 session=2 resume=0 prompt=16384 wm=0 free_pages=508 active=2
+1795942958.894364 granite4: sched {"ev":"pf","t_us":1795942958894356,"id":32}
+1795942959.014302 granite4: sched {"ev":"dec","t_us":1795942959014236,"ids":[30,31]}
+1795942959.014324 granite4: sched {"ev":"pf","t_us":1795942959014242,"id":32}
+1795942959.138396 granite4: sched {"ev":"dec","t_us":1795942959138332,"ids":[30,31]}
+1795942959.138419 granite4: sched {"ev":"pf","t_us":1795942959138337,"id":32}
+1795942959.264325 granite4: sched {"ev":"dec","t_us":1795942959264245,"ids":[30,31]}
+1795942959.264351 granite4: sched {"ev":"pf","t_us":1795942959264254,"id":32}
+1795942959.553296 G4_EAGLE batch probe (2 sessions): eagle 191.4 tok/s, plain 95.4 tok/s -> eagle
+1795942959.553338 granite4: req {"id":30,"session":0,"prompt_tokens":16384,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":16384,"draft_tokens_recomputed":16384,"tokenize_ms":null,"queue_ms":0.884,"target_prefill_ms":4393.941,"eagle_catchup_ms":134.996,"decode_ms":6170.714,"evicted_pages":0,"generated_tokens":96,"prompt_tps":3617.627,"eagle_rounds":37,"eagle_proposed":451,"eagle_accepted":43,"eagle_committed":80}
+1795942959.554182 granite4: sched {"ev":"dec","t_us":1795942959554168,"ids":[30,31]}
+1795942959.554193 granite4: sched {"ev":"pf","t_us":1795942959554175,"id":32}
+1795942959.701463 granite4: sched {"ev":"dec","t_us":1795942959701382,"ids":[31]}
+1795942959.701488 granite4: sched {"ev":"pf","t_us":1795942959701390,"id":32}
+1795942959.835074 granite4: sched {"ev":"dec","t_us":1795942959834990,"ids":[31]}
+1795942959.835101 granite4: sched {"ev":"pf","t_us":1795942959835000,"id":32}
+1795942959.971545 granite4: sched {"ev":"dec","t_us":1795942959971447,"ids":[31]}
+1795942959.971570 granite4: sched {"ev":"pf","t_us":1795942959971461,"id":32}
+1795942960.124720 granite4: sched {"ev":"dec","t_us":1795942960124629,"ids":[31]}
+1795942960.124747 granite4: sched {"ev":"pf","t_us":1795942960124638,"id":32}
+1795942960.266300 G4_EAGLE probe (cached plain): 1.25 accepted/round, eagle 88.8 tok/s, plain 56.4 tok/s -> eagle
+1795942960.266326 granite4: sched {"ev":"dec","t_us":1795942960266225,"ids":[31]}
+1795942960.266329 granite4: sched {"ev":"pf","t_us":1795942960266228,"id":32}
+1795942960.410795 granite4: sched {"ev":"dec","t_us":1795942960410681,"ids":[31]}
+1795942960.410824 granite4: sched {"ev":"pf","t_us":1795942960410693,"id":32}
+1795942960.558120 granite4: sched {"ev":"dec","t_us":1795942960558027,"ids":[31]}
+1795942960.558146 granite4: sched {"ev":"pf","t_us":1795942960558040,"id":32}
+1795942960.723096 granite4: sched {"ev":"dec","t_us":1795942960723020,"ids":[31]}
+1795942960.723118 granite4: sched {"ev":"pf","t_us":1795942960723028,"id":32}
+1795942960.875638 granite4: sched {"ev":"dec","t_us":1795942960875551,"ids":[31]}
+1795942960.875661 granite4: sched {"ev":"pf","t_us":1795942960875561,"id":32}
+1795942961.031110 granite4: sched {"ev":"dec","t_us":1795942961031035,"ids":[31]}
+1795942961.031132 granite4: sched {"ev":"pf","t_us":1795942961031047,"id":32}
+1795942961.189115 granite4: sched {"ev":"dec","t_us":1795942961189042,"ids":[31]}
+1795942961.189137 granite4: sched {"ev":"pf","t_us":1795942961189050,"id":32}
+1795942961.366280 granite4: sched {"ev":"dec","t_us":1795942961366200,"ids":[31]}
+1795942961.366307 granite4: sched {"ev":"pf","t_us":1795942961366209,"id":32}
+1795942961.529825 granite4: sched {"ev":"dec","t_us":1795942961529695,"ids":[31]}
+1795942961.529858 granite4: sched {"ev":"pf","t_us":1795942961529716,"id":32}
+1795942961.696431 granite4: sched {"ev":"dec","t_us":1795942961696291,"ids":[31]}
+1795942961.696464 granite4: sched {"ev":"pf","t_us":1795942961696306,"id":32}
+1795942961.865563 granite4: sched {"ev":"dec","t_us":1795942961865487,"ids":[31]}
+1795942961.865585 granite4: sched {"ev":"pf","t_us":1795942961865496,"id":32}
+1795942962.054594 granite4: sched {"ev":"dec","t_us":1795942962054518,"ids":[31]}
+1795942962.054620 granite4: sched {"ev":"pf","t_us":1795942962054525,"id":32}
+1795942962.229127 granite4: sched {"ev":"dec","t_us":1795942962229055,"ids":[31]}
+1795942962.229151 granite4: sched {"ev":"pf","t_us":1795942962229064,"id":32}
+1795942962.406440 granite4: sched {"ev":"dec","t_us":1795942962406363,"ids":[31]}
+1795942962.406465 granite4: sched {"ev":"pf","t_us":1795942962406371,"id":32}
+1795942962.586330 granite4: sched {"ev":"dec","t_us":1795942962586254,"ids":[31]}
+1795942962.586355 granite4: sched {"ev":"pf","t_us":1795942962586262,"id":32}
+1795942962.787323 granite4: sched {"ev":"dec","t_us":1795942962787171,"ids":[31]}
+1795942962.787348 granite4: sched {"ev":"pf","t_us":1795942962787179,"id":32}
+1795942962.972557 granite4: sched {"ev":"dec","t_us":1795942962972414,"ids":[31]}
+1795942962.972583 granite4: sched {"ev":"pf","t_us":1795942962972421,"id":32}
+1795942963.160413 granite4: sched {"ev":"dec","t_us":1795942963160339,"ids":[31]}
+1795942963.160435 granite4: sched {"ev":"pf","t_us":1795942963160349,"id":32}
+1795942963.351526 granite4: sched {"ev":"dec","t_us":1795942963351381,"ids":[31]}
+1795942963.351551 granite4: sched {"ev":"pf","t_us":1795942963351387,"id":32}
+1795942963.544898 granite4: sched {"ev":"dec","t_us":1795942963544818,"ids":[31]}
+1795942963.544924 granite4: sched {"ev":"pf","t_us":1795942963544822,"id":32}
+1795942963.741087 granite4: sched {"ev":"dec","t_us":1795942963741013,"ids":[31]}
+1795942963.741114 granite4: sched {"ev":"pf","t_us":1795942963741017,"id":32}
+1795942963.940063 granite4: sched {"ev":"dec","t_us":1795942963939980,"ids":[31]}
+1795942963.940091 granite4: sched {"ev":"pf","t_us":1795942963939989,"id":32}
+1795942964.141841 granite4: sched {"ev":"dec","t_us":1795942964141749,"ids":[31]}
+1795942964.141868 granite4: sched {"ev":"pf","t_us":1795942964141755,"id":32}
+1795942964.362296 granite4: sched {"ev":"pfdone","t_us":1795942964362156,"id":32}
+1795942964.387534 granite4: sched {"ev":"dec","t_us":1795942964387392,"ids":[31,32]}
+1795942964.390162 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.415354 granite4: sched {"ev":"dec","t_us":1795942964415320,"ids":[31,32]}
+1795942964.416649 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.441831 granite4: sched {"ev":"dec","t_us":1795942964441793,"ids":[31,32]}
+1795942964.443118 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.468463 granite4: sched {"ev":"dec","t_us":1795942964468419,"ids":[31,32]}
+1795942964.469808 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.495134 G4_EAGLE batch probe (2 sessions, cached plain): eagle 129.0 tok/s, plain 95.4 tok/s -> eagle
+1795942964.495151 granite4: sched {"ev":"dec","t_us":1795942964495089,"ids":[31,32]}
+1795942964.496723 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.522064 granite4: sched {"ev":"dec","t_us":1795942964522017,"ids":[31,32]}
+1795942964.523409 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.548634 granite4: sched {"ev":"dec","t_us":1795942964548593,"ids":[31,32]}
+1795942964.550099 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.575437 granite4: sched {"ev":"dec","t_us":1795942964575383,"ids":[31,32]}
+1795942964.576833 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.602229 granite4: sched {"ev":"dec","t_us":1795942964602201,"ids":[31,32]}
+1795942964.603529 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.628996 granite4: sched {"ev":"dec","t_us":1795942964628963,"ids":[31,32]}
+1795942964.630303 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.655764 granite4: sched {"ev":"dec","t_us":1795942964655708,"ids":[31,32]}
+1795942964.657124 G4_SERVE defer: need=32886 free_pages=250 active=2
+1795942964.682400 granite4: req {"id":31,"session":1,"prompt_tokens":16384,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":16384,"draft_tokens_recomputed":16384,"tokenize_ms":null,"queue_ms":4554.541,"target_prefill_ms":4401.429,"eagle_catchup_ms":135.143,"decode_ms":5814.002,"evicted_pages":0,"generated_tokens":96,"prompt_tps":3611.537,"eagle_rounds":44,"eagle_proposed":469,"eagle_accepted":44,"eagle_committed":88}
+1795942964.682435 granite4: sched {"ev":"dec","t_us":1795942964682418,"ids":[31,32]}
+1795942964.684539 G4_SERVE id=40 session=0 resume=0 prompt=32768 wm=16479 free_pages=250 active=1
+1795942964.684821 granite4: sched {"ev":"pf","t_us":1795942964684812,"id":40}
+1795942964.804065 granite4: sched {"ev":"dec","t_us":1795942964803992,"ids":[32]}
+1795942964.804088 granite4: sched {"ev":"pf","t_us":1795942964804001,"id":40}
+1795942964.927037 granite4: sched {"ev":"dec","t_us":1795942964926962,"ids":[32]}
+1795942964.927057 granite4: sched {"ev":"pf","t_us":1795942964926974,"id":40}
+1795942965.052433 granite4: sched {"ev":"dec","t_us":1795942965052348,"ids":[32]}
+1795942965.052456 granite4: sched {"ev":"pf","t_us":1795942965052356,"id":40}
+1795942965.193638 granite4: sched {"ev":"dec","t_us":1795942965193564,"ids":[32]}
+1795942965.193661 granite4: sched {"ev":"pf","t_us":1795942965193572,"id":40}
+1795942965.324608 G4_EAGLE probe (cached plain): 1.50 accepted/round, eagle 98.4 tok/s, plain 56.4 tok/s -> eagle
+1795942965.324633 granite4: sched {"ev":"dec","t_us":1795942965324534,"ids":[32]}
+1795942965.324636 granite4: sched {"ev":"pf","t_us":1795942965324536,"id":40}
+1795942965.458097 granite4: sched {"ev":"dec","t_us":1795942965458020,"ids":[32]}
+1795942965.458122 granite4: sched {"ev":"pf","t_us":1795942965458025,"id":40}
+1795942965.594261 granite4: sched {"ev":"dec","t_us":1795942965594190,"ids":[32]}
+1795942965.594285 granite4: sched {"ev":"pf","t_us":1795942965594196,"id":40}
+1795942965.747196 granite4: sched {"ev":"dec","t_us":1795942965747121,"ids":[32]}
+1795942965.747218 granite4: sched {"ev":"pf","t_us":1795942965747133,"id":40}
+1795942965.889066 granite4: sched {"ev":"dec","t_us":1795942965888985,"ids":[32]}
+1795942965.889090 granite4: sched {"ev":"pf","t_us":1795942965888997,"id":40}
+1795942966.033804 granite4: sched {"ev":"dec","t_us":1795942966033733,"ids":[32]}
+1795942966.033828 granite4: sched {"ev":"pf","t_us":1795942966033742,"id":40}
+1795942966.181228 granite4: sched {"ev":"dec","t_us":1795942966181131,"ids":[32]}
+1795942966.181252 granite4: sched {"ev":"pf","t_us":1795942966181141,"id":40}
+1795942966.346577 granite4: sched {"ev":"dec","t_us":1795942966346507,"ids":[32]}
+1795942966.346601 granite4: sched {"ev":"pf","t_us":1795942966346514,"id":40}
+1795942966.499413 granite4: sched {"ev":"dec","t_us":1795942966499343,"ids":[32]}
+1795942966.499436 granite4: sched {"ev":"pf","t_us":1795942966499351,"id":40}
+1795942966.654751 granite4: sched {"ev":"dec","t_us":1795942966654675,"ids":[32]}
+1795942966.654769 granite4: sched {"ev":"pf","t_us":1795942966654685,"id":40}
+1795942966.812790 granite4: sched {"ev":"dec","t_us":1795942966812715,"ids":[32]}
+1795942966.812811 granite4: sched {"ev":"pf","t_us":1795942966812727,"id":40}
+1795942966.989990 granite4: sched {"ev":"dec","t_us":1795942966989897,"ids":[32]}
+1795942966.990015 granite4: sched {"ev":"pf","t_us":1795942966989907,"id":40}
+1795942967.153824 granite4: sched {"ev":"dec","t_us":1795942967153742,"ids":[32]}
+1795942967.153850 granite4: sched {"ev":"pf","t_us":1795942967153751,"id":40}
+1795942967.320340 granite4: sched {"ev":"dec","t_us":1795942967320266,"ids":[32]}
+1795942967.320364 granite4: sched {"ev":"pf","t_us":1795942967320275,"id":40}
+1795942967.489572 granite4: sched {"ev":"dec","t_us":1795942967489493,"ids":[32]}
+1795942967.489598 granite4: sched {"ev":"pf","t_us":1795942967489502,"id":40}
+1795942967.679049 granite4: sched {"ev":"dec","t_us":1795942967678974,"ids":[32]}
+1795942967.679073 granite4: sched {"ev":"pf","t_us":1795942967678983,"id":40}
+1795942967.854062 granite4: sched {"ev":"dec","t_us":1795942967853984,"ids":[32]}
+1795942967.854084 granite4: sched {"ev":"pf","t_us":1795942967853994,"id":40}
+1795942968.031806 granite4: sched {"ev":"dec","t_us":1795942968031731,"ids":[32]}
+1795942968.031829 granite4: sched {"ev":"pf","t_us":1795942968031739,"id":40}
+1795942968.211857 granite4: sched {"ev":"dec","t_us":1795942968211788,"ids":[32]}
+1795942968.211879 granite4: sched {"ev":"pf","t_us":1795942968211797,"id":40}
+1795942968.413023 granite4: sched {"ev":"dec","t_us":1795942968412950,"ids":[32]}
+1795942968.413045 granite4: sched {"ev":"pf","t_us":1795942968412960,"id":40}
+1795942968.598459 granite4: sched {"ev":"dec","t_us":1795942968598388,"ids":[32]}
+1795942968.598483 granite4: sched {"ev":"pf","t_us":1795942968598398,"id":40}
+1795942968.786346 granite4: sched {"ev":"dec","t_us":1795942968786276,"ids":[32]}
+1795942968.786370 granite4: sched {"ev":"pf","t_us":1795942968786284,"id":40}
+1795942968.977409 granite4: sched {"ev":"dec","t_us":1795942968977337,"ids":[32]}
+1795942968.977432 granite4: sched {"ev":"pf","t_us":1795942968977346,"id":40}
+1795942969.190382 granite4: sched {"ev":"dec","t_us":1795942969190319,"ids":[32]}
+1795942969.190401 granite4: sched {"ev":"pf","t_us":1795942969190327,"id":40}
+1795942969.386803 granite4: sched {"ev":"dec","t_us":1795942969386612,"ids":[32]}
+1795942969.386851 granite4: sched {"ev":"pf","t_us":1795942969386623,"id":40}
+1795942969.585841 granite4: sched {"ev":"dec","t_us":1795942969585742,"ids":[32]}
+1795942969.585865 granite4: sched {"ev":"pf","t_us":1795942969585752,"id":40}
+1795942969.787481 granite4: sched {"ev":"dec","t_us":1795942969787334,"ids":[32]}
+1795942969.787503 granite4: sched {"ev":"pf","t_us":1795942969787342,"id":40}
+1795942970.012505 granite4: sched {"ev":"dec","t_us":1795942970012424,"ids":[32]}
+1795942970.012524 granite4: sched {"ev":"pf","t_us":1795942970012437,"id":40}
+1795942970.219561 granite4: sched {"ev":"dec","t_us":1795942970219490,"ids":[32]}
+1795942970.219584 granite4: sched {"ev":"pf","t_us":1795942970219498,"id":40}
+1795942970.429430 granite4: sched {"ev":"dec","t_us":1795942970429235,"ids":[32]}
+1795942970.429455 granite4: sched {"ev":"pf","t_us":1795942970429241,"id":40}
+1795942970.641932 granite4: sched {"ev":"dec","t_us":1795942970641856,"ids":[32]}
+1795942970.641968 granite4: sched {"ev":"pf","t_us":1795942970641866,"id":40}
+1795942970.879007 granite4: sched {"ev":"dec","t_us":1795942970878922,"ids":[32]}
+1795942970.879028 granite4: sched {"ev":"pf","t_us":1795942970878930,"id":40}
+1795942971.097026 granite4: sched {"ev":"dec","t_us":1795942971096952,"ids":[32]}
+1795942971.097049 granite4: sched {"ev":"pf","t_us":1795942971096959,"id":40}
+1795942971.317652 granite4: sched {"ev":"dec","t_us":1795942971317578,"ids":[32]}
+1795942971.317675 granite4: sched {"ev":"pf","t_us":1795942971317585,"id":40}
+1795942971.534594 granite4: req {"id":32,"session":2,"prompt_tokens":16384,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":16384,"draft_tokens_recomputed":16384,"tokenize_ms":null,"queue_ms":10039.646,"target_prefill_ms":4400.448,"eagle_catchup_ms":135.061,"decode_ms":7172.344,"evicted_pages":0,"generated_tokens":96,"prompt_tps":3612.384,"eagle_rounds":51,"eagle_proposed":578,"eagle_accepted":44,"eagle_committed":95}
+1795942971.534628 granite4: sched {"ev":"dec","t_us":1795942971534565,"ids":[32]}
+1795942971.534631 granite4: sched {"ev":"pf","t_us":1795942971534569,"id":40}
+1795942971.758309 granite4: sched {"ev":"pf","t_us":1795942971758234,"id":40}
+1795942971.962146 granite4: sched {"ev":"pf","t_us":1795942971962068,"id":40}
+1795942972.168715 granite4: sched {"ev":"pf","t_us":1795942972168635,"id":40}
+1795942972.378075 granite4: sched {"ev":"pf","t_us":1795942972378000,"id":40}
+1795942972.614078 granite4: sched {"ev":"pf","t_us":1795942972614004,"id":40}
+1795942972.829014 granite4: sched {"ev":"pf","t_us":1795942972828931,"id":40}
+1795942973.046749 granite4: sched {"ev":"pf","t_us":1795942973046668,"id":40}
+1795942973.267235 granite4: sched {"ev":"pf","t_us":1795942973267152,"id":40}
+1795942973.515338 granite4: sched {"ev":"pf","t_us":1795942973515266,"id":40}
+1795942973.741285 granite4: sched {"ev":"pf","t_us":1795942973741212,"id":40}
+1795942973.970088 granite4: sched {"ev":"pf","t_us":1795942973970015,"id":40}
+1795942974.201466 granite4: sched {"ev":"pf","t_us":1795942974201388,"id":40}
+1795942974.461669 granite4: sched {"ev":"pf","t_us":1795942974461591,"id":40}
+1795942974.698543 granite4: sched {"ev":"pf","t_us":1795942974698469,"id":40}
+1795942974.938347 granite4: sched {"ev":"pf","t_us":1795942974938278,"id":40}
+1795942975.180718 granite4: sched {"ev":"pf","t_us":1795942975180632,"id":40}
+1795942975.452901 granite4: sched {"ev":"pf","t_us":1795942975452832,"id":40}
+1795942975.700681 granite4: sched {"ev":"pf","t_us":1795942975700603,"id":40}
+1795942975.951190 granite4: sched {"ev":"pf","t_us":1795942975951122,"id":40}
+1795942976.204563 granite4: sched {"ev":"pf","t_us":1795942976204374,"id":40}
+1795942976.460345 granite4: sched {"ev":"pf","t_us":1795942976460269,"id":40}
+1795942976.719053 granite4: sched {"ev":"pf","t_us":1795942976718982,"id":40}
+1795942976.980514 granite4: sched {"ev":"pf","t_us":1795942976980440,"id":40}
+1795942977.244550 granite4: sched {"ev":"pf","t_us":1795942977244479,"id":40}
+1795942977.569597 granite4: sched {"ev":"pfdone","t_us":1795942977569526,"id":40}
+1795942977.600194 granite4: sched {"ev":"dec","t_us":1795942977600163,"ids":[40]}
+1795942977.608463 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942977.639698 granite4: sched {"ev":"dec","t_us":1795942977639651,"ids":[40]}
+1795942977.643561 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942977.674999 granite4: sched {"ev":"dec","t_us":1795942977674832,"ids":[40]}
+1795942977.678991 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942977.710259 granite4: sched {"ev":"dec","t_us":1795942977710110,"ids":[40]}
+1795942977.713959 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942977.911743 G4_EAGLE probe: 0.50 accepted/round, eagle 48.3 tok/s, plain 48.0 tok/s -> eagle
+1795942977.912412 granite4: sched {"ev":"dec","t_us":1795942977912399,"ids":[40]}
+1795942977.916435 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942977.968593 granite4: sched {"ev":"dec","t_us":1795942977968543,"ids":[40]}
+1795942977.972598 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.003886 granite4: sched {"ev":"dec","t_us":1795942978003841,"ids":[40]}
+1795942978.007882 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.039136 granite4: sched {"ev":"dec","t_us":1795942978039096,"ids":[40]}
+1795942978.042897 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.074149 granite4: sched {"ev":"dec","t_us":1795942978074106,"ids":[40]}
+1795942978.078071 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.109457 granite4: sched {"ev":"dec","t_us":1795942978109412,"ids":[40]}
+1795942978.113418 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.144855 granite4: sched {"ev":"dec","t_us":1795942978144822,"ids":[40]}
+1795942978.148674 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.180240 granite4: sched {"ev":"dec","t_us":1795942978180082,"ids":[40]}
+1795942978.184207 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.215465 granite4: sched {"ev":"dec","t_us":1795942978215352,"ids":[40]}
+1795942978.219314 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.250463 granite4: sched {"ev":"dec","t_us":1795942978250421,"ids":[40]}
+1795942978.254375 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.285880 granite4: sched {"ev":"dec","t_us":1795942978285811,"ids":[40]}
+1795942978.292415 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.323862 granite4: sched {"ev":"dec","t_us":1795942978323812,"ids":[40]}
+1795942978.327717 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.359002 granite4: sched {"ev":"dec","t_us":1795942978358960,"ids":[40]}
+1795942978.362867 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.394156 granite4: sched {"ev":"dec","t_us":1795942978394110,"ids":[40]}
+1795942978.397972 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.429222 granite4: sched {"ev":"dec","t_us":1795942978429173,"ids":[40]}
+1795942978.433118 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.464559 granite4: sched {"ev":"dec","t_us":1795942978464484,"ids":[40]}
+1795942978.468497 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.499952 granite4: sched {"ev":"dec","t_us":1795942978499881,"ids":[40]}
+1795942978.503825 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.535231 granite4: sched {"ev":"dec","t_us":1795942978535201,"ids":[40]}
+1795942978.538993 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.570242 granite4: sched {"ev":"dec","t_us":1795942978570200,"ids":[40]}
+1795942978.573928 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.605240 granite4: sched {"ev":"dec","t_us":1795942978605186,"ids":[40]}
+1795942978.609134 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.640401 granite4: sched {"ev":"dec","t_us":1795942978640350,"ids":[40]}
+1795942978.644424 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.675997 granite4: sched {"ev":"dec","t_us":1795942978675947,"ids":[40]}
+1795942978.680003 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.711405 granite4: sched {"ev":"dec","t_us":1795942978711363,"ids":[40]}
+1795942978.715167 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.746421 granite4: sched {"ev":"dec","t_us":1795942978746377,"ids":[40]}
+1795942978.750163 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.781234 granite4: sched {"ev":"dec","t_us":1795942978781195,"ids":[40]}
+1795942978.785071 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.816113 granite4: sched {"ev":"dec","t_us":1795942978816060,"ids":[40]}
+1795942978.820998 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.852084 granite4: sched {"ev":"dec","t_us":1795942978852025,"ids":[40]}
+1795942978.856225 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.887272 granite4: sched {"ev":"dec","t_us":1795942978887228,"ids":[40]}
+1795942978.891227 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.922253 granite4: sched {"ev":"dec","t_us":1795942978922221,"ids":[40]}
+1795942978.926336 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.957426 granite4: sched {"ev":"dec","t_us":1795942978957363,"ids":[40]}
+1795942978.961545 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942978.992564 granite4: sched {"ev":"dec","t_us":1795942978992516,"ids":[40]}
+1795942978.996521 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.027530 granite4: sched {"ev":"dec","t_us":1795942979027500,"ids":[40]}
+1795942979.031276 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.062440 granite4: sched {"ev":"dec","t_us":1795942979062395,"ids":[40]}
+1795942979.066348 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.097572 granite4: sched {"ev":"dec","t_us":1795942979097515,"ids":[40]}
+1795942979.101706 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.132875 granite4: sched {"ev":"dec","t_us":1795942979132853,"ids":[40]}
+1795942979.136960 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.167897 granite4: sched {"ev":"dec","t_us":1795942979167843,"ids":[40]}
+1795942979.171801 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.202847 granite4: sched {"ev":"dec","t_us":1795942979202790,"ids":[40]}
+1795942979.207210 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.238341 granite4: sched {"ev":"dec","t_us":1795942979238263,"ids":[40]}
+1795942979.242382 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.272519 granite4: sched {"ev":"dec","t_us":1795942979272456,"ids":[40]}
+1795942979.277283 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.305315 granite4: sched {"ev":"dec","t_us":1795942979305267,"ids":[40]}
+1795942979.310247 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.333382 granite4: sched {"ev":"dec","t_us":1795942979333310,"ids":[40]}
+1795942979.338346 G4_SERVE defer: need=65536 free_pages=252 active=1
+1795942979.360426 granite4: req {"id":40,"session":0,"prompt_tokens":32768,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":32768,"draft_tokens_recomputed":32768,"tokenize_ms":null,"queue_ms":15826.273,"target_prefill_ms":11570.567,"eagle_catchup_ms":338.915,"decode_ms":1790.840,"evicted_pages":0,"generated_tokens":96,"prompt_tps":2751.421,"eagle_rounds":46,"eagle_proposed":570,"eagle_accepted":41,"eagle_committed":87}
+1795942979.360502 granite4: sched {"ev":"dec","t_us":1795942979360457,"ids":[40]}
+1795942979.365454 G4_SERVE id=7 session=1 resume=0 prompt=69632 wm=0 free_pages=252 active=0
+1795942979.366609 G4_SERVE id=9000 session=1 resume=0 prompt=1024 wm=0 free_pages=252 active=0
+1795942979.366651 granite4: sched {"ev":"pf","t_us":1795942979366640,"id":9000}
+1795942979.461670 granite4: sched {"ev":"pf","t_us":1795942979461591,"id":9000}
+1795942979.567948 granite4: sched {"ev":"pfdone","t_us":1795942979567858,"id":9000}
+1795942979.587469 granite4: sched {"ev":"dec","t_us":1795942979587434,"ids":[9000]}
+1795942979.607202 granite4: sched {"ev":"dec","t_us":1795942979607183,"ids":[9000]}
+1795942979.626871 granite4: sched {"ev":"dec","t_us":1795942979626841,"ids":[9000]}
+1795942979.646538 granite4: sched {"ev":"dec","t_us":1795942979646520,"ids":[9000]}
+1795942979.791761 G4_EAGLE probe: 0.75 accepted/round, eagle 88.9 tok/s, plain 63.8 tok/s -> eagle
+1795942979.792404 granite4: sched {"ev":"dec","t_us":1795942979792393,"ids":[9000]}
+1795942979.827219 granite4: sched {"ev":"dec","t_us":1795942979827165,"ids":[9000]}
+1795942979.846821 granite4: sched {"ev":"dec","t_us":1795942979846805,"ids":[9000]}
+1795942979.866393 granite4: sched {"ev":"dec","t_us":1795942979866366,"ids":[9000]}
+1795942979.885978 granite4: sched {"ev":"dec","t_us":1795942979885941,"ids":[9000]}
+1795942979.905657 granite4: sched {"ev":"dec","t_us":1795942979905594,"ids":[9000]}
+1795942979.925312 granite4: sched {"ev":"dec","t_us":1795942979925244,"ids":[9000]}
+1795942979.944829 granite4: sched {"ev":"dec","t_us":1795942979944761,"ids":[9000]}
+1795942979.964482 granite4: sched {"ev":"dec","t_us":1795942979964404,"ids":[9000]}
+1795942979.984094 granite4: sched {"ev":"dec","t_us":1795942979984055,"ids":[9000]}
+1795942980.003689 granite4: sched {"ev":"dec","t_us":1795942980003621,"ids":[9000]}
+1795942980.023351 granite4: sched {"ev":"dec","t_us":1795942980023301,"ids":[9000]}
+1795942980.043120 granite4: sched {"ev":"dec","t_us":1795942980043023,"ids":[9000]}
+1795942980.062638 granite4: sched {"ev":"dec","t_us":1795942980062607,"ids":[9000]}
+1795942980.082237 granite4: sched {"ev":"dec","t_us":1795942980082198,"ids":[9000]}
+1795942980.101855 granite4: sched {"ev":"dec","t_us":1795942980101835,"ids":[9000]}
+1795942980.121422 granite4: sched {"ev":"dec","t_us":1795942980121397,"ids":[9000]}
+1795942980.141710 granite4: sched {"ev":"dec","t_us":1795942980141683,"ids":[9000]}
+1795942980.161351 granite4: sched {"ev":"dec","t_us":1795942980161341,"ids":[9000]}
+1795942980.181148 granite4: sched {"ev":"dec","t_us":1795942980181105,"ids":[9000]}
+1795942980.200868 granite4: sched {"ev":"dec","t_us":1795942980200848,"ids":[9000]}
+1795942980.220510 granite4: sched {"ev":"dec","t_us":1795942980220494,"ids":[9000]}
+1795942980.240265 granite4: sched {"ev":"dec","t_us":1795942980240252,"ids":[9000]}
+1795942980.259928 granite4: sched {"ev":"dec","t_us":1795942980259914,"ids":[9000]}
+1795942980.279732 granite4: sched {"ev":"dec","t_us":1795942980279698,"ids":[9000]}
+1795942980.299363 granite4: sched {"ev":"dec","t_us":1795942980299338,"ids":[9000]}
+1795942980.319008 granite4: sched {"ev":"dec","t_us":1795942980318982,"ids":[9000]}
+1795942980.338706 granite4: sched {"ev":"dec","t_us":1795942980338685,"ids":[9000]}
+1795942980.358559 granite4: sched {"ev":"dec","t_us":1795942980358545,"ids":[9000]}
+1795942980.378273 granite4: sched {"ev":"dec","t_us":1795942980378231,"ids":[9000]}
+1795942980.397897 granite4: sched {"ev":"dec","t_us":1795942980397866,"ids":[9000]}
+1795942980.417547 granite4: sched {"ev":"dec","t_us":1795942980417523,"ids":[9000]}
+1795942980.437217 granite4: sched {"ev":"dec","t_us":1795942980437201,"ids":[9000]}
+1795942980.457008 granite4: sched {"ev":"dec","t_us":1795942980456945,"ids":[9000]}
+1795942980.476729 granite4: sched {"ev":"dec","t_us":1795942980476692,"ids":[9000]}
+1795942980.496406 granite4: sched {"ev":"dec","t_us":1795942980496358,"ids":[9000]}
+1795942980.516004 granite4: sched {"ev":"dec","t_us":1795942980515983,"ids":[9000]}
+1795942980.535815 granite4: sched {"ev":"dec","t_us":1795942980535744,"ids":[9000]}
+1795942980.555577 granite4: sched {"ev":"dec","t_us":1795942980555520,"ids":[9000]}
+1795942980.575372 granite4: sched {"ev":"dec","t_us":1795942980575298,"ids":[9000]}
+1795942980.594920 granite4: sched {"ev":"dec","t_us":1795942980594871,"ids":[9000]}
+1795942980.614180 granite4: sched {"ev":"dec","t_us":1795942980614153,"ids":[9000]}
+1795942980.633527 granite4: sched {"ev":"dec","t_us":1795942980633510,"ids":[9000]}
+1795942980.652797 granite4: sched {"ev":"dec","t_us":1795942980652781,"ids":[9000]}
+1795942980.672210 granite4: sched {"ev":"dec","t_us":1795942980672181,"ids":[9000]}
+1795942980.691492 granite4: sched {"ev":"dec","t_us":1795942980691459,"ids":[9000]}
+1795942980.710825 granite4: sched {"ev":"dec","t_us":1795942980710773,"ids":[9000]}
+1795942980.730105 granite4: sched {"ev":"dec","t_us":1795942980730046,"ids":[9000]}
+1795942980.749473 granite4: sched {"ev":"dec","t_us":1795942980749431,"ids":[9000]}
+1795942980.768872 granite4: sched {"ev":"dec","t_us":1795942980768858,"ids":[9000]}
+1795942980.788211 granite4: sched {"ev":"dec","t_us":1795942980788174,"ids":[9000]}
+1795942980.807498 granite4: sched {"ev":"dec","t_us":1795942980807484,"ids":[9000]}
+1795942980.826824 granite4: sched {"ev":"dec","t_us":1795942980826778,"ids":[9000]}
+1795942980.846169 granite4: sched {"ev":"dec","t_us":1795942980846114,"ids":[9000]}
+1795942980.865457 granite4: sched {"ev":"dec","t_us":1795942980865422,"ids":[9000]}
+1795942980.884719 granite4: sched {"ev":"dec","t_us":1795942980884696,"ids":[9000]}
+1795942980.904000 granite4: sched {"ev":"dec","t_us":1795942980903978,"ids":[9000]}
+1795942980.923369 granite4: sched {"ev":"dec","t_us":1795942980923335,"ids":[9000]}
+1795942980.942730 granite4: sched {"ev":"dec","t_us":1795942980942667,"ids":[9000]}
+1795942980.962118 granite4: sched {"ev":"dec","t_us":1795942980962073,"ids":[9000]}
+1795942980.981377 granite4: sched {"ev":"dec","t_us":1795942980981359,"ids":[9000]}
+1795942981.000793 granite4: sched {"ev":"dec","t_us":1795942981000755,"ids":[9000]}
+1795942981.020070 granite4: sched {"ev":"dec","t_us":1795942981020057,"ids":[9000]}
+1795942981.039666 granite4: sched {"ev":"dec","t_us":1795942981039636,"ids":[9000]}
+1795942981.059432 granite4: sched {"ev":"dec","t_us":1795942981059141,"ids":[9000]}
+1795942981.078707 granite4: sched {"ev":"dec","t_us":1795942981078625,"ids":[9000]}
+1795942981.095770 granite4: req {"id":9000,"session":1,"prompt_tokens":1024,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":1024,"draft_tokens_recomputed":1024,"tokenize_ms":null,"queue_ms":0.134,"target_prefill_ms":194.453,"eagle_catchup_ms":6.713,"decode_ms":1527.833,"evicted_pages":0,"generated_tokens":200,"prompt_tps":5090.310,"eagle_rounds":71,"eagle_proposed":914,"eagle_accepted":120,"eagle_committed":191}
+1795942981.095815 granite4: sched {"ev":"dec","t_us":1795942981095745,"ids":[9000]}

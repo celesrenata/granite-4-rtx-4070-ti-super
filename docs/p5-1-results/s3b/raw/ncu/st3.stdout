@@ -1,0 +1,10 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 3666640 (/root/p5-1-stage/build-s3b-dev/engine/granite4-prefill-gemm-bench)
+==PROF== Profiling "gemm_fp8w_kernel": 0%....50%....100% - 40 passes
+==PROF== Profiling "gemm_fp8w_kernel": 0%....50%....100% - 40 passes
+==PROF== Profiling "gemm_fp8w_kernel": 0%....50%....100% - 40 passes
+==PROF== Profiling "gemm_fp8w_kernel": 0%....50%....100% - 40 passes
+{"kind":"config","tokens":512,"layers":1,"rounds":0,"sets":4,"gemm_flops":2.040109e+11,"H":4096,"I":12800,"arms":[{"name":"st3","chunk":512,"fuse":0,"bm":0,"stages":3}]}
+{"kind":"hash","arm":"st3","chunk":512,"fnv1a":"3d958229ba3ea11a"}
+==PROF== Disconnected from process 3666640
+==PROF== Report: /root/p5-1-stage/raw/s3b/ncu/st3.ncu-rep

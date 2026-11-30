@@ -1,0 +1,2 @@
+1795966190.651823 granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":1,"eagle":true,"reserve_mib":116,"card_total_mib":15995,"min_reserve_mib":0,"ms":506}
+1795966190.651844 granite4: serve ready: 1 session(s) x 147456 positions, KV pool 147456 positions (2304 pages), main KV 6.68 GiB, draft KV 0.15 GiB

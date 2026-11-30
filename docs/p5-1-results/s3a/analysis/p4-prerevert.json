@@ -1,0 +1,18 @@
+{
+ "schema": "p5-1.s3a.p4.v1",
+ "runs": 4,
+ "prompts": 2,
+ "tokens_per_prompt": {
+  "30": 96,
+  "40": 96
+ },
+ "compared_runs": [
+  "default/eagle",
+  "default/plain",
+  "stack/eagle",
+  "stack/plain"
+ ],
+ "differing_runs": [],
+ "driver_pass": true,
+ "all_equal": 1
+}

@@ -353,3 +353,65 @@ ssh root@10.1.1.12 "granite4-kernel-bench"    # JSON: measured read/copy GB/s + 
 criterion: measured, not assumed). Per the cross-phase rule, the numbers are
 not committed to this repo before P4; they are reproducible from the binary
 with the commands above.
+
+## P5.1 Stage 1: prepared, NOT applied (standard-reader memory contract)
+Status: written for review. Nothing here was applied to gremlin-1; /etc/nixos/flake.nix and `hosts/gremlin-1/granite4-rtx.nix` were only read. The user decides whether it ships. Evidence: `p5-1.md` (Stage 1), `p5-1-results/s1/`.
+Prerequisites that do not exist yet:
+1. The p5-1 flags (`G4_ATTN_SPLIT_TPS`, `G4_SELFCHECK_PREFILL`, `G4_MIN_RESERVE_MIB`, the strict forward under `G4_REQUIRE_PREFILL_SCRATCH`) exist only on branch p5-1 (commit 09e0ca9 and later). The production engine (`granite4-engine-cuda` from main) ignores them, so the unit settings below do nothing until the `granite4` flake input in `/etc/nixos/flake.nix` points at a commit that contains them. Moving that pin is a `nix flake lock` change in the host repo, made through the normal rebuild, not by editing the file in place on the box.
+2. Stage 1's open question about the API: with `G4_MIN_RESERVE_MIB` or `G4_REQUIRE_PREFILL_SCRATCH=1` refusing the engine, the API stays up, `/health` stays ok and every request returns 500 (`p5-1.md` section 4). Decide whether that is acceptable or whether `/health` or the unit must change first.
+Prepared diff for `hosts/gremlin-1/granite4-rtx.nix` (the module has no per-engine environment option, so the settings go in the systemd environment, which merges with the module's):
+```diff
+       kv5 = true;
+-      maxContext = 147456;     # positions per request: the checkpoint window (2026-11-10)
+-      sessions = 1;
+-      kvPoolTokens = 147456;   # < 3 x 131072: oversubscribed on purpose; ...
++      maxContext = 65536;      # P5.1 S1 reader profile; needs G4_ATTN_SPLIT_TPS below
++      sessions = 3;
++      kvPoolTokens = 139264;   # P5.1 S1 R6: largest pool with reserve >= 512 MiB under the worst workload (803-831 MiB)
+       eagle = { ... unchanged ... };
+     };
++    # P5.1 S1 (engine from a commit that has the flags). Engine units for G4_MIN_RESERVE_MIB are cudaMemGetInfo MiB.
++    systemd.services.granite4-rtx.environment = {
++      G4_ATTN_SPLIT_TPS = "9";               # outputs independent of max-context (65,536 vs 147,456: 0 of 60 differ)
++      G4_REQUIRE_PREFILL_SCRATCH = "1";      # refuse to start / refuse the per-position fallback
++      G4_SELFCHECK_PREFILL = "1";            # real 2,049-token prefill at startup on every session, reports the reserve
++      G4_MIN_RESERVE_MIB = "256";            # refuse below 256 MiB engine-unit reserve (about 527 MiB at the worst workload)
++    };
+```
+Staging check before any switch (GPU window, Granite stopped, staging dir only): `scripts/p5_1_s1_analyze.py` and the host scripts in `p5-1-results/s1/host-scripts/` reproduce the sweep; expect `selfcheck {"prefill_ok":true,...,"reserve_mib":528}` in the engine log and `ready` with `"sessions":3`.
+Behaviour changes the user will see: one conversation can hold at most 65,536 positions (today 147,456); three conversations can be resident (today one); a conversation that interleaves with others resumes in about 1.2 s instead of re-prefilling (P5.0, 3 sessions); a start that cannot meet the reserve fails visibly in the engine log instead of serving 52 s requests.
+Rollback (no hand edit of /etc/nixos/flake.nix): `ssh root@10.1.1.12 "nixos-rebuild switch --rollback"` returns to the previous generation (810 at the time of writing, whose unit has sessions 1, pool 147,456, max-context 147,456 and none of the new variables). If only the settings are to be undone, revert the diff above in the host repo and rebuild. `systemctl status granite4-rtx` and `curl localhost:2701/health` confirm the restore; remove any `granite-restore-guard` timer left from a measurement window.
+## P5.1 final recommended production shape: prepared, NOT applied
+Status: written for review, supersedes the Stage 1 diff above (it adds the Stage 3 flags). Nothing was applied to gremlin-1. `/etc/nixos/flake.nix` and `hosts/gremlin-1/granite4-rtx.nix` were not edited. Production activation needs the user's explicit approval. Evidence: `p5-1.md` (Final summary, Stages 1, 3a, 3b), `p5-1-results/`.
+Prerequisites:
+1. The engine must come from a Granite commit that contains the flags (Granite main after the P5.1 merge). The current `granite4` flake input predates them, and the unit settings below are ignored by the production engine until the input is moved. Moving the input is a `nix flake lock` change in the host repo through the normal rebuild, not an in-place edit on the box.
+2. Before switching, run one staging window (Granite stopped, staging dir only, `/root/p5-1-stage/`, `scripts/host_gpu_session.sh begin` and `end`): start the exact settings below on a staging port, expect `selfcheck {"prefill_ok":true,...}` and `ready` with `"sessions":3` in the engine log, run the Stage 1 worst workload, and check that the reserve is at least 512 MiB. The full stack (R6 plus the three Stage 3 flags) has not been measured under that workload; only each piece alone was.
+3. Decide the `/health` question from Stage 1 (an engine that refuses to start leaves the API up, healthy and returning 500).
+Prepared diff for `hosts/gremlin-1/granite4-rtx.nix`:
+```diff
+       kv5 = true;
+-      maxContext = 147456;
+-      sessions = 1;
+-      kvPoolTokens = 147456;
++      maxContext = 65536;      # needs G4_ATTN_SPLIT_TPS below (outputs equal to 147,456 on 60 of 60 prompts)
++      sessions = 3;
++      kvPoolTokens = 139264;   # R6: reserve 803-831 MiB under the worst workload
+       eagle = { ... unchanged ... };
+     };
++    systemd.services.granite4-rtx.environment = {
++      G4_ATTN_SPLIT_TPS = "9";
++      G4_REQUIRE_PREFILL_SCRATCH = "1";
++      G4_SELFCHECK_PREFILL = "1";
++      G4_MIN_RESERVE_MIB = "256";       # engine units (cudaMemGetInfo MiB)
++      G4_PREFILL_ATTN_VEC = "1";        # 3a, bit-identical, 5.08% shorter 32K prefill
++      G4_PREFILL_GEMM_BM = "128";       # 3b, bit-identical, 3.95% on top
++      G4_PREFILL_ALIAS = "1";           # 3b, bit-identical, +12 MiB reserve
++    };
+```
+Not in the diff on purpose: `G4_PREFILL_BUDGET` (chunked prefill failed bit-identity on resumed EAGLE turns), `G4_PREFILL_FP8` (quality non-inferiority not shown), `G4_PREFILL_CHUNK` (512 stays), any KV format change (bf16 and int8 do not fit at this pool).
+Behaviour the user will see: one conversation holds at most 65,536 positions (today 147,456); three conversations stay resident; an interleaved conversation resumes in about 1.2 s instead of a 9.2 s re-prefill; the cold 32K task is about 6.7% shorter; a start that cannot meet the reserve fails in the engine log instead of serving slow requests (the API stays up, see prerequisite 3). A second reader's cold 32K prefill still stalls the first reader's decode for about 11.6 s because chunked prefill is not enabled.
+To keep today's single-conversation shape and take only the speed flags, keep `maxContext = 147456`, `sessions = 1`, `kvPoolTokens = 147456` and set only the three `G4_PREFILL_*` flags. That shape has a reserve of 417 to 485 MiB, below the 512 MiB rule, and `G4_REQUIRE_PREFILL_SCRATCH` and the self-check should not be set with `G4_MIN_RESERVE_MIB=256` there (it refuses: reserve 116 in engine units).
+Rollback (no hand edit of `/etc/nixos/flake.nix`):
+1. `ssh root@10.1.1.12 "nixos-rebuild switch --rollback"` returns to the previous generation (810 at the time of writing: sessions 1, pool 147,456, max-context 147,456, none of the new variables).
+2. If only the settings are to be undone, revert the diff in the host repo and rebuild; to move the engine back, restore the previous `granite4` input in the lock file.
+3. Confirm: `ssh root@10.1.1.12 'systemctl is-active granite4-rtx; curl -s localhost:2701/health; systemctl list-timers'` shows active, `"status":"ok"` and no `granite-restore-guard` timer. Remove any such timer left from a measurement window.

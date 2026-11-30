@@ -1,0 +1,59 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+2026-11-29T18:46:59Z
+model-00001-of-00004.safetensors cache=baed4f3128d1f2e3 disk=baed4f3128d1f2e3 equal
+model-00002-of-00004.safetensors cache=69e7a59b810f4c02 disk=69e7a59b810f4c02 equal
+model-00003-of-00004.safetensors cache=c2c52fd2baa6ec50 disk=c2c52fd2baa6ec50 equal
+model-00004-of-00004.safetensors cache=0dfcc074193c1cb8 disk=0dfcc074193c1cb8 equal
+== bf16-r1 seed 20261201 18:47:23
+launch bf16-r1 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped bf16-r1; gpu apps: 
+== fp8-r1 seed 20261201 19:01:44
+launch fp8-r1 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped fp8-r1; gpu apps: 
+== fp8-r2 seed 20261202 19:16:40
+launch fp8-r2 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped fp8-r2; gpu apps: 
+== bf16-r2 seed 20261202 19:27:25
+launch bf16-r2 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped bf16-r2; gpu apps: 
+== bf16-r3 seed 20261203 19:41:22
+launch bf16-r3 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped bf16-r3; gpu apps: 
+== fp8-r3 seed 20261203 19:55:29
+launch fp8-r3 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+real50dev rc=0
+real50held rc=0
+stopped fp8-r3; gpu apps: 
+2026-11-29T20:10:09Z
+model-00001-of-00004.safetensors cache=baed4f3128d1f2e3 disk=baed4f3128d1f2e3 equal
+model-00002-of-00004.safetensors cache=69e7a59b810f4c02 disk=69e7a59b810f4c02 equal
+model-00003-of-00004.safetensors cache=c2c52fd2baa6ec50 disk=c2c52fd2baa6ec50 equal
+model-00004-of-00004.safetensors cache=0dfcc074193c1cb8 disk=0dfcc074193c1cb8 equal
+quality sequence finished 20:10:51
+end ok: granite4-rtx active, inference available
+end rc=0
+W8 done 20:12:07

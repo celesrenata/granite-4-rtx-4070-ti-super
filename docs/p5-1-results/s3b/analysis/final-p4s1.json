@@ -1,0 +1,39 @@
+{
+ "schema": "p5-1.s3a.p4s1.v1",
+ "compared": 8,
+ "equal": 8,
+ "detail": {
+  "default/eagle_vs_REF-E": {
+   "30": true,
+   "40": true
+  },
+  "default/eagle_vs_REF-P": {
+   "30": true,
+   "40": true
+  },
+  "default/plain_vs_REF-E": {
+   "30": true,
+   "40": true
+  },
+  "default/plain_vs_REF-P": {
+   "30": true,
+   "40": true
+  },
+  "stack/eagle_vs_REF-E": {
+   "30": true,
+   "40": true
+  },
+  "stack/eagle_vs_REF-P": {
+   "30": true,
+   "40": true
+  },
+  "stack/plain_vs_REF-E": {
+   "30": true,
+   "40": true
+  },
+  "stack/plain_vs_REF-P": {
+   "30": true,
+   "40": true
+  }
+ }
+}

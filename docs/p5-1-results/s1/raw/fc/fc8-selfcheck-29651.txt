@@ -1,0 +1,5 @@
+env: G4_DRAFT_KV=4 G4_KV8=5 G4_MEM_LOG=1 G4_ATTN_SPLIT_TPS=9 G4_REQUIRE_PREFILL_SCRATCH=1 G4_SELFCHECK_PREFILL=1 G4_SELFCHECK_TOKENS=29651
+args: serve --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --gpu 1 --max-context 65536 --sessions 3 --kv-pool-tokens 139264 --eagle /opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors --eagle-k 4
+bin: /root/p5-1-stage/build-s1/engine/granite4-infer
+exit_code: 0
+wall_s: 42

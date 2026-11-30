@@ -1,0 +1,1 @@
+verify_gemv: PASS (4 tokens x 9 rows x 256 K)

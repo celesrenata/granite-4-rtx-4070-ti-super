@@ -1,0 +1,7 @@
+1795970724.120456 granite4: serve ready: 1 session(s) x 147456 positions, KV pool 147456 positions (2304 pages), main KV 6.68 GiB, draft KV 0.15 GiB
+1795970724.338284 granite4: sched {"ev":"dec","t_us":1795970724338219,"ids":[1]}
+1795970724.358097 granite4: sched {"ev":"dec","t_us":1795970724358085,"ids":[1]}
+1795970724.377825 granite4: sched {"ev":"dec","t_us":1795970724377792,"ids":[1]}
+1795970724.397646 granite4: sched {"ev":"dec","t_us":1795970724397522,"ids":[1]}
+1795970724.511412 granite4: req {"id":1,"session":0,"prompt_tokens":1024,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":1024,"draft_tokens_recomputed":1024,"tokenize_ms":null,"queue_ms":0.270,"target_prefill_ms":189.856,"eagle_catchup_ms":6.687,"decode_ms":193.027,"evicted_pages":0,"generated_tokens":16,"prompt_tps":5210.054,"eagle_rounds":5,"eagle_proposed":65,"eagle_accepted":4,"eagle_committed":9}
+1795970724.511449 granite4: sched {"ev":"dec","t_us":1795970724511383,"ids":[1]}

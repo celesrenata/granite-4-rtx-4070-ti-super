@@ -1,0 +1,379 @@
+##### 10:28:58 P0-p1 (matrix4, idle=1)
+launch P0-p1 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  idle4 rep0 cold A: 200 11.83s pt=32004 ct=2
+  idle4 rep0 cold B: 200 11.85s pt=32004 ct=2
+  idle4 rep0 cold C: 200 11.85s pt=32004 ct=2
+  idle4 rep0 cold D: 200 11.87s pt=32004 ct=2
+  idle4 rep0 resume A: 200 12.73s pt=32008 ct=64
+  idle4 rep0 resume B: 200 12.79s pt=32008 ct=64
+  idle4 rep0 resume C: 200 12.71s pt=32008 ct=64
+  idle4 rep0 resume D: 200 12.71s pt=32008 ct=64
+  idle4 rep1 cold A: 200 11.86s pt=32004 ct=2
+  idle4 rep1 cold B: 200 11.88s pt=32004 ct=2
+  idle4 rep1 cold C: 200 11.89s pt=32004 ct=2
+  idle4 rep1 cold D: 200 11.89s pt=32004 ct=2
+  idle4 rep1 resume A: 200 12.63s pt=32008 ct=64
+  idle4 rep1 resume B: 200 12.85s pt=32008 ct=64
+  idle4 rep1 resume C: 200 12.77s pt=32008 ct=64
+  idle4 rep1 resume D: 200 12.76s pt=32008 ct=64
+  idle4 rep2 cold A: 200 11.88s pt=32004 ct=2
+  idle4 rep2 cold B: 200 11.87s pt=32004 ct=2
+  idle4 rep2 cold C: 200 11.88s pt=32004 ct=2
+  idle4 rep2 cold D: 200 11.89s pt=32004 ct=2
+  idle4 rep2 resume A: 200 12.71s pt=32008 ct=64
+  idle4 rep2 resume B: 200 12.59s pt=32008 ct=64
+  idle4 rep2 resume C: 200 12.69s pt=32008 ct=64
+  idle4 rep2 resume D: 200 12.68s pt=32008 ct=64
+  mx p1 k-1 n4 sync r1 doc_17k: 200 7.53s pt=17506 ct=128
+  mx p1 k-1 n4 sync r3 doc_25k_cached: 200 18.09s pt=24910 ct=128
+  mx p1 k-1 n4 sync r0 doc_25k_cached: 200 28.65s pt=24910 ct=128
+  mx p1 k-1 n4 sync r2 doc_32k: 200 42.20s pt=32012 ct=128
+  mx p1 k0 n4 sync r0 doc_17k: 200 6.76s pt=17505 ct=128
+  mx p1 k0 n4 sync r3 doc_17k: 200 14.02s pt=17505 ct=128
+  mx p1 k0 n4 sync r2 doc_25k_cached: 200 24.56s pt=24909 ct=128
+  mx p1 k0 n4 sync r1 doc_32k: 200 37.84s pt=32011 ct=128
+  mx p1 k1 n4 sync r2 doc_17k: 200 6.98s pt=17505 ct=128
+  mx p1 k1 n4 sync r1 doc_25k_cached: 200 16.90s pt=24909 ct=128
+  mx p1 k1 n4 sync r3 doc_32k: 200 30.63s pt=32011 ct=128
+  mx p1 k1 n4 sync r0 doc_32k: 200 44.85s pt=32011 ct=128
+  mx p1 k2 n4 sync r1 doc_17k: 200 6.90s pt=17505 ct=128
+  mx p1 k2 n4 sync r3 doc_25k_cached: 200 16.84s pt=24909 ct=128
+  mx p1 k2 n4 sync r0 doc_25k_cached: 200 26.81s pt=24909 ct=128
+  mx p1 k2 n4 sync r2 doc_32k: 200 40.63s pt=32011 ct=128
+  mx p1 k-1 n4 stag r0 doc_25k_cached: 200 10.70s pt=24910 ct=128
+  mx p1 k-1 n4 stag r1 doc_17k: 200 14.95s pt=17506 ct=128
+  mx p1 k-1 n4 stag r2 doc_32k: 200 25.41s pt=32012 ct=128
+  mx p1 k-1 n4 stag r3 doc_25k_cached: 200 32.30s pt=24910 ct=128
+  mx p1 k0 n4 stag r0 doc_17k: 200 6.80s pt=17505 ct=128
+  mx p1 k0 n4 stag r1 doc_32k: 200 17.40s pt=32011 ct=128
+  mx p1 k0 n4 stag r2 doc_25k_cached: 200 24.52s pt=24909 ct=128
+  mx p1 k0 n4 stag r3 doc_17k: 200 28.15s pt=17505 ct=128
+  mx p1 k1 n4 stag r0 doc_32k: 200 13.61s pt=32011 ct=128
+  mx p1 k1 n4 stag r1 doc_25k_cached: 200 20.35s pt=24909 ct=128
+  mx p1 k1 n4 stag r2 doc_17k: 200 23.92s pt=17505 ct=128
+  mx p1 k1 n4 stag r3 doc_32k: 200 34.40s pt=32011 ct=128
+  mx p1 k2 n4 stag r0 doc_25k_cached: 200 10.68s pt=24909 ct=128
+  mx p1 k2 n4 stag r1 doc_17k: 200 14.35s pt=17505 ct=128
+  mx p1 k2 n4 stag r2 doc_32k: 200 25.27s pt=32011 ct=128
+  mx p1 k2 n4 stag r3 doc_25k_cached: 200 32.84s pt=24909 ct=128
+stopped P0-p1; gpu apps: 
+##### 10:39:41 S3b-p1 (matrix34, idle=1)
+launch S3b-p1 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  idle4 rep0 cold A: 200 11.84s pt=32005 ct=2
+  idle4 rep0 cold B: 200 11.87s pt=32005 ct=2
+  idle4 rep0 cold C: 200 11.87s pt=32005 ct=2
+  idle4 rep0 cold D: 200 11.86s pt=32005 ct=2
+  idle4 rep0 resume A: 200 12.84s pt=32009 ct=64
+  idle4 rep0 resume B: 200 12.75s pt=32009 ct=64
+  idle4 rep0 resume C: 200 12.87s pt=32009 ct=64
+  idle4 rep0 resume D: 200 12.67s pt=32009 ct=64
+  idle4 rep1 cold A: 200 11.88s pt=32005 ct=2
+  idle4 rep1 cold B: 200 11.88s pt=32005 ct=2
+  idle4 rep1 cold C: 200 11.87s pt=32005 ct=2
+  idle4 rep1 cold D: 200 11.88s pt=32005 ct=2
+  idle4 rep1 resume A: 200 12.69s pt=32009 ct=64
+  idle4 rep1 resume B: 200 12.76s pt=32009 ct=64
+  idle4 rep1 resume C: 200 12.74s pt=32009 ct=64
+  idle4 rep1 resume D: 200 12.80s pt=32009 ct=64
+  idle4 rep2 cold A: 200 11.88s pt=32005 ct=2
+  idle4 rep2 cold B: 200 11.87s pt=32005 ct=2
+  idle4 rep2 cold C: 200 11.88s pt=32005 ct=2
+  idle4 rep2 cold D: 200 11.89s pt=32005 ct=2
+  idle4 rep2 resume A: 200 12.64s pt=32009 ct=64
+  idle4 rep2 resume B: 200 12.69s pt=32009 ct=64
+  idle4 rep2 resume C: 200 12.76s pt=32009 ct=64
+  idle4 rep2 resume D: 200 12.71s pt=32009 ct=64
+  mx p1 k-1 n3 sync r2 doc_32k: 200 27.57s pt=32012 ct=128
+  mx p1 k-1 n3 sync r1 doc_17k: 200 27.60s pt=17506 ct=128
+  mx p1 k-1 n3 sync r0 doc_25k_cached: 200 27.73s pt=24910 ct=128
+  mx p1 k0 n3 sync r1 doc_32k: 200 27.12s pt=32011 ct=128
+  mx p1 k0 n3 sync r0 doc_17k: 200 27.21s pt=17505 ct=128
+  mx p1 k0 n3 sync r2 doc_25k_cached: 200 27.21s pt=24909 ct=128
+  mx p1 k1 n3 sync r2 doc_17k: 200 27.26s pt=17505 ct=128
+  mx p1 k1 n3 sync r0 doc_32k: 200 27.29s pt=32011 ct=128
+  mx p1 k1 n3 sync r1 doc_25k_cached: 200 27.37s pt=24909 ct=128
+  mx p1 k2 n3 sync r1 doc_17k: 200 28.43s pt=17505 ct=128
+  mx p1 k2 n3 sync r2 doc_32k: 200 28.45s pt=32011 ct=128
+  mx p1 k2 n3 sync r0 doc_25k_cached: 200 28.47s pt=24909 ct=128
+  mx p1 k-1 n3 stag r2 doc_32k: 200 21.09s pt=32012 ct=128
+  mx p1 k-1 n3 stag r0 doc_25k_cached: 200 27.34s pt=24910 ct=128
+  mx p1 k-1 n3 stag r1 doc_17k: 200 24.40s pt=17506 ct=128
+  mx p1 k0 n3 stag r1 doc_32k: 200 24.13s pt=32011 ct=128
+  mx p1 k0 n3 stag r2 doc_25k_cached: 200 21.19s pt=24909 ct=128
+  mx p1 k0 n3 stag r0 doc_17k: 200 27.23s pt=17505 ct=128
+  mx p1 k1 n3 stag r0 doc_32k: 200 27.39s pt=32011 ct=128
+  mx p1 k1 n3 stag r2 doc_17k: 200 21.41s pt=17505 ct=128
+  mx p1 k1 n3 stag r1 doc_25k_cached: 200 24.43s pt=24909 ct=128
+  mx p1 k2 n3 stag r0 doc_25k_cached: 200 27.24s pt=24909 ct=128
+  mx p1 k2 n3 stag r2 doc_32k: 200 21.35s pt=32011 ct=128
+  mx p1 k2 n3 stag r1 doc_17k: 200 24.37s pt=17505 ct=128
+  mx p1 k-1 n4 sync r1 doc_17k: 200 24.91s pt=17506 ct=128
+  mx p1 k-1 n4 sync r3 doc_25k_cached: 200 36.60s pt=24910 ct=128
+  mx p1 k-1 n4 sync r0 doc_25k_cached: 200 36.60s pt=24910 ct=128
+  mx p1 k-1 n4 sync r2 doc_32k: 200 38.51s pt=32012 ct=128
+  mx p1 k0 n4 sync r0 doc_17k: 200 20.34s pt=17505 ct=128
+  mx p1 k0 n4 sync r2 doc_25k_cached: 200 32.30s pt=24909 ct=128
+  mx p1 k0 n4 sync r3 doc_17k: 200 32.39s pt=17505 ct=128
+  mx p1 k0 n4 sync r1 doc_32k: 200 33.68s pt=32011 ct=128
+  mx p1 k1 n4 sync r0 doc_32k: 200 27.30s pt=32011 ct=128
+  mx p1 k1 n4 sync r1 doc_25k_cached: 200 39.04s pt=24909 ct=128
+  mx p1 k1 n4 sync r2 doc_17k: 200 39.15s pt=17505 ct=128
+  mx p1 k1 n4 sync r3 doc_32k: 200 41.09s pt=32011 ct=128
+  mx p1 k2 n4 sync r1 doc_17k: 200 23.73s pt=17505 ct=128
+  mx p1 k2 n4 sync r0 doc_25k_cached: 200 35.47s pt=24909 ct=128
+  mx p1 k2 n4 sync r3 doc_25k_cached: 200 35.50s pt=24909 ct=128
+  mx p1 k2 n4 sync r2 doc_32k: 200 37.57s pt=32011 ct=128
+  mx p1 k-1 n4 stag r1 doc_17k: 200 24.31s pt=17506 ct=128
+  mx p1 k-1 n4 stag r2 doc_32k: 200 29.45s pt=32012 ct=128
+  mx p1 k-1 n4 stag r0 doc_25k_cached: 200 35.51s pt=24910 ct=128
+  mx p1 k-1 n4 stag r3 doc_25k_cached: 200 28.31s pt=24910 ct=128
+  mx p1 k0 n4 stag r1 doc_32k: 200 24.28s pt=32011 ct=128
+  mx p1 k0 n4 stag r0 doc_17k: 200 32.32s pt=17505 ct=128
+  mx p1 k0 n4 stag r2 doc_25k_cached: 200 26.43s pt=24909 ct=128
+  mx p1 k0 n4 stag r3 doc_17k: 200 24.99s pt=17505 ct=128
+  mx p1 k1 n4 stag r0 doc_32k: 200 27.18s pt=32011 ct=128
+  mx p1 k1 n4 stag r1 doc_25k_cached: 200 36.02s pt=24909 ct=128
+  mx p1 k1 n4 stag r2 doc_17k: 200 33.08s pt=17505 ct=128
+  mx p1 k1 n4 stag r3 doc_32k: 200 31.71s pt=32011 ct=128
+  mx p1 k2 n4 stag r0 doc_25k_cached: 200 27.25s pt=24909 ct=128
+  mx p1 k2 n4 stag r1 doc_17k: 200 32.48s pt=17505 ct=128
+  mx p1 k2 n4 stag r2 doc_32k: 200 29.69s pt=32011 ct=128
+  mx p1 k2 n4 stag r3 doc_25k_cached: 200 28.24s pt=24909 ct=128
+stopped S3b-p1; gpu apps: 
+##### 10:53:43 S4b-p1 (matrix34, idle=1)
+launch S4b-p1 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  idle4 rep0 cold A: 200 11.84s pt=32005 ct=2
+  idle4 rep0 cold B: 200 11.86s pt=32005 ct=2
+  idle4 rep0 cold C: 200 11.87s pt=32005 ct=2
+  idle4 rep0 cold D: 200 11.86s pt=32005 ct=2
+  idle4 rep0 resume A: 200 1.27s pt=32009 ct=64
+  idle4 rep0 resume B: 200 0.98s pt=32009 ct=64
+  idle4 rep0 resume C: 200 1.27s pt=32009 ct=64
+  idle4 rep0 resume D: 200 1.23s pt=32009 ct=64
+  idle4 rep1 cold A: 200 11.86s pt=32005 ct=2
+  idle4 rep1 cold B: 200 11.88s pt=32005 ct=2
+  idle4 rep1 cold C: 200 11.87s pt=32005 ct=2
+  idle4 rep1 cold D: 200 11.87s pt=32005 ct=2
+  idle4 rep1 resume A: 200 1.25s pt=32009 ct=64
+  idle4 rep1 resume B: 200 1.17s pt=32009 ct=64
+  idle4 rep1 resume C: 200 1.17s pt=32009 ct=64
+  idle4 rep1 resume D: 200 1.23s pt=32009 ct=64
+  idle4 rep2 cold A: 200 11.86s pt=32005 ct=2
+  idle4 rep2 cold B: 200 11.88s pt=32005 ct=2
+  idle4 rep2 cold C: 200 11.88s pt=32005 ct=2
+  idle4 rep2 cold D: 200 11.87s pt=32005 ct=2
+  idle4 rep2 resume A: 200 1.10s pt=32009 ct=64
+  idle4 rep2 resume B: 200 1.10s pt=32009 ct=64
+  idle4 rep2 resume C: 200 1.17s pt=32009 ct=64
+  idle4 rep2 resume D: 200 1.11s pt=32009 ct=64
+  mx p1 k-1 n3 sync r2 doc_32k: 200 27.45s pt=32012 ct=128
+  mx p1 k-1 n3 sync r1 doc_17k: 200 27.48s pt=17506 ct=128
+  mx p1 k-1 n3 sync r0 doc_25k_cached: 200 27.62s pt=24910 ct=128
+  mx p1 k0 n3 sync r1 doc_32k: 200 27.12s pt=32011 ct=128
+  mx p1 k0 n3 sync r0 doc_17k: 200 27.20s pt=17505 ct=128
+  mx p1 k0 n3 sync r2 doc_25k_cached: 200 27.20s pt=24909 ct=128
+  mx p1 k1 n3 sync r2 doc_17k: 200 27.26s pt=17505 ct=128
+  mx p1 k1 n3 sync r0 doc_32k: 200 27.29s pt=32011 ct=128
+  mx p1 k1 n3 sync r1 doc_25k_cached: 200 27.37s pt=24909 ct=128
+  mx p1 k2 n3 sync r1 doc_17k: 200 28.43s pt=17505 ct=128
+  mx p1 k2 n3 sync r2 doc_32k: 200 28.45s pt=32011 ct=128
+  mx p1 k2 n3 sync r0 doc_25k_cached: 200 28.47s pt=24909 ct=128
+  mx p1 k-1 n3 stag r2 doc_32k: 200 21.07s pt=32012 ct=128
+  mx p1 k-1 n3 stag r0 doc_25k_cached: 200 27.32s pt=24910 ct=128
+  mx p1 k-1 n3 stag r1 doc_17k: 200 24.38s pt=17506 ct=128
+  mx p1 k0 n3 stag r1 doc_32k: 200 24.11s pt=32011 ct=128
+  mx p1 k0 n3 stag r2 doc_25k_cached: 200 21.17s pt=24909 ct=128
+  mx p1 k0 n3 stag r0 doc_17k: 200 27.21s pt=17505 ct=128
+  mx p1 k1 n3 stag r0 doc_32k: 200 27.36s pt=32011 ct=128
+  mx p1 k1 n3 stag r2 doc_17k: 200 21.38s pt=17505 ct=128
+  mx p1 k1 n3 stag r1 doc_25k_cached: 200 24.40s pt=24909 ct=128
+  mx p1 k2 n3 stag r0 doc_25k_cached: 200 27.24s pt=24909 ct=128
+  mx p1 k2 n3 stag r2 doc_32k: 200 21.35s pt=32011 ct=128
+  mx p1 k2 n3 stag r1 doc_17k: 200 24.37s pt=17505 ct=128
+  mx p1 k-1 n4 sync r1 doc_17k: 200 37.32s pt=17506 ct=128
+  mx p1 k-1 n4 sync r2 doc_32k: 200 37.32s pt=32012 ct=128
+  mx p1 k-1 n4 sync r0 doc_25k_cached: 200 37.35s pt=24910 ct=128
+  mx p1 k-1 n4 sync r3 doc_25k_cached: 200 37.35s pt=24910 ct=128
+  mx p1 k0 n4 sync r0 doc_17k: 200 32.47s pt=17505 ct=128
+  mx p1 k0 n4 sync r1 doc_32k: 200 32.50s pt=32011 ct=128
+  mx p1 k0 n4 sync r3 doc_17k: 200 32.71s pt=17505 ct=128
+  mx p1 k0 n4 sync r2 doc_25k_cached: 200 32.73s pt=24909 ct=128
+  mx p1 k1 n4 sync r0 doc_32k: 200 39.42s pt=32011 ct=128
+  mx p1 k1 n4 sync r1 doc_25k_cached: 200 39.55s pt=24909 ct=128
+  mx p1 k1 n4 sync r3 doc_32k: 200 39.81s pt=32011 ct=128
+  mx p1 k1 n4 sync r2 doc_17k: 200 39.83s pt=17505 ct=128
+  mx p1 k2 n4 sync r1 doc_17k: 200 35.99s pt=17505 ct=128
+  mx p1 k2 n4 sync r0 doc_25k_cached: 200 36.06s pt=24909 ct=128
+  mx p1 k2 n4 sync r2 doc_32k: 200 36.12s pt=32011 ct=128
+  mx p1 k2 n4 sync r3 doc_25k_cached: 200 36.14s pt=24909 ct=128
+  mx p1 k-1 n4 stag r3 doc_25k_cached: 200 26.80s pt=24910 ct=128
+  mx p1 k-1 n4 stag r2 doc_32k: 200 29.93s pt=32012 ct=128
+  mx p1 k-1 n4 stag r1 doc_17k: 200 32.96s pt=17506 ct=128
+  mx p1 k-1 n4 stag r0 doc_25k_cached: 200 35.99s pt=24910 ct=128
+  mx p1 k0 n4 stag r1 doc_32k: 200 29.57s pt=32011 ct=128
+  mx p1 k0 n4 stag r0 doc_17k: 200 32.63s pt=17505 ct=128
+  mx p1 k0 n4 stag r2 doc_25k_cached: 200 26.74s pt=24909 ct=128
+  mx p1 k0 n4 stag r3 doc_17k: 200 23.74s pt=17505 ct=128
+  mx p1 k1 n4 stag r0 doc_32k: 200 39.36s pt=32011 ct=128
+  mx p1 k1 n4 stag r2 doc_17k: 200 33.56s pt=17505 ct=128
+  mx p1 k1 n4 stag r3 doc_32k: 200 30.59s pt=32011 ct=128
+  mx p1 k1 n4 stag r1 doc_25k_cached: 200 36.63s pt=24909 ct=128
+  mx p1 k2 n4 stag r3 doc_25k_cached: 200 26.78s pt=24909 ct=128
+  mx p1 k2 n4 stag r0 doc_25k_cached: 200 35.88s pt=24909 ct=128
+  mx p1 k2 n4 stag r1 doc_17k: 200 33.00s pt=17505 ct=128
+  mx p1 k2 n4 stag r2 doc_32k: 200 30.17s pt=32011 ct=128
+stopped S4b-p1; gpu apps: 
+##### 11:05:17 S4b-p2 (matrix34, idle=0)
+launch S4b-p2 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  mx p2 k-1 n3 sync r2 doc_32k: 200 26.89s pt=32012 ct=128
+  mx p2 k-1 n3 sync r0 doc_25k_cached: 200 27.41s pt=24910 ct=128
+  mx p2 k-1 n3 sync r1 doc_17k: 200 27.45s pt=17506 ct=128
+  mx p2 k0 n3 sync r1 doc_32k: 200 27.22s pt=32011 ct=128
+  mx p2 k0 n3 sync r0 doc_17k: 200 27.35s pt=17505 ct=128
+  mx p2 k0 n3 sync r2 doc_25k_cached: 200 27.46s pt=24909 ct=128
+  mx p2 k1 n3 sync r1 doc_25k_cached: 200 27.08s pt=24909 ct=128
+  mx p2 k1 n3 sync r2 doc_17k: 200 27.23s pt=17505 ct=128
+  mx p2 k1 n3 sync r0 doc_32k: 200 27.25s pt=32011 ct=128
+  mx p2 k2 n3 sync r0 doc_25k_cached: 200 27.12s pt=24909 ct=128
+  mx p2 k2 n3 sync r1 doc_17k: 200 27.29s pt=17505 ct=128
+  mx p2 k2 n3 sync r2 doc_32k: 200 27.29s pt=32011 ct=128
+  mx p2 k-1 n3 stag r1 doc_17k: 200 24.22s pt=17506 ct=128
+  mx p2 k-1 n3 stag r2 doc_32k: 200 21.31s pt=32012 ct=128
+  mx p2 k-1 n3 stag r0 doc_25k_cached: 200 27.38s pt=24910 ct=128
+  mx p2 k0 n3 stag r0 doc_17k: 200 26.98s pt=17505 ct=128
+  mx p2 k0 n3 stag r1 doc_32k: 200 24.18s pt=32011 ct=128
+  mx p2 k0 n3 stag r2 doc_25k_cached: 200 21.28s pt=24909 ct=128
+  mx p2 k1 n3 stag r0 doc_32k: 200 26.97s pt=32011 ct=128
+  mx p2 k1 n3 stag r1 doc_25k_cached: 200 24.24s pt=24909 ct=128
+  mx p2 k1 n3 stag r2 doc_17k: 200 21.24s pt=17505 ct=128
+  mx p2 k2 n3 stag r0 doc_25k_cached: 200 27.18s pt=24909 ct=128
+  mx p2 k2 n3 stag r2 doc_32k: 200 21.24s pt=32011 ct=128
+  mx p2 k2 n3 stag r1 doc_17k: 200 24.33s pt=17505 ct=128
+  mx p2 k-1 n4 sync r1 doc_17k: 200 36.35s pt=17506 ct=128
+  mx p2 k-1 n4 sync r3 doc_25k_cached: 200 36.38s pt=24910 ct=128
+  mx p2 k-1 n4 sync r0 doc_25k_cached: 200 36.50s pt=24910 ct=128
+  mx p2 k-1 n4 sync r2 doc_32k: 200 36.53s pt=32012 ct=128
+  mx p2 k0 n4 sync r1 doc_32k: 200 32.59s pt=32011 ct=128
+  mx p2 k0 n4 sync r3 doc_17k: 200 32.64s pt=17505 ct=128
+  mx p2 k0 n4 sync r0 doc_17k: 200 32.75s pt=17505 ct=128
+  mx p2 k0 n4 sync r2 doc_25k_cached: 200 32.86s pt=24909 ct=128
+  mx p2 k1 n4 sync r1 doc_25k_cached: 200 39.55s pt=24909 ct=128
+  mx p2 k1 n4 sync r3 doc_32k: 200 39.62s pt=32011 ct=128
+  mx p2 k1 n4 sync r0 doc_32k: 200 39.70s pt=32011 ct=128
+  mx p2 k1 n4 sync r2 doc_17k: 200 39.74s pt=17505 ct=128
+  mx p2 k2 n4 sync r1 doc_17k: 200 35.88s pt=17505 ct=128
+  mx p2 k2 n4 sync r2 doc_32k: 200 35.98s pt=32011 ct=128
+  mx p2 k2 n4 sync r0 doc_25k_cached: 200 36.12s pt=24909 ct=128
+  mx p2 k2 n4 sync r3 doc_25k_cached: 200 36.12s pt=24909 ct=128
+  mx p2 k-1 n4 stag r2 doc_32k: 200 29.94s pt=32012 ct=128
+  mx p2 k-1 n4 stag r1 doc_17k: 200 33.01s pt=17506 ct=128
+  mx p2 k-1 n4 stag r0 doc_25k_cached: 200 36.03s pt=24910 ct=128
+  mx p2 k-1 n4 stag r3 doc_25k_cached: 200 27.08s pt=24910 ct=128
+  mx p2 k0 n4 stag r1 doc_32k: 200 29.20s pt=32011 ct=128
+  mx p2 k0 n4 stag r0 doc_17k: 200 32.40s pt=17505 ct=128
+  mx p2 k0 n4 stag r3 doc_17k: 200 23.65s pt=17505 ct=128
+  mx p2 k0 n4 stag r2 doc_25k_cached: 200 26.89s pt=24909 ct=128
+  mx p2 k1 n4 stag r0 doc_32k: 200 39.60s pt=32011 ct=128
+  mx p2 k1 n4 stag r2 doc_17k: 200 33.73s pt=17505 ct=128
+  mx p2 k1 n4 stag r3 doc_32k: 200 30.73s pt=32011 ct=128
+  mx p2 k1 n4 stag r1 doc_25k_cached: 200 36.75s pt=24909 ct=128
+  mx p2 k2 n4 stag r2 doc_32k: 200 29.78s pt=32011 ct=128
+  mx p2 k2 n4 stag r3 doc_25k_cached: 200 26.84s pt=24909 ct=128
+  mx p2 k2 n4 stag r1 doc_17k: 200 32.87s pt=17505 ct=128
+  mx p2 k2 n4 stag r0 doc_25k_cached: 200 36.14s pt=24909 ct=128
+stopped S4b-p2; gpu apps: 
+##### 11:14:13 S3b-p2 (matrix34, idle=0)
+launch S3b-p2 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  mx p2 k-1 n3 sync r2 doc_32k: 200 26.90s pt=32012 ct=128
+  mx p2 k-1 n3 sync r0 doc_25k_cached: 200 27.43s pt=24910 ct=128
+  mx p2 k-1 n3 sync r1 doc_17k: 200 27.48s pt=17506 ct=128
+  mx p2 k0 n3 sync r1 doc_32k: 200 27.22s pt=32011 ct=128
+  mx p2 k0 n3 sync r0 doc_17k: 200 27.36s pt=17505 ct=128
+  mx p2 k0 n3 sync r2 doc_25k_cached: 200 27.46s pt=24909 ct=128
+  mx p2 k1 n3 sync r1 doc_25k_cached: 200 27.08s pt=24909 ct=128
+  mx p2 k1 n3 sync r2 doc_17k: 200 27.22s pt=17505 ct=128
+  mx p2 k1 n3 sync r0 doc_32k: 200 27.25s pt=32011 ct=128
+  mx p2 k2 n3 sync r0 doc_25k_cached: 200 27.09s pt=24909 ct=128
+  mx p2 k2 n3 sync r1 doc_17k: 200 27.26s pt=17505 ct=128
+  mx p2 k2 n3 sync r2 doc_32k: 200 27.27s pt=32011 ct=128
+  mx p2 k-1 n3 stag r1 doc_17k: 200 24.24s pt=17506 ct=128
+  mx p2 k-1 n3 stag r2 doc_32k: 200 21.33s pt=32012 ct=128
+  mx p2 k-1 n3 stag r0 doc_25k_cached: 200 27.40s pt=24910 ct=128
+  mx p2 k0 n3 stag r0 doc_17k: 200 27.00s pt=17505 ct=128
+  mx p2 k0 n3 stag r1 doc_32k: 200 24.20s pt=32011 ct=128
+  mx p2 k0 n3 stag r2 doc_25k_cached: 200 21.30s pt=24909 ct=128
+  mx p2 k1 n3 stag r0 doc_32k: 200 26.96s pt=32011 ct=128
+  mx p2 k1 n3 stag r2 doc_17k: 200 21.23s pt=17505 ct=128
+  mx p2 k1 n3 stag r1 doc_25k_cached: 200 24.23s pt=24909 ct=128
+  mx p2 k2 n3 stag r0 doc_25k_cached: 200 27.21s pt=24909 ct=128
+  mx p2 k2 n3 stag r2 doc_32k: 200 21.26s pt=32011 ct=128
+  mx p2 k2 n3 stag r1 doc_17k: 200 24.36s pt=17505 ct=128
+  mx p2 k-1 n4 sync r3 doc_25k_cached: 200 23.98s pt=24910 ct=128
+  mx p2 k-1 n4 sync r1 doc_17k: 200 35.74s pt=17506 ct=128
+  mx p2 k-1 n4 sync r0 doc_25k_cached: 200 35.74s pt=24910 ct=128
+  mx p2 k-1 n4 sync r2 doc_32k: 200 37.92s pt=32012 ct=128
+  mx p2 k0 n4 sync r3 doc_17k: 200 20.49s pt=17505 ct=128
+  mx p2 k0 n4 sync r2 doc_25k_cached: 200 32.31s pt=24909 ct=128
+  mx p2 k0 n4 sync r0 doc_17k: 200 32.31s pt=17505 ct=128
+  mx p2 k0 n4 sync r1 doc_32k: 200 34.08s pt=32011 ct=128
+  mx p2 k1 n4 sync r1 doc_25k_cached: 200 27.36s pt=24909 ct=128
+  mx p2 k1 n4 sync r0 doc_32k: 200 39.06s pt=32011 ct=128
+  mx p2 k1 n4 sync r2 doc_17k: 200 39.18s pt=17505 ct=128
+  mx p2 k1 n4 sync r3 doc_32k: 200 40.75s pt=32011 ct=128
+  mx p2 k2 n4 sync r1 doc_17k: 200 23.62s pt=17505 ct=128
+  mx p2 k2 n4 sync r3 doc_25k_cached: 200 35.56s pt=24909 ct=128
+  mx p2 k2 n4 sync r0 doc_25k_cached: 200 35.69s pt=24909 ct=128
+  mx p2 k2 n4 sync r2 doc_32k: 200 37.17s pt=32011 ct=128
+  mx p2 k-1 n4 stag r1 doc_17k: 200 24.33s pt=17506 ct=128
+  mx p2 k-1 n4 stag r2 doc_32k: 200 29.46s pt=32012 ct=128
+  mx p2 k-1 n4 stag r0 doc_25k_cached: 200 35.58s pt=24910 ct=128
+  mx p2 k-1 n4 stag r3 doc_25k_cached: 200 28.43s pt=24910 ct=128
+  mx p2 k0 n4 stag r1 doc_32k: 200 23.93s pt=32011 ct=128
+  mx p2 k0 n4 stag r0 doc_17k: 200 32.03s pt=17505 ct=128
+  mx p2 k0 n4 stag r2 doc_25k_cached: 200 26.49s pt=24909 ct=128
+  mx p2 k0 n4 stag r3 doc_17k: 200 24.77s pt=17505 ct=128
+  mx p2 k1 n4 stag r0 doc_32k: 200 27.32s pt=32011 ct=128
+  mx p2 k1 n4 stag r1 doc_25k_cached: 200 35.99s pt=24909 ct=128
+  mx p2 k1 n4 stag r2 doc_17k: 200 33.02s pt=17505 ct=128
+  mx p2 k1 n4 stag r3 doc_32k: 200 31.90s pt=32011 ct=128
+  mx p2 k2 n4 stag r2 doc_32k: 200 21.23s pt=32011 ct=128
+  mx p2 k2 n4 stag r1 doc_17k: 200 32.37s pt=17505 ct=128
+  mx p2 k2 n4 stag r0 doc_25k_cached: 200 35.69s pt=24909 ct=128
+  mx p2 k2 n4 stag r3 doc_25k_cached: 200 28.27s pt=24909 ct=128
+stopped S3b-p2; gpu apps: 
+##### 11:23:17 P0-p2 (matrix4, idle=0)
+launch P0-p2 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  mx p2 k-1 n4 sync r1 doc_17k: 200 7.13s pt=17506 ct=128
+  mx p2 k-1 n4 sync r3 doc_25k_cached: 200 17.13s pt=24910 ct=128
+  mx p2 k-1 n4 sync r0 doc_25k_cached: 200 27.12s pt=24910 ct=128
+  mx p2 k-1 n4 sync r2 doc_32k: 200 40.99s pt=32012 ct=128
+  mx p2 k0 n4 sync r3 doc_17k: 200 6.86s pt=17505 ct=128
+  mx p2 k0 n4 sync r0 doc_17k: 200 13.59s pt=17505 ct=128
+  mx p2 k0 n4 sync r2 doc_25k_cached: 200 23.68s pt=24909 ct=128
+  mx p2 k0 n4 sync r1 doc_32k: 200 37.28s pt=32011 ct=128
+  mx p2 k1 n4 sync r2 doc_17k: 200 7.58s pt=17505 ct=128
+  mx p2 k1 n4 sync r1 doc_25k_cached: 200 17.50s pt=24909 ct=128
+  mx p2 k1 n4 sync r0 doc_32k: 200 31.00s pt=32011 ct=128
+  mx p2 k1 n4 sync r3 doc_32k: 200 44.35s pt=32011 ct=128
+  mx p2 k2 n4 sync r1 doc_17k: 200 6.82s pt=17505 ct=128
+  mx p2 k2 n4 sync r0 doc_25k_cached: 200 17.38s pt=24909 ct=128
+  mx p2 k2 n4 sync r3 doc_25k_cached: 200 27.32s pt=24909 ct=128
+  mx p2 k2 n4 sync r2 doc_32k: 200 40.83s pt=32011 ct=128
+  mx p2 k-1 n4 stag r0 doc_25k_cached: 200 10.68s pt=24910 ct=128
+  mx p2 k-1 n4 stag r1 doc_17k: 200 14.92s pt=17506 ct=128
+  mx p2 k-1 n4 stag r2 doc_32k: 200 25.54s pt=32012 ct=128
+  mx p2 k-1 n4 stag r3 doc_25k_cached: 200 32.51s pt=24910 ct=128
+  mx p2 k0 n4 stag r0 doc_17k: 200 7.35s pt=17505 ct=128
+  mx p2 k0 n4 stag r1 doc_32k: 200 17.75s pt=32011 ct=128
+  mx p2 k0 n4 stag r2 doc_25k_cached: 200 24.93s pt=24909 ct=128
+  mx p2 k0 n4 stag r3 doc_17k: 200 29.20s pt=17505 ct=128
+  mx p2 k1 n4 stag r0 doc_32k: 200 13.65s pt=32011 ct=128
+  mx p2 k1 n4 stag r1 doc_25k_cached: 200 20.73s pt=24909 ct=128
+  mx p2 k1 n4 stag r2 doc_17k: 200 24.99s pt=17505 ct=128
+  mx p2 k1 n4 stag r3 doc_32k: 200 35.56s pt=32011 ct=128
+  mx p2 k2 n4 stag r0 doc_25k_cached: 200 10.25s pt=24909 ct=128
+  mx p2 k2 n4 stag r1 doc_17k: 200 13.83s pt=17505 ct=128
+  mx p2 k2 n4 stag r2 doc_32k: 200 24.47s pt=32011 ct=128
+  mx p2 k2 n4 stag r3 doc_25k_cached: 200 32.01s pt=24909 ct=128
+stopped P0-p2; gpu apps: 
+W3b DONE 11:29:04

@@ -1,0 +1,2 @@
+{"ready":true,"max_context":65536,"sessions":3,"kv_pool_tokens":139264,"eagle":true,"selfcheck":{"prefill_ok":true,"tokens":29651,"sessions":3,"eagle":true,"reserve_mib":532,"card_total_mib":15995,"min_reserve_mib":0,"ms":31314}}
+{"generated":[291,198,198,74694,198,198,334,16533],"draft":{"steps":4,"proposed":42,"accepted":3,"accept_rate":0.0714285714}}

@@ -1,0 +1,8 @@
+{
+ "test": "F8",
+ "equals_ref": true,
+ "extra_reply_lines": 0,
+ "cancel_log_lines": 0,
+ "engine_rc": 0,
+ "pass": true
+}

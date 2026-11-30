@@ -1,0 +1,100 @@
+{
+ "schema": "p5-1.s3b.e2e.v1",
+ "source": "docs/p5-1-results/s3c/raw-w7/e2e",
+ "ref": "base",
+ "rounds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "arms": {
+  "base": {
+   "rounds": 7,
+   "median_prefill_ms": 10561.635,
+   "prefill_ms_by_round": {
+    "0": 10554.458,
+    "1": 10561.635,
+    "2": 10557.724,
+    "3": 10566.686,
+    "4": 10563.487,
+    "5": 10562.008,
+    "6": 10561.004
+   },
+   "tokens_equal_all_rounds": true,
+   "invalid_prefix_matched": [],
+   "engine_rc": [
+    0
+   ],
+   "bit_identical_tokens": true
+  },
+  "base2": {
+   "rounds": 7,
+   "median_prefill_ms": 10562.79,
+   "prefill_ms_by_round": {
+    "0": 10557.687,
+    "1": 10563.384,
+    "2": 10579.563,
+    "3": 10570.862,
+    "4": 10562.746,
+    "5": 10562.79,
+    "6": 10562.357
+   },
+   "tokens_equal_all_rounds": true,
+   "invalid_prefix_matched": [],
+   "engine_rc": [
+    0
+   ],
+   "imp": {
+    "n": 7,
+    "median_imp": -0.00016559936032622957,
+    "ci_lo": -0.0003952043242316794,
+    "ci_hi": -7.403895168422991e-05,
+    "half_width": 0.00016058268627372474,
+    "min": -0.002068532952746338,
+    "max": 7.01472913252621e-05,
+    "median_imp_pct": -0.016559936032622957,
+    "ci_lo_pct": -0.03952043242316794,
+    "ci_hi_pct": -0.0074038951684229914
+   },
+   "bit_identical_tokens": true
+  },
+  "fp8": {
+   "rounds": 7,
+   "median_prefill_ms": 8836.219,
+   "prefill_ms_by_round": {
+    "0": 8835.535,
+    "1": 8834.938,
+    "2": 8840.7,
+    "3": 8836.219,
+    "4": 8835.77,
+    "5": 8839.216,
+    "6": 8836.22
+   },
+   "tokens_equal_all_rounds": false,
+   "invalid_prefix_matched": [],
+   "engine_rc": [
+    0
+   ],
+   "imp": {
+    "n": 7,
+    "median_imp": 0.1633162907617497,
+    "ci_lo": 0.16286227108961926,
+    "ci_hi": 0.1635555569860595,
+    "half_width": 0.00034664294822012165,
+    "min": 0.16263202182591618,
+    "max": 0.16376629342444737,
+    "median_imp_pct": 16.33162907617497,
+    "ci_lo_pct": 16.286227108961924,
+    "ci_hi_pct": 16.35555569860595
+   },
+   "bit_identical_tokens": false,
+   "keep_rule_pass": true
+  }
+ },
+ "aa_noise_half_width": 0.00016058268627372474,
+ "keep_threshold": 0.03
+}

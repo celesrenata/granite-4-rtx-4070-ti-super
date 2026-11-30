@@ -1,0 +1,2 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA GeForce RTX 4070 Ti SUPER, 3120 MHz, 295.00 W

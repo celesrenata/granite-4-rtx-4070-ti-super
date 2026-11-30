@@ -165,6 +165,18 @@ if(GRANITE_ENABLE_CUDA)
   target_include_directories(granite4-attn-bench PRIVATE src)
   target_link_libraries(granite4-attn-bench PRIVATE granite4_static CUDA::cudart)
 
+  # P5.1 Stage 3a: same-harness A/B of the prefill-attention variants (GPU-event timed, output hashed).
+  add_executable(granite4-prefill-attn-bench src/prefill_attn_bench.cu)
+  target_include_directories(granite4-prefill-attn-bench PRIVATE src)
+  target_link_libraries(granite4-prefill-attn-bench PRIVATE granite4_static CUDA::cudart)
+  # P5.1 Stage 3b: same-harness A/B of the prefill GEMMs (chunk size, fused SiLU epilogue, tiles).
+  add_executable(granite4-prefill-gemm-bench src/prefill_gemm_bench.cu)
+  target_include_directories(granite4-prefill-gemm-bench PRIVATE src)
+  target_link_libraries(granite4-prefill-gemm-bench PRIVATE granite4_static CUDA::cudart)
+  # P5.1 Stage 3c: microbenchmark of a native FP8 W8A8 prefill MLP (no engine integration).
+  add_executable(granite4-fp8-gemm-bench src/fp8_gemm_bench.cu)
+  target_include_directories(granite4-fp8-gemm-bench PRIVATE src)
+  target_link_libraries(granite4-fp8-gemm-bench PRIVATE granite4_static CUDA::cudart)
   # Standalone build of the fused-k verify GEMV (also linked into granite4,
   # where the batched verify forward uses it for the lm_head).
   add_executable(granite4-verify-gemv-test
@@ -201,3 +213,7 @@ add_test(NAME req_trace COMMAND granite4-req-trace-test)
 add_executable(granite4-readiness-test tests/test_readiness.cc)
 target_link_libraries(granite4-readiness-test PRIVATE granite4_static)
 add_test(NAME readiness COMMAND granite4-readiness-test)
+# P5.1 stage 3b (host-only): G4_PREFILL_CHUNK parsing (prefill_sched.h also holds the Stage 2 step arithmetic, unused here).
+add_executable(granite4-prefill-sched-test tests/test_prefill_sched.cc)
+target_link_libraries(granite4-prefill-sched-test PRIVATE granite4_static)
+add_test(NAME prefill_sched COMMAND granite4-prefill-sched-test)
