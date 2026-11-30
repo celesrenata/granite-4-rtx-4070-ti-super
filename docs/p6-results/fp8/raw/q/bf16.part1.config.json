@@ -1,0 +1,24 @@
+{
+  "label": "s6-bf16-p1",
+  "engine": "/opt/granite4-rtx-4070-ti-super/staging-p6s6-8e9d307/build/engine/granite4-infer",
+  "engine_sha256": "c88a27dc7129eee11ac689effd505045a33782ea026ee2e1c31d7241e8edc49f",
+  "env": [
+    "G4_DRAFT_KV=4",
+    "G4_KV8=5",
+    "GRANITE4_GATE=/root/p6-stage/run/gate-s6-bf16-p1.json",
+    "GRANITE4_SESSIONS=3",
+    "GRANITE4_KV_POOL_TOKENS=139264",
+    "GRANITE4_MAX_CONTEXT=65536",
+    "GRANITE4_EAGLE_K=4",
+    "G4_ATTN_SPLIT_TPS=9",
+    "G4_REQUIRE_PREFILL_SCRATCH=1",
+    "G4_SELFCHECK_PREFILL=1",
+    "G4_MIN_RESERVE_MIB=256",
+    "G4_PREFILL_ATTN_VEC=1",
+    "G4_PREFILL_GEMM_BM=128",
+    "G4_PREFILL_ALIAS=1",
+    "G4_REQ_TRACE=1",
+    "G4_FORCE_REPREFILL=1",
+    "GRANITE4_EAGLE_HEAD=/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors"
+  ]
+}
