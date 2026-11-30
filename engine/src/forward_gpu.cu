@@ -2682,49 +2682,6 @@ bool prefill_alias_flag() {
   static const bool v = [] { const char* e = std::getenv("G4_PREFILL_ALIAS"); return e != nullptr && e[0] == '1'; }();
   return v;
 }
-// G4_PREFILL_FP8=1 (P5.1 Stage 3c, EXPERIMENTAL numerical mode), read once; default off. The prefill MLP GEMMs (gate|up, down) of chunks
-// of more than 48 rows run native FP8 W8A8 (per-token e4m3 activations); not bit-identical to the BF16-operand prefill. No extra scratch:
-// the quantized MLP input lives in the act buffer's bytes, the quantized activation in the gu buffer's bytes and the row scales in the
-// last C floats of the attn buffer, all dead at those points of a layer.
-bool prefill_fp8_flag() {
-  static const bool v = [] {
-    const char* e = std::getenv("G4_PREFILL_FP8");
-    const bool on = e != nullptr && e[0] == '1';
-    if (on) std::fprintf(stderr, "granite4: EXPERIMENTAL G4_PREFILL_FP8=1: prefill MLP GEMMs run FP8 W8A8 (not bit-identical to BF16 prefill)\n");
-    return on;
-  }();
-  return v;
-}
-// P6 Stage 6 mitigation variants of the FP8 prefill mode (read once, consulted only when G4_PREFILL_FP8=1; all default off):
-//   G4_PREFILL_FP8_DOWN=bf16   keep the down projection on the BF16-operand GEMM (gate|up stay FP8)
-//   G4_PREFILL_FP8_GROUP=1     activation scale per 64-element K group instead of per token (both MLP GEMMs)
-//   G4_PREFILL_FP8_PROMOTE=32  promote the FP32 accumulator after every k32 mma instead of once per 64-element tile
-// Combining GROUP with PROMOTE is refused at startup. The unset environment is the Stage 3c mode, unchanged.
-struct PrefillFp8Variant {
-  bool down_bf16 = false;
-  bool group = false;
-  bool promote32 = false;
-};
-const PrefillFp8Variant& prefill_fp8_variant() {
-  static const PrefillFp8Variant v = [] {
-    PrefillFp8Variant r;
-    const char* d = std::getenv("G4_PREFILL_FP8_DOWN");
-    const char* gr = std::getenv("G4_PREFILL_FP8_GROUP");
-    const char* pr = std::getenv("G4_PREFILL_FP8_PROMOTE");
-    r.down_bf16 = d != nullptr && std::strcmp(d, "bf16") == 0;
-    r.group = gr != nullptr && gr[0] == '1';
-    r.promote32 = pr != nullptr && std::strcmp(pr, "32") == 0;
-    if (r.group && r.promote32) {
-      std::fprintf(stderr, "granite4: G4_PREFILL_FP8_GROUP=1 and G4_PREFILL_FP8_PROMOTE=32 cannot be combined\n");
-      std::exit(2);
-    }
-    if (r.down_bf16 || r.group || r.promote32)
-      std::fprintf(stderr, "granite4: EXPERIMENTAL FP8 prefill variant: down=%s scale=%s accumulator promotion=%s\n", r.down_bf16 ? "bf16" : "fp8",
-                   r.group ? "per-64-group" : "per-token", r.promote32 ? "every k32" : "every 64");
-    return r;
-  }();
-  return v;
-}
 struct PrefillScratch {
   std::uint16_t* hidden;  // [C][H]
   std::uint16_t* normed;  // [C][H]
@@ -2914,32 +2871,7 @@ int forward_prefill(GpuCtx* g, const std::int32_t* d_tokens, int start, int end,
                        s.ws_bytes) != 0 ||
           granite4_kernel_rmsnorm(s.hidden, lw.ffn_norm, rms_eps, M, H, s.normed) != 0)
         return -1;
-      if (prefill_fp8_flag() && prefill_w8a8_rows_ok(M)) {
-        const PrefillFp8Variant& fv = prefill_fp8_variant();
-        const int mode = fv.group ? kPrefillW8a8Grouped : (fv.promote32 ? kPrefillW8a8Promote32 : 0);
-        std::uint8_t* const n8 = reinterpret_cast<std::uint8_t*>(s.act);  // normed as e4m3 (live until gate|up has run)
-        std::uint8_t* const a8 = reinterpret_cast<std::uint8_t*>(s.gu);   // act as e4m3 (gu is dead after silu)
-        // Row scales (C floats), or in the grouped mode [C][K/64] floats, at the tail of the attn rows (dead after the O projection).
-        const std::size_t scale_floats = fv.group ? static_cast<std::size_t>(g->prefill_rows) * (static_cast<std::size_t>(I) / 64)
-                                                  : static_cast<std::size_t>(g->prefill_rows);
-        const std::size_t attn_elems = static_cast<std::size_t>(g->prefill_rows) * nq;
-        if (2u * scale_floats > attn_elems) return -1;
-        if (fv.group && prefill_alias_act(g) &&
-            static_cast<std::size_t>(g->prefill_rows) * I > static_cast<std::size_t>(g->prefill_rows) * (g->Hq + 2 * g->Hk) * g->d +
-                                                                 2u * attn_elems - 2u * scale_floats)
-          return -1;  // the act rows would overlap the scales
-        float* const rs = reinterpret_cast<float*>(s.attn + attn_elems - 2u * scale_floats);
-        const bool q_ok = fv.group ? prefill_quant_rows_grouped(s.normed, H, H, M, n8, H, rs) == 0 : prefill_quant_rows(s.normed, H, H, M, n8, H, rs) == 0;
-        if (!q_ok || prefill_gemm_w8a8(GemmOut::kF32, n8, H, rs, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes, mode) != 0 ||
-            prefill_silu_mul(s.gu, I, M, s.act) != 0)
-          return -1;
-        if (fv.down_bf16) {
-          if (prefill_gemm(GemmOut::kResidual, s.act, I, lw.wd, M, H, I, down, s.ws, s.ws_bytes) != 0) return -1;
-        } else {
-          const bool q2_ok = fv.group ? prefill_quant_rows_grouped(s.act, I, I, M, a8, I, rs) == 0 : prefill_quant_rows(s.act, I, I, M, a8, I, rs) == 0;
-          if (!q2_ok || prefill_gemm_w8a8(GemmOut::kResidual, a8, I, rs, lw.wd, M, H, I, down, s.ws, s.ws_bytes, mode) != 0) return -1;
-        }
-      } else if (prefill_gemm(GemmOut::kF32, s.normed, H, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes) != 0 ||
+      if (prefill_gemm(GemmOut::kF32, s.normed, H, lw.wg, M, 2 * I, H, gu, s.ws, s.ws_bytes) != 0 ||
           prefill_silu_mul(s.gu, I, M, s.act) != 0 ||
           prefill_gemm(GemmOut::kResidual, s.act, I, lw.wd, M, H, I, down, s.ws, s.ws_bytes) != 0)
         return -1;
