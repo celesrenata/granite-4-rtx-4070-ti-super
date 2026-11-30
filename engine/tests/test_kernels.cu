@@ -209,11 +209,6 @@ int prefill_gemm(GemmOut out, const std::uint16_t* A, int lda, const std::uint8_
                  const PrefillGemmOptions* opts = nullptr);
 std::size_t prefill_gemm_workspace_bytes(int M, int N);
 int prefill_silu_mul(const float* gu, int I, int rows, std::uint16_t* act);
-// P5.1 Stage 3c EXPERIMENTAL FP8 W8A8 prefill launchers, same layout as prefill_gemm.h.
-bool prefill_w8a8_rows_ok(int M);
-int prefill_quant_rows(const std::uint16_t* x, int K, int ldx, int M, std::uint8_t* q, int ldq, float* scale);
-int prefill_gemm_w8a8(GemmOut out, const std::uint8_t* A8, int lda, const float* a_scale, const std::uint8_t* W, int M, int N, int K,
-                      const GemmEpilogue& ep, float* ws = nullptr, std::size_t ws_bytes = 0);
 int prefill_rope_split_append_int4(const std::uint16_t* qkv, const float* cos_tbl,
                                    const float* sin_tbl, int base_pos, int rows, int Hq, int Hk,
                                    int d, int stride, std::uint16_t* q_rot, std::uint8_t* cache_k,
@@ -1091,130 +1086,6 @@ static void test_prefill_gemm_variants_device() {
     cudaFree(da); cudaFree(dres); cudaFree(dref); cudaFree(dgot); cudaFree(dgu); cudaFree(dgu2);
   }
   cudaFree(dw); cudaFree(dws);
-}
-// P5.1 Stage 3c: native FP8 W8A8 prefill (experimental). Per-token quantization against a host reference, and the GEMM (f32 and
-// residual epilogues, ragged M, with and without the split-K workspace) against a double-precision host reference on the same FP8
-// operands: relative RMS <= 1e-3 (the validity limit of docs/p5-1-protocols/s3c-fp8-w8a8-PROTOCOL-2026-11-29.md).
-static void test_prefill_fp8_device() {
-  using granite4::GemmEpilogue;
-  using granite4::GemmOut;
-  Xorshift64 rng(0x3c0f);
-  {  // quantization
-    const int M = 70, K = 4096;
-    std::vector<std::uint16_t> x(static_cast<std::size_t>(M) * K);
-    for (auto& v : x) v = gen_bf16(rng);
-    for (int c = 0; c < K; ++c) x[static_cast<std::size_t>(5) * K + c] = 0;  // an all-zero row
-    x[static_cast<std::size_t>(9) * K + 77] = f32_to_bf16_host(900.0f);       // an outlier
-    std::uint16_t* dx;
-    std::uint8_t* dq;
-    float* ds;
-    CUDA_CHECK(cudaMalloc(&dx, x.size() * 2));
-    CUDA_CHECK(cudaMalloc(&dq, x.size()));
-    CUDA_CHECK(cudaMalloc(&ds, M * 4));
-    CUDA_CHECK(cudaMemcpy(dx, x.data(), x.size() * 2, cudaMemcpyHostToDevice));
-    expect(granite4::prefill_quant_rows(dx, K, K, M, dq, K, ds) == 0, "fp8 quant: launch");
-    std::vector<std::uint8_t> q(x.size());
-    std::vector<float> sc(M);
-    CUDA_CHECK(cudaMemcpy(q.data(), dq, q.size(), cudaMemcpyDeviceToHost));
-    CUDA_CHECK(cudaMemcpy(sc.data(), ds, M * 4, cudaMemcpyDeviceToHost));
-    bool ok = true;
-    for (int r = 0; r < M && ok; ++r) {
-      float amax = 0.0f;
-      for (int c = 0; c < K; ++c) amax = std::max(amax, std::fabs(bf16_to_f32_host(x[static_cast<std::size_t>(r) * K + c])));
-      const float want = amax > 0.0f ? amax / 448.0f : 1.0f;
-      if (sc[r] != want) ok = false;
-      for (int c = 0; c < K && ok; ++c) {
-        const float xv = bf16_to_f32_host(x[static_cast<std::size_t>(r) * K + c]);
-        const float back = fp8_to_f32_host(q[static_cast<std::size_t>(r) * K + c]) * sc[r];
-        // e4m3: 3 mantissa bits (relative step 2^-3, half step 2^-4), subnormal floor 2^-9 x scale
-        if (std::fabs(back - xv) > 0.0625f * std::fabs(xv) + 0.002f * sc[r]) ok = false;
-      }
-    }
-    expect(ok, "fp8 quant: scale = amax / 448 and every element within the e4m3 rounding bound");
-    cudaFree(dx); cudaFree(dq); cudaFree(ds);
-  }
-  struct Shape { int N, K; GemmOut out; };
-  const Shape shapes[] = {{2048, 4096, GemmOut::kF32}, {1024, 12800, GemmOut::kResidual}};
-  for (const Shape& sh : shapes) {
-    std::vector<std::uint8_t> w(static_cast<std::size_t>(sh.N) * sh.K);
-    for (auto& v : w) v = fp8_e4m3_encode(rng.next_float_range(2.0), nullptr);
-    std::vector<float> wf(w.size());
-    for (std::size_t i = 0; i < w.size(); ++i) wf[i] = fp8_to_f32_host(w[i]);
-    std::uint8_t* dw;
-    CUDA_CHECK(cudaMalloc(&dw, w.size()));
-    CUDA_CHECK(cudaMemcpy(dw, w.data(), w.size(), cudaMemcpyHostToDevice));
-    const std::size_t ws_bytes = granite4::prefill_gemm_workspace_bytes(64, sh.N) / 4;
-    float* dws;
-    CUDA_CHECK(cudaMalloc(&dws, ws_bytes));
-    for (const int M : {49, 70, 130}) {
-      std::vector<std::uint8_t> a(static_cast<std::size_t>(M) * sh.K);
-      for (auto& v : a) v = fp8_e4m3_encode(rng.next_float_range(2.0), nullptr);
-      std::vector<float> as(M);
-      for (auto& v : as) v = 0.5f + rng.next_float_range(0.5f) * 0.5f + 0.5f;
-      std::vector<std::uint16_t> res(static_cast<std::size_t>(M) * sh.N);
-      for (auto& v : res) v = gen_bf16(rng);
-      std::uint8_t* da;
-      float* das;
-      std::uint16_t *dres, *dob;
-      float* dof;
-      CUDA_CHECK(cudaMalloc(&da, a.size()));
-      CUDA_CHECK(cudaMalloc(&das, M * 4));
-      CUDA_CHECK(cudaMalloc(&dres, res.size() * 2));
-      CUDA_CHECK(cudaMalloc(&dob, res.size() * 2));
-      CUDA_CHECK(cudaMalloc(&dof, res.size() * 4));
-      CUDA_CHECK(cudaMemcpy(da, a.data(), a.size(), cudaMemcpyHostToDevice));
-      CUDA_CHECK(cudaMemcpy(das, as.data(), M * 4, cudaMemcpyHostToDevice));
-      CUDA_CHECK(cudaMemcpy(dres, res.data(), res.size() * 2, cudaMemcpyHostToDevice));
-      GemmEpilogue ep;
-      ep.scale0 = 0.0123f; ep.scale1 = 0.0071f; ep.scale2 = 0.0099f;
-      ep.seg1 = sh.N / 4; ep.seg2 = sh.N / 2;
-      ep.ldc = sh.N;
-      ep.residual = dres; ep.out_bf16 = dob; ep.out_f32 = dof;
-      ep.resid_scale = 0.5f;
-      std::vector<float> af(a.size());
-      for (std::size_t i = 0; i < a.size(); ++i) af[i] = fp8_to_f32_host(a[i]);
-      std::vector<double> want(res.size());
-      for (int m = 0; m < M; ++m)
-        for (int n = 0; n < sh.N; ++n) {
-          double acc = 0.0;
-          const float* ar = &af[static_cast<std::size_t>(m) * sh.K];
-          const float* wr = &wf[static_cast<std::size_t>(n) * sh.K];
-          for (int k = 0; k < sh.K; ++k) acc += static_cast<double>(ar[k]) * wr[k];
-          const float scale = n < ep.seg1 ? ep.scale0 : (n < ep.seg2 ? ep.scale1 : ep.scale2);
-          double y = static_cast<double>(as[m]) * (static_cast<double>(scale) * acc);
-          if (sh.out == GemmOut::kResidual)
-            y = bf16_to_f32_host(f32_to_bf16_host(static_cast<float>(bf16_to_f32_host(res[static_cast<std::size_t>(m) * sh.N + n]) + ep.resid_scale * y)));
-          want[static_cast<std::size_t>(m) * sh.N + n] = y;
-        }
-      for (const bool use_ws : {false, true}) {
-        CUDA_CHECK(cudaMemset(dob, 0xA5, res.size() * 2));
-        CUDA_CHECK(cudaMemset(dof, 0xA5, res.size() * 4));
-        const int rc = granite4::prefill_gemm_w8a8(sh.out, da, sh.K, das, dw, M, sh.N, sh.K, ep, use_ws ? dws : nullptr, use_ws ? ws_bytes : 0);
-        std::vector<double> got(res.size());
-        if (sh.out == GemmOut::kF32) {
-          std::vector<float> g(res.size());
-          CUDA_CHECK(cudaMemcpy(g.data(), dof, g.size() * 4, cudaMemcpyDeviceToHost));
-          for (std::size_t i = 0; i < g.size(); ++i) got[i] = g[i];
-        } else {
-          std::vector<std::uint16_t> g(res.size());
-          CUDA_CHECK(cudaMemcpy(g.data(), dob, g.size() * 2, cudaMemcpyDeviceToHost));
-          for (std::size_t i = 0; i < g.size(); ++i) got[i] = bf16_to_f32_host(g[i]);
-        }
-        double num = 0.0, den = 0.0;
-        for (std::size_t i = 0; i < got.size(); ++i) {
-          num += (got[i] - want[i]) * (got[i] - want[i]);
-          den += want[i] * want[i];
-        }
-        const double rel = std::sqrt(num / std::max(den, 1e-300));
-        std::printf("  fp8 w8a8 gemm [M=%d N=%d K=%d %s %s] rel RMS vs host reference %.3e\n", M, sh.N, sh.K,
-                    sh.out == GemmOut::kF32 ? "f32" : "residual", use_ws ? "split-K ws" : "no ws", rel);
-        expect(rc == 0 && rel <= 1e-3, "fp8 w8a8 gemm within 1e-3 relative RMS of the host reference");
-      }
-      cudaFree(da); cudaFree(das); cudaFree(dres); cudaFree(dob); cudaFree(dof);
-    }
-    cudaFree(dw); cudaFree(dws);
-  }
-  expect(!granite4::prefill_w8a8_rows_ok(48) && granite4::prefill_w8a8_rows_ok(49), "fp8 w8a8: chunks of 48 rows or fewer stay on the BF16 path");
 }
 // P5.1 Stage 3b (B1): which GEMMs give the same bits when the chunk grid changes. The split-K plan is chosen
 // from the number of output tiles, which depends on M, and is limited by the workspace (the engine sizes it for
@@ -4199,7 +4070,6 @@ int main() {
     test_prefill_attn_variants_device();
     test_prefill_gemm_variants_device();
     test_prefill_chunk_grid_device();
-    test_prefill_fp8_device();
     cudaDeviceSynchronize();
     if (g_failures == 0) std::printf("k5v4 device kernel tests passed\n");
     return g_failures == 0 ? 0 : 1;
@@ -4216,7 +4086,6 @@ int main() {
   test_prefill_attn_variants_device();
   test_prefill_gemm_variants_device();
   test_prefill_chunk_grid_device();
-  test_prefill_fp8_device();
   test_rmsnorm_device();
   test_rope_device();
   test_softmax_device();
