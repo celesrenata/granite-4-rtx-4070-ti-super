@@ -1,0 +1,37 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== g1 bin=/nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer env=G4_REQ_TRACE=1 23:07:10
+launch g1 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped g1; gpu apps: 
+== g2 bin=/root/p5-1-stage/build-s3c3/engine/granite4-infer env=G4_REQ_TRACE=1 23:20:21
+launch g2 ready in 7s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped g2; gpu apps: 
+== g3 bin=/root/p5-1-stage/build-s3c3/engine/granite4-infer env=G4_REQ_TRACE=1 G4_PREFILL_ATTN_VEC=1 23:33:31
+launch g3 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped g3; gpu apps: 
+== g4 bin=/root/p5-1-stage/build-s3c3/engine/granite4-infer env=G4_REQ_TRACE=1 G4_PREFILL_GEMM_BM=128 23:46:42
+launch g4 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped g4; gpu apps: 
+== g5 bin=/root/p5-1-stage/build-s3c3/engine/granite4-infer env=G4_REQ_TRACE=1 G4_PREFILL_ALIAS=1 23:59:53
+launch g5 ready in 8s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped g5; gpu apps: 
+== g6 bin=/nix/store/v5zd4gdz3576jijm9fv9amdz50z3pzf0-granite4-engine-cuda-0.0.1/bin/granite4-infer env=G4_REQ_TRACE=1 00:13:03
+launch g6 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"status":"ok","inference":"available","model":"granite-4.2-8b","gpu_target":"sm_89","version":"v1"}
+c9 rc=0
+stopped g6; gpu apps: 
+sequence finished 00:26:15
+end ok: granite4-rtx active, inference available
+end rc=0
+W7a2 done 00:27:23
