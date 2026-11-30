@@ -15,3 +15,13 @@ stopped s6-bf16b-p0; gpu apps:
 2026-11-30T20:24:42Z arm bf16b part 0 rc=0
 2026-11-30T20:24:42Z arm fp8 part 0 start (cap 5314s) env: G4_PREFILL_FP8=1
 launch s6-fp8-p0 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+2026-11-30T21:39:32Z arm fp8 part 1 start (cap 1000s) env: G4_PREFILL_FP8=1
+launch s6-fp8-p1 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+paused at deadline 96
+stopped s6-fp8-p1; gpu apps: 
+2026-11-30T21:56:26Z arm fp8 part 1 rc=3
+2026-11-30T22:09:29Z arm fp8 part 2 start (cap 1000s) env: G4_PREFILL_FP8=1
+launch s6-fp8-p2 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+{"label": "fp8", "calls": 266, "http_not_200": 0}
+stopped s6-fp8-p2; gpu apps: 
+2026-11-30T22:26:05Z arm fp8 part 2 rc=0
