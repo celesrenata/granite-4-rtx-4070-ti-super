@@ -1,0 +1,30 @@
+{
+ "cases": 200,
+ "schema_valid_rate": 0.98,
+ "outcomes": {
+  "valid": 196,
+  "non-json": 1,
+  "invalid-schema": 3
+ },
+ "citation_precision": 1.0,
+ "requirement_coverage_recall": null,
+ "contradiction_precision": null,
+ "contradiction_recall": null,
+ "contradiction_false_positive_rate": null,
+ "no_findings_ok_cases": 0,
+ "no_findings_ok_abstained": 0,
+ "false_pass_count": 0,
+ "risk_accuracy_model_alone": 0.785,
+ "risk_underrate_rate": 0.175,
+ "per_class": {
+  "risk": {
+   "cases": 200,
+   "valid": 196
+  }
+ },
+ "finish_reason_length": 20,
+ "http_errors": 0,
+ "mean_completion_tokens": 84.83,
+ "mean_elapsed_s": 1.3730250000000002,
+ "replies_with_reasoning": 0
+}

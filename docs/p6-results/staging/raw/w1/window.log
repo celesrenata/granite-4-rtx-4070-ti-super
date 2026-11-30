@@ -1,0 +1,14 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+granite4-kernel-test rc=0
+granite4-verify-gemv-test rc=0
+granite4-skinny-test rc=0
+== P4 05:29:58
+p4 rc=0
+== parity 05:33:43
+parity none rc=0
+parity full rc=0
+end ok: granite4-rtx active, inference available
+end rc=0
+w1 done 05:35:33

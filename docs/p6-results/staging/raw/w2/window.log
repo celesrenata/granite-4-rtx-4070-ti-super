@@ -1,0 +1,26 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== S1  05:36:54
+launch S1 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length
+worst rc=0
+sampler stopped, 570 lines
+stopped S1; gpu apps: 
+== N1 G4_FORCE_REPREFILL=1 05:38:49
+launch N1 ready in 22s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length
+worst rc=0
+sampler stopped, 1011 lines
+stopped N1; gpu apps: 
+== S2  05:42:12
+launch S2 ready in 9s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"
+worst rc=0
+sampler stopped, 568 lines
+stopped S2; gpu apps: 
+== S3  05:44:05
+launch S3 ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length
+worst rc=0
+sampler stopped, 567 lines
+stopped S3; gpu apps: 
+end ok: granite4-rtx active, inference available
+end rc=0
+w2 done 05:47:30

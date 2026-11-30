@@ -1,0 +1,2 @@
+journal-k.txt:2
+dmesg.txt:2

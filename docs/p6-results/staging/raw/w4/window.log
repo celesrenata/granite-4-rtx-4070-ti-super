@@ -1,0 +1,14 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== a refuse 06:09:22
+Running as unit: p6-stage-fc.service; invocation ID: bf35ed0578cf47a68426495c66c9828e
+== kill1 06:12:51
+Running as unit: p6-stage-fc.service; invocation ID: 563d81f90b94405da36b97d6e72f8cc1
+kill1 client rc=0
+== kill2 06:14:13
+Running as unit: p6-stage-fc.service; invocation ID: d44ad43f7d504c2ea4ab54e9a5838b0f
+kill2 client rc=0
+end ok: granite4-rtx active, inference available
+end rc=0
+w4 done 06:18:02

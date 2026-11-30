@@ -1,0 +1,1 @@
+launch N1 ready in 22s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok

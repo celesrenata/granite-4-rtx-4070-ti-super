@@ -1,0 +1,205 @@
+{
+ "schema": "p6.stage2.w4.v1",
+ "a_refuse": {
+  "health_codes": [
+   "000",
+   "200"
+  ],
+  "chat_codes": [
+   "000",
+   "503"
+  ],
+  "samples": 24,
+  "any_500": false
+ },
+ "kill1": {
+  "events": [
+   {
+    "t": 0.561,
+    "what": "start",
+    "health_ok": true,
+    "engine_pids": [
+     1507895
+    ],
+    "unit": {
+     "ActiveState": "active",
+     "SubState": "running",
+     "Result": "success",
+     "NRestarts": "0",
+     "ExecMainStatus": "0"
+    }
+   },
+   {
+    "t": 5.638,
+    "what": "killing engine",
+    "tag": "kill1",
+    "pids": [
+     1507895
+    ]
+   },
+   {
+    "t": 81.114,
+    "what": "after poll",
+    "tag": "kill1",
+    "health_ok": null,
+    "unit": {
+     "ActiveState": "active",
+     "SubState": "running",
+     "Result": "success",
+     "NRestarts": "1",
+     "ExecMainStatus": "0"
+    }
+   },
+   {
+    "t": 81.122,
+    "what": "end",
+    "health": {
+     "status": 200,
+     "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+     "wall_s": 0.001
+    },
+    "unit": {
+     "ActiveState": "active",
+     "SubState": "running",
+     "Result": "success",
+     "NRestarts": "1",
+     "ExecMainStatus": "0"
+    }
+   }
+  ],
+  "inflight": {
+   "kill1": {
+    "status": 503,
+    "body_head": "{\"error\":{\"message\":\"engine failed to start: engine process exited\",\"type\":\"server_error\",\"code\":\"engine_unavailable\"}}",
+    "wall_s": 5.797
+   }
+  },
+  "health_status_counts": {
+   "0": 11,
+   "200": 113,
+   "503": 3
+  },
+  "chat_status_counts": {
+   "0": 2,
+   "200": 20,
+   "503": 1
+  },
+  "any_500": false,
+  "first_non200_health_t": 6.898,
+  "unit_final": {
+   "ActiveState": "active",
+   "SubState": "running",
+   "Result": "success",
+   "NRestarts": "1",
+   "ExecMainStatus": "0"
+  }
+ },
+ "kill2": {
+  "events": [
+   {
+    "t": 0.559,
+    "what": "start",
+    "health_ok": true,
+    "engine_pids": [
+     1561907
+    ],
+    "unit": {
+     "ActiveState": "active",
+     "SubState": "running",
+     "Result": "success",
+     "NRestarts": "0",
+     "ExecMainStatus": "0"
+    }
+   },
+   {
+    "t": 5.637,
+    "what": "killing engine",
+    "tag": "kill1",
+    "pids": [
+     1561907
+    ]
+   },
+   {
+    "t": 80.805,
+    "what": "after poll",
+    "tag": "kill1",
+    "health_ok": true,
+    "unit": {
+     "ActiveState": "active",
+     "SubState": "running",
+     "Result": "success",
+     "NRestarts": "1",
+     "ExecMainStatus": "0"
+    }
+   },
+   {
+    "t": 85.883,
+    "what": "killing engine",
+    "tag": "kill2",
+    "pids": [
+     1586007
+    ]
+   },
+   {
+    "t": 160.942,
+    "what": "after poll",
+    "tag": "kill2",
+    "health_ok": null,
+    "unit": {
+     "ActiveState": "active",
+     "SubState": "running",
+     "Result": "success",
+     "NRestarts": "1",
+     "ExecMainStatus": "0"
+    }
+   },
+   {
+    "t": 160.949,
+    "what": "end",
+    "health": {
+     "status": 200,
+     "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+     "wall_s": 0.002
+    },
+    "unit": {
+     "ActiveState": "active",
+     "SubState": "running",
+     "Result": "success",
+     "NRestarts": "1",
+     "ExecMainStatus": "0"
+    }
+   }
+  ],
+  "inflight": {
+   "kill1": {
+    "status": 503,
+    "body_head": "{\"error\":{\"message\":\"engine failed to start: engine process exited\",\"type\":\"server_error\",\"code\":\"engine_unavailable\"}}",
+    "wall_s": 5.782
+   },
+   "kill2": {
+    "status": 503,
+    "body_head": "{\"error\":{\"message\":\"engine process exited\",\"type\":\"server_error\",\"code\":\"engine_failed\"}}",
+    "wall_s": 5.799
+   }
+  },
+  "health_status_counts": {
+   "0": 11,
+   "200": 237,
+   "503": 5
+  },
+  "chat_status_counts": {
+   "0": 2,
+   "200": 41,
+   "503": 2
+  },
+  "any_500": false,
+  "first_non200_health_t": 6.887,
+  "unit_final": {
+   "ActiveState": "active",
+   "SubState": "running",
+   "Result": "success",
+   "NRestarts": "1",
+   "ExecMainStatus": "0"
+  }
+ }
+}

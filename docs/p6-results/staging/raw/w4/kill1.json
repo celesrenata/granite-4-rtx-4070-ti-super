@@ -1,0 +1,2214 @@
+{
+ "mode": "kill1",
+ "events": [
+  {
+   "t": 0.561,
+   "what": "start",
+   "health_ok": true,
+   "engine_pids": [
+    1507895
+   ],
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 5.638,
+   "what": "killing engine",
+   "tag": "kill1",
+   "pids": [
+    1507895
+   ]
+  },
+  {
+   "t": 81.114,
+   "what": "after poll",
+   "tag": "kill1",
+   "health_ok": null,
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 81.122,
+   "what": "end",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  }
+ ],
+ "polls": [
+  {
+   "t": 5.638,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 503,
+    "body_head": "{\"error\":{\"message\":\"engine failed to start: engine process exited\",\"type\":\"server_error\",\"code\":\"engine_unavailable\"}}",
+    "wall_s": 0.755
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 6.898,
+   "tag": "kill1",
+   "health": {
+    "status": 503,
+    "body_head": "{\"status\":\"error\",\"inference\":\"unavailable\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\",\"reason\":\"engine process exited\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 7.408,
+   "tag": "kill1",
+   "health": {
+    "status": 503,
+    "body_head": "{\"status\":\"error\",\"inference\":\"unavailable\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\",\"reason\":\"engine process exited\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 7.913,
+   "tag": "kill1",
+   "health": {
+    "status": 503,
+    "body_head": "{\"status\":\"error\",\"inference\":\"unavailable\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\",\"reason\":\"engine process exited\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 8.419,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 8.925,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "chat": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 9.432,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 9.939,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 10.446,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 10.952,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 11.459,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 11.966,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "chat": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 12.474,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 12.981,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "auto-restart",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "3"
+   }
+  },
+  {
+   "t": 13.486,
+   "tag": "kill1",
+   "health": {
+    "status": 0,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "wall_s": 0.0
+   },
+   "unit": {
+    "ActiveState": "activating",
+    "SubState": "start",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 13.994,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 14.501,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 15.01,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 9.372
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 24.891,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 25.443,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 25.951,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 26.459,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 26.969,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 27.479,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 27.987,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 28.537,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 29.044,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 29.551,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 30.058,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 30.567,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 31.076,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 31.627,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 32.133,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 32.643,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 33.15,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 33.66,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 34.168,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 34.717,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 35.226,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 35.732,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 36.24,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 36.747,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 37.253,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 37.803,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 38.313,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 38.823,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 39.331,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 39.84,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 40.35,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 40.902,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 41.412,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 41.919,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 42.427,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 42.935,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 43.443,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 43.989,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 44.498,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 45.006,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 45.516,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 46.025,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 46.534,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 47.084,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 47.594,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 48.102,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 48.611,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 49.119,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 49.627,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 50.176,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 50.684,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 51.194,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 51.701,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 52.211,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 52.72,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 53.27,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 53.782,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 54.287,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 54.796,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 55.304,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 55.812,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 56.362,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 56.871,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 57.38,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 57.888,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 58.394,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 58.903,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 59.452,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 59.959,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 60.469,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 60.977,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 61.486,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 61.993,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 62.545,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 63.054,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 63.562,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 64.07,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 64.577,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 65.085,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 65.637,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 66.146,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 66.657,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 67.167,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 67.675,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 68.183,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 68.735,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 69.243,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 69.751,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 70.26,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 70.767,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 71.275,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 71.826,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 72.333,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 72.844,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.004
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 73.354,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 73.863,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 74.371,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.041
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 74.921,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 75.43,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 75.936,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 76.447,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 76.956,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 77.466,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 78.016,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 78.523,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 79.03,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.001
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 79.535,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 80.045,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  },
+  {
+   "t": 80.555,
+   "tag": "kill1",
+   "health": {
+    "status": 200,
+    "body_head": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}",
+    "wall_s": 0.002
+   },
+   "chat": {
+    "status": 200,
+    "body_head": "{\"id\":\"cmpl-local\",\"object\":\"chat.completion\",\"model\":\"granite-4.2-8b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\ud83d\\ude0a\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tok",
+    "wall_s": 0.042
+   },
+   "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "Result": "success",
+    "NRestarts": "1",
+    "ExecMainStatus": "0"
+   }
+  }
+ ],
+ "inflight": null,
+ "long": {
+  "kill1": {
+   "status": 503,
+   "body_head": "{\"error\":{\"message\":\"engine failed to start: engine process exited\",\"type\":\"server_error\",\"code\":\"engine_unavailable\"}}",
+   "wall_s": 5.797
+  }
+ }
+}

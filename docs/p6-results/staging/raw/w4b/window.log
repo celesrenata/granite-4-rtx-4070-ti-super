@@ -1,0 +1,8 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+Running as unit: p6-stage-fc.service; invocation ID: e074047d67ca4002ad3ece1dc652b4e8
+chain client rc=0
+end ok: granite4-rtx active, inference available
+end rc=0
+w4b done 06:23:12
