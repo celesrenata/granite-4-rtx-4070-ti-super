@@ -1,0 +1,40 @@
+Running timer as unit: granite-restore-guard.timer
+Will run service as unit: granite-restore-guard.service
+begin ok: granite4-rtx stopped, GPU empty, guard granite-restore-guard armed (+8h)
+== fit-int8-57344-a sessions=3 pool=57344 maxctx=57344 doc_tokens=17920 00:42:00
+stopped fit-int8-57344-a; gpu apps: 
+fit-int8-57344-a reserve=2741 non200=0
+== fit-int8-61440-a sessions=3 pool=61440 maxctx=61440 doc_tokens=19456 00:43:08
+stopped fit-int8-61440-a; gpu apps: 
+fit-int8-61440-a reserve=2407 non200=0
+== fit-int8-65536-a sessions=3 pool=65536 maxctx=65536 doc_tokens=20992 00:44:48
+stopped fit-int8-65536-a; gpu apps: 
+fit-int8-65536-a reserve=2079 non200=0
+== fit-int8-65536-b sessions=3 pool=65536 maxctx=65536 doc_tokens=20992 00:46:23
+stopped fit-int8-65536-b; gpu apps: 
+fit-int8-65536-b reserve=2083 non200=0
+== fit-int8-65536-c sessions=3 pool=65536 maxctx=65536 doc_tokens=20992 00:48:10
+stopped fit-int8-65536-c; gpu apps: 
+fit-int8-65536-c reserve=2087 non200=0
+== fit-bf16-28672-a sessions=3 pool=28672 maxctx=28672 doc_tokens=8704 00:49:51
+stopped fit-bf16-28672-a; gpu apps: 
+fit-bf16-28672-a reserve=2955 non200=0
+== fit-bf16-32768-a sessions=3 pool=32768 maxctx=32768 doc_tokens=9728 00:50:34
+stopped fit-bf16-32768-a; gpu apps: 
+fit-bf16-32768-a reserve=2321 non200=0
+== fit-bf16-36864-a sessions=3 pool=36864 maxctx=36864 doc_tokens=11264 00:51:22
+stopped fit-bf16-36864-a; gpu apps: 
+fit-bf16-36864-a reserve=1657 non200=0
+== fit-bf16-40960-a sessions=3 pool=40960 maxctx=40960 doc_tokens=12800 00:52:13
+stopped fit-bf16-40960-a; gpu apps: 
+fit-bf16-40960-a reserve=995 non200=0
+== fit-bf16-40960-b sessions=3 pool=40960 maxctx=40960 doc_tokens=12800 00:53:10
+stopped fit-bf16-40960-b; gpu apps: 
+fit-bf16-40960-b reserve=983 non200=0
+== fit-bf16-40960-c sessions=3 pool=40960 maxctx=40960 doc_tokens=12800 00:54:06
+stopped fit-bf16-40960-c; gpu apps: 
+fit-bf16-40960-c reserve=999 non200=0
+fit finished 00:55:02
+end ok: granite4-rtx active, inference available
+end rc=0
+W7b done 00:56:11
