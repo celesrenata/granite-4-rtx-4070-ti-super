@@ -1,0 +1,68 @@
+{
+ "n_conversations": {
+  "C1024-c3-E": 24,
+  "C1024-c3-P": 24,
+  "C1024-off3-E": 24,
+  "C1024-off3-P": 24,
+  "C1024-serm0-E": 24,
+  "S3-c2-E": 24,
+  "S3-c2-P": 24,
+  "S3-c3-E": 24,
+  "S3-c3-P": 24,
+  "S3-off3-E": 24,
+  "S3-off3-P": 24,
+  "S3-ser-E": 24,
+  "S3-ser-P": 24,
+  "S3-serm0-E": 24
+ },
+ "Q3a off3 E turn1 S3 vs C1024 differ": 0,
+ "Q3a off3 E turn2 S3 vs C1024 differ": 0,
+ "Q3a off3 P turn1 S3 vs C1024 differ": 0,
+ "Q3a off3 P turn2 S3 vs C1024 differ": 0,
+ "Q3a off3 S3 turn2 EAGLE vs plain differ": 0,
+ "Q3a off3 C1024 turn2 EAGLE vs plain differ": 0,
+ "Q3a pass": true,
+ "Q3b plain: chunked vs sync differ": 0,
+ "Q3b plain: controls (c3 vs c2, c3 vs ser)": [
+  6,
+  6
+ ],
+ "Q3b pass": true,
+ "Q3c serm0 turn2 differ": 0,
+ "Q3c serm0 turn1 differ": 0,
+ "Q3c pass": true,
+ "Q3d EAGLE: chunked vs sync differ": 7,
+ "Q3d EAGLE: controls (c3 vs c2, c3 vs ser)": [
+  10,
+  14
+ ],
+ "Q3d relation table": {
+  "differ_and_position_differs": 7,
+  "differ_and_position_equal": 0,
+  "equal_and_position_differs": 0,
+  "equal_and_position_equal": 17
+ },
+ "Q3d pass": true,
+ "reported EAGLE vs plain, cache on": {
+  "S3-c3": 18,
+  "S3-c2": 24,
+  "S3-ser": 20
+ },
+ "engine_rc": {
+  "C1024-c3-E": 0,
+  "C1024-c3-P": 0,
+  "C1024-off3-E": 0,
+  "C1024-off3-P": 0,
+  "C1024-serm0-E": 0,
+  "S3-c2-E": 0,
+  "S3-c2-P": 0,
+  "S3-c3-E": 0,
+  "S3-c3-P": 0,
+  "S3-off3-E": 0,
+  "S3-off3-P": 0,
+  "S3-ser-E": 0,
+  "S3-ser-P": 0,
+  "S3-serm0-E": 0
+ },
+ "all_pass": true
+}
