@@ -1,0 +1,21 @@
+{
+ "test": "F7",
+ "control_conv0_equals_ref": true,
+ "control_resumed_prefix_matched": 8005,
+ "control_engine_rc": 0,
+ "cancel_reply": "cancelled",
+ "resent_prefix_matched": 8005,
+ "equal_ref": {
+  "conv0": true,
+  "conv2": true
+ },
+ "resent_equals_sync_control": true,
+ "cross_equal": {
+  "conv0_eq_conv1_ref": false,
+  "conv2_eq_conv0_ref": false,
+  "resent_eq_conv0_ref": false,
+  "resent_eq_conv2_ref": false
+ },
+ "engine_rc": 0,
+ "pass": true
+}

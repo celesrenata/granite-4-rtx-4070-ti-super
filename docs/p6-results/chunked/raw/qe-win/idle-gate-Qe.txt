@@ -1,0 +1,2 @@
+2026-11-30T15:07:44Z conns=0 recent_journal_request_lines=0
+idle

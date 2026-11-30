@@ -7,7 +7,7 @@
   p6_s5_analyze.py resume RAWDIR OUT.json                Q3a to Q3d
   p6_s5_analyze.py stall RAWDIR OUT.json                 Q4
   p6_s5_analyze.py matrix RAWDIR OUT.json                Q5 (C3/S3, M1 and M3)
-  p6_s5_analyze.py faults FAULT_DIR F4_DIR OUT.json      Q6
+  p6_s5_analyze.py faults FAULT_DIR F4_DIR OUT.json [RERUN_DIR]  Q6
   p6_s5_analyze.py reserve GPU_DIR OUT.json              Q8
 RAWDIR holds the arm files written by docs/p6-results/chunked/host-scripts/p6_s5_engine.py (<sched>-<config>-<mode>.json)."""
 from __future__ import annotations
@@ -185,11 +185,17 @@ def cmd_matrix(raw: Path, out: Path) -> None:
     print(json.dumps({k: x for k, x in v.items() if k != "validation"}, indent=1))
 
 
-def cmd_faults(fdir: Path, f4dir: Path | None, out: Path) -> None:
+def cmd_faults(fdir: Path, f4dir: Path | None, out: Path, rerun: Path | None = None) -> None:
     res = {}
     for p in sorted(fdir.glob("F*.json")):
         if re.fullmatch(r"F\d\w*", p.stem):
             res[p.stem] = json.loads(p.read_text())
+    if rerun is not None:  # tests rerun after a harness fault (README Deviations): the first run is kept under <name>_first_run
+        for p in sorted(rerun.glob("F*.json")):
+            if re.fullmatch(r"F\d\w*", p.stem):
+                if p.stem in res:
+                    res[p.stem + "_first_run"] = res[p.stem]
+                res[p.stem] = json.loads(p.read_text())
     if f4dir is not None and (f4dir / "F4a.jsonl").exists():
         res["F4"] = s2.f4_verdict(f4dir)
         c = res["F4"]["a"]["cancel_after_close_s"]
@@ -197,7 +203,7 @@ def cmd_faults(fdir: Path, f4dir: Path | None, out: Path) -> None:
         res["F4"]["pass"] = bool(res["F4"]["pass"]) and res["F4"]["cancel_within_3s"]
     need = {"F1", "F2e", "F2p", "F3", "F4", "F5", "F5b", "F6r", "F7", "F8"}
     res["missing"] = sorted(need - set(res))
-    res["all_pass"] = not res["missing"] and all(v.get("pass") for k, v in res.items() if k not in ("missing", "all_pass"))
+    res["all_pass"] = not res["missing"] and all(v.get("pass") for k, v in res.items() if k not in ("missing", "all_pass") and not k.endswith("_first_run"))
     out.write_text(json.dumps(res, indent=1) + "\n")
     print({k: (v.get("pass") if isinstance(v, dict) else v) for k, v in res.items()})
 
@@ -255,8 +261,8 @@ def main() -> int:
     if len(a) == 4 and a[1] == "matrix":
         cmd_matrix(Path(a[2]), Path(a[3]))
         return 0
-    if len(a) == 5 and a[1] == "faults":
-        cmd_faults(Path(a[2]), Path(a[3]), Path(a[4]))
+    if len(a) in (5, 6) and a[1] == "faults":
+        cmd_faults(Path(a[2]), Path(a[3]), Path(a[4]), Path(a[5]) if len(a) == 6 else None)
         return 0
     if len(a) == 4 and a[1] == "reserve":
         cmd_reserve(Path(a[2]), Path(a[3]))

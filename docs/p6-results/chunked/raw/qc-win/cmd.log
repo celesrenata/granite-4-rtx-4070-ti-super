@@ -1,0 +1,21 @@
+refs-summary: done
+##### 14:19:16 fault F1
+F1: PASS
+F1: PASS
+##### 14:19:54 fault F2e
+F2e: PASS
+##### 14:20:31 fault F2p
+F2p: PASS
+##### 14:21:27 fault F3
+F3: FAIL
+##### 14:22:04 fault F5
+F5: PASS
+##### 14:22:30 fault F5b
+F5b: PASS
+##### 14:22:55 fault F6r
+F6r: PASS
+##### 14:23:37 fault F7
+F7: PASS
+##### 14:24:16 fault F8
+F8: PASS
+QC DONE 14:24:30

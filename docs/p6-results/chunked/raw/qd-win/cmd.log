@@ -1,0 +1,98 @@
+##### 14:41:28 stall arm S3-E
+launch S3-E ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big S3-E trial-1: 200 10.96s pt=32001 ct=8
+  stall decoder1 S3-E trial-1: 200 32.66s pt=49 ct=2500
+  stall decoder0 S3-E trial-1: 200 32.68s pt=49 ct=2500
+  stall big S3-E trial0: 200 10.85s pt=32000 ct=8
+  stall decoder1 S3-E trial0: 200 32.49s pt=48 ct=2500
+  stall decoder0 S3-E trial0: 200 32.53s pt=48 ct=2500
+  stall big S3-E trial1: 200 10.87s pt=32000 ct=8
+  stall decoder0 S3-E trial1: 200 32.42s pt=48 ct=2500
+  stall decoder1 S3-E trial1: 200 32.48s pt=48 ct=2500
+  stall big S3-E trial2: 200 10.89s pt=32000 ct=8
+  stall decoder1 S3-E trial2: 200 32.51s pt=48 ct=2500
+  stall decoder0 S3-E trial2: 200 32.77s pt=48 ct=2500
+  stall big S3-E trial3: 200 10.92s pt=32000 ct=8
+  stall decoder1 S3-E trial3: 200 32.50s pt=48 ct=2500
+  stall decoder0 S3-E trial3: 200 32.50s pt=48 ct=2500
+  stall big S3-E trial4: 200 10.94s pt=32000 ct=8
+  stall decoder0 S3-E trial4: 200 32.45s pt=48 ct=2500
+  stall decoder1 S3-E trial4: 200 32.52s pt=48 ct=2500
+stopped S3-E; gpu apps: 
+##### 14:45:09 stall arm C1024-E
+launch C1024-E ready in 10s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big C1024-E trial-1: 200 11.56s pt=32002 ct=8
+  stall decoder1 C1024-E trial-1: 200 32.69s pt=50 ct=2500
+  stall decoder0 C1024-E trial-1: 200 32.73s pt=50 ct=2500
+  stall big C1024-E trial0: 200 11.58s pt=32001 ct=8
+  stall decoder1 C1024-E trial0: 200 32.58s pt=49 ct=2500
+  stall decoder0 C1024-E trial0: 200 32.72s pt=49 ct=2500
+  stall big C1024-E trial1: 200 11.55s pt=32001 ct=8
+  stall decoder1 C1024-E trial1: 200 32.41s pt=49 ct=2500
+  stall decoder0 C1024-E trial1: 200 32.52s pt=49 ct=2500
+  stall big C1024-E trial2: 200 11.58s pt=32001 ct=8
+  stall decoder1 C1024-E trial2: 200 32.59s pt=49 ct=2500
+  stall decoder0 C1024-E trial2: 200 32.59s pt=49 ct=2500
+  stall big C1024-E trial3: 200 11.58s pt=32001 ct=8
+  stall decoder1 C1024-E trial3: 200 32.50s pt=49 ct=2500
+  stall decoder0 C1024-E trial3: 200 32.55s pt=49 ct=2500
+  stall big C1024-E trial4: 200 11.60s pt=32001 ct=8
+  stall decoder1 C1024-E trial4: 200 32.49s pt=49 ct=2500
+  stall decoder0 C1024-E trial4: 200 32.61s pt=49 ct=2500
+stopped C1024-E; gpu apps: 
+##### 14:48:49 stall arm S3-P
+launch S3-P ready in 7s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big S3-P trial-1: 200 10.79s pt=32001 ct=8
+  stall decoder0 S3-P trial-1: 200 49.70s pt=49 ct=2500
+  stall decoder1 S3-P trial-1: 200 49.83s pt=49 ct=2500
+  stall big S3-P trial0: 200 10.69s pt=32000 ct=8
+  stall decoder1 S3-P trial0: 200 49.60s pt=48 ct=2500
+  stall decoder0 S3-P trial0: 200 49.73s pt=48 ct=2500
+  stall big S3-P trial1: 200 10.69s pt=32000 ct=8
+  stall decoder1 S3-P trial1: 200 49.60s pt=48 ct=2500
+  stall decoder0 S3-P trial1: 200 49.73s pt=48 ct=2500
+  stall big S3-P trial2: 200 10.69s pt=32000 ct=8
+  stall decoder0 S3-P trial2: 200 49.59s pt=48 ct=2500
+  stall decoder1 S3-P trial2: 200 49.72s pt=48 ct=2500
+  stall big S3-P trial3: 200 10.68s pt=32000 ct=8
+  stall decoder1 S3-P trial3: 200 49.59s pt=48 ct=2500
+  stall decoder0 S3-P trial3: 200 49.72s pt=48 ct=2500
+  stall big S3-P trial4: 200 10.69s pt=32000 ct=8
+  stall decoder0 S3-P trial4: 200 49.59s pt=48 ct=2500
+  stall decoder1 S3-P trial4: 200 49.72s pt=48 ct=2500
+stopped S3-P; gpu apps: 
+##### 14:54:09 stall arm C1024-P
+launch C1024-P ready in 7s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  stall big C1024-P trial-1: 200 14.56s pt=32002 ct=8
+  stall decoder1 C1024-P trial-1: 200 49.75s pt=50 ct=2500
+  stall decoder0 C1024-P trial-1: 200 49.88s pt=50 ct=2500
+  stall big C1024-P trial0: 200 14.57s pt=32001 ct=8
+  stall decoder1 C1024-P trial0: 200 49.76s pt=49 ct=2500
+  stall decoder0 C1024-P trial0: 200 49.89s pt=49 ct=2500
+  stall big C1024-P trial1: 200 14.57s pt=32001 ct=8
+  stall decoder0 C1024-P trial1: 200 49.76s pt=49 ct=2500
+  stall decoder1 C1024-P trial1: 200 49.89s pt=49 ct=2500
+  stall big C1024-P trial2: 200 14.56s pt=32001 ct=8
+  stall decoder1 C1024-P trial2: 200 49.75s pt=49 ct=2500
+  stall decoder0 C1024-P trial2: 200 49.88s pt=49 ct=2500
+  stall big C1024-P trial3: 200 14.57s pt=32001 ct=8
+  stall decoder1 C1024-P trial3: 200 49.76s pt=49 ct=2500
+  stall decoder0 C1024-P trial3: 200 49.89s pt=49 ct=2500
+  stall big C1024-P trial4: 200 14.57s pt=32001 ct=8
+  stall decoder1 C1024-P trial4: 200 49.76s pt=49 ct=2500
+  stall decoder0 C1024-P trial4: 200 49.89s pt=49 ct=2500
+stopped C1024-P; gpu apps: 
+##### 14:59:30 F4 F4a
+launch F4a ready in 11s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  probe before: 200 0.04s pt=26 ct=2
+{'config': 'F4a', 'scenario': 'abandon', 'epoch_start': 1796050782.300125, 'epoch_end': 1796050785.3033812, 'outcome': 'abandoned: TimeoutError'}
+  probe after: 200 0.06s pt=26 ct=2
+stopped F4a; gpu apps: 
+##### 15:00:31 F4 F4b
+launch F4b ready in 11s: {"id":"cmpl-local","object":"chat.completion","model":"granite-4.2-8b","choices":[{"index":0,"message":{"role":"assistant","content":"Hi! \ud83d\ude0a"},"finish_reason":"length"}],"usage":{"prompt_tok
+  probe before: 200 0.04s pt=26 ct=2
+{'config': 'F4b', 'scenario': 'abandon', 'epoch_start': 1796050843.3227012, 'epoch_end': 1796050846.326127, 'outcome': 'abandoned: TimeoutError'}
+  probe after: 200 0.05s pt=26 ct=2
+stopped F4b; gpu apps: 
+parity budget rc=0
+QD DONE 15:01:39

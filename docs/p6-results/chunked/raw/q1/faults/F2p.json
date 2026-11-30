@@ -1,0 +1,12 @@
+{
+ "test": "F2p",
+ "cancel_reply": "cancelled",
+ "cancel_log": "granite4: cancel id=2 session=1 written=0 head=-1 pool_pages=0 busy=0",
+ "post_state_ok": true,
+ "dec_events_with_both_before_cancel": 21,
+ "other_equals_ref": true,
+ "resent_equals_ref": true,
+ "resent_target_prefix_matched": 0,
+ "engine_rc": 0,
+ "pass": true
+}

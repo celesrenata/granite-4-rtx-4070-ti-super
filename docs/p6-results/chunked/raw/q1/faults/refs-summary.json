@@ -1,0 +1,19 @@
+{
+ "keys": [
+  "_meta",
+  "bigprefix1024",
+  "conv0",
+  "conv1",
+  "conv2",
+  "dec0",
+  "dec1"
+ ],
+ "lengths": {
+  "dec0": 1500,
+  "dec1": 1500,
+  "bigprefix1024": 96,
+  "conv0": 96,
+  "conv1": 96,
+  "conv2": 96
+ }
+}
