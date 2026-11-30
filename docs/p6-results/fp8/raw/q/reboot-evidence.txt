@@ -1,0 +1,10 @@
+1796071026.447878 granite4: req {"id":96,"session":1,"prompt_tokens":32712,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":32712,"draft_tokens_r
+1796071036.913009 granite4: req {"id":97,"session":1,"prompt_tokens":16313,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":16313,"draft_tokens_r
+Nov 30 02:00:02 gremlin-1 kernel: cni0: port 51(veth389aadd9) entered disabled state
+Nov 30 02:00:47 gremlin-1 kernel: cni0: port 61(veth6ac556be) entered disabled state
+Nov 30 02:00:47 gremlin-1 kernel: veth6ac556be (unregistering): left allmulticast mode
+Nov 30 02:00:47 gremlin-1 kernel: veth6ac556be (unregistering): left promiscuous mode
+Nov 30 02:00:47 gremlin-1 kernel: cni0: port 61(veth6ac556be) entered disabled state
+ -2 628f3d84473942feb8828898f465223e Tue 2026-11-24 23:03:30 PST Wed 2026-11-25 23:52:18 PST
+ -1 1781f01276e14f5e83049c4edf884fbd Wed 2026-11-25 23:58:48 PST Mon 2026-11-30 12:37:14 PST
+  0 f1abe616aad748dbbacf493a54afa477 Mon 2026-11-30 12:38:23 PST Mon 2026-11-30 13:24:57 PST
