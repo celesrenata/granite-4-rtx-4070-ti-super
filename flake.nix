@@ -486,6 +486,16 @@
               type = lib.types.ints.unsigned;
               default = 2;
             };
+            evidenceFilter = lib.mkOption {
+              description = ''
+                Evidence post-filter for find-contradictions replies (GRANITE4_EVIDENCE_FILTER).
+                "off" (default) leaves every reply untouched. "f1" drops findings that cite fewer than two
+                existing evidence anchors, fail the evidence verifier, or whose two evidence items state the
+                same value after unit conversion (P5.1 Stage 4d). "f0" applies the first two checks only.
+              '';
+              type = lib.types.enum [ "off" "f0" "f1" ];
+              default = "off";
+            };
             listenAddress = lib.mkOption {
               type = lib.types.str;
               default = "127.0.0.1";
@@ -538,6 +548,8 @@
                 # this value only changes the *serve* engine's KV format,
                 # never what the gate validates.
                 G4_KV8 = if cfg.kv5 then "5" else (if cfg.kv4 then "4" else (if cfg.kv8 then "1" else "0"));
+              } // lib.optionalAttrs (cfg.evidenceFilter != "off") {
+                GRANITE4_EVIDENCE_FILTER = cfg.evidenceFilter;
               } // lib.optionalAttrs (cfg.kvPoolTokens != null) {
                 GRANITE4_KV_POOL_TOKENS = toString cfg.kvPoolTokens;
               } // lib.optionalAttrs (cfg.eagle.head != null) {
@@ -545,6 +557,13 @@
                 GRANITE4_EAGLE_K = toString cfg.eagle.k;
                 G4_DRAFT_KV = toString cfg.eagle.draftKv;
               });
+              # Fail closed: the API process exits non-zero (code 3) when the engine cannot
+              # start, and systemd restarts the whole unit. At most 5 starts in 10 minutes,
+              # then the unit stays failed instead of re-loading the weights forever.
+              unitConfig = {
+                StartLimitIntervalSec = 600;
+                StartLimitBurst = 5;
+              };
               serviceConfig = {
                 User = "granite4-rtx";
                 Group = "granite4-rtx";

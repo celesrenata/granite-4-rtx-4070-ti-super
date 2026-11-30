@@ -46,3 +46,25 @@ def test_stage4_sources_are_registered_and_resolve():
     src = {"s4a": {"identity": {"prod-binary-vs-P5.0-live-pass0": {"fraction": 0.2611}}, "units": {"w8:bf16-r2": {"metrics": {"risk_accuracy": {"value": 0.575}}}}}}
     n, errs = dc.check_text("0.261<!-- p5:s4a:identity.prod-binary-vs-P5.0-live-pass0.fraction --> 0.575<!-- p5:s4a:units.w8:bf16-r2.metrics.risk_accuracy.value -->", src, "t")
     assert n == 2 and errs == []
+
+
+def test_p6_tags_resolve_like_p5_tags():
+    src = {"s1_reader": {"arms": [{"label": "A", "n": 60}], "p95": 1.234}}
+    n, errs = dc.check_text("1.23<!-- p6:s1_reader:p95 --> 60<!-- p6:s1_reader:arms[label=A].n -->", src, "t")
+    assert n == 2 and errs == []
+    n, errs = dc.check_text("1.3<!-- p6:s1_reader:p95 -->", src, "t")
+    assert n == 1 and len(errs) == 1 and "p95" in errs[0]
+    _, errs = dc.check_text("1<!-- p6:nope:x -->", src, "t")
+    assert len(errs) == 1 and "unknown or missing source" in errs[0]
+
+
+def test_p6_sources_are_discovered_from_results_dirs(tmp_path):
+    d = tmp_path / "docs" / "p6-results" / "s2" / "analysis"
+    d.mkdir(parents=True)
+    (d / "staging-check.json").write_text('{"reserve_mib": 812}')
+    assert dc.p6_sources(tmp_path) == {"s2_staging_check": "docs/p6-results/s2/analysis/staging-check.json"}
+    (tmp_path / "docs" / "p6.md").write_text("812<!-- p6:s2_staging_check:reserve_mib -->\n")
+    assert dc.main([str(tmp_path)]) == 0
+    (tmp_path / "docs" / "p6.md").write_text("813<!-- p6:s2_staging_check:reserve_mib -->\n")
+    assert dc.main([str(tmp_path)]) == 1
+    assert "docs/p6.md" in dc.DOCS

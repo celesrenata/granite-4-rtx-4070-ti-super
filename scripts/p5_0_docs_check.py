@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-DOCS = ["docs/p5-0.md", "docs/p5-1.md", "docs/journey.md", "docs/memory.md", "docs/phases.md"]
+DOCS = ["docs/p5-0.md", "docs/p5-1.md", "docs/p6.md", "docs/deployment.md", "docs/journey.md", "docs/memory.md", "docs/phases.md"]
 R = "docs/p5-0-results"
 SOURCES = {
     "baseline": f"{R}/a/analysis/baseline.json", "concurrency": f"{R}/a/analysis/concurrency.json",
@@ -65,7 +65,9 @@ SOURCES = {
     "s4cdev": "docs/p5-1-results/s4c/analysis/dev.json", "s4cheld": "docs/p5-1-results/s4c/analysis/heldout.json",
     "s4d": "docs/p5-1-results/s4d/analysis/filter.json",
 }
-TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p5:(\w+):([^ ]+) -->")
+# P6 sources are discovered: docs/p6-results/<stage>/analysis/<name>.json is source `<stage>_<name>` (non-word characters become `_`), tagged <!-- p6:<stage>_<name>:path -->
+P6_RESULTS = "docs/p6-results"
+TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p[56]:(\w+):([^ ]+) -->")
 SEL = re.compile(r"^(\w+)\[(\w+)=([^\]]+)\]$")
 
 
@@ -118,9 +120,17 @@ def check_text(text: str, sources: dict[str, Any], label: str) -> tuple[int, lis
     return n, errs
 
 
+def p6_sources(root: Path) -> dict[str, str]:
+    """{source name: relative path} for every docs/p6-results/<stage>/analysis/*.json."""
+    out = {}
+    for p in sorted((root / P6_RESULTS).glob("*/analysis/*.json")):
+        out[re.sub(r"\W", "_", f"{p.parent.parent.name}_{p.stem}")] = str(p.relative_to(root))
+    return out
+
+
 def main(argv: list[str]) -> int:
     root = Path(argv[0]) if argv else Path(__file__).resolve().parent.parent
-    sources = {k: json.loads((root / v).read_text()) for k, v in SOURCES.items() if (root / v).exists()}
+    sources = {k: json.loads((root / v).read_text()) for k, v in {**SOURCES, **p6_sources(root)}.items() if (root / v).exists()}
     total, errs = 0, []
     for d in DOCS:
         p = root / d

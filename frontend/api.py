@@ -79,13 +79,18 @@ def _not_found() -> ApiError:
 # ---------------------------------------------------------------------------
 
 def health_payload() -> dict[str, Any]:
-    return {
+    payload = {
         "status": "ok",
         "inference": "available" if _SERVING_ENGINE is not None else "unavailable",
         "model": MODEL_ID,
         "gpu_target": GPU_TARGET,
         "version": API_VERSION,
     }
+    if _SERVING_ENGINE is not None:
+        ok, reason = _SERVING_ENGINE.health()
+        if not ok:  # the gate passed but the engine is dead or refused to start
+            payload.update(status="error", inference="unavailable", reason=reason)
+    return payload
 
 
 # ---------------------------------------------------------------------------
@@ -283,7 +288,8 @@ class ApiHandler(BaseHTTPRequestHandler):
 
     def _handle_get(self, path: str) -> None:
         if path == "/health":
-            self._send_json(200, health_payload())
+            payload = health_payload()
+            self._send_json(200 if payload["status"] == "ok" else 503, payload)
         elif path == "/metrics":
             self._send_json(200, metrics_payload())
         elif path in ("/v1/models", "/models"):
@@ -357,9 +363,30 @@ def make_server(host: str = "127.0.0.1", port: int = 0) -> ThreadingHTTPServer:
     return ThreadingHTTPServer((host, port), ApiHandler)
 
 
+ENGINE_FAILED_EXIT_CODE = 3
+
+
+def _watchdog(engine, server, exit_codes: list[int], interval_s: float | None = None, stop=None) -> None:
+    """Fail closed: restart an engine that died, and when it cannot start stop the server with a non-zero exit
+    code so the service manager restarts the whole unit (no zombie API that answers 503 forever)."""
+    import os
+    import time
+    if interval_s is None:
+        interval_s = float(os.environ.get("GRANITE4_WATCHDOG_S", "2"))
+    while stop is None or not stop.is_set():
+        time.sleep(interval_s)
+        if not engine.supervise():
+            _, reason = engine.health()
+            print(f"granite4: engine failed ({reason}); exiting with code {ENGINE_FAILED_EXIT_CODE}", flush=True)
+            exit_codes.append(ENGINE_FAILED_EXIT_CODE)
+            server.shutdown()
+            return
+
+
 def main() -> None:  # pragma: no cover - process entry point
     import argparse
     import os
+    import sys
 
     parser = argparse.ArgumentParser(
         description=f"{SERVER_NAME} (P3 serving)")
@@ -376,11 +403,12 @@ def main() -> None:  # pragma: no cover - process entry point
     server = make_server(args.host, args.port)
     state = "available" if _SERVING_ENGINE is not None else "unavailable"
     print(f"{SERVER_NAME}: {args.host}:{args.port} (inference: {state})", flush=True)
+    exit_codes: list[int] = []
     if _SERVING_ENGINE is not None:
         # Load the persistent GPU engine now instead of on the first request.
         import threading
-
         threading.Thread(target=_SERVING_ENGINE.warm, daemon=True).start()
+        threading.Thread(target=_watchdog, args=(_SERVING_ENGINE, server, exit_codes), daemon=True).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -389,7 +417,7 @@ def main() -> None:  # pragma: no cover - process entry point
         server.server_close()
         if _SERVING_ENGINE is not None:
             _SERVING_ENGINE.close()
-
-
+    if exit_codes:
+        sys.exit(exit_codes[0])
 if __name__ == "__main__":
     main()
