@@ -73,7 +73,41 @@ def cmd_rc(raw: Path, out: Path) -> None:
         print(k, v["table"])
 
 
+def cmd_ra(raw: Path, out: Path) -> None:
+    """Addendum RC2 readings RA1 to RA3 (docs/p6-protocols/chunked-prefill-rootcause-ADDENDUM-2026-11-30.md)."""
+    arms = load(raw)
+    res: dict = {"arms": sorted(arms), "engine_rc": {k: v["engine_rc"] for k, v in arms.items()}}
+
+    def D(x: str, y: str, turn: str = "turn2"):
+        if x not in arms or y not in arms:
+            return None
+        d = diff_prompts(arms[x], arms[y], turn)
+        return {"n_differ": len(d), "prompts": d, "of": len(arms[x][turn])}
+
+    def rounds_differ(x: str, y: str) -> list[int]:
+        return sorted(int(i) for i in arms[x]["traces"]
+                      if trace_field(arms[x], int(i), "t1", "eagle_rounds") != trace_field(arms[y], int(i), "t1", "eagle_rounds"))
+
+    res["RA1"] = {"D S3-serm0 vs C1024-serm0 (turn2)": D("S3-serm0-E", "C1024-serm0-E"),
+                  "D S3-serm0 vs S3-serrm0 (turn2)": D("S3-serm0-E", "S3-serrm0-E"),
+                  "T1 S3-serm0 vs C1024-serm0": D("S3-serm0-E", "C1024-serm0-E", "turn1")}
+    res["RA2"] = {"turn1 eagle_rounds differ S3-ser vs S3-serr": rounds_differ("S3-ser-E", "S3-serr-E") if "S3-serr-E" in arms else None,
+                  "turn1 eagle_rounds differ C1024-ser vs C1024-serr": rounds_differ("C1024-ser-E", "C1024-serr-E") if "C1024-serr-E" in arms else None,
+                  "turn1 eagle_rounds differ S3-ser vs C1024-ser": rounds_differ("S3-ser-E", "C1024-ser-E") if "C1024-ser-E" in arms else None,
+                  "D S3-ser vs S3-serr (turn2)": D("S3-ser-E", "S3-serr-E"),
+                  "D C1024-ser vs C1024-serr (turn2)": D("C1024-ser-E", "C1024-serr-E"),
+                  "D S3-ser vs C1024-ser (turn2)": D("S3-ser-E", "C1024-ser-E")}
+    res["RA3"] = {"D S3-c3m0 vs C1024-c3m0 (turn2)": D("S3-c3m0-E", "C1024-c3m0-E"),
+                  "T1 S3-c3m0 vs C1024-c3m0": D("S3-c3m0-E", "C1024-c3m0-E", "turn1"),
+                  "relation": relation(arms["S3-c3m0-E"], arms["C1024-c3m0-E"])["table"] if "C1024-c3m0-E" in arms else None}
+    out.write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: res[k] for k in ("RA1", "RA2", "RA3")}, indent=1))
+
+
 def main() -> int:
+    if len(sys.argv) == 4 and sys.argv[1] == "ra":
+        cmd_ra(Path(sys.argv[2]), Path(sys.argv[3]))
+        return 0
     if len(sys.argv) == 4 and sys.argv[1] == "rc":
         cmd_rc(Path(sys.argv[2]), Path(sys.argv[3]))
         return 0

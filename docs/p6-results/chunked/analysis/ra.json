@@ -1,0 +1,90 @@
+{
+ "arms": [
+  "C1024-c3m0-E",
+  "C1024-ser-E",
+  "C1024-serm0-E",
+  "C1024-serr-E",
+  "S3-c3m0-E",
+  "S3-ser-E",
+  "S3-serm0-E",
+  "S3-serr-E",
+  "S3-serrm0-E"
+ ],
+ "engine_rc": {
+  "C1024-c3m0-E": 0,
+  "C1024-ser-E": 0,
+  "C1024-serm0-E": 0,
+  "C1024-serr-E": 0,
+  "S3-c3m0-E": 0,
+  "S3-ser-E": 0,
+  "S3-serm0-E": 0,
+  "S3-serr-E": 0,
+  "S3-serrm0-E": 0
+ },
+ "RA1": {
+  "D S3-serm0 vs C1024-serm0 (turn2)": {
+   "n_differ": 0,
+   "prompts": [],
+   "of": 12
+  },
+  "D S3-serm0 vs S3-serrm0 (turn2)": {
+   "n_differ": 0,
+   "prompts": [],
+   "of": 12
+  },
+  "T1 S3-serm0 vs C1024-serm0": {
+   "n_differ": 0,
+   "prompts": [],
+   "of": 12
+  }
+ },
+ "RA2": {
+  "turn1 eagle_rounds differ S3-ser vs S3-serr": [
+   40
+  ],
+  "turn1 eagle_rounds differ C1024-ser vs C1024-serr": [],
+  "turn1 eagle_rounds differ S3-ser vs C1024-ser": [
+   40
+  ],
+  "D S3-ser vs S3-serr (turn2)": {
+   "n_differ": 1,
+   "prompts": [
+    40
+   ],
+   "of": 12
+  },
+  "D C1024-ser vs C1024-serr (turn2)": {
+   "n_differ": 0,
+   "prompts": [],
+   "of": 12
+  },
+  "D S3-ser vs C1024-ser (turn2)": {
+   "n_differ": 1,
+   "prompts": [
+    40
+   ],
+   "of": 12
+  }
+ },
+ "RA3": {
+  "D S3-c3m0 vs C1024-c3m0 (turn2)": {
+   "n_differ": 2,
+   "prompts": [
+    10,
+    25
+   ],
+   "of": 12
+  },
+  "T1 S3-c3m0 vs C1024-c3m0": {
+   "n_differ": 0,
+   "prompts": [],
+   "of": 12
+  },
+  "relation": {
+   "differ_and_position_differs": 2,
+   "differ_and_position_equal": 0,
+   "equal_and_position_differs": 0,
+   "equal_and_position_equal": 10
+  }
+ }
+}
