@@ -39,3 +39,10 @@ def test_stage3b_sources_are_registered_and_resolve():
     src = {"s3bftask": {"arms": {"stack": {"tasks_per_gpu_hour": 249.2}}}}
     n, errs = dc.check_text("249.2<!-- p5:s3bftask:arms.stack.tasks_per_gpu_hour -->", src, "t")
     assert n == 1 and errs == []
+def test_stage4_sources_are_registered_and_resolve():
+    assert {"s4a", "s4b", "s4cdev", "s4cheld", "s4d"} <= set(dc.SOURCES)
+    assert "docs/phases.md" in dc.DOCS
+    # keys with a dot (P5.0), a colon (w8:bf16-r2) and a hyphen resolve as in the Stage 4 analysis JSON
+    src = {"s4a": {"identity": {"prod-binary-vs-P5.0-live-pass0": {"fraction": 0.2611}}, "units": {"w8:bf16-r2": {"metrics": {"risk_accuracy": {"value": 0.575}}}}}}
+    n, errs = dc.check_text("0.261<!-- p5:s4a:identity.prod-binary-vs-P5.0-live-pass0.fraction --> 0.575<!-- p5:s4a:units.w8:bf16-r2.metrics.risk_accuracy.value -->", src, "t")
+    assert n == 2 and errs == []

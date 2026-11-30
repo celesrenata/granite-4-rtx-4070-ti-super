@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-DOCS = ["docs/p5-0.md", "docs/p5-1.md", "docs/journey.md", "docs/memory.md"]
+DOCS = ["docs/p5-0.md", "docs/p5-1.md", "docs/journey.md", "docs/memory.md", "docs/phases.md"]
 R = "docs/p5-0-results"
 SOURCES = {
     "baseline": f"{R}/a/analysis/baseline.json", "concurrency": f"{R}/a/analysis/concurrency.json",
@@ -59,6 +59,11 @@ SOURCES = {
     "s3cp4s1": "docs/p5-1-results/s3c/analysis/w7-p4s1.json", "s3cp4fp8": "docs/p5-1-results/s3c/analysis/w7-p4fp8.json",
     "s3ce2e": "docs/p5-1-results/s3c/analysis/w7-e2e.json", "s3ctask": "docs/p5-1-results/s3c/analysis/w7-task.json",
     "s3cquality": "docs/p5-1-results/s3c/analysis/quality.json",
+    # P5.1 Stage 4 (docs/p5-1-results/s4*/analysis/*.json): 4a drift controls (all three windows merged), 4b memory fit and KV-format accuracy,
+    # 4c prompt variants (DEV selection, HELD-OUT confirmation), 4d evidence post-filter
+    "s4a": "docs/p5-1-results/s4a/analysis/drift.json", "s4b": "docs/p5-1-results/s4b/analysis/kv-format.json",
+    "s4cdev": "docs/p5-1-results/s4c/analysis/dev.json", "s4cheld": "docs/p5-1-results/s4c/analysis/heldout.json",
+    "s4d": "docs/p5-1-results/s4d/analysis/filter.json",
 }
 TAG = re.compile(r"(-?[\d,]*\d(?:\.\d+)?)\s*<!-- p5:(\w+):([^ ]+) -->")
 SEL = re.compile(r"^(\w+)\[(\w+)=([^\]]+)\]$")
