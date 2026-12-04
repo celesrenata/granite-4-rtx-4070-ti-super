@@ -221,11 +221,11 @@ void draft_layout() {
     const std::size_t w = static_cast<std::size_t>(kPage) * rb[b];
     for (int h = 0; h < kHk; ++h) {
       const std::size_t h0 = static_cast<std::size_t>(h) * kStride * rb[b];
-      // page 3 now equals the old page 1; page 1 is unchanged; other pages untouched.
+      // page 3 now equals the old page 1; page 1 is unchanged; pages 0 and 2 untouched (the stride holds pages 0..3).
       ok &= std::memcmp(back.data() + h0 + 3 * w, host[b].data() + h0 + 1 * w, w) == 0;
       ok &= std::memcmp(back.data() + h0 + 1 * w, host[b].data() + h0 + 1 * w, w) == 0;
       ok &= std::memcmp(back.data() + h0 + 2 * w, host[b].data() + h0 + 2 * w, w) == 0;
-      ok &= std::memcmp(back.data() + h0 + 4 * w, host[b].data() + h0 + 4 * w, w) == 0;
+      ok &= std::memcmp(back.data() + h0 + 0 * w, host[b].data() + h0 + 0 * w, w) == 0;
     }
   }
   expect(ok, "draft layout page 1 restored into page 3, neighbours unchanged");

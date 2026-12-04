@@ -72,6 +72,7 @@ gpu_busy_reason() { # prints why the GPU is not free (nothing printed = free)
   other=""
   for p in $(pgrep -f '(^|/)(window|launch_arm|host_gpu_session)\.sh' 2>/dev/null); do
     case "$mine" in *" $p "*) continue ;; esac
+    [ -s "/proc/$p/cmdline" ] || continue   # already exited (the pgrep command-substitution subshell itself)
     pp=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')   # a subshell of this script has the same command line
     case "$mine" in *" $pp "*) continue ;; esac
     other+="$p($(tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null | head -c 80)) "

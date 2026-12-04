@@ -1,0 +1,8 @@
+mode bf16
+mode int8
+mode int4
+mode k5v4
+draft layout
+kv_park_device: all passed
+device rc=0
+bench rc=0
