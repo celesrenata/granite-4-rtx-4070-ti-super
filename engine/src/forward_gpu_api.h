@@ -83,6 +83,19 @@ GpuKvArena* gpu_kv_arena_create(const ModelConfig& model, int rows, char* error,
 void gpu_kv_arena_free(GpuKvArena* arena);
 std::size_t gpu_kv_arena_bytes(const GpuKvArena* arena);
 int gpu_kv_arena_rows(const GpuKvArena* arena);
+// RAM parking: bytes of one `page_rows`-row page across every layer, head and
+// KV buffer of the arena (0 on bad args). Copy pages `page_ids[0..n)` to
+// (to_host) or from host_ptrs[i] (each >= page bytes, pinned for speed). Returns
+// 0, or -1 with `err` set; bad arguments are rejected before any copy.
+std::size_t gpu_kv_arena_page_bytes(const GpuKvArena* arena, int page_rows);
+int gpu_kv_arena_copy_pages(GpuKvArena* arena, int page_rows, const std::size_t* page_ids, int n,
+                            void* const* host_ptrs, bool to_host, char* err, std::size_t err_size);
+// Test hook: fill pages with a deterministic pattern derived from `seed`.
+int gpu_kv_arena_fill_pages(GpuKvArena* arena, int page_rows, const std::size_t* page_ids, int n,
+                            std::uint32_t seed, char* err, std::size_t err_size);
+// Page-locked host memory (cudaHostAlloc, default flags). nullptr + err on failure.
+void* gpu_pinned_alloc(std::size_t bytes, char* err, std::size_t err_size);
+void gpu_pinned_free(void* p);
 // Like gpu_ctx_create, but the context's KV lives in `arena` (not owned: the
 // caller keeps the arena alive for every context on it). max_positions is the
 // longest sequence the context may hold, <= the arena's rows. The context has

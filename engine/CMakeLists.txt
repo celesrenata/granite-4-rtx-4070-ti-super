@@ -194,6 +194,15 @@ if(GRANITE_ENABLE_CUDA)
   add_executable(granite4-skinny-test tests/test_skinny.cu)
   target_include_directories(granite4-skinny-test PRIVATE src)
   target_link_libraries(granite4-skinny-test PRIVATE granite4_static CUDA::cudart)
+  # RAM parking: device round trip of the page copies (every KV mode) and the PCIe / strided
+  # copy-rate benchmark.
+  add_executable(granite4-kv-park-device-test tests/test_kv_park.cu)
+  target_include_directories(granite4-kv-park-device-test PRIVATE src)
+  target_link_libraries(granite4-kv-park-device-test PRIVATE granite4_static CUDA::cudart)
+  add_test(NAME kv_park_device COMMAND granite4-kv-park-device-test)
+  add_executable(granite4-kv-park-bench src/kv_park_bench.cu)
+  target_include_directories(granite4-kv-park-bench PRIVATE src)
+  target_link_libraries(granite4-kv-park-bench PRIVATE granite4_static CUDA::cudart)
 endif()
 
 # Phase 1 checkpoint CLI (host-only: verify + FP8 export). Linked statically

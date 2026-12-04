@@ -58,6 +58,7 @@
 #include "prefill_gemm.h"
 #include "prefill_sched.h"  // prefill_chunk_from
 #include "readiness.h"
+#include "kv_page_copy.cuh"
 
 #define GRANITE_CUDA 1
 #include "device_math.cuh"
@@ -3782,6 +3783,94 @@ std::size_t gpu_kv_arena_bytes(const GpuKvArena* arena) {
   return arena != nullptr ? arena->bytes : 0;
 }
 int gpu_kv_arena_rows(const GpuKvArena* arena) { return arena != nullptr ? arena->rows : 0; }
+namespace {
+// The arena's KV buffers as page-copy descriptors: [L*Hk heads][rows][row_bytes].
+int arena_page_bufs(const GpuKvArena* a, PageBuf* out) {
+  const std::size_t d = static_cast<std::size_t>(a->d);
+  if (a->kv4) {
+    out[0] = {a->kv4_k, a->k5 ? static_cast<std::size_t>(dev::kK5RowBytes) : d / 2};
+    out[1] = {a->kv4_v, d / 2};
+    out[2] = {a->kv4_k_scale, sizeof(float)};
+    out[3] = {a->kv4_v_scale, sizeof(float)};
+    return 4;
+  }
+  if (a->kv8) {
+    out[0] = {a->kv8_k, d};
+    out[1] = {a->kv8_v, d};
+    out[2] = {a->kv8_k_scale, sizeof(float)};
+    out[3] = {a->kv8_v_scale, sizeof(float)};
+    return 4;
+  }
+  out[0] = {a->kv_k, d * sizeof(std::uint16_t)};
+  out[1] = {a->kv_v, d * sizeof(std::uint16_t)};
+  return 2;
+}
+void set_err(char* err, std::size_t err_size, const char* what, cudaError_t e) {
+  if (err != nullptr && err_size > 0)
+    std::snprintf(err, err_size, "%s: %s", what, cudaGetErrorString(e));
+}
+}  // namespace
+std::size_t gpu_kv_arena_page_bytes(const GpuKvArena* arena, int page_rows) {
+  if (arena == nullptr || page_rows <= 0) return 0;
+  PageBuf bufs[4];
+  const int nbuf = arena_page_bufs(arena, bufs);
+  return page_record_bytes(bufs, nbuf, static_cast<std::size_t>(arena->L) * arena->Hk, page_rows);
+}
+int gpu_kv_arena_copy_pages(GpuKvArena* arena, int page_rows, const std::size_t* page_ids, int n,
+                            void* const* host_ptrs, bool to_host, char* err,
+                            std::size_t err_size) {
+  if (arena == nullptr || page_rows <= 0) {
+    set_err(err, err_size, "kv page copy", cudaErrorInvalidValue);
+    return -1;
+  }
+  PageBuf bufs[4];
+  const int nbuf = arena_page_bufs(arena, bufs);
+  const cudaError_t e =
+      copy_pages(bufs, nbuf, static_cast<std::size_t>(arena->L) * arena->Hk,
+                 static_cast<std::size_t>(arena->rows), page_rows, page_ids, n, host_ptrs, 0,
+                 to_host);
+  if (e != cudaSuccess) {
+    set_err(err, err_size, to_host ? "kv page copy to host" : "kv page copy to device", e);
+    return -1;
+  }
+  return 0;
+}
+int gpu_kv_arena_fill_pages(GpuKvArena* arena, int page_rows, const std::size_t* page_ids, int n,
+                            std::uint32_t seed, char* err, std::size_t err_size) {
+  const std::size_t bytes = gpu_kv_arena_page_bytes(arena, page_rows);
+  if (bytes == 0 || n < 0 || (n > 0 && page_ids == nullptr)) {
+    set_err(err, err_size, "kv page fill", cudaErrorInvalidValue);
+    return -1;
+  }
+  std::vector<std::vector<std::uint8_t>> recs(static_cast<std::size_t>(n));
+  std::vector<void*> ptrs(static_cast<std::size_t>(n));
+  for (int i = 0; i < n; ++i) {
+    recs[i].resize(bytes);
+    // xorshift32 stream keyed by (seed, page id): distinct per page and seed.
+    std::uint32_t x = seed * 2654435761u + static_cast<std::uint32_t>(page_ids[i]) * 40503u + 1u;
+    for (std::size_t j = 0; j < bytes; ++j) {
+      x ^= x << 13;
+      x ^= x >> 17;
+      x ^= x << 5;
+      recs[i][j] = static_cast<std::uint8_t>(x >> 11);
+    }
+    ptrs[i] = recs[i].data();
+  }
+  return gpu_kv_arena_copy_pages(arena, page_rows, page_ids, n, ptrs.data(), false, err, err_size);
+}
+void* gpu_pinned_alloc(std::size_t bytes, char* err, std::size_t err_size) {
+  void* p = nullptr;
+  const cudaError_t e = cudaHostAlloc(&p, bytes, cudaHostAllocDefault);
+  if (e != cudaSuccess) {
+    cudaGetLastError();
+    set_err(err, err_size, "cudaHostAlloc", e);
+    return nullptr;
+  }
+  return p;
+}
+void gpu_pinned_free(void* p) {
+  if (p != nullptr) cudaFreeHost(p);
+}
 bool gpu_ctx_is_kv8(const GpuCtx* ctx) {
   return ctx != nullptr && ctx->kv8;
 }

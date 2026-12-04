@@ -35,6 +35,7 @@
 #include "checkpoint.h"
 #include "device_math.cuh"
 #include "kernel_math.h"
+#include "kv_page_copy.cuh"
 #include "model_config.h"
 #include "safetensors.h"
 
@@ -551,6 +552,54 @@ std::size_t eagle_kv_bytes(const EagleHead* h) {
     case 4: return 2 * rows * (h->d / 2 + 4);
     default: return 2 * rows * h->d * 2;
   }
+}
+namespace {
+int eagle_page_bufs(const EagleHead* h, PageBuf* out) {
+  const std::size_t d = static_cast<std::size_t>(h->d);
+  switch (h->kv_bits) {
+    case 8:
+      out[0] = {h->kv8_k, d};
+      out[1] = {h->kv8_v, d};
+      out[2] = {h->kv8_k_scale, sizeof(float)};
+      out[3] = {h->kv8_v_scale, sizeof(float)};
+      return 4;
+    case 4:
+      out[0] = {h->kv4_k, d / 2};
+      out[1] = {h->kv4_v, d / 2};
+      out[2] = {h->kv4_k_scale, sizeof(float)};
+      out[3] = {h->kv4_v_scale, sizeof(float)};
+      return 4;
+    default:
+      out[0] = {h->kv_k, d * 2};
+      out[1] = {h->kv_v, d * 2};
+      return 2;
+  }
+}
+}  // namespace
+std::size_t eagle_kv_page_bytes(const EagleHead* h, int page_rows) {
+  if (h == nullptr || !h->paged || page_rows <= 0) return 0;
+  PageBuf bufs[4];
+  const int nbuf = eagle_page_bufs(h, bufs);
+  return page_record_bytes(bufs, nbuf, static_cast<std::size_t>(h->Hk), page_rows);
+}
+int eagle_kv_copy_pages(EagleHead* h, int page_rows, const std::size_t* page_ids, int n,
+                        void* const* host_ptrs, std::size_t host_off, bool to_host, char* err,
+                        std::size_t err_size) {
+  cudaError_t e = cudaErrorInvalidValue;
+  if (h != nullptr && h->paged && page_rows > 0) {
+    PageBuf bufs[4];
+    const int nbuf = eagle_page_bufs(h, bufs);
+    e = copy_pages(bufs, nbuf, static_cast<std::size_t>(h->Hk),
+                   static_cast<std::size_t>(h->kv_stride), page_rows, page_ids, n, host_ptrs,
+                   host_off, to_host);
+  }
+  if (e != cudaSuccess) {
+    if (err != nullptr && err_size > 0)
+      std::snprintf(err, err_size, "draft kv page copy to %s: %s", to_host ? "host" : "device",
+                    cudaGetErrorString(e));
+    return -1;
+  }
+  return 0;
 }
 void eagle_truncate(EagleHead* h, int written) {
   if (h != nullptr && written >= 0 && written < h->written) h->written = written;

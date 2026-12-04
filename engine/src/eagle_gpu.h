@@ -38,6 +38,14 @@ std::size_t eagle_attn_scratch_bytes(const EagleHead* h);
 int eagle_share_attn_scratch(EagleHead* h, void* shared, std::size_t bytes);
 // Bytes of the draft-KV pool (shared by the base and all forks).
 std::size_t eagle_kv_bytes(const EagleHead* h);
+// RAM parking of the draft KV (paged head only; forks share the base's arena, so
+// call these with the base). Bytes of one page_rows page across the head's KV
+// buffers (0 if not paged), and the copy of pages page_ids[0..n) to or from
+// host_ptrs[i] + host_off. 0 or -1 with err set; bad arguments change nothing.
+std::size_t eagle_kv_page_bytes(const EagleHead* h, int page_rows);
+int eagle_kv_copy_pages(EagleHead* h, int page_rows, const std::size_t* page_ids, int n,
+                        void* const* host_ptrs, std::size_t host_off, bool to_host, char* err,
+                        std::size_t err_size);
 void eagle_free(EagleHead* h);
 // One head step over rows of several sessions at once (the batched EAGLE
 // round): session i's rows [pos0, pos0 + rows) read tokens d_tokens[j + 1]

@@ -95,6 +95,7 @@
 #include "forward_gpu.h"
 #include "forward_gpu_api.h"
 #include "gpu_pack.h"
+#include "kv_park.h"
 #include "kv_pool_controller.h"
 #include "serve_resume.h"
 #include <cuda_runtime.h>
@@ -114,6 +115,8 @@ struct Args {
   int max_context = 8192;  // serve: positions per request
   int sessions = 1;        // serve: number of resident sessions sharing weights + one KV pool
   int kv_pool_tokens = 0;  // serve: shared KV pool size in positions (0 = sessions x max_context)
+  long kv_park_mib = 0;    // serve: pinned host store for parked idle-session KV (0 = off)
+  bool queue_control = false;  // serve: admitted ack + queued/running cancel lines
   int bench_ctx = 0;       // kv-bench: prefill token count
   int bench_decode = 0;    // kv-bench: decode token count
 
@@ -151,6 +154,10 @@ bool parse_args(int argc, char** argv, Args* a) {
       a->sessions = std::atoi(argv[++i]);
     } else if (s == "--kv-pool-tokens" && i + 1 < argc) {
       a->kv_pool_tokens = std::atoi(argv[++i]);
+    } else if (s == "--kv-park-mib" && i + 1 < argc) {
+      a->kv_park_mib = std::atol(argv[++i]);
+    } else if (s == "--queue-control") {
+      a->queue_control = true;
     } else if (s == "--bench-ctx" && i + 1 < argc) {
       a->bench_ctx = std::atoi(argv[++i]);
     } else if (s == "--bench-decode" && i + 1 < argc) {
@@ -2021,6 +2028,59 @@ int gpu_serve_cmd(const Args& cli) {
     mem_mark("eagle forks");
   }
   const bool have_eagle = heads[0] != nullptr;
+  // 4a. RAM parking (--kv-park-mib N, default off): a pinned host store of fixed-size page
+  //     records (main KV page + draft KV page), allocated once in chunks of 64 records. A failed
+  //     chunk keeps the capacity reached so far (fail open: a victim that does not fit is dropped
+  //     as without parking).
+  constexpr std::size_t kHostChunkRecords = 64;
+  const std::size_t main_page_bytes = gpu_kv_arena_page_bytes(arena, kPoolPage);
+  const std::size_t draft_page_bytes = have_eagle ? eagle_kv_page_bytes(heads[0], kPoolPage) : 0;
+  const std::size_t record_bytes =
+      ((main_page_bytes + draft_page_bytes + 4095) / 4096) * 4096;
+  std::vector<std::uint8_t*> host_chunks;
+  struct HostGuard {
+    std::vector<std::uint8_t*>* c;
+    ~HostGuard() {
+      for (std::uint8_t* p : *c) gpu_pinned_free(p);
+    }
+  } host_guard{&host_chunks};
+  std::size_t host_records = 0;
+  if (cli.kv_park_mib > 0 && main_page_bytes > 0) {
+    const std::size_t want_records = host_records_for_mib(
+        static_cast<std::size_t>(cli.kv_park_mib), record_bytes,
+        static_cast<std::size_t>(n_sessions), static_cast<std::size_t>(cli.max_context));
+    const auto t_alloc = std::chrono::steady_clock::now();
+    while (host_records < want_records) {
+      const std::size_t n = std::min(kHostChunkRecords, want_records - host_records);
+      char perr[256] = "";
+      void* p = gpu_pinned_alloc(n * record_bytes, perr, sizeof perr);
+      if (p == nullptr) {
+        std::fprintf(stderr, "granite4: kvpark host alloc stopped at %zu of %zu records: %s\n",
+                     host_records, want_records, perr);
+        break;
+      }
+      host_chunks.push_back(static_cast<std::uint8_t*>(p));
+      host_records += n;
+    }
+    const double alloc_ms =
+        std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t_alloc)
+            .count();
+    std::fprintf(stderr, "granite4: kvpark host store %zu records (%.0f MiB) in %zu chunks, "
+                 "alloc %.0f ms\n", host_records,
+                 static_cast<double>(host_records * record_bytes) / (1024.0 * 1024.0),
+                 host_chunks.size(), alloc_ms);
+  }
+  const bool park_on = host_records > 0;
+  KvParkTable park(host_records, n_sessions);
+  auto host_ptr = [&](std::size_t id) -> void* {
+    return host_chunks[id / kHostChunkRecords] + (id % kHostChunkRecords) * record_bytes;
+  };
+  struct ParkStats {
+    long parks = 0, restores = 0, drops = 0;
+    double park_ms = 0, restore_ms = 0, last_park_ms = 0, last_restore_ms = 0;
+    double last_park_gbps = 0, last_restore_gbps = 0;
+  } pstats;
+  bool stats_out = false;  // engine_stats lines only once the ready line has been sent
   // G4_REQUIRE_PREFILL_SCRATCH=1: refuse to start when the batched-prefill scratch does not fit,
   // instead of warning and serving long prompts through the per-position fallback. Unset = as before.
   if (require_prefill_scratch_from(std::getenv("G4_REQUIRE_PREFILL_SCRATCH"))) {
@@ -2044,6 +2104,43 @@ int gpu_serve_cmd(const Args& cli) {
   auto round_page = [](long need) {
     return ((static_cast<std::size_t>(need) + kPoolPage - 1) / kPoolPage) * kPoolPage;
   };
+  // Every pool.drop of a session also frees its parked host records.
+  auto drop_slot = [&](int i) {
+    park.discard_all(i);
+    pool.drop(slot[i]);
+  };
+  auto emit_stats = [&] {
+    if (!park_on || !stats_out) return;
+    std::string js = "{\"engine_stats\":{\"enabled\":true";
+    char b[512];
+    std::snprintf(b, sizeof b,
+                  ",\"host_capacity_mib\":%.0f,\"host_used_mib\":%.0f,\"parked_pages\":%zu,"
+                  "\"parks\":%ld,\"restores\":%ld,\"drops\":%ld,\"park_ms_total\":%.1f,"
+                  "\"restore_ms_total\":%.1f,\"last_park_ms\":%.1f,\"last_park_gbps\":%.2f,"
+                  "\"last_restore_ms\":%.1f,\"last_restore_gbps\":%.2f,\"sessions\":[",
+                  static_cast<double>(park.host_capacity() * record_bytes) / (1024.0 * 1024.0),
+                  static_cast<double>(park.parked_total() * record_bytes) / (1024.0 * 1024.0),
+                  park.parked_total(), pstats.parks, pstats.restores, pstats.drops,
+                  pstats.park_ms, pstats.restore_ms, pstats.last_park_ms, pstats.last_park_gbps,
+                  pstats.last_restore_ms, pstats.last_restore_gbps);
+    js += b;
+    for (int j = 0; j < n_sessions; ++j) {
+      std::snprintf(b, sizeof b, "%s{\"resident_pages\":%zu,\"parked_pages\":%zu}",
+                    j > 0 ? "," : "", pool.slot_pages(slot[j]), park.parked(j).size());
+      js += b;
+    }
+    js += "]}}\n";
+    std::fwrite(js.data(), 1, js.size(), stdout);
+    std::fflush(stdout);
+  };
+  // A session's cache is gone: its conversation state is reset to empty.
+  auto reset_session = [&](int j) {
+    drop_slot(j);
+    policy[j] = EaglePolicy{};
+    hist[j].clear();
+    sessions[j].truncate(0);
+    eagle_truncate(heads[j], 0);
+  };
   // Whether session i can get `need` positions by dropping only IDLE sessions'
   // caches. false while running sessions hold the pages it needs: the request
   // then waits in the queue until one of them finishes (an oversubscribed pool,
@@ -2054,12 +2151,133 @@ int gpu_serve_cmd(const Args& cli) {
       if (j != i && !busy[j]) avail += pool.slot_pages(slot[j]);
     return pool.pages_missing(slot[i], round_page(need)) <= avail;
   };
+  // prepare() with parking (--kv-park-mib): the plan comes from plan_prepare. Execution order:
+  // discard the requester's parked pages it does not resume into, park (or drop) the tail pages
+  // of the LRU idle sessions, grow the requester, copy the parked pages it resumes into back.
+  auto prepare_parked = [&](int i, long need, std::string* e, int resume) -> bool {
+    const std::size_t want = round_page(need);
+    auto cand = [&](int j) {
+      ParkCand c;
+      c.session = j;
+      c.resident = pool.slot_pages(slot[j]);
+      c.parked = park.parked(j).size();
+      c.busy = busy[j];
+      c.last_used = last_used[j];
+      return c;
+    };
+    std::vector<ParkCand> others;
+    for (int j = 0; j < n_sessions; ++j)
+      if (j != i) others.push_back(cand(j));
+    const ParkCand req = cand(i);
+    const std::size_t keep_pages = (static_cast<std::size_t>(std::max(resume, 0)) + kPoolPage - 1) /
+                                   kPoolPage;
+    const PreparePlan plan = plan_prepare(req, others, want / kPoolPage, keep_pages,
+                                          pool.free_pages(), park.host_free(), true);
+    if (!plan.ok) {
+      *e = "kv pool exhausted: need " + std::to_string(want) + " positions, pool holds " +
+           std::to_string(pool_rows);
+      return false;
+    }
+    park.discard_after(i, plan.restore);
+    auto copy_pages = [&](const std::vector<std::size_t>& dev_ids,
+                          const std::vector<std::size_t>& recs, bool to_host,
+                          std::string* cerr) {
+      std::vector<void*> ptrs;
+      for (std::size_t r : recs) ptrs.push_back(host_ptr(r));
+      char cb[256] = "";
+      const int n = static_cast<int>(dev_ids.size());
+      if (gpu_kv_arena_copy_pages(arena, kPoolPage, dev_ids.data(), n, ptrs.data(), to_host, cb,
+                                  sizeof cb) != 0 ||
+          (have_eagle && eagle_kv_copy_pages(heads[0], kPoolPage, dev_ids.data(), n, ptrs.data(),
+                                             main_page_bytes, to_host, cb, sizeof cb) != 0)) {
+        *cerr = cb;
+        return false;
+      }
+      return true;
+    };
+    for (const ParkStep& st : plan.steps) {
+      const int v = st.session;
+      bool parked_ok = false;
+      if (!st.drop) {
+        const std::size_t r = pool.slot_pages(slot[v]);
+        const std::size_t k = std::min(st.pages, r);
+        const std::vector<std::size_t> dev_ids = pool.page_ids(slot[v], r - k, k);
+        std::vector<std::size_t> recs;
+        if (k > 0 && pool.exclusive_pages(slot[v], r - k, k) && park.park_tail(v, k, &recs)) {
+          const auto t0 = std::chrono::steady_clock::now();
+          std::string cerr;
+          if (!copy_pages(dev_ids, recs, true, &cerr)) {
+            park.release(park.take_front(v, k));
+            reset_session(v);
+            ++pstats.drops;
+            *e = "kv_park_failed: " + cerr;
+            emit_stats();
+            return false;
+          }
+          const double ms = std::chrono::duration<double, std::milli>(
+                                std::chrono::steady_clock::now() - t0).count();
+          const double bytes = static_cast<double>(k * (main_page_bytes + draft_page_bytes));
+          pool.trim(slot[v], (r - k) * kPoolPage);
+          ++pstats.parks;
+          pstats.park_ms += ms;
+          pstats.last_park_ms = ms;
+          pstats.last_park_gbps = ms > 0 ? bytes / (ms * 1e6) : 0;
+          std::fprintf(stderr, "granite4: kvpark park session=%d pages=%zu bytes=%.0f ms=%.1f "
+                       "GBps=%.2f\n", v, k, bytes, ms, pstats.last_park_gbps);
+          parked_ok = true;
+        }
+      }
+      if (!parked_ok) {
+        reset_session(v);
+        ++pstats.drops;
+        std::fprintf(stderr, "granite4: kvpark drop session=%d\n", v);
+      }
+      emit_stats();
+    }
+    if (!pool.ensure(slot[i], want)) {
+      *e = "kv pool: could not reserve " + std::to_string(want) + " positions";
+      return false;
+    }
+    if (plan.restore > 0) {
+      const std::vector<std::size_t> recs = park.take_front(i, plan.restore);
+      const std::vector<std::size_t> dev_ids = pool.page_ids(slot[i], req.resident, plan.restore);
+      const auto t0 = std::chrono::steady_clock::now();
+      std::string cerr;
+      if (!copy_pages(dev_ids, recs, false, &cerr)) {
+        park.release(recs);
+        reset_session(i);
+        ++pstats.drops;
+        *e = "kv_restore_failed: " + cerr;
+        emit_stats();
+        return false;
+      }
+      park.release(recs);
+      const double ms = std::chrono::duration<double, std::milli>(
+                            std::chrono::steady_clock::now() - t0).count();
+      const double bytes = static_cast<double>(plan.restore * (main_page_bytes + draft_page_bytes));
+      ++pstats.restores;
+      pstats.restore_ms += ms;
+      pstats.last_restore_ms = ms;
+      pstats.last_restore_gbps = ms > 0 ? bytes / (ms * 1e6) : 0;
+      std::fprintf(stderr, "granite4: kvpark restore session=%d pages=%zu bytes=%.0f ms=%.1f "
+                   "GBps=%.2f\n", i, plan.restore, bytes, ms, pstats.last_restore_gbps);
+      emit_stats();
+    }
+    std::vector<int> rows(want);
+    const int n_map = static_cast<int>(std::min<std::size_t>(want, cli.max_context));
+    if (!pool.row_table(slot[i], want, rows.data()) || !sessions[i].map_rows(rows.data(), n_map)) {
+      *e = "kv pool: row table rejected";
+      return false;
+    }
+    return true;
+  };
   // Give session i enough pool pages for `need` positions and publish its row
   // table. Its resident pages never move, so a resumed conversation's KV stays
   // valid. If the pool is short, the least-recently-used OTHER idle session's
   // resident KV is dropped (it just re-prefills next time) until it fits. A
   // running session is never a victim: its pages are being written.
-  auto prepare = [&](int i, long need, std::string* e) -> bool {
+  auto prepare = [&](int i, long need, std::string* e, int resume = 0) -> bool {
+    if (park_on) return prepare_parked(i, need, e, resume);
     const std::size_t want = round_page(need);
     while (pool.pages_missing(slot[i], want) > pool.free_pages()) {
       int victim = -1;
@@ -2072,7 +2290,7 @@ int gpu_serve_cmd(const Args& cli) {
              std::to_string(pool_rows);
         return false;
       }
-      pool.drop(slot[victim]);
+      drop_slot(victim);
       policy[victim] = EaglePolicy{};
       hist[victim].clear();
       sessions[victim].truncate(0);
@@ -2137,7 +2355,7 @@ int gpu_serve_cmd(const Args& cli) {
       mem_mark(("self-check " + std::to_string(i)).c_str());
       sessions[i].truncate(0);
       eagle_truncate(heads[i], 0);
-      pool.drop(slot[i]);
+      drop_slot(i);
     }
     if (reserve_mib > 1e17) reserve_mib = 0.0;
     const double sc_ms =
@@ -2174,8 +2392,9 @@ int gpu_serve_cmd(const Args& cli) {
   for (int i = 0; i < n_sessions; ++i) {
     sessions[i].truncate(0);
     eagle_truncate(heads[i], 0);
-    pool.drop(slot[i]);
+    drop_slot(i);
   }
+  stats_out = true;
   // 6. Requests dispatch to the session whose KV prefix is the longest
   //    full prefix of the new prompt; that session resumes from its
   //    watermark (only the tail is uploaded and prefilled). When no session
@@ -2316,7 +2535,7 @@ int gpu_serve_cmd(const Args& cli) {
         h.clear();
         s.truncate(0);
         eagle_truncate(heads[picked], 0);
-        pool.drop(slot[picked]);
+        drop_slot(picked);
       } else {
         h.resize(static_cast<std::size_t>(valid));
         eagle_truncate(heads[picked], std::min(eagle_written(heads[picked]), valid));
@@ -2328,12 +2547,13 @@ int gpu_serve_cmd(const Args& cli) {
         hist[picked].clear();
         s.truncate(0);
         eagle_truncate(heads[picked], 0);
-        pool.drop(slot[picked]);
+        drop_slot(picked);
       }
     }
     busy[picked] = false;
     j.phase = JobPhase::kDone;
     j.done = true;
+    emit_stats();
   };
   // Plain greedy start: prefill (from the resume point) and the first token;
   // afterwards d_tokens[written] holds the last emitted token.
@@ -2453,6 +2673,11 @@ int gpu_serve_cmd(const Args& cli) {
         static_cast<long>(a.tokens.size()) + a.max_tokens + a.draft_k +
             (a.eagle_k > 0 ? std::max(a.eagle_k, eagle_tree_nodes()) + 1 : 0) + 8,
         cli.max_context);
+    // With parking on, an invalid request is answered at once and never waits in the queue.
+    if (park_on && !check_request(sessions[j->sess], a, j->resume, &j->err)) {
+      send_error(j->has_id, j->id, j->err);
+      return true;  // session untouched
+    }
     // Oversubscribed pool and the pages it needs are held by running
     // requests: leave it queued (FIFO) until one finishes, never take a
     // running session's pages.
@@ -2461,6 +2686,11 @@ int gpu_serve_cmd(const Args& cli) {
         std::fprintf(stderr, "G4_SERVE defer: need=%ld free_pages=%zu active=%d\n", need,
                      pool.free_pages(), active_count());
       return false;
+    }
+    if (cli.queue_control && j->has_id) {
+      const std::string ack = "{\"id\":" + std::to_string(j->id) + ",\"admitted\":true}\n";
+      std::fwrite(ack.data(), 1, ack.size(), stdout);
+      std::fflush(stdout);
     }
     next = (j->sess + 1) % n_sessions;
     GpuSession& s = sessions[j->sess];
@@ -2479,7 +2709,7 @@ int gpu_serve_cmd(const Args& cli) {
       return true;  // session untouched
     }
     const std::size_t evicted0 = pool.evicted_pages();
-    if (!prepare(j->sess, need, &j->err)) {
+    if (!prepare(j->sess, need, &j->err, j->resume)) {
       send_error(j->has_id, j->id, j->err);
       return true;
     }
@@ -2925,7 +3155,7 @@ int gpu_serve_cmd(const Args& cli) {
     hist[picked].clear();
     sessions[picked].truncate(0);
     eagle_truncate(heads[picked], 0);
-    pool.drop(slot[picked]);
+    drop_slot(picked);
     policy[picked] = EaglePolicy{};
     busy[picked] = false;
     j.phase = JobPhase::kDone;
@@ -2976,7 +3206,7 @@ int gpu_serve_cmd(const Args& cli) {
       while (!inq.q.empty()) {
         if (looks_like_cancel(inq.q.front())) {
           // Handled below (flag on); dropped (flag off: the line type does not exist today).
-          if (prefill_budget > 0) cancel_lines.push_back(std::move(inq.q.front()));
+          if (prefill_budget > 0 || cli.queue_control) cancel_lines.push_back(std::move(inq.q.front()));
         } else {
           pending.push_back(std::move(inq.q.front()));
           pending_ts.push_back(inq.qts.front());
