@@ -1,0 +1,86 @@
+{
+ "phase": "R",
+ "ok": true,
+ "checks": {
+  "all_turns_ok": true
+ },
+ "boot_s": 9.7,
+ "turns": {
+  "A": [
+   {
+    "turn": "A1",
+    "prompt": 100000,
+    "ok": true,
+    "s": 68.18778925800143,
+    "err": null,
+    "code": null,
+    "out_len": 64
+   },
+   {
+    "turn": "A2",
+    "prompt": 101064,
+    "ok": true,
+    "s": 2.9885063780020573,
+    "err": null,
+    "code": null,
+    "out_len": 64
+   },
+   {
+    "turn": "A3",
+    "prompt": 102128,
+    "ok": true,
+    "s": 3.0820852289980394,
+    "err": null,
+    "code": null,
+    "out_len": 64
+   },
+   {
+    "turn": "A4",
+    "prompt": 103192,
+    "ok": true,
+    "s": 3.369812776996696,
+    "err": null,
+    "code": null,
+    "out_len": 64
+   }
+  ],
+  "B": [
+   {
+    "turn": "B1",
+    "prompt": 118000,
+    "ok": true,
+    "s": 91.047325953994,
+    "err": null,
+    "code": null,
+    "out_len": 64
+   },
+   {
+    "turn": "B2",
+    "prompt": 119064,
+    "ok": true,
+    "s": 3.5737794770029723,
+    "err": null,
+    "code": null,
+    "out_len": 64
+   },
+   {
+    "turn": "B3",
+    "prompt": 120128,
+    "ok": true,
+    "s": 3.588537149000331,
+    "err": null,
+    "code": null,
+    "out_len": 64
+   },
+   {
+    "turn": "B4",
+    "prompt": 121192,
+    "ok": true,
+    "s": 3.602931647001242,
+    "err": null,
+    "code": null,
+    "out_len": 64
+   }
+  ]
+ }
+}

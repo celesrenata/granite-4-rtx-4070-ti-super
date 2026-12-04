@@ -1,0 +1,17 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used  14290.9 MiB  delta  +6080.0 MiB
+granite4: mem session 0                    used  14436.9 MiB  delta   +146.0 MiB
+granite4: mem session 1                    used  14458.9 MiB  delta    +22.0 MiB
+granite4: mem eagle head + draft kv        used  14946.9 MiB  delta   +488.0 MiB
+granite4: mem eagle forks                  used  14948.9 MiB  delta     +2.0 MiB
+granite4: kvpark host store 4096 records (12432 MiB) in 64 chunks, alloc 2879 ms
+granite4: mem warm-up 0                    used  15064.9 MiB  delta   +116.0 MiB
+granite4: mem warm-up 1                    used  15068.9 MiB  delta     +4.0 MiB
+granite4: kvpark park session=1 pages=1 bytes=3182592 ms=0.3 GBps=11.16
+G4_EAGLE drafting off after 5 rounds (0.25 accepted/round)
+granite4: mem self-check 0                 used  15118.9 MiB  delta    +50.0 MiB
+G4_EAGLE drafting off after 5 rounds (0.00 accepted/round)
+granite4: mem self-check 1                 used  15136.9 MiB  delta    +18.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":131056,"sessions":2,"eagle":true,"reserve_mib":858,"card_total_mib":15995,"min_reserve_mib":256,"ms":214582}
+granite4: serve ready: 2 session(s) x 131072 positions, KV pool 131072 positions (2048 pages), main KV 5.94 GiB, draft KV 0.13 GiB

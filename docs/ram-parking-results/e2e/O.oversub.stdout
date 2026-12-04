@@ -1,0 +1,6 @@
+ready: {"ready":true,"max_context":16384,"sessions":2,"kv_pool_tokens":16384,"eagle":true,"selfcheck":{"prefill_ok":true,"tokens":2049,"sessions":2,"eagle":true,"reserve_mib":6458,"card_total_mib":15995,"min_reserve_mib":256,"ms":1028}}
+sequential: {0: 256, 1: 256}
+deferred admissions: 34
+request 0: IDENTICAL (256 tokens)
+request 1: IDENTICAL (256 tokens)
+RESULT: PASS

@@ -1,0 +1,65 @@
+{
+ "phase": "S2",
+ "ok": true,
+ "checks": {
+  "queued_request_got_queue_timeout": true,
+  "timeout_after_about_5s": true,
+  "a1_still_running_at_timeout": true,
+  "engine_alive_after_timeout": true,
+  "a1_completed": true,
+  "later_b1_succeeds": true
+ },
+ "boot_s": 9.8,
+ "b1_first": {
+  "ok": false,
+  "s": 5.003384538998944,
+  "err": "request waited 5 s for a free KV slot",
+  "code": "queue_timeout",
+  "status": 503
+ },
+ "a1": {
+  "ok": true,
+  "s": 25.85935641899414,
+  "err": null,
+  "code": null
+ },
+ "b1_later": {
+  "ok": true,
+  "s": 6.5412246830019285,
+  "err": null,
+  "code": null
+ },
+ "queue_state": {
+  "waiting": 0,
+  "inflight": 0,
+  "timeouts": 1,
+  "rejected_full": 0,
+  "queue_timeout_s": 5,
+  "queue_max": 32
+ },
+ "final_stats": {
+  "enabled": true,
+  "host_capacity_mib": 1023,
+  "host_used_mib": 419,
+  "parked_pages": 138,
+  "parks": 1,
+  "restores": 0,
+  "drops": 0,
+  "park_ms_total": 34.8,
+  "restore_ms_total": 0.0,
+  "last_park_ms": 34.8,
+  "last_park_gbps": 12.62,
+  "last_restore_ms": 0.0,
+  "last_restore_gbps": 0.0,
+  "sessions": [
+   {
+    "resident_pages": 198,
+    "parked_pages": 138
+   },
+   {
+    "resident_pages": 314,
+    "parked_pages": 0
+   }
+  ]
+ }
+}

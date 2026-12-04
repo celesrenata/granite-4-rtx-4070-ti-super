@@ -1,0 +1,43 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used  14290.9 MiB  delta  +6080.0 MiB
+granite4: mem session 0                    used  14436.9 MiB  delta   +146.0 MiB
+granite4: mem session 1                    used  14458.9 MiB  delta    +22.0 MiB
+granite4: mem eagle head + draft kv        used  14946.9 MiB  delta   +488.0 MiB
+granite4: mem eagle forks                  used  14948.9 MiB  delta     +2.0 MiB
+granite4: mem warm-up 0                    used  15038.9 MiB  delta    +90.0 MiB
+granite4: mem warm-up 1                    used  15042.9 MiB  delta     +4.0 MiB
+granite4: mem self-check 0                 used  15092.9 MiB  delta    +50.0 MiB
+granite4: mem self-check 1                 used  15110.9 MiB  delta    +18.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":2,"eagle":true,"reserve_mib":884,"card_total_mib":15995,"min_reserve_mib":256,"ms":1021}
+granite4: serve ready: 2 session(s) x 131072 positions, KV pool 131072 positions (2048 pages), main KV 5.94 GiB, draft KV 0.13 GiB
+G4_SERVE id=1 session=0 resume=0 prompt=100000 wm=0 free_pages=2048 active=0
+G4_EAGLE probe: 1.00 accepted/round, eagle 33.3 tok/s, plain 31.0 tok/s -> eagle
+granite4: req {"id":1,"session":0,"prompt_tokens":100000,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":100000,"draft_tokens_recomputed":100000,"tokenize_ms":null,"queue_ms":10.381,"target_prefill_ms":64589.580,"eagle_catchup_ms":1822.558,"decode_ms":1751.968,"evicted_pages":0,"generated_tokens":64,"prompt_tps":1505.749,"eagle_rounds":25,"eagle_proposed":297,"eagle_accepted":30,"eagle_committed":55}
+granite4: mem after a request              used  15130.9 MiB  delta    +20.0 MiB
+G4_SERVE id=2 session=0 resume=100063 prompt=101064 wm=100063 free_pages=484 active=0
+G4_EAGLE probe (cached plain): 1.25 accepted/round, eagle 37.1 tok/s, plain 31.0 tok/s -> eagle
+granite4: req {"id":2,"session":0,"prompt_tokens":101064,"target_prefix_matched":100063,"eagle_written_before":100061,"eagle_resume_position":100061,"target_tokens_recomputed":1003,"draft_tokens_recomputed":1003,"tokenize_ms":null,"queue_ms":8.831,"target_prefill_ms":1148.556,"eagle_catchup_ms":31.965,"decode_ms":1784.467,"evicted_pages":0,"generated_tokens":64,"prompt_tps":85609.650,"eagle_rounds":30,"eagle_proposed":372,"eagle_accepted":33,"eagle_committed":63}
+granite4: mem after a request              used  15144.9 MiB  delta    +14.0 MiB
+G4_SERVE id=3 session=0 resume=101127 prompt=102128 wm=101127 free_pages=467 active=0
+G4_EAGLE probe (cached plain): 1.00 accepted/round, eagle 32.7 tok/s, plain 31.0 tok/s -> eagle
+granite4: req {"id":3,"session":0,"prompt_tokens":102128,"target_prefix_matched":101127,"eagle_written_before":101124,"eagle_resume_position":101124,"target_tokens_recomputed":1004,"draft_tokens_recomputed":1004,"tokenize_ms":null,"queue_ms":7.248,"target_prefill_ms":1158.909,"eagle_catchup_ms":32.040,"decode_ms":1867.835,"evicted_pages":0,"generated_tokens":64,"prompt_tps":85753.461,"eagle_rounds":31,"eagle_proposed":394,"eagle_accepted":32,"eagle_committed":63}
+granite4: mem after a request              used  15152.9 MiB  delta     +8.0 MiB
+G4_SERVE id=4 session=0 resume=102191 prompt=103192 wm=102191 free_pages=451 active=0
+G4_EAGLE drafting off after 5 rounds (0.25 accepted/round)
+granite4: req {"id":4,"session":0,"prompt_tokens":103192,"target_prefix_matched":102191,"eagle_written_before":102189,"eagle_resume_position":102189,"target_tokens_recomputed":1003,"draft_tokens_recomputed":1003,"tokenize_ms":null,"queue_ms":7.317,"target_prefill_ms":1169.283,"eagle_catchup_ms":32.425,"decode_ms":2146.777,"evicted_pages":0,"generated_tokens":64,"prompt_tps":85871.155,"eagle_rounds":5,"eagle_proposed":65,"eagle_accepted":1,"eagle_committed":6}
+granite4: mem after a request              used  15156.9 MiB  delta     +4.0 MiB
+G4_SERVE id=5 session=1 resume=0 prompt=118000 wm=0 free_pages=434 active=0
+G4_EAGLE probe (cached plain): 0.50 accepted/round, eagle 22.1 tok/s, plain 31.0 tok/s -> plain
+G4_EAGLE drafting off after 5 rounds (0.50 accepted/round)
+granite4: req {"id":5,"session":1,"prompt_tokens":118000,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":118000,"draft_tokens_recomputed":118000,"tokenize_ms":null,"queue_ms":7.605,"target_prefill_ms":86364.793,"eagle_catchup_ms":2416.091,"decode_ms":2242.291,"evicted_pages":0,"generated_tokens":64,"prompt_tps":1329.115,"eagle_rounds":5,"eagle_proposed":65,"eagle_accepted":4,"eagle_committed":9}
+granite4: mem after a request              used  15160.9 MiB  delta     +4.0 MiB
+G4_SERVE id=6 session=1 resume=118063 prompt=119064 wm=118063 free_pages=203 active=0
+granite4: req {"id":6,"session":1,"prompt_tokens":119064,"target_prefix_matched":118063,"eagle_written_before":null,"eagle_resume_position":null,"target_tokens_recomputed":1001,"draft_tokens_recomputed":null,"tokenize_ms":null,"queue_ms":7.344,"target_prefill_ms":1323.059,"eagle_catchup_ms":null,"decode_ms":2228.261,"evicted_pages":0,"generated_tokens":64,"prompt_tps":89991.475,"eagle_rounds":0,"eagle_proposed":0,"eagle_accepted":0,"eagle_committed":0}
+granite4: mem after a request              used  15160.9 MiB  delta     +0.0 MiB
+G4_SERVE id=7 session=1 resume=119127 prompt=120128 wm=119127 free_pages=186 active=0
+granite4: req {"id":7,"session":1,"prompt_tokens":120128,"target_prefix_matched":119127,"eagle_written_before":null,"eagle_resume_position":null,"target_tokens_recomputed":1001,"draft_tokens_recomputed":null,"tokenize_ms":null,"queue_ms":6.889,"target_prefill_ms":1332.791,"eagle_catchup_ms":null,"decode_ms":2231.606,"evicted_pages":0,"generated_tokens":64,"prompt_tps":90132.690,"eagle_rounds":0,"eagle_proposed":0,"eagle_accepted":0,"eagle_committed":0}
+granite4: mem after a request              used  15160.9 MiB  delta     +0.0 MiB
+G4_SERVE id=8 session=1 resume=120191 prompt=121192 wm=120191 free_pages=170 active=0
+granite4: req {"id":8,"session":1,"prompt_tokens":121192,"target_prefix_matched":120191,"eagle_written_before":null,"eagle_resume_position":null,"target_tokens_recomputed":1001,"draft_tokens_recomputed":null,"tokenize_ms":null,"queue_ms":6.092,"target_prefill_ms":1342.835,"eagle_catchup_ms":null,"decode_ms":2237.769,"evicted_pages":0,"generated_tokens":64,"prompt_tps":90250.870,"eagle_rounds":0,"eagle_proposed":0,"eagle_accepted":0,"eagle_committed":0}
+granite4: mem after a request              used  15160.9 MiB  delta     +0.0 MiB

@@ -1,0 +1,71 @@
+{
+ "phase": "S1",
+ "ok": true,
+ "checks": {
+  "every_request_ok": true,
+  "drops_gt_0": true
+ },
+ "boot_s": 9.3,
+ "turns": [
+  {
+   "turn": "A1",
+   "prompt": 20000,
+   "ok": true,
+   "s": 6.67,
+   "err": null
+  },
+  {
+   "turn": "B1",
+   "prompt": 20000,
+   "ok": true,
+   "s": 6.5,
+   "err": null
+  },
+  {
+   "turn": "A2",
+   "prompt": 21064,
+   "ok": true,
+   "s": 7.03,
+   "err": null
+  },
+  {
+   "turn": "B2",
+   "prompt": 21064,
+   "ok": true,
+   "s": 6.81,
+   "err": null
+  }
+ ],
+ "final_stats": {
+  "enabled": true,
+  "host_capacity_mib": 255,
+  "host_used_mib": 0,
+  "parked_pages": 0,
+  "parks": 0,
+  "restores": 0,
+  "drops": 3,
+  "park_ms_total": 0.0,
+  "restore_ms_total": 0.0,
+  "last_park_ms": 0.0,
+  "last_park_gbps": 0.0,
+  "last_restore_ms": 0.0,
+  "last_restore_gbps": 0.0,
+  "sessions": [
+   {
+    "resident_pages": 0,
+    "parked_pages": 0
+   },
+   {
+    "resident_pages": 331,
+    "parked_pages": 0
+   }
+  ]
+ },
+ "events": [],
+ "host_store": {
+  "records": 84,
+  "mib": 255,
+  "chunks": 2,
+  "alloc_ms": 54
+ }
+}

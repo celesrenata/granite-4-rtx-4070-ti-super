@@ -1,0 +1,31 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used   9730.9 MiB  delta  +1520.0 MiB
+granite4: mem session 0                    used   9772.9 MiB  delta    +42.0 MiB
+granite4: mem session 1                    used   9782.9 MiB  delta    +10.0 MiB
+granite4: mem eagle head + draft kv        used  10168.9 MiB  delta   +386.0 MiB
+granite4: mem eagle forks                  used  10170.9 MiB  delta     +2.0 MiB
+granite4: kvpark host store 337 records (1023 MiB) in 6 chunks, alloc 215 ms
+granite4: mem warm-up 0                    used  10262.9 MiB  delta    +92.0 MiB
+granite4: mem warm-up 1                    used  10266.9 MiB  delta     +4.0 MiB
+granite4: mem self-check 0                 used  10318.9 MiB  delta    +52.0 MiB
+granite4: mem self-check 1                 used  10336.9 MiB  delta    +18.0 MiB
+granite4: selfcheck {"prefill_ok":true,"tokens":2049,"sessions":2,"eagle":true,"reserve_mib":5658,"card_total_mib":15995,"min_reserve_mib":256,"ms":1028}
+granite4: serve ready: 2 session(s) x 32768 positions, KV pool 32768 positions (512 pages), main KV 1.48 GiB, draft KV 0.03 GiB
+G4_SERVE id=1 session=0 resume=0 prompt=20000 wm=0 free_pages=512 active=0
+G4_SERVE defer: need=20086 free_pages=175 active=1
+G4_SERVE defer: need=20086 free_pages=175 active=1
+G4_SERVE defer: need=20086 free_pages=175 active=1
+G4_SERVE defer: need=20086 free_pages=175 active=1
+G4_EAGLE probe: 1.00 accepted/round, eagle 76.1 tok/s, plain 52.7 tok/s -> eagle
+G4_SERVE defer: need=20086 free_pages=175 active=1
+G4_SERVE defer: need=20086 free_pages=175 active=1
+granite4: mem after a request              used  10340.9 MiB  delta     +4.0 MiB
+granite4: cancel id=2 queued (dropped before admit)
+granite4: req {"id":1,"session":0,"prompt_tokens":20000,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":20000,"draft_tokens_recomputed":20000,"tokenize_ms":null,"queue_ms":4.924,"target_prefill_ms":5484.096,"eagle_catchup_ms":170.507,"decode_ms":20194.955,"evicted_pages":0,"generated_tokens":1500,"prompt_tps":3536.942,"eagle_rounds":758,"eagle_proposed":9832,"eagle_accepted":733,"eagle_committed":1491}
+granite4: mem after a request              used  10352.9 MiB  delta    +12.0 MiB
+G4_SERVE id=3 session=1 resume=0 prompt=20000 wm=0 free_pages=176 active=0
+granite4: kvpark park session=0 pages=138 bytes=439197696 ms=34.8 GBps=12.62
+G4_EAGLE probe (cached plain): 0.75 accepted/round, eagle 66.7 tok/s, plain 52.7 tok/s -> eagle
+granite4: req {"id":3,"session":1,"prompt_tokens":20000,"target_prefix_matched":0,"eagle_written_before":0,"eagle_resume_position":0,"target_tokens_recomputed":20000,"draft_tokens_recomputed":20000,"tokenize_ms":null,"queue_ms":37.172,"target_prefill_ms":5493.279,"eagle_catchup_ms":170.112,"decode_ms":837.645,"evicted_pages":0,"generated_tokens":64,"prompt_tps":3531.453,"eagle_rounds":32,"eagle_proposed":406,"eagle_accepted":31,"eagle_committed":63}
+granite4: mem after a request              used  10366.9 MiB  delta    +14.0 MiB

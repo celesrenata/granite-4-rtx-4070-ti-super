@@ -1,0 +1,67 @@
+{
+ "phase": "M",
+ "ok": true,
+ "checks": {
+  "selfcheck_reported": true,
+  "reserve_ge_256": true,
+  "host_store_allocated": true
+ },
+ "boot_s": 226.3,
+ "cmd": [
+  "/root/ram-parking-src/build/engine/granite4-infer",
+  "serve",
+  "--checkpoint",
+  "/opt/granite4-rtx-4070-ti-super/ckpt",
+  "--gpu",
+  "1",
+  "--max-context",
+  "131072",
+  "--sessions",
+  "2",
+  "--kv-pool-tokens",
+  "131072",
+  "--eagle",
+  "/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors",
+  "--eagle-k",
+  "4",
+  "--kv-park-mib",
+  "12432",
+  "--queue-control"
+ ],
+ "selfcheck": {
+  "prefill_ok": true,
+  "tokens": 131056,
+  "sessions": 2,
+  "eagle": true,
+  "reserve_mib": 858,
+  "card_total_mib": 15995,
+  "min_reserve_mib": 256,
+  "ms": 214582
+ },
+ "host_store": {
+  "records": 4096,
+  "mib": 12432,
+  "chunks": 64,
+  "alloc_ms": 2879
+ },
+ "nvidia_smi": {
+  "used_mib": 15137,
+  "total_mib": 16376
+ },
+ "engine_rss_kib": 22781548,
+ "engine_vsz_kib": 47021568,
+ "mem_lines": [
+  "granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB",
+  "granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB",
+  "granite4: mem kv arena                     used  14290.9 MiB  delta  +6080.0 MiB",
+  "granite4: mem session 0                    used  14436.9 MiB  delta   +146.0 MiB",
+  "granite4: mem session 1                    used  14458.9 MiB  delta    +22.0 MiB",
+  "granite4: mem eagle head + draft kv        used  14946.9 MiB  delta   +488.0 MiB",
+  "granite4: mem eagle forks                  used  14948.9 MiB  delta     +2.0 MiB",
+  "granite4: mem warm-up 0                    used  15064.9 MiB  delta   +116.0 MiB",
+  "granite4: mem warm-up 1                    used  15068.9 MiB  delta     +4.0 MiB",
+  "granite4: mem self-check 0                 used  15118.9 MiB  delta    +50.0 MiB",
+  "granite4: mem self-check 1                 used  15136.9 MiB  delta    +18.0 MiB"
+ ],
+ "note": ""
+}

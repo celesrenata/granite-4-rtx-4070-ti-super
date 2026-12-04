@@ -1,0 +1,66 @@
+{
+ "phase": "S3",
+ "ok": true,
+ "checks": {
+  "all_ok": true,
+  "outputs_equal_off_vs_on": true,
+  "no_parking_events": true
+ },
+ "boot_s": 9.7,
+ "turns_on": [
+  {
+   "turn": "A1",
+   "prompt": 20000,
+   "ok": true,
+   "s": 6.67,
+   "err": null
+  },
+  {
+   "turn": "B1",
+   "prompt": 20000,
+   "ok": true,
+   "s": 6.51,
+   "err": null
+  },
+  {
+   "turn": "A2",
+   "prompt": 21064,
+   "ok": true,
+   "s": 1.41,
+   "err": null
+  },
+  {
+   "turn": "B2",
+   "prompt": 21064,
+   "ok": true,
+   "s": 1.29,
+   "err": null
+  }
+ ],
+ "final_stats": {
+  "enabled": true,
+  "host_capacity_mib": 1023,
+  "host_used_mib": 0,
+  "parked_pages": 0,
+  "parks": 0,
+  "restores": 0,
+  "drops": 0,
+  "park_ms_total": 0.0,
+  "restore_ms_total": 0.0,
+  "last_park_ms": 0.0,
+  "last_park_gbps": 0.0,
+  "last_restore_ms": 0.0,
+  "last_restore_gbps": 0.0,
+  "sessions": [
+   {
+    "resident_pages": 331,
+    "parked_pages": 0
+   },
+   {
+    "resident_pages": 331,
+    "parked_pages": 0
+   }
+  ]
+ },
+ "events": []
+}

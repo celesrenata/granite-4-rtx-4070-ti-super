@@ -1,0 +1,1 @@
+phase P: OK {"every_request_ok": true, "outputs_equal_reference_A1_A4_B1_B4": true, "parks_gt_0": true, "restores_gt_0": true, "drops_eq_0": true, "resumed_turns_resume_gt_0": true, "simultaneous_pair_ok": true, "one_of_pair_waited": true}

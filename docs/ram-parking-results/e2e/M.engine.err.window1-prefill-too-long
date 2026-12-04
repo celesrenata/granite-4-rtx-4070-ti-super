@@ -1,0 +1,47 @@
+granite4: mem cuda context                 used    216.9 MiB  delta   +216.9 MiB
+granite4: mem weights                      used   8210.9 MiB  delta  +7994.0 MiB
+granite4: mem kv arena                     used  14290.9 MiB  delta  +6080.0 MiB
+granite4: mem session 0                    used  14436.9 MiB  delta   +146.0 MiB
+granite4: mem session 1                    used  14458.9 MiB  delta    +22.0 MiB
+granite4: mem eagle head + draft kv        used  14946.9 MiB  delta   +488.0 MiB
+granite4: mem eagle forks                  used  14948.9 MiB  delta     +2.0 MiB
+granite4: kvpark host store 4096 records (12432 MiB) in 64 chunks, alloc 3017 ms
+granite4: mem warm-up 0                    used  15064.9 MiB  delta   +116.0 MiB
+granite4: mem warm-up 1                    used  15068.9 MiB  delta     +4.0 MiB
+granite4: selfcheck {"prefill_ok":false,"tokens":131064,"sessions":2,"eagle":true,"reserve_mib":0,"card_total_mib":0,"min_reserve_mib":256,"ms":0}
+startup self-check: real prefill failed: session 0: kv pool exhausted: need 131136 positions, pool holds 131072
+Traceback (most recent call last):
+  File "/root/ram-parking-src/frontend/engine_service.py", line 181, in _start
+    self._spawn()
+    ~~~~~~~~~~~^^
+  File "/root/ram-parking-src/frontend/engine_service.py", line 211, in _spawn
+    ready = self._read_queue(lines, self._startup_timeout_s)
+  File "/root/ram-parking-src/frontend/engine_service.py", line 244, in _read_queue
+    raise ServingError(503, "engine_failed", "engine process exited")
+frontend.engine_service.ServingError: engine process exited
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/ram-parking-src/scripts/ram_parking/e2e_two_session.py", line 537, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/root/ram-parking-src/scripts/ram_parking/e2e_two_session.py", line 533, in main
+    return globals()["phase_" + args.phase](args, corpus)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/root/ram-parking-src/scripts/ram_parking/e2e_two_session.py", line 242, in phase_M
+    sp, boot_s, cmd = start_engine(args, max_context=MAX_CTX, pool=MAX_CTX, park_mib=args.park_mib,
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   queue_timeout_s=900, queue_max=32,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   extra_env={"G4_SELFCHECK_PREFILL": "1", "G4_SELFCHECK_TOKENS": str(MAX_CTX - 8)})
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ram-parking-src/scripts/ram_parking/e2e_two_session.py", line 164, in start_engine
+    sp.warm()
+    ~~~~~~~^^
+  File "/root/ram-parking-src/frontend/engine_service.py", line 265, in warm
+    self._start()
+    ~~~~~~~~~~~^^
+  File "/root/ram-parking-src/frontend/engine_service.py", line 184, in _start
+    raise ServingError(503, "engine_unavailable", f"engine failed to start: {e.message}") from e
+frontend.engine_service.ServingError: engine failed to start: engine process exited

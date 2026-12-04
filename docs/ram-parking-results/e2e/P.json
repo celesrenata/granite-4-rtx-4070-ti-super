@@ -1,0 +1,423 @@
+{
+ "phase": "P",
+ "ok": true,
+ "checks": {
+  "every_request_ok": true,
+  "outputs_equal_reference_A1_A4_B1_B4": true,
+  "parks_gt_0": true,
+  "restores_gt_0": true,
+  "drops_eq_0": true,
+  "resumed_turns_resume_gt_0": true,
+  "simultaneous_pair_ok": true,
+  "one_of_pair_waited": true
+ },
+ "boot_s": 12.6,
+ "turns": [
+  {
+   "turn": "A1",
+   "prompt": 100000,
+   "ok": true,
+   "s": 68.31,
+   "err": null,
+   "equal_to_reference": true,
+   "stats": {
+    "enabled": true,
+    "host_capacity_mib": 12432,
+    "host_used_mib": 0,
+    "parked_pages": 0,
+    "parks": 0,
+    "restores": 0,
+    "drops": 0,
+    "park_ms_total": 0.0,
+    "restore_ms_total": 0.0,
+    "last_park_ms": 0.0,
+    "last_park_gbps": 0.0,
+    "last_restore_ms": 0.0,
+    "last_restore_gbps": 0.0,
+    "sessions": [
+     {
+      "resident_pages": 1564,
+      "parked_pages": 0
+     },
+     {
+      "resident_pages": 0,
+      "parked_pages": 0
+     }
+    ]
+   },
+   "resume": 0
+  },
+  {
+   "turn": "B1",
+   "prompt": 118000,
+   "ok": true,
+   "s": 91.45,
+   "err": null,
+   "equal_to_reference": true,
+   "stats": {
+    "enabled": true,
+    "host_capacity_mib": 12432,
+    "host_used_mib": 4134,
+    "parked_pages": 1362,
+    "parks": 1,
+    "restores": 0,
+    "drops": 0,
+    "park_ms_total": 343.9,
+    "restore_ms_total": 0.0,
+    "last_park_ms": 343.9,
+    "last_park_gbps": 12.61,
+    "last_restore_ms": 0.0,
+    "last_restore_gbps": 0.0,
+    "sessions": [
+     {
+      "resident_pages": 202,
+      "parked_pages": 1362
+     },
+     {
+      "resident_pages": 1845,
+      "parked_pages": 0
+     }
+    ]
+   },
+   "resume": 0
+  },
+  {
+   "turn": "A2",
+   "prompt": 101064,
+   "ok": true,
+   "s": 3.7,
+   "err": null,
+   "equal_to_reference": true,
+   "stats": {
+    "enabled": true,
+    "host_capacity_mib": 12432,
+    "host_used_mib": 4182,
+    "parked_pages": 1378,
+    "parks": 2,
+    "restores": 1,
+    "drops": 0,
+    "park_ms_total": 691.0,
+    "restore_ms_total": 370.2,
+    "last_park_ms": 347.1,
+    "last_park_gbps": 12.63,
+    "last_restore_ms": 370.2,
+    "last_restore_gbps": 11.71,
+    "sessions": [
+     {
+      "resident_pages": 1581,
+      "parked_pages": 0
+     },
+     {
+      "resident_pages": 467,
+      "parked_pages": 1378
+     }
+    ]
+   },
+   "resume": 100063
+  },
+  {
+   "turn": "B2",
+   "prompt": 119064,
+   "ok": true,
+   "s": 4.3,
+   "err": null,
+   "equal_to_reference": true,
+   "stats": {
+    "enabled": true,
+    "host_capacity_mib": 12432,
+    "host_used_mib": 4234,
+    "parked_pages": 1395,
+    "parks": 3,
+    "restores": 2,
+    "drops": 0,
+    "park_ms_total": 1043.4,
+    "restore_ms_total": 744.9,
+    "last_park_ms": 352.4,
+    "last_park_gbps": 12.6,
+    "last_restore_ms": 374.8,
+    "last_restore_gbps": 11.7,
+    "sessions": [
+     {
+      "resident_pages": 186,
+      "parked_pages": 1395
+     },
+     {
+      "resident_pages": 1862,
+      "parked_pages": 0
+     }
+    ]
+   },
+   "resume": 118063
+  },
+  {
+   "turn": "A3",
+   "prompt": 102128,
+   "ok": true,
+   "s": 3.81,
+   "err": null,
+   "equal_to_reference": true,
+   "stats": {
+    "enabled": true,
+    "host_capacity_mib": 12432,
+    "host_used_mib": 4286,
+    "parked_pages": 1412,
+    "parks": 4,
+    "restores": 3,
+    "drops": 0,
+    "park_ms_total": 1399.4,
+    "restore_ms_total": 1124.4,
+    "last_park_ms": 356.0,
+    "last_park_gbps": 12.62,
+    "last_restore_ms": 379.4,
+    "last_restore_gbps": 11.7,
+    "sessions": [
+     {
+      "resident_pages": 1597,
+      "parked_pages": 0
+     },
+     {
+      "resident_pages": 450,
+      "parked_pages": 1412
+     }
+    ]
+   },
+   "resume": 101127
+  },
+  {
+   "turn": "B3",
+   "prompt": 120128,
+   "ok": true,
+   "s": 4.33,
+   "err": null,
+   "equal_to_reference": true,
+   "stats": {
+    "enabled": true,
+    "host_capacity_mib": 12432,
+    "host_used_mib": 4334,
+    "parked_pages": 1428,
+    "parks": 5,
+    "restores": 4,
+    "drops": 0,
+    "park_ms_total": 1759.7,
+    "restore_ms_total": 1508.3,
+    "last_park_ms": 360.3,
+    "last_park_gbps": 12.61,
+    "last_restore_ms": 384.0,
+    "last_restore_gbps": 11.7,
+    "sessions": [
+     {
+      "resident_pages": 169,
+      "parked_pages": 1428
+     },
+     {
+      "resident_pages": 1878,
+      "parked_pages": 0
+     }
+    ]
+   },
+   "resume": 119127
+  },
+  {
+   "turn": "A4",
+   "prompt": 103192,
+   "ok": true,
+   "s": 7.75,
+   "err": null,
+   "equal_to_reference": true,
+   "stats": {
+    "enabled": true,
+    "host_capacity_mib": 12432,
+    "host_used_mib": 4434,
+    "parked_pages": 1461,
+    "parks": 7,
+    "restores": 5,
+    "drops": 0,
+    "park_ms_total": 2131.8,
+    "restore_ms_total": 1901.3,
+    "last_park_ms": 368.0,
+    "last_park_gbps": 12.64,
+    "last_restore_ms": 392.9,
+    "last_restore_gbps": 11.7,
+    "sessions": [
+     {
+      "resident_pages": 1614,
+      "parked_pages": 0
+     },
+     {
+      "resident_pages": 434,
+      "parked_pages": 1461
+     }
+    ]
+   },
+   "resume": 102191
+  },
+  {
+   "turn": "B4",
+   "prompt": 121192,
+   "ok": true,
+   "s": 3.65,
+   "err": null,
+   "equal_to_reference": true,
+   "stats": {
+    "enabled": true,
+    "host_capacity_mib": 12432,
+    "host_used_mib": 4383,
+    "parked_pages": 1444,
+    "parks": 6,
+    "restores": 4,
+    "drops": 0,
+    "park_ms_total": 1763.8,
+    "restore_ms_total": 1508.3,
+    "last_park_ms": 4.1,
+    "last_park_gbps": 12.44,
+    "last_restore_ms": 384.0,
+    "last_restore_gbps": 11.7,
+    "sessions": [
+     {
+      "resident_pages": 153,
+      "parked_pages": 1444
+     },
+     {
+      "resident_pages": 1895,
+      "parked_pages": 0
+     }
+    ]
+   },
+   "resume": 120191
+  }
+ ],
+ "final_stats": {
+  "enabled": true,
+  "host_capacity_mib": 12432,
+  "host_used_mib": 4434,
+  "parked_pages": 1461,
+  "parks": 7,
+  "restores": 5,
+  "drops": 0,
+  "park_ms_total": 2131.8,
+  "restore_ms_total": 1901.3,
+  "last_park_ms": 368.0,
+  "last_park_gbps": 12.64,
+  "last_restore_ms": 392.9,
+  "last_restore_gbps": 11.7,
+  "sessions": [
+   {
+    "resident_pages": 1614,
+    "parked_pages": 0
+   },
+   {
+    "resident_pages": 434,
+    "parked_pages": 1461
+   }
+  ]
+ },
+ "pair_queue_ms": [
+  4380.455,
+  12.688
+ ],
+ "defers": 7,
+ "events": [
+  {
+   "kind": "park",
+   "session": 0,
+   "pages": 1362,
+   "bytes": 4334690304,
+   "ms": 343.9,
+   "gbps": 12.61
+  },
+  {
+   "kind": "park",
+   "session": 1,
+   "pages": 1378,
+   "bytes": 4385611776,
+   "ms": 347.1,
+   "gbps": 12.63
+  },
+  {
+   "kind": "restore",
+   "session": 0,
+   "pages": 1362,
+   "bytes": 4334690304,
+   "ms": 370.2,
+   "gbps": 11.71
+  },
+  {
+   "kind": "park",
+   "session": 0,
+   "pages": 1395,
+   "bytes": 4439715840,
+   "ms": 352.4,
+   "gbps": 12.6
+  },
+  {
+   "kind": "restore",
+   "session": 1,
+   "pages": 1378,
+   "bytes": 4385611776,
+   "ms": 374.8,
+   "gbps": 11.7
+  },
+  {
+   "kind": "park",
+   "session": 1,
+   "pages": 1412,
+   "bytes": 4493819904,
+   "ms": 356.0,
+   "gbps": 12.62
+  },
+  {
+   "kind": "restore",
+   "session": 0,
+   "pages": 1395,
+   "bytes": 4439715840,
+   "ms": 379.4,
+   "gbps": 11.7
+  },
+  {
+   "kind": "park",
+   "session": 0,
+   "pages": 1428,
+   "bytes": 4544741376,
+   "ms": 360.3,
+   "gbps": 12.61
+  },
+  {
+   "kind": "restore",
+   "session": 1,
+   "pages": 1412,
+   "bytes": 4493819904,
+   "ms": 384.0,
+   "gbps": 11.7
+  },
+  {
+   "kind": "park",
+   "session": 0,
+   "pages": 16,
+   "bytes": 50921472,
+   "ms": 4.1,
+   "gbps": 12.44
+  },
+  {
+   "kind": "park",
+   "session": 1,
+   "pages": 1461,
+   "bytes": 4649766912,
+   "ms": 368.0,
+   "gbps": 12.64
+  },
+  {
+   "kind": "restore",
+   "session": 0,
+   "pages": 1444,
+   "bytes": 4595662848,
+   "ms": 392.9,
+   "gbps": 11.7
+  }
+ ],
+ "host_store": {
+  "records": 4096,
+  "mib": 12432,
+  "chunks": 64,
+  "alloc_ms": 2817
+ }
+}

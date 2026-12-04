@@ -1,0 +1,69 @@
+== phase M attempt 1 23:44:56
+{
+ "all_ok": true,
+ "phases": {
+  "M": {
+   "ok": true,
+   "checks": {
+    "selfcheck_reported": true,
+    "reserve_ge_256": true,
+    "host_store_allocated": true
+   }
+  },
+  "R": {
+   "ok": true,
+   "checks": {
+    "all_turns_ok": true
+   }
+  },
+  "P": {
+   "ok": true,
+   "checks": {
+    "every_request_ok": true,
+    "outputs_equal_reference_A1_A4_B1_B4": true,
+    "parks_gt_0": true,
+    "restores_gt_0": true,
+    "drops_eq_0": true,
+    "resumed_turns_resume_gt_0": true,
+    "simultaneous_pair_ok": true,
+    "one_of_pair_waited": true
+   }
+  },
+  "S1": {
+   "ok": true,
+   "checks": {
+    "every_request_ok": true,
+    "drops_gt_0": true
+   }
+  },
+  "S2": {
+   "ok": true,
+   "checks": {
+    "queued_request_got_queue_timeout": true,
+    "timeout_after_about_5s": true,
+    "a1_still_running_at_timeout": true,
+    "engine_alive_after_timeout": true,
+    "a1_completed": true,
+    "later_b1_succeeds": true
+   }
+  },
+  "S3": {
+   "ok": true,
+   "checks": {
+    "all_ok": true,
+    "outputs_equal_off_vs_on": true,
+    "no_parking_events": true
+   }
+  },
+  "O": {
+   "ok": true,
+   "checks": {
+    "oversub_check_pass": true
+   }
+  }
+ },
+ "min_reserve_relaxed": [
+  "M"
+ ],
+ "reserve_mib": 858
+}
