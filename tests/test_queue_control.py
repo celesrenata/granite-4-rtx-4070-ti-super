@@ -250,6 +250,12 @@ def test_abandoned_ids_cleared_on_engine_eof(tmp_path):
     sp.close()
 
 
+def test_abandoned_ids_cleared_on_close(tmp_path):
+    sp = ServeProcess(_engine(tmp_path, _FAKE_SILENT), startup_timeout_s=30, queue_timeout_s=30)
+    sp.warm()
+    sp._abandoned.add(11)
+    sp.close()
+    assert not sp._abandoned
 # -- HTTP: Retry-After, /metrics, /health ---------------------------------------
 
 def _get(srv, method, path, body=None):

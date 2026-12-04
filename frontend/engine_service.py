@@ -386,6 +386,7 @@ class ServeProcess:
         proc, self._proc = self._proc, None
         with self._wlock:
             waiters = list(self._waiters.values())
+            self._abandoned.clear()  # the engine is going away; no late lines can arrive
         for w in waiters:
             w.put(None)
         if proc is None:
