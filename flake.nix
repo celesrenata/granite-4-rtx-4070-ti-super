@@ -373,7 +373,10 @@
                 pages it has written and an idle one gives the rest back. A
                 request goes to the session whose cached history is the
                 longest prefix of its prompt and resumes from there.
-                Requests still run one at a time.
+                Requests still run one at a time. With kvPark.hostMiB set,
+                idle sessions' pages beyond the pool are parked in pinned host
+                RAM instead of dropped, so every session can keep a full
+                maxContext window.
               '';
               type = lib.types.ints.between 1 16;
               default = 1;
@@ -387,7 +390,9 @@
                 other *idle* session's cache is dropped (that conversation
                 re-prefills on its next request), and a request whose pages
                 are held by running requests waits in the queue until one
-                finishes. Must be >= maxContext. Measured balance on the
+                finishes (with kvPark.hostMiB set, an idle session's pages
+                are parked in host RAM rather than dropped). Must be >=
+                maxContext. Measured balance on the
                 16 GiB card: docs/deployment.md, "Serve config balance".
               '';
               type = lib.types.nullOr lib.types.ints.positive;
@@ -451,6 +456,36 @@
               '';
               type = lib.types.bool;
               default = false;
+            };
+            kvPark = lib.mkOption {
+              description = ''
+                RAM parking: idle sessions' KV pages are kept in pinned host
+                RAM so two sessions can each hold a full maxContext window on a
+                pool sized for one, and requests that cannot be served at once
+                queue (bounded) instead of being rejected. Off unless
+                hostMiB is set; with it unset the unit is unchanged.
+              '';
+              default = { };
+              type = lib.types.submodule {
+                options = {
+                  hostMiB = lib.mkOption {
+                    description = "Pinned host RAM for parked KV pages, in MiB (engine --kv-park-mib). Clamped by the engine to sessions x maxContext positions (12432 MiB for 2 x 131072 at K5:V4 with an int4 draft KV). Needs LimitMEMLOCK, which the unit sets to infinity. null: parking off.";
+                    type = lib.types.nullOr lib.types.ints.positive;
+                    default = null;
+                    example = 12432;
+                  };
+                  queueTimeoutSeconds = lib.mkOption {
+                    description = "Longest a request may wait for a free KV slot before it is answered 503 queue_timeout with Retry-After (the engine keeps running). Only used when hostMiB is set.";
+                    type = lib.types.ints.positive;
+                    default = 900;
+                  };
+                  queueMax = lib.mkOption {
+                    description = "Most requests allowed to wait for a free KV slot; the next one is answered 503 queue_full at once. Only used when hostMiB is set.";
+                    type = lib.types.ints.positive;
+                    default = 32;
+                  };
+                };
+              };
             };
             eagle.head = lib.mkOption {
               description = "Trained EAGLE draft head (safetensors, scripts/eagle/export_head.py) for speculative decoding on the GPU engine. The engine's exact greedy verify keeps output identical to plain greedy decoding; null decodes without drafting.";
@@ -519,6 +554,14 @@
           config = lib.mkIf cfg.enable {
             assertions = [
               {
+                assertion = cfg.kvPark.hostMiB == null || serving;
+                message = "services.granite4-rtx.kvPark.hostMiB needs services.granite4-rtx.checkpoint (RAM parking is a GPU engine feature)";
+              }
+              {
+                assertion = cfg.kvPoolTokens == null || cfg.kvPoolTokens >= cfg.maxContext;
+                message = "services.granite4-rtx.kvPoolTokens must be >= services.granite4-rtx.maxContext (one session must fit the pool)";
+              }
+              {
                 assertion = !serving || cfg.enginePackage != null;
                 message = "services.granite4-rtx.checkpoint needs services.granite4-rtx.enginePackage (packages.<system>.engine-cuda)";
               }
@@ -562,6 +605,10 @@
                 GRANITE4_EVIDENCE_FILTER = cfg.evidenceFilter;
               } // lib.optionalAttrs (cfg.kvPoolTokens != null) {
                 GRANITE4_KV_POOL_TOKENS = toString cfg.kvPoolTokens;
+              } // lib.optionalAttrs (cfg.kvPark.hostMiB != null) {
+                GRANITE4_KV_PARK_MIB = toString cfg.kvPark.hostMiB;
+                GRANITE4_QUEUE_TIMEOUT_S = toString cfg.kvPark.queueTimeoutSeconds;
+                GRANITE4_QUEUE_MAX = toString cfg.kvPark.queueMax;
               } // lib.optionalAttrs (cfg.eagle.head != null) {
                 GRANITE4_EAGLE_HEAD = cfg.eagle.head;
                 GRANITE4_EAGLE_K = toString cfg.eagle.k;

@@ -143,6 +143,23 @@ std::size_t KvPoolController::slot_pages(int slot) const {
   return s.in_use ? pool_.block_table(s.seq).size() : 0;
 }
 
+std::vector<std::size_t> KvPoolController::page_ids(int slot, std::size_t first,
+                                                    std::size_t n) const {
+  const std::size_t have = slot_pages(slot);
+  if (first > have || n > have - first) return {};
+  const auto& bt = pool_.block_table(slots_[slot].seq);
+  return std::vector<std::size_t>(bt.begin() + first, bt.begin() + first + n);
+}
+
+bool KvPoolController::exclusive_pages(int slot, std::size_t first, std::size_t n) const {
+  const std::size_t have = slot_pages(slot);
+  if (first > have || n > have - first) return false;
+  const auto& bt = pool_.block_table(slots_[slot].seq);
+  for (std::size_t i = first; i < first + n; ++i)
+    if (pool_.ref_count(bt[i]) != 1 || pool_.page_in_cache(bt[i])) return false;
+  return true;
+}
+
 std::size_t KvPoolController::pages_missing(int slot, std::size_t n_tokens) const {
   const std::size_t B = pool_.page_rows();
   const std::size_t want = (n_tokens + B - 1) / B;

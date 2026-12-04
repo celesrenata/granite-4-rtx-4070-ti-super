@@ -360,7 +360,45 @@ static void test_resident_drop_and_missing() {
   expect(c.free_pages() == 4, "pool whole after drop");
   expect(c.cached_pages() == 0, "resident pages are never cached");
 }
+static void test_park_tail_trim_keeps_prefix() {
+  KvPoolController c(small_pool());
+  const int a = c.open_slot();
+  expect(c.ensure(a, 16), "fill the pool");
+  int before[16];
+  expect(c.row_table(a, 16, before), "row table before");
+  const auto ids = c.page_ids(a, 2, 2);
+  expect(ids.size() == 2, "page_ids of the tail");
+  expect(c.page_ids(a, 3, 2).empty(), "page_ids bad range is empty");
+  expect(c.exclusive_pages(a, 2, 2), "resident pages are exclusive");
+  expect(!c.exclusive_pages(a, 3, 2), "exclusive_pages bad range is false");
+  c.trim(a, 8);
+  expect(c.slot_pages(a) == 2 && c.free_pages() == 2, "tail pages returned");
+  int after[8];
+  expect(c.row_table(a, 8, after), "row table after trim");
+  bool same = true;
+  for (int i = 0; i < 8; ++i) same = same && before[i] == after[i];
+  expect(same, "resident rows unchanged by tail trim");
+  expect(c.ensure(a, 16) && c.slot_pages(a) == 4, "ensure regrows the parked pages");
+  expect(c.page_ids(a, 0, 2).size() == 2, "prefix page ids still held");
+  int regrown[16];
+  expect(c.row_table(a, 16, regrown), "row table after regrow");
+  same = true;
+  for (int i = 0; i < 8; ++i) same = same && before[i] == regrown[i];
+  expect(same, "regrow keeps the resident prefix rows");
+  expect(rows_valid(regrown, 16, 4, 4), "regrown row table is a valid permutation");
+}
+static void test_shared_page_not_exclusive() {
+  KvPoolController c(small_pool());
+  const int a = c.new_slot();
+  const int b = c.new_slot();
+  expect(c.prefill(a, prompt(100, 8)).ok, "prefill A");
+  expect(c.exclusive_pages(a, 0, 2) == false, "page made by prefill is in the cache");
+  expect(c.prefill(b, prompt(100, 8)).ok, "prefill B shares A's prefix");
+  expect(!c.exclusive_pages(b, 0, 1), "shared page fails exclusive_pages");
+}
 int main() {
+  test_park_tail_trim_keeps_prefix();
+  test_shared_page_not_exclusive();
   test_resident_two_sessions_one_pool();
   test_resident_drop_and_missing();
   test_slot_capacity();

@@ -24,6 +24,8 @@ set(GRANITE_ENGINE_SOURCES
   src/draft_lookup.cc
   src/speculative_verify.h
   src/speculative_verify.cc
+  src/kv_park.h
+  src/kv_park.cc
   src/serve_resume.h
   src/serve_resume.cc
   src/weights.h
@@ -138,6 +140,9 @@ add_test(NAME speculative_verify COMMAND granite4-speculative-verify-test)
 add_executable(granite4-serve-resume-test tests/test_serve_resume.cc)
 target_link_libraries(granite4-serve-resume-test PRIVATE granite4_static)
 add_test(NAME serve_resume COMMAND granite4-serve-resume-test)
+add_executable(granite4-kv-park-test tests/test_kv_park.cc)
+target_link_libraries(granite4-kv-park-test PRIVATE granite4_static)
+add_test(NAME kv_park COMMAND granite4-kv-park-test)
 
 if(GRANITE_ENABLE_CUDA)
   add_executable(granite4-kernel-test tests/test_kernels.cu)

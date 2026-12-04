@@ -63,12 +63,20 @@ SESSIONS = int(os.environ.get("GRANITE4_SESSIONS", "1"))
 KV_POOL_TOKENS = int(os.environ.get("GRANITE4_KV_POOL_TOKENS", "0"))
 
 
+def _env_int(name: str, default: int) -> int:
+    try:
+        return max(0, int(os.environ.get(name, "")))
+    except ValueError:
+        return default
+
+
 class ServingError(Exception):
     """A rejected request (4xx) or engine failure (5xx) with an error body."""
 
-    def __init__(self, status: int, code: str, message: str) -> None:
+    def __init__(self, status: int, code: str, message: str, retry_after: int | None = None) -> None:
         super().__init__(message)
         self.status = status
+        self.retry_after = retry_after  # seconds for a Retry-After header, or None
         self.code = code
         self.message = message
 
@@ -123,7 +131,19 @@ class ServeProcess:
     non-zero and let systemd restart the whole unit.
     """
 
-    def __init__(self, cmd: list[str], *, startup_timeout_s: float = _SERVE_STARTUP_TIMEOUT_S):
+    def __init__(self, cmd: list[str], *, startup_timeout_s: float = _SERVE_STARTUP_TIMEOUT_S,
+                 queue_timeout_s: float = 0.0, queue_max: int = 0):
+        # queue_timeout_s > 0 turns on queue control (engine `--queue-control`): a request waits
+        # at most that long for the engine's {"id":N,"admitted":true} ack and then fails with
+        # 503 queue_timeout without killing the engine. queue_max > 0 bounds the number of
+        # requests waiting for that ack (only with queue control). 0 = the original behaviour.
+        self._queue_timeout_s = queue_timeout_s
+        self._queue_max = queue_max
+        self._unadmitted: set[int] = set()   # ids sent to the engine, not yet acked (under _wlock)
+        self._abandoned: set[int] = set()    # ids whose wait expired; late lines are dropped
+        self._stats: dict[str, Any] = {}     # latest engine_stats snapshot
+        self._queue_timeouts = 0
+        self._rejected_full = 0
         self._cmd = cmd
         self._startup_timeout_s = startup_timeout_s
         self._lock = threading.Lock()        # process lifecycle + stdin writes
@@ -196,10 +216,16 @@ class ServeProcess:
 
     def _route(self, line: str) -> None:
         try:
-            rid = json.loads(line).get("id")
+            doc = json.loads(line)
+            rid = doc.get("id")
         except (json.JSONDecodeError, AttributeError):
-            rid = None
+            doc, rid = None, None
+        if isinstance(doc, dict) and isinstance(doc.get("engine_stats"), dict):
+            self._stats = doc["engine_stats"]  # unsolicited snapshot: stored, never routed
+            return
         with self._wlock:
+            if isinstance(rid, int) and rid in self._abandoned:
+                return  # a late line for a request that already timed out in the queue
             w = self._waiters.get(rid) if isinstance(rid, int) else None
             if w is None and len(self._waiters) == 1:
                 w = next(iter(self._waiters.values()))
@@ -249,16 +275,27 @@ class ServeProcess:
             self._next_id += 1
             rid = self._next_id
             with self._wlock:
+                if (self._queue_timeout_s > 0 and self._queue_max > 0
+                        and len(self._unadmitted) >= self._queue_max):
+                    self._rejected_full += 1
+                    raise ServingError(503, "queue_full",
+                                       f"{len(self._unadmitted)} requests are already waiting for a "
+                                       "free KV slot", retry_after=30)
                 self._waiters[rid] = mine
+                if self._queue_timeout_s > 0:
+                    self._unadmitted.add(rid)
             try:
                 self._proc.stdin.write(json.dumps(dict(payload, id=rid)) + "\n")
                 self._proc.stdin.flush()
             except (BrokenPipeError, OSError):
                 with self._wlock:
                     self._waiters.pop(rid, None)
+                    self._unadmitted.discard(rid)
                 self.close()
                 raise ServingError(503, "engine_failed", "engine process exited")
         try:
+            if self._queue_timeout_s > 0:
+                self._await_admission(mine, rid)
             probe = getattr(_probe, "fn", None)
             if probe is None or not cancel_enabled():
                 return self._read_queue(mine, timeout_s)
@@ -266,6 +303,42 @@ class ServeProcess:
         finally:
             with self._wlock:
                 self._waiters.pop(rid, None)
+                self._unadmitted.discard(rid)
+
+    def _await_admission(self, mine: "queue.Queue[str | None]", rid: int) -> None:
+        """Wait for the engine's admitted ack of `rid`. A final reply (or EOF) that arrives first
+        counts as admitted and is handed back to the normal reader. On expiry the request is
+        abandoned and cancelled, and the engine keeps running."""
+        started = time.monotonic()
+        try:
+            line = mine.get(timeout=self._queue_timeout_s)
+        except queue.Empty:
+            with self._wlock:
+                self._abandoned.add(rid)
+                self._unadmitted.discard(rid)
+                self._queue_timeouts += 1
+            self.cancel(rid)
+            raise ServingError(503, "queue_timeout",
+                               f"request waited {time.monotonic() - started:.0f} s for a free KV slot",
+                               retry_after=30)
+        with self._wlock:
+            self._unadmitted.discard(rid)
+        try:
+            ack = line is not None and json.loads(line).get("admitted") is True
+        except (json.JSONDecodeError, AttributeError):
+            ack = False
+        if not ack:
+            mine.put(line)
+
+    def queue_state(self) -> dict[str, Any]:
+        with self._wlock:
+            return {"waiting": len(self._unadmitted), "inflight": len(self._waiters),
+                    "timeouts": self._queue_timeouts, "rejected_full": self._rejected_full,
+                    "queue_timeout_s": self._queue_timeout_s, "queue_max": self._queue_max}
+
+    def engine_stats(self) -> dict[str, Any]:
+        """The latest engine_stats snapshot ({} until the engine has sent one)."""
+        return dict(self._stats)
 
     def cancel(self, rid: int) -> bool:
         """Write the engine's cancel line for request `rid`. False when it could not be written."""
@@ -407,7 +480,14 @@ class EngineService:
             cmd += ["--kv-pool-tokens", str(KV_POOL_TOKENS)]
         if self._eagle_k:
             cmd += ["--eagle", head, "--eagle-k", str(self._eagle_k)]
-        self._serve = ServeProcess(cmd) if gate.gpu else None
+        # RAM parking (opt-in): host pinned KV store plus bounded queueing. Unset = unchanged.
+        self._park_mib = _env_int("GRANITE4_KV_PARK_MIB", 0)
+        queue_kw: dict[str, Any] = {}
+        if self._park_mib > 0:
+            cmd += ["--kv-park-mib", str(self._park_mib), "--queue-control"]
+            queue_kw = {"queue_timeout_s": float(_env_int("GRANITE4_QUEUE_TIMEOUT_S", 900)),
+                        "queue_max": _env_int("GRANITE4_QUEUE_MAX", 32)}
+        self._serve = ServeProcess(cmd, **queue_kw) if gate.gpu else None
 
     @classmethod
     def from_gate_path(cls, path: str | Path) -> "EngineService | None":
@@ -448,6 +528,9 @@ class EngineService:
                 payload["eagle"] = self._eagle_k
             doc = self._serve.request(payload, self.timeout_s)
             if "error" in doc:
+                if "kv pool exhausted" in str(doc["error"]):
+                    raise ServingError(400, "context_length_exceeded",
+                                       "request needs more KV cache than the pool holds")
                 raise ServingError(500, "engine_failed",
                                    "engine generation failed: " + str(doc["error"])[:200])
             return self._parse_ids(doc)
@@ -505,6 +588,16 @@ class EngineService:
         """Stop the persistent engine, if one is running."""
         if self._serve is not None:
             self._serve.close(final=True)
+
+    def parking_enabled(self) -> bool:
+        return self._serve is not None and self._park_mib > 0
+
+    def parking_payload(self) -> dict[str, Any]:
+        """Parking and queue state for /metrics: the engine's latest stats plus the queue counters."""
+        assert self._serve is not None
+        return {"kv_parking": {"enabled": True, "host_mib_configured": self._park_mib,
+                               **self._serve.engine_stats()},
+                "queue": self._serve.queue_state()}
 
     def health(self) -> tuple[bool, str | None]:
         """(ok, reason) of the serving engine; the host path has no persistent process and is always ok."""

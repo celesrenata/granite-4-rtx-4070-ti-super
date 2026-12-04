@@ -89,6 +89,13 @@ class KvPoolController {
   // Pages needed beyond what the slot holds to reach `n_tokens`.
   std::size_t pages_missing(int slot, std::size_t n_tokens) const;
   std::size_t slot_pages(int slot) const;
+  // Device page ids of the slot's logical pages [first, first+n); empty when
+  // the range is not fully held.
+  std::vector<std::size_t> page_ids(int slot, std::size_t first, std::size_t n) const;
+  // True when every page in that range is private (ref_count == 1, not in the
+  // prefix cache), so it can be copied out and handed back safely. False on a
+  // bad range.
+  bool exclusive_pages(int slot, std::size_t first, std::size_t n) const;
   // --- device row table (the paged kernels' d_pt) ----------------------------
   // Fill `out` with the physical arena row for each logical position [0, n)
   // of the slot's sequence. n must be <= committed(slot). The mapping is a

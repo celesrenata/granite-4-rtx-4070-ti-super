@@ -90,6 +90,15 @@ def health_payload() -> dict[str, Any]:
         ok, reason = _SERVING_ENGINE.health()
         if not ok:  # the gate passed but the engine is dead or refused to start
             payload.update(status="error", inference="unavailable", reason=reason)
+        elif _SERVING_ENGINE.parking_enabled():  # a busy queue never turns health red
+            parking = _SERVING_ENGINE.parking_payload()
+            stats = parking["kv_parking"]
+            payload["kv_parking"] = {
+                "enabled": True,
+                "parked_pages": stats.get("parked_pages", 0),
+                "host_used_mib": stats.get("host_used_mib", 0),
+                "waiting": parking["queue"]["waiting"],
+            }
     return payload
 
 
@@ -137,7 +146,7 @@ def _context_fields() -> dict[str, int]:
 
 
 def metrics_payload() -> dict[str, Any]:
-    return {
+    payload = {
         "model": MODEL_ID,
         "gpu_target": GPU_TARGET,
         **_context_fields(),
@@ -145,6 +154,9 @@ def metrics_payload() -> dict[str, Any]:
         "inference": "available" if _SERVING_ENGINE is not None else "unavailable",
         "engine": _engine_status(),
     }
+    if _SERVING_ENGINE is not None and _SERVING_ENGINE.parking_enabled():
+        payload.update(_SERVING_ENGINE.parking_payload())
+    return payload
 
 
 # ---------------------------------------------------------------------------
@@ -284,9 +296,11 @@ def _stream_chunks(resp: dict[str, Any]) -> list[dict[str, Any]]:
 class ApiHandler(BaseHTTPRequestHandler):
     server_version = SERVER_NAME
 
-    def _send_json(self, status: int, payload: dict[str, Any]) -> None:
+    def _send_json(self, status: int, payload: dict[str, Any], retry_after: int | None = None) -> None:
         data = json.dumps(payload, separators=(",", ":")).encode("utf-8")
         self.send_response(status)
+        if retry_after is not None:
+            self.send_header("Retry-After", str(retry_after))
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
@@ -360,7 +374,7 @@ class ApiHandler(BaseHTTPRequestHandler):
             except engine_service.ServingError as exc:
                 if exc.status == 499:  # the client is gone: nothing to send
                     return
-                self._send_json(exc.status, exc.to_body())
+                self._send_json(exc.status, exc.to_body(), getattr(exc, "retry_after", None))
                 return
             finally:
                 engine_service.clear_disconnect_probe()
