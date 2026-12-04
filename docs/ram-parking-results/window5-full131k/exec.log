@@ -1,0 +1,31 @@
+== phase FR attempt 1 00:13:09
+== phase FP attempt 1 00:20:36
+{
+ "all_ok": true,
+ "phases": {
+  "FR": {
+   "ok": true,
+   "checks": {
+    "all_turns_ok": true
+   }
+  },
+  "FP": {
+   "ok": true,
+   "checks": {
+    "every_request_ok": true,
+    "both_sessions_reach_131000_positions": true,
+    "outputs_equal_reference_all_8_turns": true,
+    "cold_prefill_128k_timed_for_each_session": true,
+    "parks_gt_0": true,
+    "restores_gt_0": true,
+    "drops_eq_0": true,
+    "swap_of_a_session_at_131k_park_ge_2000_pages": true,
+    "restore_ge_2000_pages": true,
+    "resumed_turns_resume_gt_0": true,
+    "pair_ok": true
+   }
+  }
+ },
+ "min_reserve_relaxed": [],
+ "reserve_mib": null
+}

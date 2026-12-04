@@ -16,12 +16,12 @@ RAM parking keeps the pool at 131,072 positions (one full window). An idle sessi
 | --- | --- | --- | --- |
 | VRAM pool | `kvPoolTokens = 131072` (2,048 pages, 6,080 MiB), unchanged from the live unit | 2,048 pages | arithmetic |
 | maxContext | 131,072 | 131,072 | user request |
-| Reserve at maxContext 131,072 | self-check with 131,056-token prefill x 2 sessions, EAGLE, K5:V4: `reserve_mib` 858 (rule: at least 256). Same 858 with the default 2,049-token self-check. nvidia-smi after ready: 15,137 / 16,376 MiB used | 858 MiB | measured, `RES/e2e/M.json`, `RES/e2e/P.engine.err` |
+| Reserve at maxContext 131,072 | self-check with 131,056-token prefill x 2 sessions, EAGLE, K5:V4: `reserve_mib` 858 (rule: at least 256). Same 858 with the default 2,049-token self-check. nvidia-smi after ready: 15,137 / 16,376 MiB used | 858 MiB | measured, `RES/e2e/M.json`, `RES/e2e/P.engine.err`. Peak nvidia-smi over a full run with two 131,048-position sessions and a 128K cold prefill: 15,175 / 16,376 MiB, `RES/window5-full131k/e2e-full/FP.json` |
 | Buffer growth from maxContext 65,536 to 131,072 | about +78 MiB (RoPE tables, split-KV scratch, per-session scratch) | +78 MiB | estimate (plan arithmetic); the measured end result is the 858 MiB line above |
 | Draft (EAGLE) KV | parked in the same page record as the main KV | 68 KiB per page | measured size: `RES/pcie-bench.jsonl` |
 | Page record | 3,112,960 B main + 69,632 B draft = 3,182,592 B (3,108 KiB, 4 KiB aligned) per 64 positions | 3,108 KiB | measured, `RES/pcie-bench.jsonl` |
 | Host store | `--kv-park-mib 12432` = 4,096 records = sessions x 2,048 pages, allocated once at startup with `cudaHostAlloc` in 64-record chunks | 12,432 MiB | arithmetic; alloc time measured 2,817 ms (phase P) and 2,879 ms (phase M), `RES/e2e/P.engine.err`, `RES/e2e/M.engine.err` |
-| Host RAM used by the engine process | RSS 22,781,548 KiB (22.8 GB) with parking on, maxContext 131,072 | 22.8 GB | measured, `RES/e2e/M.json` |
+| Host RAM used by the engine process | RSS 22,781,548 KiB (22.8 GB) at ready, peak 22,830,660 KiB (22.8 GB) over the full 131K run, parking on, maxContext 131,072. Parking off: peak 10.1 GB | 22.8 GB | measured, `RES/e2e/M.json`, `RES/window5-full131k/e2e-full/FP.json` |
 | Copy mechanism | one `cudaMemcpy2DAsync` per buffer per page on `cudaStreamPerThread`, one sync per batch. Gate: strided rate at least 0.8 x contiguous pinned rate. Passed, so the gather-staging variant was not built | strided / contiguous 0.968 (H2D), 0.973 (D2H) | measured, `RES/pcie-bench-window2.jsonl` |
 | Copy rates | contiguous pinned: H2D 12.38-12.46 GB/s, D2H 13.17-13.19 GB/s. Strided page copy, main + draft: D2H 12.55-12.58, H2D 11.63-11.70 GB/s. Link stayed Gen 4 x8 (max x16) under load | see left | measured, `RES/pcie-bench.jsonl`, `RES/pcie-bench-window2.jsonl`, `RES/pcie-link-under-load.txt` |
 | Swap time per 100K positions (1,563 pages, main + draft) | park 395.5 ms, restore 425.3 ms (microbench); 394 / 425 ms scaled from the engine events in the E2E run | about 0.4 s each way | measured, `RES/pcie-bench-window2.jsonl`, `RES/e2e/P.json`, `RES/latency-per-100k.md` |
@@ -30,7 +30,7 @@ RAM parking keeps the pool at 131,072 positions (one full window). An idle sessi
 | Parking granularity | 64-position pages, tail first, only as many pages as the requester is short. On resume only the pages covering the resume point are restored; the parked rest is discarded without a copy | | design (`plan_prepare`, host-tested in `engine/tests/test_kv_park.cc`) |
 | Prefix cache / shared pages | only exclusive pages are parked (`ref_count == 1`, not in the hash cache). A session with a shared page is dropped instead. `hist`, `serve_decide` and `G4_FORCE_REPREFILL` are untouched | | design; serving creates no shared pages today |
 | Queue order | strict FIFO by arrival at the engine. A request that does not fit is never overtaken | | design |
-| Queue wait bound | `GRANITE4_QUEUE_TIMEOUT_S` default 900 s, measured from submission to the engine's `admitted` ack. Expiry: 503 `queue_timeout`, `Retry-After: 30`, engine keeps running | 900 s | measured behaviour with a 5 s timeout: 503 after 5.003 s, engine alive, running request finished, later request ok (`RES/e2e/S2.json`). The 900 s default itself is an estimate: three worst-case 128K requests; prefill of 100K / 118K took 68.3 s / 91.5 s in `RES/e2e/P.json`; a 128K prefill was not measured |
+| Queue wait bound | `GRANITE4_QUEUE_TIMEOUT_S` default 900 s, measured from submission to the engine's `admitted` ack. Expiry: 503 `queue_timeout`, `Retry-After: 30`, engine keeps running | 900 s | measured behaviour with a 5 s timeout: 503 after 5.003 s, engine alive, running request finished, later request ok (`RES/e2e/S2.json`). The 900 s default is justified by the 128K measurement below; for reference, prefill of 100K / 118K took 68.3 s / 91.5 s in `RES/e2e/P.json`; a 128K cold prefill measured 105.1 s (A1, B1) and the second of a simultaneous pair waited 106.6 s, so 900 s covers about 8 cold 128K requests; adequate, unchanged (see Full-size run) |
 | Queue depth bound | `GRANITE4_QUEUE_MAX` default 32 waiting requests; the next gets 503 `queue_full` at once, `Retry-After: 30`, and is not sent to the engine | 32 | design; a pending line carries the whole prompt as JSON (about 0.8 MB at 128K tokens, estimate), so 32 is about 26 MB (estimate) |
 | Wait seen by the user | simultaneous 100K+ requests for both sessions: the second waited 4,380 ms in the engine queue; the other 12.7 ms | 4.4 s | measured, `RES/e2e/P.json` (`pair_queue_ms`) |
 | Resumed turn | 3.7-4.3 s client time with parking on (resume at 100,063-120,191 positions, no re-prefill) against 3.0-3.6 s with parking off and one conversation per engine | +0.7 s | measured, `RES/e2e/P.json`, `RES/e2e/R.json` |
@@ -84,11 +84,24 @@ Assertions in `flake.nix`: `kvPark` needs a checkpoint (GPU engine) and `kvPoolT
 - `GET /metrics`: `kv_parking` (enabled, `host_mib_configured`, host capacity and used MiB, parked pages, parks, restores, drops, park and restore ms totals, last park / restore ms and GB/s, per-session resident and parked pages) and `queue` (waiting, inflight, timeouts, rejected_full, queue_timeout_s, queue_max). Present only with parking on.
 - Engine stderr: `kvpark park|restore|drop` lines with pages, ms and GB/s; stdout: unsolicited `{"engine_stats":{...}}` lines after the ready line.
 
+## Full-size run (measured, window 5)
+Two sessions at maxContext 131,072, pool 131,072, `--kv-park-mib 12432`, K5:V4, EAGLE k4. Full table and raw files: `RES/full131k.md`.
+| Item | Value |
+| --- | --- |
+| Cold 128,000-token prefill | A1 104.6 s, B1 105.1 s (99.8 s target prefill, 2.85 s EAGLE catch-up); parking off: 104.2 s |
+| Turns | A1 B1 A2 B2 A3 B3 at 128,000 / 129,500 / 131,000-token prompts, 131,048 positions after turn 3; then two cold 128K prompts submitted together |
+| Resumed turn | 5.4-5.5 s (parking off, one conversation per engine: 3.9 s) |
+| Park / restore | park 529-588 ms (1,955-2,048 pages), restore 598-618 ms (1,955-2,025 pages); A parked in full at 131,048 positions: 2,048 pages, 588.0 ms |
+| Simultaneous cold pair | second request waited 106.6 s, pair done in 211.3 s |
+| Outputs | all 8 turns' output ids equal the parking-off reference (7 parks, 4 restores, 0 drops) |
+| VRAM peak / reserve | 15,175 of 16,376 MiB / 858 MiB |
+| Host RSS peak | 22.8 GB (parking off: 10.1 GB) |
+| Queue timeout 900 s | adequate: covers about 8 cold 128K requests; default unchanged |
 ## Limits
 
 - Two 128K sessions never run their long prefill or decode together on the pool: one is resident while the other is parked. A request that needs the pool while the other session is generating waits (measured wait 4.4 s for a pair of 100K+ requests; longer when the running request is a long generation).
 - The 12,432 MiB store is the worst case for 2 x 131,072 (4,096 records live at the peak of a swap). Chunked swap pipelining could halve it; not built.
-- The engine process held 22.8 GB RSS with parking on (measured). The host had about 63 GiB available when the plan was written (earlier report, not re-measured here).
+- The engine process held 22.8 GB RSS with parking on (measured). The host had 63 GiB available (`free -g`) before the full-size run on 2026-12-04, with the live service still running; the window stops it, so there is more.
 - Prefill of a request that has to wait is not started until it is admitted; the engine loop blocks for the whole prefill, which is why the queue bound is a Python timer.
-- A 128K prefill and a full 131,072-position conversation were not run end to end; the E2E used 100,000 and 118,000-token first turns growing to 102-121K positions.
+- Not measured: a third session or a client mix other than the two-session patterns in the E2E and the full-size run; a conversation that grows past 131,048 positions is refused by the context limit, not parked.
 - Not run: any `nixos-rebuild`. The module was only syntax-checked (`nix-instantiate --parse`), not instantiated.

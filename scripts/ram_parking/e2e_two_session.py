@@ -14,6 +14,10 @@ Phases (each starts its own engine; `--phase all` runs them as subprocesses with
   S2  queue timeout (5 s): B1 queued behind a running A1 -> queue_timeout, engine alive, A1 completes, a later B1 succeeds
   S3  parking ON with a pool that fits both (no pressure) equals parking OFF
   O   scripts/serve_oversub_check.py with parking off (existing regression)
+Full-size run (`--phase full`, results in its own summary-full.json): FR reference (parking off) and FP parked run with
+two sessions at 128K-131K positions (128,000 -> 129,500 -> 131,000-token prompts, 48 new tokens), a timed cold prefill per
+session, alternating turns A1 B1 A2 B2 A3 B3, then two fresh 128,000-token cold prompts C1 D1 submitted at the same instant;
+VRAM and host RSS are sampled once a second. Outputs of every FP turn are compared with the FR output of the same turn.
 `--dry-run` builds the prompts, validates token counts (95K-120K first turns, <= max_context) and needs no engine.
 Stdlib only apart from the repo's own frontend package (needs the `regex` package, as the API does).
 """
@@ -44,6 +48,11 @@ A_FIRST, B_FIRST = 100_000, 118_000
 B_OFFSET = 104_000          # A reads corpus[0:104000], B reads corpus[104000:]
 SMALL_CTX, SMALL_FIRST = 32768, 20_000
 PHASES = ["M", "R", "P", "S1", "S2", "S3", "O"]
+FULL_PHASES = ["FR", "FP"]
+F_LENS = (128_000, 129_500, 131_000)   # prompt tokens of turns 1..3 of the full-size conversations A and B
+F_MAX_TOKENS = 48                       # 131,000 + 48 = 131,048 <= MAX_CTX
+F_BODY = 131_100                        # corpus tokens per full-size conversation (A, B, C, D)
+F_SEEDS = {"A": 11, "B": 12, "C": 13, "D": 14}
 SKIP_DIRS = ("docs/ram-parking-results", ".agents", ".worktrees", ".git", "build", ".venv")
 
 
@@ -108,6 +117,50 @@ def make_small(corpus: list[int]) -> tuple[Conv, Conv]:
     return (Conv("A", 3, corpus[:B_OFFSET], SMALL_FIRST, 2), Conv("B", 4, corpus[B_OFFSET:], SMALL_FIRST, 2))
 
 
+class FConv(Conv):
+    """Full-size conversation: turn t prompt has exactly lens[t-1] tokens (previous prompt + previous output + new corpus tokens)."""
+    def __init__(self, name: str, seed: int, body: list[int], lens: tuple[int, ...]) -> None:
+        self.name, self.turns, self.lens, self.body = name, len(lens), lens, body
+        self.first = tag(seed) + body[: lens[0] - TAG_LEN]
+    def prompt(self, turn: int, outs: list[list[int]]) -> list[int]:
+        p = list(self.first)
+        cur = self.lens[0] - TAG_LEN
+        for t in range(turn - 1):
+            p += outs[t]
+            n = self.lens[t + 1] - len(p)
+            if n <= 0:
+                raise ValueError(f"{self.name}{t + 2}: output of {len(outs[t])} tokens leaves no room for new tokens")
+            p += self.body[cur: cur + n]
+            cur += n
+        return p
+def make_full(corpus: list[int]) -> dict[str, FConv]:
+    """A, B: three-turn conversations; C, D: one cold 128,000-token turn each (the simultaneous pair)."""
+    out = {}
+    for i, n in enumerate("ABCD"):
+        out[n] = FConv(n, F_SEEDS[n], corpus[i * F_BODY:(i + 1) * F_BODY], F_LENS if n in "AB" else F_LENS[:1])
+    return out
+def queue_timeout_analysis(cold_s: list[float], pair_wait_s: float, timeout_s: float, swap_s: float = 0.0) -> dict[str, Any]:
+    """What the measured cold 128K prefill says about the queue timeout. A request that arrives behind k cold 128K requests
+    waits about k * (prefill + swap); the timeout covers k = floor(timeout / that)."""
+    per = max(cold_s) + swap_s
+    k = int(timeout_s // per) if per > 0 else 0
+    return {"cold_prefill_s_max": round(max(cold_s), 1), "swap_s": round(swap_s, 2), "pair_second_wait_s": round(pair_wait_s, 1),
+            "timeout_s": timeout_s, "cold_128k_requests_covered": k,
+            "adequate_for_two_sessions": pair_wait_s < timeout_s and k >= 2}
+def dry_run_full(args: argparse.Namespace) -> int:
+    corpus = load_corpus(args.ckpt, 4 * F_BODY, Path(args.corpus_cache) if args.corpus_cache else None)
+    dummy = [[7] * F_MAX_TOKENS for _ in range(3)]
+    plan, bad = {}, []
+    for n, c in make_full(corpus).items():
+        lens = [len(c.prompt(t, dummy)) for t in range(1, c.turns + 1)]
+        plan[n] = lens
+        if lens != list(c.lens):
+            bad.append(f"{n}: prompt lengths {lens} != {list(c.lens)}")
+        if lens[-1] + F_MAX_TOKENS > MAX_CTX:
+            bad.append(f"{n}: {lens[-1]} + {F_MAX_TOKENS} exceeds max_context {MAX_CTX}")
+    print(json.dumps({"dry_run": "full", "corpus_tokens": len(corpus), "prompt_tokens": plan, "problems": bad}, indent=1))
+    print("dry-run:", "FAIL" if bad else "OK")
+    return 1 if bad else 0
 def dry_run(args: argparse.Namespace) -> int:
     need = B_OFFSET + B_FIRST + CHUNK * TURNS
     corpus = load_corpus(args.ckpt, need, Path(args.corpus_cache) if args.corpus_cache else None)
@@ -259,12 +312,12 @@ def phase_M(args, corpus) -> int:
         sp.close(final=True)
 
 
-def run_conv_alone(sp, args, conv: Conv) -> list[dict[str, Any]]:
+def run_conv_alone(sp, args, conv: Conv, max_tokens: int = MAX_TOKENS) -> list[dict[str, Any]]:
     outs: list[list[int]] = []
     rows = []
     for t in range(1, conv.turns + 1):
         p = conv.prompt(t, outs)
-        r = send(sp, args, p)
+        r = send(sp, args, p, max_tokens=max_tokens)
         rows.append({"turn": f"{conv.name}{t}", "prompt": len(p), **r})
         if not r["ok"]:
             break
@@ -344,6 +397,131 @@ def phase_P(args, corpus) -> int:
         sp.close(final=True)
 
 
+class Sampler(threading.Thread):
+    """Polls nvidia-smi memory.used and the engine's RSS once a second; keeps the series and the peaks."""
+    def __init__(self, pid: int, csv_path: Path) -> None:
+        super().__init__(daemon=True)
+        self.pid, self.csv_path, self.stop_ev = pid, csv_path, threading.Event()
+        self.vram_peak_mib = 0
+        self.rss_peak_kib = 0
+        self.rows: list[str] = ["t_s,vram_used_mib,rss_kib"]
+    def run(self) -> None:
+        t0 = time.monotonic()
+        while not self.stop_ev.is_set():
+            smi = smi_used()
+            r = subprocess.run(["ps", "-o", "rss=", "-p", str(self.pid)], capture_output=True, text=True, env={"PATH": HOST_PATH}).stdout.split()
+            used, rss = (smi or {}).get("used_mib", 0), int(r[0]) if r else 0
+            self.vram_peak_mib, self.rss_peak_kib = max(self.vram_peak_mib, used), max(self.rss_peak_kib, rss)
+            self.rows.append(f"{time.monotonic() - t0:.1f},{used},{rss}")
+            self.stop_ev.wait(1.0)
+    def finish(self) -> None:
+        self.stop_ev.set()
+        self.join(timeout=30)
+        self.csv_path.write_text("\n".join(self.rows) + "\n")
+def phase_FR(args, corpus) -> int:
+    """Reference for the full-size run: parking off, pool = one window, each conversation alone, then C1 and D1."""
+    convs = make_full(corpus)
+    sp, boot_s, _ = start_engine(args, max_context=MAX_CTX, pool=MAX_CTX)
+    sampler = Sampler(sp._proc.pid, Path(args.out, "FR.samples.csv"))
+    sampler.start()
+    try:
+        ref = {n: run_conv_alone(sp, args, convs[n], F_MAX_TOKENS) for n in "ABCD"}
+        Path(args.out, "fref.json").write_text(json.dumps(ref))
+        log = parse_log(read_err(args))
+        ok = all(r["ok"] and r["out"] for rows in ref.values() for r in rows) and all(len(ref[n]) == convs[n].turns for n in "ABCD")
+        return finish("FR", args, {"all_turns_ok": ok},
+                      {"boot_s": round(boot_s, 1), "traces": log["traces"],
+                       "turns": {k: [{x: y for x, y in r.items() if x != "out"} | {"out_len": len(r["out"])} for r in v] for k, v in ref.items()}})
+    finally:
+        sampler.finish()
+        sp.close(final=True)
+def phase_FP(args, corpus) -> int:
+    ref = json.loads(Path(args.out, "fref.json").read_text())
+    convs = make_full(corpus)
+    refouts = {k: [r["out"] for r in v] for k, v in ref.items()}
+    sp, boot_s, cmd = start_engine(args, max_context=MAX_CTX, pool=MAX_CTX, park_mib=args.park_mib, queue_timeout_s=900, queue_max=32)
+    sampler = Sampler(sp._proc.pid, Path(args.out, "FP.samples.csv"))
+    smi_ready = smi_used()
+    sampler.start()
+    rows: list[dict[str, Any]] = []
+    seen = {"ev": 0, "tr": 0}
+    try:
+        def row_for(name: str, t: int, r: dict[str, Any], prompt_len: int) -> dict[str, Any]:
+            want = refouts[name][t - 1]
+            row = {"turn": f"{name}{t}", "prompt": prompt_len, "ok": r["ok"], "s": round(r["s"], 2), "err": r["err"],
+                   "positions_after": prompt_len + len(r["out"]), "out_len": len(r["out"]),
+                   "equal_to_reference": r["ok"] and r["out"] == want, "ref_out_len": len(want)}
+            if r["ok"] and not row["equal_to_reference"]:
+                row["first_diff"] = next((i for i, (a, b) in enumerate(zip(r["out"], want)) if a != b), min(len(r["out"]), len(want)))
+            return row
+        def attach(new_rows: list[dict[str, Any]]) -> None:
+            log = parse_log(read_err(args))
+            ev, tr = log["events"][seen["ev"]:], log["traces"][seen["tr"]:]
+            seen["ev"], seen["tr"] = len(log["events"]), len(log["traces"])
+            for r in new_rows:
+                r["stats"] = stats_of(sp)
+            new_rows[0]["swap_events"] = ev
+            new_rows[0]["engine_traces"] = tr
+            if len(new_rows) == 1 and tr:
+                t = tr[-1]
+                new_rows[0].update({k: t.get(k) for k in ("queue_ms", "target_prefill_ms", "eagle_catchup_ms", "decode_ms",
+                                                         "target_prefix_matched", "target_tokens_recomputed", "prompt_tps")})
+        for t in (1, 2, 3):
+            for n in ("A", "B"):
+                p = convs[n].prompt(t, refouts[n])
+                r = send(sp, args, p, max_tokens=F_MAX_TOKENS)
+                row = row_for(n, t, r, len(p))
+                rows.append(row)
+                attach([row])
+        res: dict[str, dict[str, Any]] = {}
+        pair_t0 = time.monotonic()
+        bar = threading.Barrier(2)
+        def worker(n: str) -> None:
+            p = convs[n].prompt(1, [])
+            bar.wait()
+            res[n] = row_for(n, 1, send(sp, args, p, max_tokens=F_MAX_TOKENS), len(p))
+        th = [threading.Thread(target=worker, args=(n,)) for n in ("C", "D")]
+        for x in th:
+            x.start()
+        for x in th:
+            x.join()
+        pair_s = time.monotonic() - pair_t0
+        pair = [res["C"], res["D"]]
+        attach(pair)
+        rows += pair
+        final = stats_of(sp)
+        log = parse_log(read_err(args))
+        sc = log["selfcheck"] or {}
+        pair_q = sorted((t.get("queue_ms") or 0) for t in pair[0].get("engine_traces", []))
+        seq = [r for r in rows if r["turn"][0] in "AB"]
+        swap = [e for r in seq for e in r.get("swap_events", [])]
+        cold = [r["s"] for r in seq if r["turn"].endswith("1")]
+        big_park = [e for e in swap if e["kind"] == "park" and e["pages"] >= 2000]
+        big_restore = [e for e in swap if e["kind"] == "restore" and e["pages"] >= 2000]
+        ana = queue_timeout_analysis(cold, (pair_q[-1] if pair_q else 0) / 1000.0, 900.0,
+                                     (big_park[0]["ms"] + big_restore[0]["ms"]) / 1000.0 if big_park and big_restore else 0.0)
+        checks = {
+            "every_request_ok": all(r["ok"] for r in rows),
+            "both_sessions_reach_131000_positions": all(max(r["positions_after"] for r in seq if r["turn"][0] == n) >= 131_000 for n in "AB"),
+            "outputs_equal_reference_all_8_turns": all(r["equal_to_reference"] for r in rows),
+            "cold_prefill_128k_timed_for_each_session": len(cold) == 2 and all(r["prompt"] >= 128_000 for r in seq if r["turn"].endswith("1")),
+            "parks_gt_0": final.get("parks", 0) > 0,
+            "restores_gt_0": final.get("restores", 0) > 0,
+            "drops_eq_0": final.get("drops", -1) == 0 and log["drops_logged"] == 0,
+            "swap_of_a_session_at_131k_park_ge_2000_pages": bool(big_park),
+            "restore_ge_2000_pages": bool(big_restore),
+            "resumed_turns_resume_gt_0": all((r.get("target_prefix_matched") or 0) > 0 for r in seq if not r["turn"].endswith("1")),
+            "pair_ok": all(r["ok"] for r in pair),
+        }
+        return finish("FP", args, checks, {
+            "boot_s": round(boot_s, 1), "cmd": cmd, "turns": rows, "pair_wall_s": round(pair_s, 1), "pair_engine_queue_ms": pair_q,
+            "final_stats": final, "events": log["events"], "defers": log["defers"], "host_store": log["host_store"], "selfcheck": sc,
+            "reserve_mib": sc.get("reserve_mib"), "nvidia_smi_after_ready": smi_ready,
+            "vram_peak_mib": sampler.vram_peak_mib, "engine_rss_peak_kib": sampler.rss_peak_kib,
+            "queue_timeout_analysis": ana, "mem_lines": log["mem_lines"]})
+    finally:
+        sampler.finish()
+        sp.close(final=True)
 def small_seq(sp, args, convs, sequence, outs: dict[str, list[list[int]]]) -> list[dict[str, Any]]:
     rows = []
     for name, t in sequence:
@@ -466,7 +644,9 @@ def run_all(args) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     results: dict[str, Any] = {}
-    order = [p for p in (args.only.split(",") if args.only else PHASES)]
+    full = args.phase == "full"
+    phases = FULL_PHASES if full else PHASES
+    order = [p for p in (args.only.split(",") if args.only else phases)]
     for ph in order:
         extra: list[str] = []
         for attempt in (1, 2):
@@ -493,22 +673,24 @@ def run_all(args) -> int:
             break
         f = out / f"{ph}.json"
         results[ph] = json.loads(f.read_text()) if f.is_file() else {"ok": False, "checks": {"phase_produced_result": False}}
-    prev = json.loads((out / "summary.json").read_text()) if (out / "summary.json").is_file() else {}
-    docs = {p: json.loads((out / f"{p}.json").read_text()) for p in PHASES if (out / f"{p}.json").is_file()}
+    sname = "summary-full.json" if full else "summary.json"
+    prev = json.loads((out / sname).read_text()) if (out / sname).is_file() else {}
+    docs = {p: json.loads((out / f"{p}.json").read_text()) for p in phases if (out / f"{p}.json").is_file()}
     relaxed = sorted(set(prev.get("min_reserve_relaxed", [])) | set(results.get("min_reserve_relaxed", [])))
-    summary = {"all_ok": all(docs.get(p, {}).get("ok") for p in PHASES),
-               "phases": {p: {"ok": docs.get(p, {}).get("ok", False), "checks": docs.get(p, {}).get("checks", {})} for p in PHASES},
+    summary = {"all_ok": all(docs.get(p, {}).get("ok") for p in phases),
+               "phases": {p: {"ok": docs.get(p, {}).get("ok", False), "checks": docs.get(p, {}).get("checks", {})} for p in phases},
                "min_reserve_relaxed": relaxed,
                "reserve_mib": (docs.get("M", {}).get("selfcheck") or {}).get("reserve_mib")}
-    (out / "summary.json").write_text(json.dumps(summary, indent=1))
-    (out / "latency-per-100k.md").write_text(latency_table(out))
+    (out / sname).write_text(json.dumps(summary, indent=1))
+    if not full:
+        (out / "latency-per-100k.md").write_text(latency_table(out))
     print(json.dumps(summary, indent=1))
     return 0 if summary["all_ok"] else 1
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--phase", default="all", help="all | " + " | ".join(PHASES))
+    ap.add_argument("--phase", default="all", help="all | full | " + " | ".join(PHASES + FULL_PHASES))
     ap.add_argument("--only", default="", help="with --phase all: comma list of phases to run")
     ap.add_argument("--engine", default="")
     ap.add_argument("--ckpt", default="")
@@ -524,14 +706,14 @@ def main() -> int:
     if not args.ckpt:
         ap.error("--ckpt is required (tokenizer.json is read from it)")
     if args.dry_run:
-        return dry_run(args)
+        return dry_run_full(args) if args.phase == "full" else dry_run(args)
     if not args.engine or not args.eagle:
         ap.error("--engine and --eagle are required")
     Path(args.out).mkdir(parents=True, exist_ok=True)
-    if args.phase == "all":
+    if args.phase in ("all", "full"):
         return run_all(args)
     args._eos = eos_id(args.ckpt)
-    need = B_OFFSET + B_FIRST + CHUNK * TURNS
+    need = 4 * F_BODY if args.phase in FULL_PHASES else B_OFFSET + B_FIRST + CHUNK * TURNS
     corpus = load_corpus(args.ckpt, need, Path(args.corpus_cache) if args.corpus_cache else None)
     return globals()["phase_" + args.phase](args, corpus)
 

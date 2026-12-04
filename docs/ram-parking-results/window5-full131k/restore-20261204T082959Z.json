@@ -1,0 +1,73 @@
+{
+  "schema": "ramparking.restore.v1",
+  "utc": "2026-12-04T08:30:37Z",
+  "all_ok": true,
+  "restarted_after_first_failure": false,
+  "checks": [
+    {
+      "check": "is_active",
+      "ok": true,
+      "detail": "active"
+    },
+    {
+      "check": "health",
+      "ok": true,
+      "detail": "{\"status\":\"ok\",\"inference\":\"available\",\"model\":\"granite-4.2-8b\",\"gpu_target\":\"sm_89\",\"version\":\"v1\"}"
+    },
+    {
+      "check": "no_dropin",
+      "ok": true,
+      "detail": "DropInPaths=''"
+    },
+    {
+      "check": "parity_gate_pass",
+      "ok": true,
+      "detail": "{\"pass\":true,\"checkpoint_sha\":\"17cec0a4e56f0423\",\"checkpoint\":\"/opt/granite4-rtx-4070-ti-super/ckpt\",\"prompt\":\"ThecapitalofFranceis\",\"prompt_ids\":[791,6864,315,"
+    },
+    {
+      "check": "environ_equal",
+      "ok": true,
+      "detail": "pid 1762741"
+    },
+    {
+      "check": "engine_cmdline_equal",
+      "ok": true,
+      "detail": "/nix/store/3xpd1ammlnqfj2x1w03gxjqxiabzr56d-granite4-engine-cuda-0.0.1/bin/granite4-infer serve --checkpoint /opt/granite4-rtx-4070-ti-super/ckpt --gpu 1 --max-context 65536 --sessions 2 --kv-pool-tokens 131072 --eagle /opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors --eagle-k 4 "
+    },
+    {
+      "check": "chat_200",
+      "ok": true,
+      "detail": "http 200"
+    },
+    {
+      "check": "vram_within_150",
+      "ok": true,
+      "detail": "used 15043 MiB vs saved 15043 MiB"
+    },
+    {
+      "check": "guard_timer_absent",
+      "ok": true,
+      "detail": "count 0"
+    },
+    {
+      "check": "power_limit_restored",
+      "ok": true,
+      "detail": "now 295 W, saved 295 W"
+    },
+    {
+      "check": "generation_unchanged",
+      "ok": true,
+      "detail": "system-816-link"
+    },
+    {
+      "check": "etc_nixos_unchanged",
+      "ok": true,
+      "detail": "compared git status + sha256 of flake.nix, granite4-rtx.nix"
+    },
+    {
+      "check": "xid_not_increased",
+      "ok": true,
+      "detail": "now 0, saved 0"
+    }
+  ]
+}
