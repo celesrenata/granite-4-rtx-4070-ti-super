@@ -209,14 +209,45 @@ def test_parking_env_adds_flags_and_queue_defaults(monkeypatch):
     assert (on._serve._queue_timeout_s, on._serve._queue_max) == (60, 5)
 
 
-def test_kv_pool_exhausted_maps_to_400(monkeypatch, tmp_path):
-    monkeypatch.delenv("GRANITE4_KV_PARK_MIB", raising=False)
+def test_kv_pool_exhausted_maps_to_400_when_parking(monkeypatch, tmp_path):
+    monkeypatch.setenv("GRANITE4_KV_PARK_MIB", "12432")
     svc = EngineService(_gate(), tok=_Tok())
     svc._serve = ServeProcess(_engine(tmp_path, _FAKE_ERROR), startup_timeout_s=30)
     with pytest.raises(ServingError) as ei:
         svc._generate_ids([1, 2], 4)
     assert (ei.value.status, ei.value.code) == (400, "context_length_exceeded")
     svc.close()
+
+
+def test_kv_pool_exhausted_stays_500_when_parking_off(monkeypatch, tmp_path):
+    monkeypatch.delenv("GRANITE4_KV_PARK_MIB", raising=False)
+    svc = EngineService(_gate(), tok=_Tok())
+    svc._serve = ServeProcess(_engine(tmp_path, _FAKE_ERROR), startup_timeout_s=30)
+    with pytest.raises(ServingError) as ei:
+        svc._generate_ids([1, 2], 4)
+    assert (ei.value.status, ei.value.code) == (500, "engine_failed")
+    svc.close()
+
+
+def test_abandoned_id_is_pruned_on_final_line(tmp_path):
+    sp = ServeProcess(_engine(tmp_path, _FAKE_SILENT), startup_timeout_s=30, queue_timeout_s=30)
+    sp.warm()
+    sp._abandoned.add(7)
+    sp._route(json.dumps({"id": 7, "admitted": True}) + "\n")
+    assert 7 in sp._abandoned  # an ack is not final
+    sp._route(json.dumps({"id": 7, "generated": [1]}) + "\n")
+    assert 7 not in sp._abandoned
+    sp.close()
+
+
+def test_abandoned_ids_cleared_on_engine_eof(tmp_path):
+    sp = ServeProcess(_engine(tmp_path, _FAKE_SILENT), startup_timeout_s=30, queue_timeout_s=30)
+    sp.warm()
+    sp._abandoned.add(9)
+    proc = sp._proc
+    proc.kill()
+    assert _wait_for(lambda: not sp._abandoned)
+    sp.close()
 
 
 # -- HTTP: Retry-After, /metrics, /health ---------------------------------------

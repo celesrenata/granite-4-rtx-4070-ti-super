@@ -202,6 +202,8 @@ class ServeProcess:
                 self._route(line)
             lines.put(None)  # EOF: the engine exited
             with self._wlock:
+                if proc is self._proc:
+                    self._abandoned.clear()
                 waiters = list(self._waiters.values()) if proc is self._proc else []
             for w in waiters:
                 w.put(None)
@@ -225,6 +227,8 @@ class ServeProcess:
             return
         with self._wlock:
             if isinstance(rid, int) and rid in self._abandoned:
+                if not (isinstance(doc, dict) and doc.get("admitted") is True):
+                    self._abandoned.discard(rid)  # its final line arrived: nothing more to drop
                 return  # a late line for a request that already timed out in the queue
             w = self._waiters.get(rid) if isinstance(rid, int) else None
             if w is None and len(self._waiters) == 1:
@@ -528,7 +532,7 @@ class EngineService:
                 payload["eagle"] = self._eagle_k
             doc = self._serve.request(payload, self.timeout_s)
             if "error" in doc:
-                if "kv pool exhausted" in str(doc["error"]):
+                if self._park_mib > 0 and "kv pool exhausted" in str(doc["error"]):
                     raise ServingError(400, "context_length_exceeded",
                                        "request needs more KV cache than the pool holds")
                 raise ServingError(500, "engine_failed",
