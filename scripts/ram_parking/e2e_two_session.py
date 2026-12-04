@@ -241,7 +241,7 @@ def finish(name: str, args, checks: dict[str, bool], detail: dict[str, Any]) -> 
 def phase_M(args, corpus) -> int:
     sp, boot_s, cmd = start_engine(args, max_context=MAX_CTX, pool=MAX_CTX, park_mib=args.park_mib,
                                    queue_timeout_s=900, queue_max=32,
-                                   extra_env={"G4_SELFCHECK_PREFILL": "1", "G4_SELFCHECK_TOKENS": str(MAX_CTX - 8)})
+                                   extra_env={"G4_SELFCHECK_PREFILL": "1", "G4_SELFCHECK_TOKENS": str(MAX_CTX - 16)})
     try:
         smi = smi_used()
         rss = subprocess.run(["ps", "-o", "rss=,vsz=", "-p", str(sp._proc.pid)], capture_output=True, text=True, env={"PATH": HOST_PATH}).stdout.split()
@@ -493,10 +493,13 @@ def run_all(args) -> int:
             break
         f = out / f"{ph}.json"
         results[ph] = json.loads(f.read_text()) if f.is_file() else {"ok": False, "checks": {"phase_produced_result": False}}
-    summary = {"all_ok": all(results.get(p, {}).get("ok") for p in order),
-               "phases": {p: {"ok": results[p]["ok"], "checks": results[p]["checks"]} for p in order},
-               "min_reserve_relaxed": results.get("min_reserve_relaxed", []),
-               "reserve_mib": (results.get("M", {}).get("selfcheck") or {}).get("reserve_mib")}
+    prev = json.loads((out / "summary.json").read_text()) if (out / "summary.json").is_file() else {}
+    docs = {p: json.loads((out / f"{p}.json").read_text()) for p in PHASES if (out / f"{p}.json").is_file()}
+    relaxed = sorted(set(prev.get("min_reserve_relaxed", [])) | set(results.get("min_reserve_relaxed", [])))
+    summary = {"all_ok": all(docs.get(p, {}).get("ok") for p in PHASES),
+               "phases": {p: {"ok": docs.get(p, {}).get("ok", False), "checks": docs.get(p, {}).get("checks", {})} for p in PHASES},
+               "min_reserve_relaxed": relaxed,
+               "reserve_mib": (docs.get("M", {}).get("selfcheck") or {}).get("reserve_mib")}
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     (out / "latency-per-100k.md").write_text(latency_table(out))
     print(json.dumps(summary, indent=1))
