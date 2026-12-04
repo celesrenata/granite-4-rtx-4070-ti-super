@@ -454,3 +454,39 @@ Rollback: `ssh root@10.1.1.12 "nixos-rebuild switch --rollback"` returns to gene
 Activated on gremlin-1 from the host commit `c163818` (branch `dev`, pushed). The engine store path changed (`bnhrcjz4…` to `3xpd1ammlnqfj2x1w03gxjqxiabzr56d-granite4-engine-cuda-0.0.1`) and the CUDA engine was rebuilt, although `engine/` did not change. Restart list: `granite4-rtx` and `polkit` (the polkit restart trigger is derived from `system-path`, which contains the Granite packages), `dbus-broker` reloaded. Checks after the switch: parity gate PASS (24/24 within 2 ULP), self-check reserve 540 MiB (same as every earlier start), `/v1/models` shows `max_model_len` 65,536, a fixed greedy prompt gave the same reply before and after.
 Follow-up (a recommendation, not a change): the engine derivation's `src` is the whole flake source, so a frontend-only or docs-only commit rebuilds CUDA and restarts polkit. Restrict the engine derivation's `src` (and the related build inputs) to `engine/` (for example with `lib.fileset`), so such commits keep the engine store path. Needs a new Granite commit and pin.
 Rollback: `nixos-rebuild switch --rollback` returns to generation 812; then restore `/root/nixos-backup-20261130-151715/flake.nix` and `flake.lock` into `/etc/nixos` (or `git revert c163818`).
+## RAM parking: prepared, NOT applied
+Branch `ram-parking`. Nothing here was applied to gremlin-1: no `nixos-rebuild`, no edit under `/etc/nixos`. The live unit is still generation 816 (maxContext 65536, sessions 2, kvPoolTokens 131072, K5:V4, EAGLE k4 draftKv 4). Design and numbers: [ram-parking.md](ram-parking.md); results under `docs/ram-parking-results/` (`RES/`).
+
+Exact option values (for the host's `/etc/nixos`, applied by the user):
+```nix
+services.granite4-rtx = {
+  maxContext = 131072;
+  sessions = 2;
+  kvPoolTokens = 131072;
+  kv5 = true;
+  eagle = { /* unchanged: head, k = 4, draftKv = 4 */ };
+  kvPark = { hostMiB = 12432; queueTimeoutSeconds = 900; queueMax = 32; };
+};
+```
+Environment that must stay (captured from the live engine process on 2026-12-04, `/root/ram-parking-stage/pre/live-engine-environ.txt` on gremlin-1; set through `extraEnvironment` / the module): `G4_ATTN_SPLIT_TPS=9`, `G4_DRAFT_KV=4`, `G4_KV8=5`, `G4_MIN_RESERVE_MIB=256`, `G4_PREFILL_ALIAS=1`, `G4_PREFILL_ATTN_VEC=1`, `G4_PREFILL_GEMM_BM=128`, `G4_REQUIRE_PREFILL_SCRATCH=1`, `G4_SELFCHECK_PREFILL=1`. The module adds `GRANITE4_KV_PARK_MIB=12432`, `GRANITE4_QUEUE_TIMEOUT_S=900`, `GRANITE4_QUEUE_MAX=32`. `LimitMEMLOCK=infinity` is already set by the unit. The test engines ran these values with only `--max-context 131072 --kv-pool-tokens 131072 --kv-park-mib 12432 --queue-control` changed.
+
+What was measured with this shape (gremlin-1, GPU windows 3 and 4, `RES/e2e/summary.json` `all_ok: true`): startup self-check reserve 858 MiB (minimum 256); boot including the 214 s self-check 226 s; host store allocation about 2.8 s; engine RSS 22.8 GB; 100K / 118K first turns 68.3 s / 91.5 s; resumed turns 3.7-4.3 s with no re-prefill; output ids equal to the parking-off reference for all eight turns. Estimate: the host had about 63 GiB available when planned, so the 12,432 MiB store plus the engine fits; free memory was not re-measured with parking on.
+
+What the user sees:
+- Two conversations of 100K+ tokens each keep their cache. Switching between them costs about 0.7-0.8 s of copy per turn (measured). Without parking the idle one is dropped and re-prefills (68-92 s at these sizes, measured as the first-turn times above).
+- A request that cannot start (the other session is generating) waits. Measured wait for a simultaneous pair: 4.4 s. `/health` stays 200 `ok`.
+- After `queueTimeoutSeconds` (900 s) the waiting request gets HTTP 503 `queue_timeout` with `Retry-After: 30`; the engine is not restarted. The 33rd waiting request gets 503 `queue_full` at once, `Retry-After: 30`. Measured with a 5 s timeout: 503 after 5.003 s, the running request finished, a later request succeeded (`RES/e2e/S2.json`).
+- `GET /metrics` gains `kv_parking` (host MiB used and capacity, parked pages, parks, restores, drops, park and restore times and GB/s, per-session resident and parked pages) and `queue` (waiting, inflight, timeouts, rejected_full, queue_timeout_s, queue_max). `GET /health` adds a small `kv_parking` summary.
+
+Rollback:
+- Parking only: set `kvPark.hostMiB = null` (the three environment values disappear and the engine command line is the old one), keep or revert `maxContext`, then `nixos-rebuild switch`.
+- Everything: `ssh root@10.1.1.12 "nixos-rebuild switch --rollback"` returns to the previous generation (816 before this change).
+
+Checks after a switch:
+```sh
+systemctl is-active granite4-rtx
+curl -s localhost:2701/health
+curl -s localhost:2701/metrics | python3 -m json.tool | grep -A12 kv_parking
+journalctl -u granite4-rtx -n 100 --no-pager | grep -E 'kvpark|self-check|reserve'
+```
+Expect `active`, status `ok`, `kv_parking.enabled` true, and a self-check `reserve_mib` of at least 256 (858 measured). The parity gate artifact `/var/lib/granite4-rtx/parity_gate.json` must still say `pass: true`.

@@ -47,6 +47,7 @@ checkpoint's `config.json` and rejects it on any mismatch.
 | `GET /metrics` | 200 — model constants, GPU target, engine status |
 | `GET /v1/models` | 200 — model card; `"status"` follows the parity gate |
 | `POST /v1/chat/completions` | 200 completion when a passing parity-gate artifact is loaded; 400 for invalid requests; **501** `inference_unavailable` without a gate |
+| `POST /v1/chat/completions` (RAM parking on) | additionally **503** `queue_timeout` (waited longer than `GRANITE4_QUEUE_TIMEOUT_S`, default 900 s) and **503** `queue_full` (more than `GRANITE4_QUEUE_MAX`, default 32, waiting), both with `Retry-After: 30`; see [docs/ram-parking.md](docs/ram-parking.md) |
 
 Serving is gate-driven: `scripts/parity_gate.py` writes an artifact on PASS
 and `granite4-api --gate-artifact <path>` serves only with it. A GPU gate
