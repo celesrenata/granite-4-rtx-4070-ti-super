@@ -104,4 +104,4 @@ Two sessions at maxContext 131,072, pool 131,072, `--kv-park-mib 12432`, K5:V4, 
 - The engine process held 22.8 GB RSS with parking on (measured). The host had 63 GiB available (`free -g`) before the full-size run on 2026-12-04, with the live service still running; the window stops it, so there is more.
 - Prefill of a request that has to wait is not started until it is admitted; the engine loop blocks for the whole prefill, which is why the queue bound is a Python timer.
 - Not measured: a third session or a client mix other than the two-session patterns in the E2E and the full-size run; a conversation that grows past 131,048 positions is refused by the context limit, not parked.
-- Not run: any `nixos-rebuild`. The module was only syntax-checked (`nix-instantiate --parse`), not instantiated.
+- Not run: any `nixos-rebuild`. The module was syntax-checked (`nix-instantiate --parse`) and evaluated with `nix eval` for the defaults, the deploy values and the live-816 values, plus two assertion-failure configs (`RES/nix-eval.md`); it was never instantiated by a rebuild.

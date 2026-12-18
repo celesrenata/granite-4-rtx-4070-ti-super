@@ -83,9 +83,13 @@ kernel consumes; the byte placement it compacts from is exactly the
 
 ## Measured KV ceiling (implemented GPU direct-KV, gremlin-1)
 
-The above layout is what the live serve path uses (bf16 KV, one persistent
-`[L][Hk][max_pos][d]` K and V buffer per session; weights shared across
-sessions). Measured on the RTX 4070 Ti SUPER (16376 MiB) by launching
+The above bf16 layout was the live serve path when these numbers were
+measured (one persistent `[L][Hk][max_pos][d]` K and V buffer per session;
+weights shared across sessions). Since 2026-11-05 the live path has run
+quantized KV — int8 (`G4_KV8=1`), then int4 (`G4_KV8=4`), and since
+generation 793 K5:V4 (`G4_KV8=5`, see [kv-k5v4.md](kv-k5v4.md)) — so the
+absolute figures below are the bf16 baseline, not the current format.
+Measured on the RTX 4070 Ti SUPER (16376 MiB) by launching
 `serve --sessions N --max-context C`, waiting for the `ready` line (printed
 after weights + all session KV + per-session warm-up), and sampling the
 process's `nvidia-smi` `used_memory`:
@@ -120,22 +124,23 @@ Findings:
 - **Max concurrency at 8192 context = 4 sessions** (5 OOMs); at 16384 it is
   2 sessions; single long context tops out at 32768.
 - Consequence for the serve loop: `--sessions` is bounded by VRAM, not just by
-  the `kMaxSessions = 16` code limit. On this card, `--sessions N` is only
-  safe for `N × max_context ≤ ~32768`. Note the live deployment's serve
-  command never passes `--sessions` (API default 1), and EAGLE requires
-  `--sessions 1` (the head's scratch/KV are per-session), so **context
-  length is the only production axis**. Production (deployed 2026-11-05) now
-  runs `--sessions 1` with `maxContext = 32768` at the measured ceiling:
-  ~14.5–14.9 GiB with the EAGLE r8 head (the 32768 rows above are headless;
-  the head adds ~420 MiB), leaving ~1.5–2 GiB for the co-resident venv
-  python; the first prefill then lazily claims a bounded ~0.8 GiB of
-  activation scratch (one-time, does not scale with prompt length — a
-  ~29000-token prompt holds at the same ~15.2 GiB), so steady state is
-  ~15.2 GiB for the engine (~0.4 GiB free on the card after the
-  co-resident venv python). Verified live: a 14,838-token
+  the `kMaxSessions = 16` code limit. In this bf16 section, `--sessions N` is
+  only safe for `N × max_context ≤ ~32768`. (The frontend always passes
+  `--sessions` from `GRANITE4_SESSIONS`; the live deployment has moved on —
+  EAGLE now has per-session forked heads (`eagle_fork`), multiple sessions
+  run in production (2–3), and the quantized KV formats below raise the
+  ceiling. See docs/deployment.md for the current shape.)
+- Historical (2026-11-05, bf16 KV): production ran `--sessions 1` with
+  `maxContext = 32768` at the measured ceiling: ~14.5–14.9 GiB with the EAGLE
+  r8 head (the 32768 rows above are headless; the head adds ~420 MiB),
+  leaving ~1.5–2 GiB for the co-resident venv python; the first prefill then
+  lazily claims a bounded ~0.8 GiB of activation scratch (one-time, does not
+  scale with prompt length — a ~29000-token prompt holds at the same
+  ~15.2 GiB), so steady state is ~15.2 GiB for the engine (~0.4 GiB free on
+  the card after the co-resident venv python). Verified live: a 14,838-token
   prompt (1.8× the old 8192 limit) and a ~29000-token prompt both served
   end-to-end through the EAGLE path, and the API's
-  `context_length_exceeded` error now reports the 32768 bound.
+  `context_length_exceeded` error reported the 32768 bound then.
 
 ## Reader-tier deployment target (2026-11-04)
 
@@ -243,20 +248,23 @@ codes per byte + one per-row float scale, dequantized on load (the int4
 analogue of the KV8 int8 path; `engine/src/kernel_math.h`, host + device
 tests; the int4 split-KV attention test in `engine/tests/test_kernels.cu`).
 
-Per-position cost (GreedyAttention shape: 40 layers, Hk=8 KV heads, d=64):
+Per-position cost (GreedyAttention shape: 40 layers, Hk=8 KV heads, d=128;
+each 128-dim row packs to 64 code-bytes):
 
-    codes:  2 (K+V) * 8 heads * (64/2) code-bytes * 40 layers = 40,000 B
-    scales: 2 (K+V) * 8 heads * 4 B            * 40 layers =   2,560 B
-    total: 42,560 B = 42.5 KiB/pos
+    codes:  2 (K+V) * 8 heads * 64 code-bytes * 40 layers = 40,960 B
+    scales: 2 (K+V) * 8 heads * 4 B             * 40 layers =  2,560 B
+    total: 43,520 B = 42.5 KiB/pos
 
-vs bf16 160 KiB/pos (10x smaller) and int8 KV8 82.5 KiB/pos (1.94x smaller).
-A full 131072-position reader pool is 131072 * 42560 B = 5,576,763,392 B
-= **5436 MiB** — exact, no measurement required. Against the card budget
+vs bf16 160 KiB/pos (~3.8x smaller) and int8 KV8 82.5 KiB/pos (1.9x smaller).
+A full 131072-position reader pool is 131072 * 43520 B = 5,704,253,440 B
+= **5440 MiB** — exact, no measurement required. Against the card budget
 (~14.3–14.9 GiB measured floor + weights/scratch, "Measured KV ceiling"):
-5436 MiB KV fits the 16376 MiB card for the *greedy* path with roughly
+5440 MiB KV fits the 16376 MiB card for the *greedy* path with roughly
 ~4–5 GiB left for weights + scratch + headroom. (The live serve also
-carries the EAGLE r8 head + its bf16 draft KV, which scales with the pool
-and is a separate budget — int4 unlocks 131K for the reader path only.)
+carries the EAGLE head + its draft KV, which scales with the pool and is a
+separate budget — int4 unlocks 131K for the reader path only. The live
+deployment has since moved to K5:V4, 47.5 KiB/pos, 6,080 MiB at 131,072
+positions: see "kv-k5v4" and docs/deployment.md.)
 
 Quality bounds (unit tests, gremlin-1 CUDA build, binary at worktree HEAD):
 
@@ -310,7 +318,7 @@ Read:
 | Weights (FP8 + scales) | ~8.0 GiB |
 | Activations / workspace / CUDA runtime | ~1.0–1.5 GiB (measured in P3) |
 | Remaining for KV | ~5.4–5.9 GiB |
-| ⇒ KV capacity (FP8, 80 KiB/token) | **~68–74K tokens** single sequence |
+| ⇒ KV capacity (FP8, 80 KiB/token) | **~71–77K tokens** single sequence |
 
 Consequences:
 

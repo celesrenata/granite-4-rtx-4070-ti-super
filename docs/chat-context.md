@@ -1,5 +1,23 @@
 # Chat context — speculative decoding (draft-lookup) integration
 
+> **Historical snapshot (2026-11-03).** Kept as a record of the
+> draft-lookup integration. Some details below have since changed:
+> - the CLI subcommands are now `forward`, `generate`, `serve`,
+>   `dump-hidden`, `kv-bench` (`inspect`/`logits` are gone; use `forward`);
+> - the batched verify path is `gpu_forward_range` / `forward_rows_batched`
+>   in `forward_gpu.cu` (`forward_range_batched_impl` no longer exists), and
+>   the KV-row handling for rejected drafts lives in the paged pool and
+>   serve-resume machinery (`kv_pool.*`, `serve_resume.*`) rather than the
+>   old `kv_watermark_restore` helper;
+> - speculative decoding has moved well beyond draft-lookup: the trained
+>   EAGLE head (`eagle_gpu.{cu,h}`, `--eagle HEAD --eagle-k K`, tree
+>   drafting, adaptive policy, per-session forks) is now the main
+>   speculative path, and `serve` runs concurrent sessions with resume.
+>   See `docs/phases.md` (P4 rounds) and `docs/eagle-2x-performance-spec.md`.
+> Draft-lookup itself (`draft_lookup.{h,cc}`, `--draft-lookup K`,
+> `speculative_verify.{h,cc}`, the `draft` JSON object and `G4_DRAFT`
+> counters) is unchanged and still in the tree.
+
 Handoff document so a new session can continue the work without re-deriving state.
 Snapshot taken: 2026-11-03, branch `main` (batched k-token verify forward
 wired in; see "Just completed" below).

@@ -1,8 +1,11 @@
 # Phases
 
 Each phase has exit criteria; a phase is done only when its criteria are met
-on a real sm_89 machine. Until P3 exits, the API keeps answering
-`unavailable` / 501.
+on a real sm_89 machine. Before P3 exited, the API kept answering
+`unavailable` / 501. Status today: P0–P4 and P5.0/P5.1 are complete, P6
+shipped the reader shape to gremlin-1, and RAM parking is implemented and
+tested (prepared, not applied). See [p6.md](p6.md), [p5-1.md](p5-1.md) and
+[ram-parking.md](ram-parking.md) for the current state.
 
 ## P0 — Scaffold (this commit) ✅
 
@@ -98,7 +101,7 @@ granite4-kernel-test     # device correctness (== the kernels_device ctest)
 granite4-kernel-bench    # measured bandwidth / roofline baseline (JSON)
 ```
 
-## P3 — Integration
+## P3 — Integration (done)
 
 - Scheduler (N concurrent sequences), prefill/decode loop, paged KV, prefix
   cache; memory manager wired to the plan in [memory.md](memory.md).
@@ -109,7 +112,8 @@ granite4-kernel-bench    # measured bandwidth / roofline baseline (JSON)
 Exit criteria: parity gate passes; the API flips to serving; `/health`
 reports `inference: available` only after the gate.
 
-**In progress:** the paged KV memory manager + prefix cache
+**In progress (historical; the GPU half landed in P4):** the paged KV
+memory manager + prefix cache
 (`engine/src/kv_pool.{h,cc}`) and the GPU paged KV compaction kernel
 (`engine/src/kernels_phase3.cu`) are done and verified:
 
@@ -161,12 +165,13 @@ pins the QKV row mapping against an independent float64 reference - it
 caught a reference bug on first run (the reference indexed embeddings by
 position instead of token id) and verifies the fix.
 
-Not yet done (the GPU inference half of P3): loading the FP8 weights onto
-the GPU, running the forward pass on the GPU with the paged KV pool, the
-prefill/decode loop, and the concurrent-sequence scheduler. The host oracle
-and the parity gate stand in for it; on a real sm_89 machine the gate must
-pass there too before P3 exits (the API flips to serving off the gate
-artifact either way). P4 (benchmarking) then tunes the GPU path.
+The GPU inference half of P3 (loading the FP8 weights onto the GPU, running
+the forward pass on the GPU with the paged KV pool, the prefill/decode loop,
+and the concurrent-sequence scheduler) landed in P4 — see the P4 rounds
+below and `docs/p6.md` for the final live shape. The host oracle and the
+parity gate stood in for it until then; the gate passed on the real sm_89
+machine before P3 exited (the API flips to serving off the gate artifact
+either way).
 
 ## P4 — Performance
 
@@ -650,11 +655,13 @@ wm=<w>` to stderr — the audit for whether a turn actually resumed. Verified on
 gremlin-1 end-to-end: a 3-turn conversation on one serve process and an
 interleaved A/B/A/B on a 2-session pool both reproduce fresh one-shot
 `generate` ids byte-for-byte, with the debug log showing `resume` growing
-(0→16→24 single-session; 0,0→13,13 per session interleaved). The EAGLE
-draft path still re-prefills from 0 (`resume` is forced to 0 there because
-`generate_eagle` truncates the session and its head is a single object
-shared across all sessions — a per-session head is out of scope), so eagle
-remains a one-session performance feature.
+(0→16→24 single-session; 0,0→13,13 per session interleaved). (At the time of
+this round the EAGLE draft path still re-prefilled from 0 and the head was
+a single shared object, so eagle was a one-session performance feature.
+That has since changed: `EagleRun::begin(prefix, ...)` resumes EAGLE from
+the session prefix and per-session forked heads exist (`eagle_fork`,
+`engine/src/eagle_gpu.h`), so EAGLE works with multiple sessions — see the
+P4 round 5/6 notes and the P6 live shape.)
 
 Performance (gremlin-1, 5-turn conversation, 3000-token base prompt growing
 by 11 tokens per turn, 8 generated/turn, `seed 0`; A/B via
@@ -995,12 +1002,37 @@ Offline K=6 tokens/round: chat_r9_eval 1.986 -> 2.116, chat_r11_eval 2.010 ->
 124.5 -> 140.2, novel 127.5 -> 131.3, serving 140.5 -> 144.7 tok/s, outputs ==
 plain. Live API: 126.8 tok/s with 1 client, 233.8 with 2 (r10: 121.9 / 225.5).
 
-## P5.1 — implement and qualify the P5.0 recommendations (complete, nothing deployed)
-Stage-by-stage with pre-registered protocols (`p5-1.md`, `p5-1-protocols/`, `p5-1-results/`). Nothing is deployed. The final summary, merge list and open decisions are at the top of `p5-1.md`.
+## P5.0 — memory and performance qualification (complete)
+Measured the memory contract and the P5.0 recommendation set on gremlin-1
+(memory, prefill breakdown, MMA peak, stall attribution). Results and
+protocol: [`p5-0.md`](p5-0.md), `docs/p5-0-results/`,
+`docs/p5-1-protocols/`. Nothing was deployed from this phase directly.
+
+## P5.1 — implement and qualify the P5.0 recommendations (complete)
+Stage-by-stage with pre-registered protocols (`p5-1.md`, `p5-1-protocols/`, `p5-1-results/`). Nothing was deployed directly from this phase; the recommended shape and Stage 1/3 flags shipped through P6 below. The final summary, merge list and open decisions are at the top of `p5-1.md`.
 - Stage 1 (memory contract): reader shape R6 (3 sessions, pool 139,264, max-context 65,536 with `G4_ATTN_SPLIT_TPS=9`); startup self-check; fail-closed prefill scratch.
 - Stage 2 (scheduler): resumable chunked prefill behind `G4_PREFILL_BUDGET` (default off), a `{"cancel": id}` line and `GRANITE_ENGINE_CANCEL` disconnect hook, `G4_SCHED_TRACE`. Stall 11.57 s -> 0.54 s at budget 1,024, but bit-identity failed on resumed EAGLE turns and throughput fell 5 to 8% at 2-3 readers: flag stays off. Faults (cancel, disconnect, simulated allocation failure, pool exhaustion) pass. The session rule recommends 4 sessions on the R6 pool, pending the Stage 1 memory contract for that shape.
 - Stage 3 (prefill compute): bit-identical flags `G4_PREFILL_ATTN_VEC=1`, `G4_PREFILL_GEMM_BM=128`, `G4_PREFILL_ALIAS=1` shorten the cold 32K task by 6.67<!-- p5:s3bftask3a:arms.stack.imp.median_imp_pct -->% (tasks/GPU-h +7.15<!-- p5:s3bftask3a:arms.stack.tasks_per_gpu_hour_gain_pct -->%); reverted: C1, C3, fused SiLU epilogue, 3-stage tile. Experimental FP8 W8A8 prefill (`G4_PREFILL_FP8`) is 16.33<!-- p5:s3ce2e:arms.fp8.imp.median_imp_pct -->% faster per prefill but not bit-identical and its quality non-inferiority was not shown: left on the branch.
 - Stage 4 (accuracy, no engine change): request order moves K5:V4 risk accuracy between 0.575<!-- p5:s4a:units.e3.metrics.risk_accuracy.value --> and 0.775<!-- p5:s4a:units.w8:bf16-r3.metrics.risk_accuracy.value --> through the prefix cache (cache off: 0.785<!-- p5:s4a:units.e2.metrics.risk_accuracy.value --> for every order); the live service's own B9 and rerun values were not reproduced in staging (cause not isolated). With the cache on, int8 KV (pool 81,920<!-- p5:s4b:shapes.int8.pool -->) and bf16 KV (pool 40,960<!-- p5:s4b:shapes.bf16.pool -->) score +0.125<!-- p5:s4b:paired.int8-minus-k5v4.risk_accuracy.case_cluster.mean_diff --> and +0.122<!-- p5:s4b:paired.bf16-minus-k5v4.risk_accuracy.case_cluster.mean_diff --> above K5:V4 (pool 139,264); with the cache off the three formats are within 0.03. Four prompt variants did not reduce the unit-conversion false positives on DEV (held-out not run). A deterministic evidence post-filter cuts the c9 false-positive rate from 0.418<!-- p5:s4d:pooled.c9.all_clusters.fp.raw.value --> to 0.087<!-- p5:s4d:pooled.c9.all_clusters.fp.f1.value --> with recall unchanged (by construction on c9; prototype, not wired).
+
+## P6 — ship the reader shape (complete, activated on gremlin-1)
+Final summary and decision list: [`p6.md`](p6.md). Stage 1 activated the
+reader shape (generation 811, 2026-11-30: sessions 3, pool 139,264, K5:V4,
+max context 65,536) with fail-closed serving; the release pin then moved to
+generation 813 (`docs/deployment.md`). Stage 5 qualified chunked prefill
+(flag stays off, opt-in); Stage 6's FP8 prefill was not shown
+non-inferior and stays on branch `p6-fp8`. The live shape has since moved
+to 2 sessions / pool 131,072 with the RAM-parking preparation described in
+[`ram-parking.md`](ram-parking.md) (prepared, not applied).
+
+## RAM parking — host-RAM KV tier (implemented, prepared, not applied)
+Two 128K sessions on a one-session-sized pool by parking idle sessions' KV
+pages in pinned host RAM, with queue-controlled admission. Implemented on
+the `ram-parking` branch and verified on gremlin-1 up to the full
+131,072-position size; opt-in via `--kv-park-mib` /
+`services.granite4-rtx.kvPark.hostMiB`. Design, numbers and windows:
+[`ram-parking.md`](ram-parking.md), `docs/ram-parking-results/`.
+
 ## Rules across phases
 
 - No kernel or code is copied from `reference/qwen3-27b-5090/`; it is kept

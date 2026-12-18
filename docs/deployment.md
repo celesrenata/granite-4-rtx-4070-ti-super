@@ -24,7 +24,7 @@
 | Remote host | `root@10.1.1.12` |
 | Staging directory | `/opt/granite4-rtx-4070-ti-super/staging-<timestamp>` — clearly named, created fresh per copy |
 | NixOS flake | `/etc/nixos/flake.nix` — **never a write target of the copy step** |
-| Service / API port | placeholders (`granite4-rtx`, `8080`) until the flake module lands |
+| Service / API port | `granite4-rtx` on `127.0.0.1:2701` on gremlin-1 (module defaults: 8080) |
 
 **Hard rule:** the copy step writes *only* into the staging directory. The
 NixOS flake is touched in a separate, later step (Step 5) and only after
@@ -65,7 +65,7 @@ git commit -m "phase0: deployment runbook and dry-run script"
 Fresh, clearly named directory per copy. Ship **only the git-tracked tree
 of the pushed commit**, via `git archive` (≈ 1 MB). This is deterministic
 and structurally excludes everything else in the local checkout — the local
-`.gt/` checkpoint (~34 GB, "Never stage this", `.gitignore:12`), `build/`,
+`.gt/` checkpoint (~17 GB, "Never stage this", `.gitignore:11`), `build/`,
 and any future junk directory:
 
 ```sh
@@ -85,7 +85,7 @@ git archive --format=tar HEAD \
   not needed on the RTX host. The small tracked `reference/granite/`
   Python files do ship.
 - **Do not** use a raw `rsync ./` here. This checkout contains `.gt/`
-  (34 GB) and the old `--exclude '.git' --exclude 'build/' --exclude
+  (~17 GB) and the old `--exclude '.git' --exclude 'build/' --exclude
   'reference/'` list did not cover it — a plain copy hangs (observed:
   10-minute timeout killed mid-transfer, 32 GB already sent).
 - Verify the copy (read-only): sentinels plus a byte-exact sha256
@@ -101,9 +101,10 @@ diff /tmp/m_local.txt /tmp/m_remote.txt && echo manifest-ok
 rm -rf "$TMP"
 ```
 
-Expected: 90 files (91 tracked entries = 90 files + 1 gitlink for the
-`reference/qwen3-27b-5090` submodule, which `git archive` does not expand).
-`diff` must be empty.
+Expected: every tracked file of the commit (recompute at copy time with
+`git ls-files`; the tree has grown well past the original 90-file scaffold —
+the `reference/qwen3-27b-5090` gitlink is the one entry `git archive` does
+not expand). `diff` must be empty.
 
 ## Step 5 — Flake integration
 
@@ -168,7 +169,7 @@ argmax only on 1-ULP near-ties (23/24 identical, every position within 2 ULP
 on the gate prompt). The int8 round-trip error is also bounded by the kernel
 unit tests.
 
-`G4_KV8=4` / `kvFormat = "int4"` (per-row-scale int4, 2 codes/byte) goes
+`G4_KV8=4` / `kv4 = true` (per-row-scale int4, 2 codes/byte) goes
 further: 42.5 KiB/pos (40 KiB packed codes + 2.5 KiB scales, ~74% smaller
 than bf16). It is the only KV format that lets the full 131072-position
 reader pool fit a 16 GiB card alongside the FP8 weights for the *greedy*
@@ -298,7 +299,8 @@ ssh root@10.1.1.12 'nix shell nixpkgs#python3 -c python3 /tmp/service_smoke.py'
 ```
 
 Request limits on the GPU path: `max_tokens` defaults to 1024 and is capped
-at `maxContext - prompt_tokens`; a prompt longer than the context is a 400
+at `maxContext - prompt_tokens` minus the EAGLE reserve (`eagle_k + 1` when
+the draft head is on); a prompt longer than the context is a 400
 `context_length_exceeded`. Generation stops at the checkpoint's
 `eos_token_id` (`<|im_end|>`), which is counted in `completion_tokens` but
 not included in the text.
@@ -419,7 +421,7 @@ Rollback (no hand edit of `/etc/nixos/flake.nix`):
 
 ## P6 serving options (host-side code, nothing applied to the live unit)
 - **Prefix cache stays ON in the shipped reader profile.** `G4_FORCE_REPREFILL` is not set by default (setting it makes every turn re-prefill; engine/src/infer_main.cc). Cache-off stays a one-line option: `services.granite4-rtx.extraEnvironment.G4_FORCE_REPREFILL = "1";`. With the cache on, K5:V4 risk accuracy depended on request order in P5.1 Stage 4a (0.575 to 0.775); P6 measures both configurations, latency and accuracy sensitivity, and reports them in `docs/p6.md`.
-- **Fail closed.** See prerequisite 3 above. `GRANITE4_WATCHDOG_S` (default 2) is the seconds between engine checks; a dead engine is restarted once by the watchdog, a failed start is final for the process (exit code 3).
+- **Fail closed.** See prerequisite 3 above. `GRANITE4_WATCHDOG_S` (default 2) is the seconds between engine checks; the watchdog retries a dead engine every interval, and a start that fails is final for the process (exit code 3).
 - **Evidence post-filter, default off.** Module option `services.granite4-rtx.evidenceFilter = "off" | "f0" | "f1"` sets `GRANITE4_EVIDENCE_FILTER`. When on, a reply to a find-contradictions request (the last user message has `OPERATION: find-contradictions` and `<<<EVIDENCE ...>>>` blocks) has the findings the filter rejects removed and the JSON object re-serialised (compact, other fields kept); a reply with every finding removed is `{"findings":[],"unknowns":[...]}`. Any other request, a reply without a findings object, a reply with nothing to drop, and any filter error leave the reply byte-identical. Evidence for the filter: `p5-1.md` Stage 4d (c9 only; no claim beyond c9).
 - **Env plumbing.** `GRANITE4_MAX_CONTEXT`, `GRANITE4_SESSIONS`, `GRANITE4_KV_POOL_TOKENS` and the eagle settings come from module options (`maxContext`, `sessions`, `kvPoolTokens`, `eagle.*`). The engine flags of the shipped shape (`G4_ATTN_SPLIT_TPS=9`, `G4_REQUIRE_PREFILL_SCRATCH=1`, `G4_SELFCHECK_PREFILL=1`, `G4_MIN_RESERVE_MIB`, `G4_PREFILL_ATTN_VEC=1`, `G4_PREFILL_GEMM_BM=128`, `G4_PREFILL_ALIAS=1`) have no module option of their own and go through `services.granite4-rtx.extraEnvironment` (attribute set of strings, default empty, added in P6 Stage 4; `systemd.services.granite4-rtx.environment` also works). The module sets none of them by itself, so defaults are unchanged.
 
@@ -454,6 +456,18 @@ Rollback: `ssh root@10.1.1.12 "nixos-rebuild switch --rollback"` returns to gene
 Activated on gremlin-1 from the host commit `c163818` (branch `dev`, pushed). The engine store path changed (`bnhrcjz4…` to `3xpd1ammlnqfj2x1w03gxjqxiabzr56d-granite4-engine-cuda-0.0.1`) and the CUDA engine was rebuilt, although `engine/` did not change. Restart list: `granite4-rtx` and `polkit` (the polkit restart trigger is derived from `system-path`, which contains the Granite packages), `dbus-broker` reloaded. Checks after the switch: parity gate PASS (24/24 within 2 ULP), self-check reserve 540 MiB (same as every earlier start), `/v1/models` shows `max_model_len` 65,536, a fixed greedy prompt gave the same reply before and after.
 Follow-up (a recommendation, not a change): the engine derivation's `src` is the whole flake source, so a frontend-only or docs-only commit rebuilds CUDA and restarts polkit. Restrict the engine derivation's `src` (and the related build inputs) to `engine/` (for example with `lib.fileset`), so such commits keep the engine store path. Needs a new Granite commit and pin.
 Rollback: `nixos-rebuild switch --rollback` returns to generation 812; then restore `/root/nixos-backup-20261130-151715/flake.nix` and `flake.lock` into `/etc/nixos` (or `git revert c163818`).
+
+### Generations 814–816 (not recorded in this runbook)
+The live unit moved from generation 813 (3 sessions, pool 139,264) to
+**generation 816** (maxContext 65536, sessions 2, kvPoolTokens 131072,
+K5:V4, EAGLE k4 draftKv 4) between 2026-11-30 and 2026-12-04. Generations
+814 and 815 and the config change itself were applied on the host without
+a release-pin entry here; the 816 state is evidenced by the host-state
+snapshots under `docs/ram-parking-results/window*/` (`system-816-link`) and
+the RAM-parking preparation below, which captured the live environment from
+the running 816 unit. The engine source pin for 816 was not recorded; the
+next release pin should re-state it.
+
 ## RAM parking: prepared, NOT applied
 Branch `ram-parking`. Nothing here was applied to gremlin-1: no `nixos-rebuild`, no edit under `/etc/nixos`. The live unit is still generation 816 (maxContext 65536, sessions 2, kvPoolTokens 131072, K5:V4, EAGLE k4 draftKv 4). Design and numbers: [ram-parking.md](ram-parking.md); results under `docs/ram-parking-results/` (`RES/`).
 

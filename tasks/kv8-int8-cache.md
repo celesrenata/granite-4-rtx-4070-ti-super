@@ -1,5 +1,10 @@
 # KV8: full int8 (Q8_0) KV cache across all forward paths
 
+> **Done.** Shipped: commit 38a6b12 ("Engine: KV8 int8 KV cache in the live
+> forward pass"); A/B harness `scripts/kv8-ab-bench.sh`; measured results in
+> `docs/memory.md` ("Measured KV8 A/B"). The KV format has since moved on to
+> int4 (KV4) and K5:V4 (KV5, `docs/kv-k5v4.md`, the deployed format).
+
 Goal: store the KV cache as int8 with a per-row scale (Q8_0), quantize-on-append,
 dequant-on-load inside attention. Then measure generation quality (token match +
 logits/hidden divergence) and the memory/DRAM-bandwidth saving vs the bf16 cache.

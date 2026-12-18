@@ -151,7 +151,7 @@ The catch is that matching is **exact, token by token, from the start**. One cha
 
 ## 8. Serving several people at once
 
-One user can't use the card's full speed: each step of one conversation reads all the weights for just a few tokens. But steps from different conversations can **share** one read of the weights. This server keeps 3 conversation slots and batches their steps together:
+One user can't use the card's full speed: each step of one conversation reads all the weights for just a few tokens. But steps from different conversations can **share** one read of the weights. This server keeps several conversation slots and batches their steps together:
 
 | Clients at once | Total output |
 | ---: | ---: |
@@ -159,7 +159,7 @@ One user can't use the card's full speed: each step of one conversation reads al
 | 2 | ~160 tok/s |
 | 3 | ~211 tok/s |
 
-Each slot needs KV memory, so there's a trade-off between more simultaneous users and longer context per user. Here, the 3 slots share a pool of 147,456 tokens. One conversation can use up to 128K of it, and the others wait for room if needed.
+Each slot needs KV memory, so there's a trade-off between more simultaneous users and longer context per user. The production shape has been 3 slots sharing a 139,264-token pool (and currently 2 slots on 131,072); one conversation is capped at 65,536 tokens of it, and the others wait for room if needed. A later feature ("RAM parking", prepared but not yet applied) copies an idle conversation's cache into system memory over PCIe so a second 128K conversation can coexist with the first — see `docs/ram-parking.md`.
 
 **What it means for you:** a provider's per-user speed and its total throughput are different numbers. Latency rises under load. Rate limits and "context length" limits are both about this same shared memory.
 

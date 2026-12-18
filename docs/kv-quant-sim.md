@@ -14,9 +14,9 @@ each K:V width pair with the unquantized model. Raw data: Menagerie `docs/perfor
 | 5:5 | 52.5 | 99,864 | 0.0752 | 6.75% |
 | **5:4** | **47.5** | **110,376** | **0.0840** | **7.08%** |
 | 4:8 | 62.5 | 83,886 | 0.2833 | 13.94% |
-| 4:4 (current) | 42.5 | 123,361 | 0.2877 | 14.59% |
+| 4:4 (was current; int4) | 42.5 | 123,361 | 0.2877 | 14.59% |
 
 K carries almost all of the int4 damage (4:8 is as bad as 4:4; 8:4 removes 95% of it). K5:V4 cuts the
-error 3.4x versus the current int4 cache for +5 KiB/position, and its pool (110K positions) still holds
+error 3.4x versus the then-current int4 cache for +5 KiB/position, and its pool (110K positions) still holds
 two ~55K sessions. Limits: ~300-450 token prompts only, proxies (KL, argmax flips) not task accuracy,
 no speed data.

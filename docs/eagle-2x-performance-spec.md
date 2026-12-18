@@ -2,8 +2,16 @@
 
 ## Status
 
-Planning specification. This document is for the next coding session and is not
-an instruction to enable EAGLE in production yet.
+**Historical / superseded.** This was the planning specification written
+2026-11-04 for the then-current proof-of-concept head (r8-style, K=6 target).
+EAGLE has since shipped to production (generation 800 onward): the live head
+is **r15long** (trained on long agent prompts, `scripts/eagle/stage_r15_long.sh`),
+the P6 reader shape runs it at k4 with `G4_DRAFT_KV=4`, tree drafting is
+default-on (`G4_EAGLE_TREE`), and an adaptive policy
+(`EaglePolicy`, `G4_EAGLE_MIN_ACCEPT`, default 0.35) turns drafting off when
+it is not paying. Current serving facts live in `docs/phases.md` (P4 rounds)
+and `docs/deployment.md`. Keep this document as the design rationale and
+measurement history of the EAGLE work, not as a live spec.
 
 ## Objective
 

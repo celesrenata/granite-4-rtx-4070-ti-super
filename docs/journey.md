@@ -1,7 +1,8 @@
 # Granite 4.2 8B on one RTX 4070 Ti SUPER: from bf16 to K5:V4, tensor-core attention and a 128K window
 
-A recap of the serving engine's path from the first scaffold (2026-10-22) to the current production build
-(2026-11-10, NixOS generation 801 on gremlin-1). Every number here was measured on gremlin-1 (RTX 4070 Ti SUPER,
+A recap of the serving engine's path from the first scaffold (2026-10-22) to the production build as of 2026-11-10
+(NixOS generation 801 on gremlin-1); later phases (P5.0, P5.1, P6, RAM parking) are in the addenda below,
+`journey-status-2026-11-30.md`, `p6.md` and `deployment.md`. Every number here was measured on gremlin-1 (RTX 4070 Ti SUPER,
 16 GB, sm_89, 632 GB/s measured read bandwidth) unless marked otherwise. Detailed tables and reproduction commands
 live in `phases.md`, `memory.md`, `deployment.md` and `kv-k5v4.md`; Menagerie-side quality runs live in Menagerie
 `docs/performance/`.
@@ -258,7 +259,7 @@ Remaining levers, roughly in order:
 4. **Weights.** They are at ~95% of roofline. The only remaining lever is fewer bytes per token, and INT4 weights
    were rejected on quality.
 
-## Production today (gremlin-1, generation 801)
+## Production at the time (gremlin-1, generation 801; superseded — see `journey-status-2026-11-30.md` and `deployment.md`)
 
 - Engine 96d3459, flake input on `main`; host config committed to `nixos-k3s-configs` `dev` (2069eee).
 - K5:V4 KV (`kv5`), pool 147,456 positions, 3 sessions x 128K (the full checkpoint window; pool oversubscribed). **P5.0 correction:** the host measured in P5.0 was on generation 810 and ran `--sessions 1` (one session, `--max-context 147456`), not 3 sessions. See `p5-0.md`.

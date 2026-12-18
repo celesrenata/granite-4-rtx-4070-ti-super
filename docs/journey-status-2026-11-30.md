@@ -1,10 +1,10 @@
 # Granite journey: status update, 2026-11-30
 
-A status note that continues `journey.md` (which ends at generation 801 on 2026-11-10). It covers what happened from the Bonsai comparison through the P6 production shape, and what is still open. Numbers here are quoted from the reports named beside them (`p5-0.md`, `p5-1.md`, `p6.md` and their `*-results/` folders). Nothing in this note is a new measurement.
+A status note that continues `journey.md` (its narrative recap ends at generation 801 on 2026-11-10; the file also carries dated addenda through generation 811). It covers what happened from the Bonsai comparison through the P6 production shape, and what is still open. Numbers here are quoted from the reports named beside them (`p5-0.md`, `p5-1.md`, `p6.md` and their `*-results/` folders). Nothing in this note is a new measurement.
 
 ## Where we are
 
-- **Live on gremlin-1:** NixOS generation 813, the P6 reader shape, built from Granite commit `030cb67` (tag `granite-gen813-models-ctx`). The host flake pins that commit through `github:` (host commit `c163818`, pushed), so the build no longer depends on a local `path:` copy. Generation 812 (`c5ca3ab`, tag `granite-gen812-p6`) is the rollback target.
+- **Live on gremlin-1:** NixOS generation 813, the P6 reader shape, built from Granite commit `030cb67` (tag `granite-gen813-models-ctx`). (Superseded: generation 816 is live as of 2026-12-04 with a different session/pool shape — see `deployment.md` and `ram-parking.md`.) The host flake pins that commit through `github:` (host commit `c163818`, pushed), so the build no longer depends on a local `path:` copy. Generation 812 (`c5ca3ab`, tag `granite-gen812-p6`) is the rollback target.
 - **Generation 813 contents:** a frontend-only change that makes `/v1/models` and `/metrics` report the served 65,536-token window (`max_model_len` and `context_length` 65,536; `native_context_length` and the architecture block keep the checkpoint's 131,072). The switch restarted `granite4-rtx` and `polkit`, and rebuilt the CUDA engine even though `engine/` did not change, because the engine derivation's source is the whole flake. Read-only check after the release: `/health` ok, `/v1/models` shows 65,536, no failed units.
 - **Granite is the reader.** Bonsai 2.5 27B was evaluated against it and not promoted (see the next section).
 
